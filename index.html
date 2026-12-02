@@ -77,6 +77,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 .map:not(.show-borders) .land{stroke:none}
 .story-halo{fill:#efca7655;stroke:var(--gold);stroke-width:1.5}
 .story-dot{fill:var(--gold);stroke:#1e211b;stroke-width:1.6}
+.story-presence{fill:#14232b;stroke:var(--gold);stroke-width:2;pointer-events:none}
 .record details{margin-top:.75rem}
 .record summary{color:var(--gold);cursor:pointer}
 .record ul{padding-left:1.05rem;font-size:.88rem}
@@ -105,7 +106,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 .waterway-line{fill:none;stroke:#67d7e5;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
 .marker[data-kind=paleogeography]{color:#6bd6c3!important}
 .marker[data-kind=paleogeography] .region{fill-opacity:.16;stroke-dasharray:5 4}
-.marker[data-kind=paleogeography] .pin{display:none}
+.marker[data-kind=paleogeography]:not([data-study-pin]) .pin{display:none}
 .legend-line{display:inline-block;width:1rem;height:0;border-top:2px solid #67d7e5;margin:0 .25rem .15rem 0}
 .study-legend{display:inline-block;width:.8rem;height:.45rem;border:1px dashed #6bd6c3;background:#6bd6c333;margin:0 .25rem .02rem 0}
 .legend a{color:var(--gold);text-underline-offset:.2em}
@@ -333,6 +334,298 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
   ],
   "entries": [
     {
+      "era": "kingdoms",
+      "kind": "region",
+      "radius": [
+        9,
+        7
+      ],
+      "source": "https://www.academia.edu/5846192/Thinking_Across_the_African_Past_Interdisciplinarity_and_Early_History",
+      "sourceLabel": "Thinking Across the African Past · Fulɓe pastoral history",
+      "evidenceSource": "https://unesdoc.unesco.org/ark:/48223/pf0000184287",
+      "evidenceLabel": "UNESCO · General History of Africa, volume IV",
+      "id": "fulbe-maasina",
+      "name": "Fulɓe communities in Maasina (Macina)",
+      "mapLabel": "Fulɓe · Maasina",
+      "center": [
+        -4.1,
+        14.5
+      ],
+      "start": 1400,
+      "end": 1600,
+      "period": "15th–16th centuries CE · eastward settlement context",
+      "region": "Inland Niger Delta, present-day Mali · approximate regional reference",
+      "summary": "Fulɓe herders and other households established communities in and around Maasina along the Inland Niger Delta. Earlier movement is possible. The delta became an important base for further eastward dispersal toward the Hausa country.",
+      "researchCaution": "This window highlights the later medieval phase. Pastoral circuits and settlements developed over generations. Individual paths and earliest arrival dates remain uncertain."
+    },
+    {
+      "era": "kingdoms",
+      "kind": "region",
+      "radius": [
+        9,
+        7
+      ],
+      "source": "https://www.academia.edu/5846192/Thinking_Across_the_African_Past_Interdisciplinarity_and_Early_History",
+      "sourceLabel": "Thinking Across the African Past · Fulɓe pastoral history",
+      "evidenceSource": "https://unesdoc.unesco.org/ark:/48223/pf0000184287",
+      "evidenceLabel": "UNESCO · General History of Africa, volume IV",
+      "id": "fulbe-hausa-country",
+      "name": "Fulɓe movement into Hausa country",
+      "mapLabel": "Fulɓe · Hausa country",
+      "center": [
+        8.52,
+        12
+      ],
+      "start": 1450,
+      "end": 1600,
+      "period": "Later 15th–16th centuries CE · approximate historical window",
+      "region": "Katsina and Kano area, present-day northern Nigeria · Kano reference point",
+      "summary": "Readings of the Kano Chronicle place Fulɓe arrivals from the west in Katsina and Kano by the later 15th century. Dispersal continued over later centuries toward Borno and Adamawa. Fulɓe communities developed through repeated movement and settlement among existing societies.",
+      "researchCaution": "The dates are approximate. The late-medieval marker represents settlement and mobility. Nineteenth-century state formation belongs to a later phase."
+    },
+    {
+      "era": "kingdoms",
+      "kind": "region",
+      "radius": [
+        9,
+        7
+      ],
+      "source": "https://www.persee.fr/doc/cea_0008-0055_1972_num_12_48_2738?pageId=T1_556",
+      "sourceLabel": "Robinson, Curtin & Johnson · A tentative chronology of Futa Toro",
+      "evidenceSource": "https://unesdoc.unesco.org/ark:/48223/pf0000184287",
+      "evidenceLabel": "UNESCO · General History of Africa, volume IV",
+      "id": "fuuta-tooro-denyanke",
+      "name": "Fuuta Tooro under the Denyanke",
+      "mapLabel": "Fuuta Tooro",
+      "center": [
+        -14.96,
+        16.65
+      ],
+      "start": 1550,
+      "end": 1776,
+      "period": "Mid-16th century–c. 1776 CE · approximate dynastic window",
+      "region": "Middle Senegal River Valley, present-day Senegal and Mauritania · approximate regional reference",
+      "groups": [
+        "kingdoms",
+        "modern"
+      ],
+      "summary": "Koli Tengella is associated with the rise of the Denyanke dynasty in Fuuta Tooro in the 16th century. This was a political development in the Senegal Valley, alongside ongoing Fulɓe dispersal farther east. Farming and herding communities lived on both sides of the river.",
+      "researchCaution": "Early reign dates and the sequence of consolidation are debated. The 1550 milestone is an approximate anchor for the rise of the dynasty."
+    },
+    {
+      "id": "takrur",
+      "name": "Kingdom of Takrur (Tekrur)",
+      "mapLabel": "Takrur",
+      "start": 1000,
+      "end": 1350,
+      "center": [
+        -14.96,
+        16.65
+      ],
+      "period": "c. 1000–1350 CE · early kingdom and Mali-era tributary phase",
+      "region": "Middle Senegal River valley · approximate reference near Podor",
+      "summary": "Takrur was a major Senegal River kingdom while Wagadu still flourished. Under War Jabi in the 11th century, its court adopted Islam. Takrur later became tributary to Mali and continued to have a regional political history.",
+      "researchCaution": "The window highlights the early kingdom and its relationship to Mali. The marker approximates the vicinity of the medieval center, whose exact location is debated.",
+      "sourceLabel": "The Cambridge History of Africa · Takrur and the Senegal valley",
+      "source": "https://assets.cambridge.org/97805211/02025/excerpt/9780521102025_excerpt.pdf#page=8",
+      "evidenceLabel": "UNESCO · General History of Africa, volume IV",
+      "evidenceSource": "https://unesdoc.unesco.org/ark:/48223/pf0000184287",
+      "labelDrop": -10,
+      "era": "kingdoms",
+      "kind": "region",
+      "radius": [
+        8,
+        7
+      ]
+    },
+    {
+      "id": "diara",
+      "name": "Kingdom of Diara (Zara)",
+      "mapLabel": "Diara",
+      "start": 1100,
+      "end": 1250,
+      "center": [
+        -9.5,
+        15.3
+      ],
+      "period": "c. 1100–1250 CE · Wagadu succession context",
+      "region": "Kingui, around present-day Nioro du Sahel, western Mali · approximate regional reference",
+      "summary": "Diara was a Soninke kingdom associated with the breakup of Wagadu’s sphere. It competed for power in the western Sahel and came into conflict with the expanding Sosso kingdom.",
+      "researchCaution": "The timeline highlights the transition from Wagadu to Mali. The endpoints are approximate display dates for that context. Diara’s later history extends beyond this window.",
+      "sourceLabel": "Nehemia Levtzion · Ancient Ghana and Mali, Soninke successor states",
+      "source": "https://sahistory.org.za/sites/default/files/archive-files3/nehemia_levtzion_ancient_ghana_and_malibook4you.pdf#page=64",
+      "evidenceLabel": "UNESCO · General History of Africa, volume IV",
+      "evidenceSource": "https://unesdoc.unesco.org/ark:/48223/pf0000184287",
+      "labelDrop": 19,
+      "era": "kingdoms",
+      "kind": "region",
+      "radius": [
+        8,
+        7
+      ]
+    },
+    {
+      "id": "mema",
+      "name": "Kingdom of Mema",
+      "mapLabel": "Mema",
+      "start": 1150,
+      "end": 1350,
+      "center": [
+        -5.58,
+        15.27
+      ],
+      "period": "c. 1150–1350 CE · Wagadu and Mali transition context",
+      "region": "Mema, north and west of the Inland Niger Delta · approximate regional reference",
+      "summary": "Mema was a Soninke polity associated with Wagadu’s political legacy. In oral traditions, Sunjata received support there during exile. Later traditions describe ties between the rulers of Wagadu–Mema and the Keita of Mali.",
+      "researchCaution": "The timeline covers the succession and alliance context. The chronology of Mema’s rulers and the details of the alliance depend partly on oral traditions.",
+      "sourceLabel": "Nehemia Levtzion · Ancient Ghana and Mali, Mali in the Sahel",
+      "source": "https://sahistory.org.za/sites/default/files/archive-files3/nehemia_levtzion_ancient_ghana_and_malibook4you.pdf#page=87",
+      "evidenceLabel": "Téréba Togola · Archaeological Investigations in the Mema Region",
+      "evidenceSource": "https://www.barpublishing.com/book/archaeological-investigations-of-iron-age-sites-in-the-mema-region-mali-west-africa/",
+      "labelDrop": -12,
+      "era": "kingdoms",
+      "kind": "region",
+      "radius": [
+        8,
+        7
+      ]
+    },
+    {
+      "id": "sosso",
+      "name": "Sosso Kingdom (Kaniaga)",
+      "mapLabel": "Sosso",
+      "start": 1180,
+      "end": 1235,
+      "center": [
+        -7.5,
+        14.1
+      ],
+      "period": "Late 12th century–c. 1235 CE · expansion and defeat",
+      "region": "Kaniaga, north of Beledugu, present-day Mali · approximate regional reference",
+      "summary": "Sosso expanded as Wagadu weakened. Oral traditions describe Sumanguru Kanté extending his power into Manden. A coalition led by Sunjata Keita defeated him at Kirina, conventionally dated to about 1235, and Mali subsequently extended its influence into former Sosso dependencies.",
+      "researchCaution": "The starting date is approximate and marks the expansion phase. The reconstructed sequence draws on oral traditions and later written sources.",
+      "sourceLabel": "Nehemia Levtzion · Ancient Ghana and Mali, Soninke successor states",
+      "source": "https://sahistory.org.za/sites/default/files/archive-files3/nehemia_levtzion_ancient_ghana_and_malibook4you.pdf#page=64",
+      "evidenceLabel": "OpenStax · Medieval Sub-Saharan Africa",
+      "evidenceSource": "https://openstax.org/books/world-history-volume-1/pages/15-2-medieval-sub-saharan-africa",
+      "labelDrop": -12,
+      "era": "kingdoms",
+      "kind": "region",
+      "radius": [
+        8,
+        7
+      ]
+    },
+    {
+      "id": "manden-chiefdoms",
+      "name": "Manden chiefdoms and Sunjata’s coalition",
+      "mapLabel": "Manden",
+      "start": 1150,
+      "end": 1235,
+      "center": [
+        -8.43,
+        11.94
+      ],
+      "period": "c. 1150–1235 CE · pre-imperial Manden",
+      "region": "Upper Niger, Kangaba area · approximate regional reference",
+      "summary": "Manden chiefdoms in the upper Niger already existed as Wagadu weakened. A coalition led by Sunjata Keita defeated Sosso at Kirina around 1235. The coalition formed the political core of imperial Mali, which expanded through alliances, conquest and tributary relationships.",
+      "researchCaution": "The marker orients readers to the Manden heartland. The opening date is an approximate display anchor, and the membership of the coalition varies among accounts.",
+      "sourceLabel": "UNESCO · General History of Africa, volume IV",
+      "source": "https://unesdoc.unesco.org/ark:/48223/pf0000184287",
+      "evidenceLabel": "OpenStax · Medieval Sub-Saharan Africa",
+      "evidenceSource": "https://openstax.org/books/world-history-volume-1/pages/15-2-medieval-sub-saharan-africa",
+      "mapLegacy": {
+        "successor": "mali",
+        "label": "Manden coalition becomes the core of Mali"
+      },
+      "labelDrop": 16,
+      "era": "kingdoms",
+      "kind": "region",
+      "radius": [
+        8,
+        7
+      ]
+    },
+    {
+      "id": "fante-early-states",
+      "name": "Borbor Fante and the early coastal states",
+      "mapLabel": "Early Fante",
+      "start": 1350,
+      "end": 1600,
+      "period": "c. 14th century–1600 CE · oral-tradition anchor and early coastal development",
+      "center": [
+        -1,
+        5.27
+      ],
+      "region": "Mankessim area, central Ghana coast · approximate reference",
+      "summary": "Borbor Fante oral traditions remember a departure from the Bono area via Kwaman to Mankessim. A distinct Fante polity developed among coastal states and communities such as Asebu, Fetu (Efutu), Eguafo and Agona, with Guan- and Etsi-speaking neighbors. Migration, trade and interaction helped lay foundations for a broader Fante identity.",
+      "researchCaution": "The opening date is an approximate anchor for oral tradition. The coastal polities had separate political histories, and the wider Fante coalition developed chiefly in the 18th century.",
+      "sourceLabel": "Rebecca Shumway · The Fante and the Transatlantic Slave Trade",
+      "source": "https://ndl.ethernet.edu.et/bitstream/123456789/2617/1/33..pdf.pdf#page=44",
+      "evidenceLabel": "John Kofi Fynn · Fante oral traditions, The Ghana Reader",
+      "evidenceSource": "https://muse.jhu.edu/book/70939",
+      "era": "kingdoms",
+      "kind": "region",
+      "radius": [
+        10,
+        8
+      ]
+    },
+    {
+      "id": "asante-early-settlements",
+      "name": "Early Asante antecedents at Asantemanso",
+      "mapLabel": "Early Asante settlements",
+      "start": 1350,
+      "end": 1600,
+      "period": "Late medieval settlement evidence through the Era 5 boundary",
+      "center": [
+        -1.58,
+        6.45
+      ],
+      "region": "Bekwai–Esumeja area, southern Ghana · approximate regional reference",
+      "summary": "Asante oral traditions identify Asantemanso as an ancestral settlement. Excavations found pottery and medieval ironworking evidence. Communities in the forest developed alongside the longer-established trading centers of Bono Manso and Begho, within a wider region linked by gold production, craft and exchange.",
+      "researchCaution": "This marker places an ancestral settlement tradition alongside dated archaeological evidence. Trade links give regional context for later Asante state formation. The political coalition grew after 1600 and defeated Denkyira at Feyiase in 1701.",
+      "sourceLabel": "Peter Shinnie · Excavations at Asantemanso, Ghana",
+      "source": "https://static1.squarespace.com/static/5bd0e66f8d97400eb0099556/t/5bd90bab88251bdf71742c19/1540950995071/Nyame%2BAkuma%2BIssue%2B030.pdf#page=11",
+      "evidenceLabel": "T. C. McCaskie · Denkyira in the Making of Asante",
+      "evidenceSource": "https://eprints.soas.ac.uk/4201/1/DenkyiraInTheMakingOfAsante.pdf",
+      "era": "kingdoms",
+      "kind": "region",
+      "radius": [
+        10,
+        8
+      ]
+    },
+    {
+      "id": "denkyira-rise",
+      "name": "Denkyira · origins and rise",
+      "mapLabel": "Denkyira",
+      "start": 1570,
+      "end": 1701,
+      "groups": [
+        "kingdoms",
+        "modern"
+      ],
+      "period": "Late 16th-century origins in oral tradition · 17th-century consolidation",
+      "center": [
+        -1.85,
+        6.28
+      ],
+      "region": "Abankeseso area, southern Ghana · approximate reference to the later capital",
+      "summary": "Denkyira traditions place an early stage in the Takyiman (Techiman) area of Bono, before movement into Adanse and the southern gold-producing forest. In the 17th century Denkyira consolidated power and became a major rival and overlord of communities that later formed Asante.",
+      "researchCaution": "The 1570 timeline anchor follows a tentative chronology reported with oral traditions. Abankeseso is a reference to Denkyira’s later capital. Bono Manso and Begho situate this history within older trading networks. Denkyira lost regional supremacy at Feyiase in 1701 and continued as a political community.",
+      "sourceLabel": "Kwame Daaku · Denkyira oral traditions",
+      "source": "https://pdfproc.lib.msu.edu/?file=%2FDMC%2FAfrican+Journals%2Fpdfs%2FInstitue+of+African+Studies+Research+Review%2F1967v3n2%2Fasrv003002014.pdf#page=2",
+      "evidenceLabel": "T. C. McCaskie · Denkyira in the Making of Asante",
+      "evidenceSource": "https://eprints.soas.ac.uk/4201/1/DenkyiraInTheMakingOfAsante.pdf",
+      "era": "kingdoms",
+      "kind": "region",
+      "radius": [
+        10,
+        8
+      ]
+    },
+    {
       "id": "egypt",
       "name": "Ancient Egypt",
       "start": -3100,
@@ -381,7 +674,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "researchCaution": "Preliminary research layer. The dashed halo marks a broad study area, not the sampled borehole, shoreline, or a dated boundary. This claim has not been cross-verified against two academic books.",
       "kind": "paleogeography",
       "mapLayer": "paleogeography",
-      "mapLabel": "Eastern Delta study area"
+      "mapLabel": "Nile Delta growth",
+      "pinEra": "farmers"
     },
     {
       "id": "nile-delta-erosion",
@@ -441,7 +735,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "researchCaution": "Preliminary research layer. The dashed halo is a schematic study area, not mapped lakes, rivers, or a climate boundary. Basin timing and extent varied; this synthesis has not been cross-verified against two academic books.",
       "kind": "paleogeography",
       "mapLayer": "paleogeography",
-      "mapLabel": "Saharan waterways"
+      "mapLabel": "Saharan waterways",
+      "pinEra": "farmers"
     },
     {
       "id": "northern-chad-drying",
@@ -535,6 +830,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "ghana",
+      "mapLegacy": {"successor":"mali","label":"Wagadu into Mali’s sphere"},
       "name": "Ghana (Wagadu) Empire",
       "start": 500,
       "end": 1240,
@@ -581,7 +877,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         24
       ],
       "region": "Western Sahel and upper Niger region",
-      "summary": "The empire drew wealth from goldfields, agriculture, and trans-Saharan trade. Its territory and political influence shifted over time.",
+      "summary": "Sunjata Keita’s Manden coalition defeated Sosso at Kirina around 1235. Mali subsequently incorporated former Sosso dependencies such as Kaniaga, formed ties with Mema and extended authority over trading centers and tributary states, including Takrur. Goldfields, agriculture and trans-Saharan commerce sustained the empire.",
       "sourceLabel": "UNESCO · General History of Africa (series index)",
       "era": "kingdoms",
       "mapLabel": "Mali",
@@ -594,12 +890,14 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ],
       "orientation": "Mali; Guinea; Senegal; Gambia; Mauritania; Niger (extent varied)",
       "trade": "Gold, salt, copper, agriculture, trans-Saharan trade",
-      "change": "Succession disputes, provincial independence, shifting trade and Songhai expansion",
+      "change": "Provincial independence and shifting trade weakened Mali. In the 15th century Songhai became the dominant power on the Middle Niger while Mali persisted farther west.",
       "workbookReference": "UNESCO Vol. IV",
       "source": "https://www.unesco.org/en/general-history-africa",
       "politicalCenter": "Niani (traditional capital)",
       "researchCaution": "End date approximate; political decline long preceded disappearance",
-      "researchSource": "https://sahistory.org.za/article/empire-mali-1230-1600"
+      "researchSource": "https://sahistory.org.za/article/empire-mali-1230-1600",
+      "evidenceLabel": "Nehemia Levtzion · Ancient Ghana and Mali, Mali in the Sahel",
+      "evidenceSource": "https://sahistory.org.za/sites/default/files/archive-files3/nehemia_levtzion_ancient_ghana_and_malibook4you.pdf#page=88"
     },
     {
       "id": "HOM-001",
@@ -813,12 +1111,12 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     {
       "id": "makuria",
       "name": "Kingdom of Makuria",
-      "mapLabel": "Makuria",
+      "mapLabel": "Makuria · Old Dongola",
       "kind": "anchor",
-      "region": "Old Dongola area",
+      "region": "Old Dongola, on the east bank of the Nile in northern Sudan",
       "center": [
-        30.75,
-        18.22
+        30.743889,
+        18.223056
       ],
       "radius": [
         8,
@@ -837,7 +1135,10 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "change": "Political fragmentation and Mamluk pressure",
       "workbookReference": "UNESCO Vol. III–IV",
       "sourceLabel": "UNESCO · General History of Africa (series index)",
-      "source": "https://www.unesco.org/en/general-history-africa"
+      "source": "https://www.unesco.org/en/general-history-africa",
+      "politicalCenter": "Old Dongola (Tungul)",
+      "evidenceLabel": "Old Dongola excavation study · site location",
+      "evidenceSource": "https://www.cambridge.org/core/journals/radiocarbon/article/question-of-burial-chronology-crypts-13-on-kom-h-at-old-dongola-sudan/766937F65B3635BCEA0B00DDD6837732"
     },
     {
       "id": "kanem",
@@ -960,6 +1261,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "mapungubwe",
+      "mapLegacy": {"successor":"great-zimbabwe","label":"Regional power shifts toward Great Zimbabwe"},
       "name": "Kingdom of Mapungubwe",
       "mapLabel": "Mapungubwe",
       "kind": "anchor",
@@ -1078,7 +1380,11 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "change": "Moroccan invasion and defeat at Tondibi",
       "workbookReference": "UNESCO Vol. IV–V",
       "sourceLabel": "UNESCO · General History of Africa (series index)",
-      "source": "https://www.unesco.org/en/general-history-africa"
+      "source": "https://www.unesco.org/en/general-history-africa",
+      "summary": "Centered on Gao, Songhai expanded as Mali’s grip on the Middle Niger weakened. Sunni Ali took Timbuktu from Tuareg control in 1468 and Djenné in 1473. Songhai became the leading empire on the Middle Niger while Mali persisted farther west.",
+      "politicalCenter": "Gao",
+      "evidenceLabel": "OpenStax · The Songhai Empire",
+      "evidenceSource": "https://openstax.org/books/world-history-volume-2/pages/3-2-the-songhai-empire"
     },
     {
       "id": "mutapa",
@@ -1111,8 +1417,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "jolof",
-      "name": "Jolof Empire",
-      "mapLabel": "Jolof",
+      "name": "Jolof (Wolof) Empire",
+      "mapLabel": "Jolof (Wolof)",
       "kind": "anchor",
       "region": "Northern Senegal interior",
       "center": [
@@ -1133,10 +1439,14 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ],
       "orientation": "Senegal, Gambia",
       "trade": "Agriculture, livestock, regional trade",
-      "change": "Fragmented after defeat by Cayor",
+      "change": "Cayor broke away and the confederacy fragmented. A smaller Jolof kingdom continued.",
       "workbookReference": "UNESCO Vol. IV–V",
       "sourceLabel": "UNESCO · General History of Africa (series index)",
-      "source": "https://www.unesco.org/en/general-history-africa"
+      "source": "https://www.unesco.org/en/general-history-africa",
+      "summary": "Jolof was a Wolof-led confederacy with its core in inland Senegal. Ndiadiane Ndiaye is remembered as its founder. Its authority extended over western kingdoms including Waalo, Cayor and Baol at different times.",
+      "researchCaution": "Founding dates vary across traditions. The marker gives an approximate position for inland Jolof.",
+      "evidenceLabel": "Cambridge University Press · Senegal’s precolonial states",
+      "evidenceSource": "https://doi.org/10.1017/9781009286176.003"
     },
     {
       "id": "oyo",
@@ -1460,6 +1770,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "kintampo-complex",
+      "plantRemains": true,
       "name": "Kintampo Complex",
       "era": "kingdoms",
       "kind": "region",
@@ -1467,15 +1778,267 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "start": -2500,
       "end": -1400,
       "period": "c. 2500–1400 BCE",
-      "center": [-1.73, 7.84],
-      "radius": [26, 20],
+      "center": [
+        -1.73,
+        7.84
+      ],
+      "radius": [
+        26,
+        20
+      ],
       "region": "Central Ghana and neighboring sites",
-      "summary": "The Kintampo Complex was a Late Holocene agropastoral tradition associated with Ghana and nearby West Africa. Evidence includes settlements, ceramics, lithics, ornaments, and plant and animal use.",
-      "researchCaution": "The contact phase is approximate. Existing Punpun communities are represented as separate archaeological contexts; interaction is not evidence of replacement or shared identity.",
+      "summary": "Kintampo was a Late Holocene farming and herding tradition in what is now Ghana and adjoining areas. Excavations document pearl millet, domesticated livestock, decorated pottery, polished stone tools and ornaments. How farming took hold remains debated. One proposal is that local foraging communities adopted practices spreading from farther north.",
+      "researchCaution": "Kintampo communities may have contributed to the ancestry of some people who later became Akan. That possibility remains preliminary. The available evidence does not establish direct descent, identify the languages spoken at Kintampo sites, or place Akan ethnic identity in the second millennium BCE.",
       "sourceLabel": "D’Andrea & Casey · Pearl Millet and Kintampo Subsistence",
       "source": "https://doi.org/10.1023/A:1016518919072",
       "evidenceLabel": "Watson & Woodhouse · KARP research project",
-      "evidenceSource": "https://doi.org/10.1017/S0003598X00089389"
+      "evidenceSource": "https://doi.org/10.1017/S0003598X00089389",
+      "evidence": "Later Iron Age occupations in northern Ghana and first-millennium CE forest settlements give regional context. Centuries later, towns such as Bono Manso and Begho became centers of trade near the forest–savanna boundary. These finds document communities at different times and places, with substantial gaps in the sequence.",
+      "additionalSources": [
+        [
+          "Watson · Within Savanna and Forest (2010)",
+          "https://doi.org/10.1080/0067270X.2010.491361"
+        ],
+        [
+          "Chouin & DeCorse · Southern Ghana’s pre-Atlantic history (2010)",
+          "https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/prelude-to-the-atlantic-trade-new-perspectives-on-southern-ghanas-preatlantic-history-8001500/A2BCDA39D5F2C38FBD1AD2368D969454"
+        ],
+        [
+          "Reconnecting the Forest, Savanna, and Sahel (2024)",
+          "https://doi.org/10.1007/s10814-024-09201-w"
+        ]
+      ],
+      "continuity": {
+        "summary": "The scarcity of known Ghanaian sites between roughly 1000 BCE and 1000 CE once led some researchers to propose widespread abandonment. Later excavations document occupation during parts of that interval and weaken the regional abandonment hypothesis. The sites below show different local histories and leave questions about population, language and cultural continuity open. This synthesis is preliminary under the atlas’s two-book standard.",
+        "sites": [
+          {
+            "id": "daboya-early-iron-age",
+            "year": -500,
+            "label": "Daboya · Kintampo and later Iron Age occupation"
+          },
+          {
+            "id": "birimi",
+            "year": -1700,
+            "label": "Birimi · Kintampo farming"
+          },
+          {
+            "id": "birimi-iron-smelting",
+            "year": 400,
+            "label": "Birimi · later iron smelting"
+          },
+          {
+            "id": "mouhoun-bend-farming",
+            "year": -650,
+            "label": "Mouhoun Bend · regional farming parallels"
+          },
+          {
+            "id": "bono-manso",
+            "year": 1150,
+            "label": "Bono Manso"
+          },
+          {
+            "id": "begho",
+            "year": 1125,
+            "label": "Begho"
+          },
+          {
+            "id": "akrokrowa-earthwork",
+            "year": 850,
+            "label": "Akrokrowa earthwork"
+          }
+        ],
+        "later": [
+          {
+            "label": "Amowi rock shelter",
+            "text": "Early occupation is reported by the fifth century CE. Bono oral traditions identify the shelter near Pinihi as an ancestral place of emergence.",
+            "source": "https://ndl.ethernet.edu.et/bitstream/123456789/10078/1/166.pdf.pdf#page=60"
+          },
+          {
+            "label": "Abam",
+            "text": "A published synthesis reports iron smelting around 300 CE. The atlas records the report here pending confirmation of the dated context and map location.",
+            "source": "https://api.pageplace.de/preview/DT0400.9780822374961_A35619839/preview-9780822374961_A35619839.pdf#page=48"
+          },
+          {
+            "label": "Asantemanso",
+            "text": "Excavations found pottery and an ironworking fragment in a medieval context. Some readings propose considerably earlier occupation. The timing and scale of early settlement remain debated.",
+            "source": "https://static1.squarespace.com/static/5bd0e66f8d97400eb0099556/t/5bd90bab88251bdf71742c19/1540950995071/Nyame%2BAkuma%2BIssue%2B030.pdf#page=11"
+          },
+          {
+            "label": "Adansemanso",
+            "text": "Published interpretations place some occupation in the first millennium CE and substantial occupation in the first half of the second millennium. Early deposits and later Akan political and ancestral traditions have distinct evidentiary histories.",
+            "source": "https://api.pageplace.de/preview/DT0400.9780822374961_A35619839/preview-9780822374961_A35619839.pdf#page=48"
+          },
+          {
+            "label": "Likpe Kukurantumi earthwork",
+            "text": "The inner embankment yielded samples dated to 1418 and 1517 CE. A separate outer ditch sample dates to 1683–1759 CE. These contexts show that the regional c. 800–1400 CE summary cannot serve as a date range for every enclosure.",
+            "source": "https://doi.org/10.15184/aqy.2026.10318"
+          },
+          {
+            "label": "A proposed regional language history",
+            "text": "One reconstruction proposes an eastward spread of Guang, a southward spread of Bia, and later southward expansion of Akan with Bono remaining farther north. This model is consistent with regional language differentiation. Routes, dates and population movements require independent evidence. Kintampo communities could have contributed to several later populations, but their languages and specific descendants remain unknown.",
+            "source": "https://africabib.org/rec.php?RID=155820419"
+          },
+          {
+            "label": "Ancestral places in Bono, Asante and Adanse",
+            "text": "Some Akan origin traditions place ancestral emergence at caves, openings in the earth, waters or sacred groves. Bono traditions connect Amowi to ancestral emergence. Asante traditions identify the sacred grove at Asantemanso, and Adansemanso is another ancestral settlement in Adanse. Archaeology at these places helps date occupation. The traditions may preserve memories of settlement and convey claims to land, matrilineal origins or the incorporation of earlier communities.",
+            "source": "https://api.pageplace.de/preview/DT0400.9780822374961_A35619839/preview-9780822374961_A35619839.pdf#page=48"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bono-manso",
+      "name": "Bono Manso",
+      "start": 1100,
+      "end": 1600,
+      "period": "From around the 12th century CE · within this atlas era",
+      "center": [
+        -1.85,
+        7.7
+      ],
+      "region": "Bono East, Ghana · approximate site area",
+      "summary": "Bono Manso developed into an urban and commercial center of the Bono polity near the forest–savanna boundary. Excavations document settlement and craft production, including metallurgy.",
+      "researchCaution": "The timeline uses the approximate rise of the commercial town. Earlier occupation in the surrounding area and Bono ancestral traditions have their own chronologies.",
+      "sourceLabel": "Kwaku Effah-Gyamfi · Bono Manso: An Archaeological Investigation into Early Akan Urbanism",
+      "source": "https://www.si.edu/object/siris_sil_274867",
+      "evidenceLabel": "Dueppen · Reconnecting the Forest, Savanna, and Sahel",
+      "evidenceSource": "https://doi.org/10.1007/s10814-024-09201-w",
+      "mapLabel": "Bono Manso",
+      "era": "kingdoms",
+      "kind": "region",
+      "radius": [
+        9,
+        7
+      ]
+    },
+    {
+      "id": "begho",
+      "name": "Begho",
+      "start": 1000,
+      "end": 1600,
+      "period": "From the 11th–12th centuries CE · within this atlas era",
+      "center": [
+        -2.48,
+        7.85
+      ],
+      "region": "Near Hani, Ghana · approximate site area",
+      "summary": "Begho became a major trading town near the forest–savanna boundary. The Nyarko quarter has an early date in the 11th century. Historical accounts also discuss earlier ironworking in the wider area.",
+      "researchCaution": "The marker dates the excavated town phase within this era. The date and location of earlier regional ironworking require separate evidence.",
+      "sourceLabel": "University of Ghana · Archaeology of the Nyarko quarter",
+      "source": "https://ugspace.ug.edu.gh/items/c5d9177c-c2cf-4017-a3e5-b7ac167e5480",
+      "evidenceLabel": "Dueppen · Reconnecting the Forest, Savanna, and Sahel",
+      "evidenceSource": "https://doi.org/10.1007/s10814-024-09201-w",
+      "mapLabel": "Begho",
+      "era": "kingdoms",
+      "kind": "region",
+      "radius": [
+        9,
+        7
+      ]
+    },
+    {
+      "id": "akrokrowa-earthwork",
+      "name": "Akrokrowa earthwork",
+      "start": 750,
+      "end": 1400,
+      "period": "From the late first millennium CE · forest earthworks context",
+      "center": [
+        -1.4,
+        5.19
+      ],
+      "region": "Near Abrem Berase, southern Ghana · approximate village reference",
+      "summary": "Akrokrowa is an enclosure with a deep ditch and raised earthen banks. Radiocarbon evidence suggests construction most likely began in the eighth century. Akrokrowa and other earthworks show that established farming communities occupied the forest before Atlantic trade expanded.",
+      "researchCaution": "The date window situates the site within the regional earthwork tradition. Many sites in the 2010 study were abandoned before the mid-15th century. Epidemic disease, including plague, is an unconfirmed explanation. Individual sites have different chronologies.",
+      "sourceLabel": "Chouin & DeCorse · Prelude to the Atlantic Trade (2010)",
+      "source": "https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/prelude-to-the-atlantic-trade-new-perspectives-on-southern-ghanas-preatlantic-history-8001500/A2BCDA39D5F2C38FBD1AD2368D969454",
+      "evidenceLabel": "Ayipey and colleagues · Likpe Kukurantumi earthwork",
+      "evidenceSource": "https://doi.org/10.15184/aqy.2026.10318",
+      "mapLabel": "Akrokrowa earthwork",
+      "era": "kingdoms",
+      "kind": "region",
+      "radius": [
+        9,
+        7
+      ]
+    },
+    {
+      "id": "daboya-early-iron-age",
+      "name": "Daboya · Early Iron Age",
+      "mapLabel": "Daboya",
+      "start": -500,
+      "end": 500,
+      "period": "c. 500 BCE–500 CE · Early Iron Age settlement",
+      "center": [
+        -1.38,
+        9.53
+      ],
+      "region": "White Volta, northern Ghana · approximate town location",
+      "summary": "Excavations found Kintampo deposits as well as later Early Iron Age remains. Finds across the sequence include polished stone tools, pottery, terracotta objects, ornaments, animal remains and iron slag. By the Early Iron Age, residents kept sheep, goats and cattle.",
+      "researchCaution": "The timeline shows the Early Iron Age window described by the excavators. A 2024 review describes a much longer occupation history, from the third millennium BCE to the present, and considers earlier ironworking possible. The sequence leaves the timing of the transition and the ancestry and languages of its inhabitants unresolved.",
+      "sourceLabel": "François J. Kense · The Neolithic–Early Iron Age Interface",
+      "source": "https://www.panafprehistory.org/images/uploads/THE_NEOLITHIC-_EARLY_IRON_AGE_INTERFACE_THE_NORTHERN_GHANA_EVIDENCE_FJ_Kense.pdf",
+      "evidenceLabel": "Shinnie & Kense · Archaeology of Gonja: Excavations at Daboya (1989)",
+      "evidenceSource": "https://ehrafarchaeology.yale.edu/traditions/fa73/documents/019",
+      "additionalSources": [
+        [
+          "Dueppen · Reconnecting the Forest, Savanna, and Sahel",
+          "https://doi.org/10.1007/s10814-024-09201-w"
+        ]
+      ],
+      "era": "kingdoms",
+      "kind": "region",
+      "radius": [
+        10,
+        8
+      ]
+    },
+    {
+      "id": "birimi-iron-smelting",
+      "name": "Birimi · early iron smelting",
+      "mapLabel": "Birimi smelting",
+      "start": 300,
+      "end": 500,
+      "period": "c. 300–500 CE · approximate window for the earliest dated furnace",
+      "center": [
+        -0.4,
+        10.6
+      ],
+      "region": "Gambaga Escarpment, northern Ghana · approximate",
+      "summary": "Furnaces and slag heaps mark a later smelting area at Birimi. Thermoluminescence dates place the earliest dated furnace around the fourth or fifth century CE. Two other dated furnaces are several centuries younger. Burnt clay daub from structures belongs to the earlier Kintampo settlement, which also yielded pearl millet.",
+      "researchCaution": "The timeline highlights the earliest dated furnace. Published dates put the farming settlement and the smelting area in distinct periods, with a gap between them.",
+      "sourceLabel": "D’Andrea et al. · Direct thermoluminescence chronology for smelting on the Gambaga Escarpment",
+      "source": "https://www.sciencedirect.com/science/article/abs/pii/S0305440302002923",
+      "evidenceLabel": "Casey et al. · Report of investigations at Birimi (1997)",
+      "evidenceSource": "https://www.academia.edu/26326865/Report_of_investigations_at_the_Birimi_site_in_northern_Ghana",
+      "era": "kingdoms",
+      "kind": "region",
+      "radius": [
+        10,
+        8
+      ]
+    },
+    {
+      "id": "mouhoun-bend-farming",
+      "name": "Mouhoun Bend · early farming settlements",
+      "mapLabel": "Mouhoun Bend",
+      "start": -750,
+      "end": -1,
+      "period": "From c. 750 BCE · first-millennium BCE evidence",
+      "center": [
+        -3.37,
+        12.55
+      ],
+      "region": "Mouhoun Bend, western Burkina Faso · approximate regional reference near Kirikongo",
+      "summary": "Dispersed farming households appeared in the Mouhoun Bend in the early first millennium BCE. Pottery shows affinities with earlier Kintampo and later Ghanaian traditions, including Daboya. Archaeologists found durable earthen buildings and ritual deposits, some interpreted as evidence of ancestral shrines.",
+      "researchCaution": "The timeline highlights the early farming evidence in the first millennium BCE. Settlement continued into the Common Era. The comparisons suggest regional connections while the direction of movement and the identities of the communities remain uncertain.",
+      "sourceLabel": "Dueppen · Reconnecting the Forest, Savanna, and Sahel",
+      "source": "https://doi.org/10.1007/s10814-024-09201-w",
+      "era": "kingdoms",
+      "kind": "region",
+      "radius": [
+        10,
+        8
+      ]
     },
     {
       "id": "tichitt-complex",
@@ -1579,26 +2142,507 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "tilemsi-pearl-millet",
+      "plantRemains": true,
       "name": "Early domesticated pearl millet evidence at Tilemsi",
       "era": "kingdoms",
       "kind": "region",
       "mapLabel": "Pearl millet · Tilemsi Valley",
       "start": -2500,
-      "end": -2500,
+      "end": -2000,
       "dateSystem": "BCE",
-      "period": "c. 2500 BCE · c. 4500 BP rounded using 1950",
-      "center": [0.4, 17.2],
-      "radius": [26, 17],
+      "period": "2500–2000 cal BCE",
+      "center": [
+        0.4,
+        17.2
+      ],
+      "radius": [
+        26,
+        17
+      ],
       "region": "Tilemsi Valley, northern Mali · approximate",
       "summary": "Archaeobotanical evidence from the Tilemsi Valley indicates domesticated pearl millet by about 4500 BP. This is an early documented find, not proof of a single origin point; genomic research has proposed a broader western-Sahara domestication centre.",
-      "researchCaution": "The date is rounded to c. 2500 BCE using 1950 as the BP reference, and the marker shows an approximate valley area. The relationship between early archaeological evidence and broader genetic origin models remains under study. This entry has not been cross-verified against two independent academic books.",
+      "researchCaution": "The dates refer to sampled regional contexts. The marker gives an approximate location. Preliminary under the atlas’s two-book cross-verification standard. Genomic research supports a broader western Sahara domestication centre.",
       "sourceLabel": "Manning et al. · 4500-Year old domesticated pearl millet from the Tilemsi Valley, Mali (2011)",
       "source": "https://doi.org/10.1016/j.jas.2010.09.007",
-      "evidenceLabel": "Burgarella et al. · A western Sahara centre of domestication inferred from pearl millet genomes (2018)",
-      "evidenceSource": "https://doi.org/10.1038/s41559-018-0643-y"
+      "evidenceLabel": "Champion et al. · Supplementary Table 3 (2023)",
+      "evidenceSource": "https://static-content.springer.com/esm/art%3A10.1007%2Fs00334-022-00902-0/MediaObjects/334_2022_902_MOESM2_ESM.pdf#page=5"
+    },
+    {
+      "id": "az-22",
+      "name": "AZ 22",
+      "era": "farmers",
+      "kind": "region",
+      "mapLabel": "AZ 22",
+      "start": -4500,
+      "end": -4500,
+      "dateSystem": "BCE",
+      "period": "c. 4500 cal BCE",
+      "center": [
+        -4.5,
+        23
+      ],
+      "radius": [
+        9,
+        7
+      ],
+      "region": "Northern Mali · approximate",
+      "summary": "Pottery impressions preserve wild-type pearl millet. Fuller and colleagues interpret the evidence as consistent with possible cultivation before domestication.",
+      "researchCaution": "The dates represent the archaeological contexts discussed here. The marker gives an approximate location. Preliminary under the atlas’s two-book cross-verification standard.",
+      "sourceLabel": "Fuller et al. · Pearl millet in ceramic temper at three northern Mali sites (2021)",
+      "source": "https://doi.org/10.1007/s10437-021-09428-8"
+    },
+    {
+      "id": "mt-25",
+      "name": "MT 25",
+      "era": "farmers",
+      "kind": "region",
+      "mapLabel": "MT 25",
+      "start": -3500,
+      "end": -3500,
+      "dateSystem": "BCE",
+      "period": "c. 3500 cal BCE",
+      "center": [
+        -3.7,
+        20
+      ],
+      "radius": [
+        9,
+        7
+      ],
+      "region": "Northern Mali · approximate",
+      "summary": "Pearl millet impressions in ceramic temper preserve a mixture of traits relevant to the transition from wild to domesticated millet.",
+      "researchCaution": "The dates represent the archaeological contexts discussed here. The marker gives an approximate location. Preliminary under the atlas’s two-book cross-verification standard.",
+      "sourceLabel": "Fuller et al. · Pearl millet in ceramic temper at three northern Mali sites (2021)",
+      "source": "https://doi.org/10.1007/s10437-021-09428-8"
+    },
+    {
+      "id": "mk36",
+      "plantRemains": true,
+      "name": "MK36",
+      "era": "kingdoms",
+      "kind": "region",
+      "mapLabel": "MK36",
+      "start": -2200,
+      "end": -2200,
+      "dateSystem": "BCE",
+      "period": "c. 2200 cal BCE",
+      "center": [
+        -0.4,
+        20
+      ],
+      "radius": [
+        9,
+        7
+      ],
+      "region": "Northern Mali · approximate",
+      "summary": "Ceramic impressions preserve pearl millet with domestication traits, including enlarged grains.",
+      "researchCaution": "The dates represent the archaeological contexts discussed here. The marker gives an approximate location. Preliminary under the atlas’s two-book cross-verification standard.",
+      "sourceLabel": "Fuller et al. · Pearl millet in ceramic temper at three northern Mali sites (2021)",
+      "source": "https://doi.org/10.1007/s10437-021-09428-8"
+    },
+    {
+      "id": "winde-koroji",
+      "plantRemains": true,
+      "name": "Windé Koroji Ouest",
+      "era": "kingdoms",
+      "kind": "region",
+      "mapLabel": "Windé Koroji Ouest",
+      "start": -2150,
+      "end": -1100,
+      "dateSystem": "BCE",
+      "period": "2150–1100 cal BCE",
+      "center": [
+        -3,
+        15
+      ],
+      "radius": [
+        9,
+        7
+      ],
+      "region": "Mali · approximate",
+      "summary": "The sampled plant assemblage includes pearl millet, cowpea, grass seeds and remains of trees and shrubs.",
+      "researchCaution": "The dates represent the archaeological contexts discussed here. The marker gives an approximate location. Preliminary under the atlas’s two-book cross-verification standard.",
+      "sourceLabel": "Champion et al. · Supplementary Table 3 (2023)",
+      "source": "https://static-content.springer.com/esm/art%3A10.1007%2Fs00334-022-00902-0/MediaObjects/334_2022_902_MOESM2_ESM.pdf#page=5"
+    },
+    {
+      "id": "tin-akof",
+      "plantRemains": true,
+      "name": "Tin-Akof",
+      "era": "kingdoms",
+      "kind": "region",
+      "mapLabel": "Tin-Akof",
+      "start": -2000,
+      "end": -1000,
+      "dateSystem": "BCE",
+      "period": "2000–1000 cal BCE",
+      "center": [
+        -0.1,
+        14.8
+      ],
+      "radius": [
+        9,
+        7
+      ],
+      "region": "Northern Burkina Faso · approximate",
+      "summary": "The sampled assemblage includes pearl millet chaff, wild grasses and remains of trees and shrubs.",
+      "researchCaution": "The dates represent the archaeological contexts discussed here. The marker gives an approximate location. Preliminary under the atlas’s two-book cross-verification standard.",
+      "sourceLabel": "Champion et al. · Supplementary Table 3 (2023)",
+      "source": "https://static-content.springer.com/esm/art%3A10.1007%2Fs00334-022-00902-0/MediaObjects/334_2022_902_MOESM2_ESM.pdf#page=5"
+    },
+    {
+      "id": "tichitt-pearl-millet",
+      "plantRemains": true,
+      "name": "Tichitt region pearl millet evidence",
+      "era": "kingdoms",
+      "kind": "region",
+      "mapLabel": "Tichitt region pearl millet evidence",
+      "start": -2000,
+      "end": -2000,
+      "dateSystem": "BCE",
+      "period": "c. 2000 cal BCE",
+      "center": [
+        -8,
+        17.6
+      ],
+      "radius": [
+        9,
+        7
+      ],
+      "region": "Southeastern Mauritania · approximate",
+      "summary": "Pottery from sites in the wider Tichitt region preserves pearl millet impressions. This record dates the evidence highlighted in Figure 8.",
+      "researchCaution": "The dates represent the archaeological contexts discussed here. The marker gives an approximate location. Preliminary under the atlas’s two-book cross-verification standard.",
+      "sourceLabel": "Champion et al. · Supplementary Table 3 (2023)",
+      "source": "https://static-content.springer.com/esm/art%3A10.1007%2Fs00334-022-00902-0/MediaObjects/334_2022_902_MOESM2_ESM.pdf#page=5"
+    },
+    {
+      "id": "birimi",
+      "plantRemains": true,
+      "name": "Birimi",
+      "era": "kingdoms",
+      "kind": "region",
+      "mapLabel": "Birimi",
+      "start": -1950,
+      "end": -1400,
+      "dateSystem": "BCE",
+      "period": "1950–1400 cal BCE",
+      "center": [
+        -0.4,
+        10.6
+      ],
+      "radius": [
+        9,
+        7
+      ],
+      "region": "Gambaga Escarpment, northern Ghana · approximate",
+      "summary": "Pearl millet is the largest component of the counted plant assemblage from the sampled contexts.",
+      "researchCaution": "The dates represent the archaeological contexts discussed here. The marker gives an approximate location. Preliminary under the atlas’s two-book cross-verification standard.",
+      "sourceLabel": "Champion et al. · Supplementary Table 3 (2023)",
+      "source": "https://static-content.springer.com/esm/art%3A10.1007%2Fs00334-022-00902-0/MediaObjects/334_2022_902_MOESM2_ESM.pdf#page=5"
+    },
+    {
+      "id": "ounjougou",
+      "plantRemains": true,
+      "name": "Ounjougou",
+      "era": "kingdoms",
+      "kind": "region",
+      "mapLabel": "Ounjougou",
+      "start": -1900,
+      "end": -800,
+      "dateSystem": "BCE",
+      "period": "1900–800 cal BCE",
+      "center": [
+        -3.6,
+        14.4
+      ],
+      "radius": [
+        9,
+        7
+      ],
+      "region": "Dogon Plateau, Mali · approximate",
+      "summary": "Charred pearl millet grains were recovered from the late Holocene archaeological sequence.",
+      "researchCaution": "The dates represent the archaeological contexts discussed here. The marker gives an approximate location. Preliminary under the atlas’s two-book cross-verification standard.",
+      "sourceLabel": "Champion et al. · Supplementary Table 3 (2023)",
+      "source": "https://static-content.springer.com/esm/art%3A10.1007%2Fs00334-022-00902-0/MediaObjects/334_2022_902_MOESM2_ESM.pdf#page=5"
+    },
+    {
+      "id": "nok-plant-remains",
+      "plantRemains": true,
+      "name": "Nok region plant remains",
+      "era": "kingdoms",
+      "kind": "region",
+      "mapLabel": "Nok region plant remains",
+      "start": -1500,
+      "end": -100,
+      "dateSystem": "BCE",
+      "period": "1500–100 cal BCE",
+      "center": [
+        8.4,
+        9.5
+      ],
+      "radius": [
+        9,
+        7
+      ],
+      "region": "Central Nigeria · approximate",
+      "summary": "Sampled Nok contexts yielded mostly charred pearl millet grains, alongside cowpea and wild fruits. The date range follows the comparative figure’s sample window.",
+      "researchCaution": "The dates represent the archaeological contexts discussed here. The marker gives an approximate location. Preliminary under the atlas’s two-book cross-verification standard.",
+      "sourceLabel": "Champion et al. · Supplementary Table 3 (2023)",
+      "source": "https://static-content.springer.com/esm/art%3A10.1007%2Fs00334-022-00902-0/MediaObjects/334_2022_902_MOESM2_ESM.pdf#page=5"
+    },
+    {
+      "id": "gajiganna",
+      "plantRemains": true,
+      "name": "Gajiganna complex",
+      "era": "kingdoms",
+      "kind": "region",
+      "mapLabel": "Gajiganna complex",
+      "start": -1500,
+      "end": -400,
+      "dateSystem": "BCE",
+      "period": "1500–400 cal BCE",
+      "center": [
+        13,
+        12.1
+      ],
+      "radius": [
+        9,
+        7
+      ],
+      "region": "Southwestern Lake Chad Basin, northeastern Nigeria · approximate",
+      "summary": "Pottery impressions provide evidence of pearl millet in the Gajiganna archaeological complex.",
+      "researchCaution": "The dates represent the archaeological contexts discussed here. The marker gives an approximate location. Preliminary under the atlas’s two-book cross-verification standard.",
+      "sourceLabel": "Champion et al. · Supplementary Table 3 (2023)",
+      "source": "https://static-content.springer.com/esm/art%3A10.1007%2Fs00334-022-00902-0/MediaObjects/334_2022_902_MOESM2_ESM.pdf#page=5"
+    },
+    {
+      "id": "kozoungou",
+      "plantRemains": true,
+      "name": "Kozoungou",
+      "era": "kingdoms",
+      "kind": "region",
+      "mapLabel": "Kozoungou",
+      "start": -1200,
+      "end": -1000,
+      "dateSystem": "BCE",
+      "period": "1200–1000 cal BCE",
+      "center": [
+        2.7,
+        12
+      ],
+      "radius": [
+        9,
+        7
+      ],
+      "region": "Northern Benin · approximate",
+      "summary": "The single sample summarized in Table 3 contains grass-family remains without a species-level pearl millet identification.",
+      "researchCaution": "The dates represent the archaeological contexts discussed here. The marker gives an approximate location. Preliminary under the atlas’s two-book cross-verification standard.",
+      "sourceLabel": "Champion et al. · Supplementary Table 3 (2023)",
+      "source": "https://static-content.springer.com/esm/art%3A10.1007%2Fs00334-022-00902-0/MediaObjects/334_2022_902_MOESM2_ESM.pdf#page=5"
+    },
+    {
+      "id": "oursi-west",
+      "plantRemains": true,
+      "name": "Oursi West",
+      "era": "kingdoms",
+      "kind": "region",
+      "mapLabel": "Oursi West",
+      "start": -1200,
+      "end": -200,
+      "dateSystem": "BCE",
+      "period": "1200–200 cal BCE",
+      "center": [
+        -0.5,
+        14.7
+      ],
+      "radius": [
+        9,
+        7
+      ],
+      "region": "Northern Burkina Faso · approximate",
+      "summary": "The sampled plant assemblage includes pearl millet chaff, wild grasses and remains of trees and shrubs.",
+      "researchCaution": "The dates represent the archaeological contexts discussed here. The marker gives an approximate location. Preliminary under the atlas’s two-book cross-verification standard.",
+      "sourceLabel": "Champion et al. · Supplementary Table 3 (2023)",
+      "source": "https://static-content.springer.com/esm/art%3A10.1007%2Fs00334-022-00902-0/MediaObjects/334_2022_902_MOESM2_ESM.pdf#page=5"
+    },
+    {
+      "id": "kursakata",
+      "plantRemains": true,
+      "name": "Kursakata",
+      "era": "kingdoms",
+      "kind": "region",
+      "mapLabel": "Kursakata",
+      "start": -1000,
+      "end": -800,
+      "dateSystem": "BCE",
+      "period": "1000–800 cal BCE",
+      "center": [
+        13.7,
+        12.5
+      ],
+      "radius": [
+        9,
+        7
+      ],
+      "region": "Lake Chad Basin, northeastern Nigeria · approximate",
+      "summary": "Plant remains from the sampled deposits include pearl millet chaff, wild grasses, and remains of trees and shrubs.",
+      "researchCaution": "The dates represent the archaeological contexts discussed here. The marker gives an approximate location. Preliminary under the atlas’s two-book cross-verification standard.",
+      "sourceLabel": "Champion et al. · Supplementary Table 3 (2023)",
+      "source": "https://static-content.springer.com/esm/art%3A10.1007%2Fs00334-022-00902-0/MediaObjects/334_2022_902_MOESM2_ESM.pdf#page=5"
+    },
+    {
+      "id": "mege",
+      "plantRemains": true,
+      "name": "Mege",
+      "era": "kingdoms",
+      "kind": "region",
+      "mapLabel": "Mege",
+      "start": -800,
+      "end": -700,
+      "dateSystem": "BCE",
+      "period": "800–700 cal BCE",
+      "center": [
+        14.2,
+        12.3
+      ],
+      "radius": [
+        9,
+        7
+      ],
+      "region": "Lake Chad Basin, northeastern Nigeria · approximate",
+      "summary": "Pearl millet is present in small quantities alongside grass-family remains and other plant material.",
+      "researchCaution": "The dates represent the archaeological contexts discussed here. The marker gives an approximate location. Preliminary under the atlas’s two-book cross-verification standard.",
+      "sourceLabel": "Champion et al. · Supplementary Table 3 (2023)",
+      "source": "https://static-content.springer.com/esm/art%3A10.1007%2Fs00334-022-00902-0/MediaObjects/334_2022_902_MOESM2_ESM.pdf#page=5"
+    },
+    {
+      "id": "alibori",
+      "plantRemains": true,
+      "name": "Alibori",
+      "era": "kingdoms",
+      "kind": "region",
+      "mapLabel": "Alibori",
+      "start": -800,
+      "end": -400,
+      "dateSystem": "BCE",
+      "period": "800–400 cal BCE",
+      "center": [
+        2.9,
+        11.8
+      ],
+      "radius": [
+        9,
+        7
+      ],
+      "region": "Northern Benin · approximate",
+      "summary": "The sampled deposits contain pearl millet, including chaff, alongside cowpea and wild plant remains.",
+      "researchCaution": "The dates represent the archaeological contexts discussed here. The marker gives an approximate location. Preliminary under the atlas’s two-book cross-verification standard.",
+      "sourceLabel": "Champion et al. · Supplementary Table 3 (2023)",
+      "source": "https://static-content.springer.com/esm/art%3A10.1007%2Fs00334-022-00902-0/MediaObjects/334_2022_902_MOESM2_ESM.pdf#page=5"
+    },
+    {
+      "id": "walade",
+      "plantRemains": true,
+      "name": "Walade",
+      "era": "kingdoms",
+      "kind": "region",
+      "mapLabel": "Walade",
+      "start": -800,
+      "end": -200,
+      "dateSystem": "BCE",
+      "period": "800–200 cal BCE",
+      "center": [
+        -14.5,
+        16
+      ],
+      "radius": [
+        9,
+        7
+      ],
+      "region": "Middle Senegal River Valley, Senegal · approximate",
+      "summary": "The sampled deposits contain pearl millet, including chaff, alongside wild grasses and other plant remains.",
+      "researchCaution": "The dates represent the archaeological contexts discussed here. The marker gives an approximate location. Preliminary under the atlas’s two-book cross-verification standard.",
+      "sourceLabel": "Champion et al. · Supplementary Table 3 (2023)",
+      "source": "https://static-content.springer.com/esm/art%3A10.1007%2Fs00334-022-00902-0/MediaObjects/334_2022_902_MOESM2_ESM.pdf#page=5"
+    },
+    {
+      "id": "dia-plant-remains",
+      "plantRemains": true,
+      "name": "Dia plant remains",
+      "era": "kingdoms",
+      "kind": "region",
+      "mapLabel": "Dia plant remains",
+      "start": -800,
+      "end": -1,
+      "dateSystem": "BCE",
+      "period": "800 cal BCE to around the start of the Common Era",
+      "center": [
+        -5,
+        14.3
+      ],
+      "radius": [
+        9,
+        7
+      ],
+      "region": "Inland Niger Delta, Mali · approximate",
+      "summary": "African rice is a substantial component of the counted assemblage. Pearl millet is also recorded in small quantities.",
+      "researchCaution": "The dates represent the archaeological contexts discussed here. The marker gives an approximate location. Preliminary under the atlas’s two-book cross-verification standard.",
+      "sourceLabel": "Champion et al. · Supplementary Table 3 (2023)",
+      "source": "https://static-content.springer.com/esm/art%3A10.1007%2Fs00334-022-00902-0/MediaObjects/334_2022_902_MOESM2_ESM.pdf#page=5"
+    },
+    {
+      "id": "bosumpra-cave",
+      "plantRemains": true,
+      "name": "Bosumpra Cave",
+      "era": "kingdoms",
+      "kind": "region",
+      "mapLabel": "Bosumpra Cave",
+      "start": -807,
+      "end": -396,
+      "dateSystem": "BCE",
+      "period": "807–396 cal BCE · estimated Phase II endpoint",
+      "center": [
+        -0.7,
+        6.7
+      ],
+      "radius": [
+        9,
+        7
+      ],
+      "region": "Kwahu Plateau near Abetifi, Ghana · approximate",
+      "summary": "A charred pearl millet grain was recovered from Phase II. The excavators place its presence by the end of that phase. A cowpea fragment comes from an earlier Phase II context with associated charcoal dated to 1947–1685 cal BCE.",
+      "researchCaution": "The timeline uses the outer bounds of associated late Phase II dates in Table 1. The grain itself was undated. The marker gives an approximate location. Preliminary under the atlas’s two-book cross-verification standard.",
+      "sourceLabel": "Oas, D’Andrea & Watson · Plant use at Bosumpra Cave (2015), Table 1",
+      "source": "https://ugspace.ug.edu.gh/items/59c58768-9498-41a0-8563-c819ee4e8ab3/full"
+    },
+    {
+      "id": "jenne-jeno-plant-remains",
+      "plantRemains": true,
+      "name": "Jenné-jeno plant remains",
+      "era": "kingdoms",
+      "kind": "region",
+      "mapLabel": "Jenné-jeno plant remains",
+      "start": -500,
+      "end": -1,
+      "dateSystem": "BCE",
+      "period": "500 cal BCE to around the start of the Common Era",
+      "center": [
+        -4.6,
+        13.9
+      ],
+      "radius": [
+        9,
+        7
+      ],
+      "region": "Inland Niger Delta, Mali · approximate",
+      "summary": "The sampled plant assemblage includes African rice, pearl millet and other grasses.",
+      "researchCaution": "The dates represent the archaeological contexts discussed here. The marker gives an approximate location. Preliminary under the atlas’s two-book cross-verification standard.",
+      "sourceLabel": "Champion et al. · Supplementary Table 3 (2023)",
+      "source": "https://static-content.springer.com/esm/art%3A10.1007%2Fs00334-022-00902-0/MediaObjects/334_2022_902_MOESM2_ESM.pdf#page=5"
     },
     {
       "id": "african-rice-domestication",
+      "plantRemains": true,
       "name": "African rice domestication · multiregional evidence",
       "era": "kingdoms",
       "kind": "region",
@@ -1907,6 +2951,141 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     ],
     "kingdoms": [
       {
+        "year": 1450,
+        "label": "Fulɓe movement east to Maasina",
+        "entry": "fulbe-maasina"
+      },
+      {
+        "year": 1500,
+        "label": "Fulɓe settlement in Hausa country",
+        "entry": "fulbe-hausa-country"
+      },
+      {
+        "year": 1550,
+        "label": "Denyanke rise in Fuuta Tooro",
+        "entry": "fuuta-tooro-denyanke"
+      },
+      {
+        "year": 1050,
+        "label": "Takrur · Senegal River kingdom alongside Wagadu",
+        "entry": "takrur"
+      },
+      {
+        "year": 1150,
+        "label": "Diara · Soninke successor kingdom",
+        "entry": "diara"
+      },
+      {
+        "year": 1175,
+        "label": "Mema · Soninke polity and later Mali ally",
+        "entry": "mema"
+      },
+      {
+        "year": 1190,
+        "label": "Manden · chiefdoms before imperial Mali",
+        "entry": "manden-chiefdoms"
+      },
+      {
+        "year": 1210,
+        "label": "Sosso expands as Wagadu weakens",
+        "entry": "sosso"
+      },
+      {
+        "year": 1235,
+        "label": "Sunjata’s coalition defeats Sosso · Mali takes shape",
+        "entry": "mali"
+      },
+      {
+        "year": 1300,
+        "label": "Takrur in Mali’s tributary sphere",
+        "entry": "takrur"
+      },
+      {
+        "year": 1468,
+        "label": "Songhai expands · Sunni Ali takes Timbuktu",
+        "entry": "songhai"
+      },
+      {
+        "year": 1350,
+        "label": "Borbor Fante settlement tradition and early coastal states",
+        "entry": "fante-early-states"
+      },
+      {
+        "year": 1350,
+        "label": "Asantemanso · early Asante antecedents",
+        "entry": "asante-early-settlements"
+      },
+      {
+        "year": 1570,
+        "label": "Denkyira origins · Bono and Adanse traditions",
+        "entry": "denkyira-rise"
+      },
+      {
+        "year": -2150,
+        "label": "Windé Koroji · millet and cowpea evidence",
+        "entry": "winde-koroji"
+      },
+      {
+        "year": -1950,
+        "label": "Birimi · Kintampo farming evidence",
+        "entry": "birimi"
+      },
+      {
+        "year": -1500,
+        "label": "Nok region · millet and cowpea evidence",
+        "entry": "nok-plant-remains"
+      },
+      {
+        "year": -1500,
+        "label": "Gajiganna · pearl millet impressions",
+        "entry": "gajiganna"
+      },
+      {
+        "year": -800,
+        "label": "Dia · African rice evidence",
+        "entry": "dia-plant-remains"
+      },
+      {
+        "year": -600,
+        "label": "Bosumpra Cave · late Phase II millet context",
+        "entry": "bosumpra-cave"
+      },
+      {
+        "year": -750,
+        "label": "Mouhoun Bend · early farming settlements",
+        "entry": "mouhoun-bend-farming"
+      },
+      {
+        "year": -500,
+        "label": "Daboya · Early Iron Age settlement",
+        "entry": "daboya-early-iron-age"
+      },
+      {
+        "year": -500,
+        "label": "Jenné-jeno · rice and millet evidence",
+        "entry": "jenne-jeno-plant-remains"
+      },
+      {
+        "year": 400,
+        "label": "Birimi · earliest dated iron smelting",
+        "entry": "birimi-iron-smelting"
+      },
+      {
+        "year": 800,
+        "label": "Akrokrowa · early forest earthwork",
+        "entry": "akrokrowa-earthwork"
+      },
+      {
+        "year": 1050,
+        "label": "Begho · early settlement at the Nyarko quarter",
+        "entry": "begho"
+      },
+      {
+        "year": 1150,
+        "label": "Bono Manso · early trading town",
+        "entry": "bono-manso"
+      },
+      {
         "year": -2500,
         "label": "Domesticated pearl millet evidence at Tilemsi",
         "entry": "tilemsi-pearl-millet"
@@ -2018,7 +3197,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       },
       {
         "year": 1350,
-        "label": "Jolof Empire",
+        "label": "Jolof (Wolof) confederacy",
         "entry": "jolof"
       },
       {
@@ -2033,7 +3212,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       },
       {
         "year": 1464,
-        "label": "Songhai Empire",
+        "label": "Songhai rises under Sunni Ali",
         "entry": "songhai"
       },
       {
@@ -2104,6 +3283,11 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       }
     ],
     "modern": [
+      {
+        "year": 1660,
+        "label": "Denkyira rises as a regional power",
+        "entry": "denkyira-rise"
+      },
       {
         "year": 1600,
         "label": "Mali Empire",
@@ -2238,6 +3422,198 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
   },
   "people": [
     {
+      "id": "fulbe",
+      "name": "Fulani / Fulɓe · Fula, Peul and Pulaar speakers",
+      "intro": "Follow Fulɓe communities from a historical homeland in the Senegal River Valley through Maasina and Hausa country toward Adamawa, and explore their linguistic ties with the Serer (Sereer).",
+      "chapters": [
+        {
+          "id": "senegal-valley",
+          "date": "Late first–early second millennium CE",
+          "label": "Fuuta Tooro and the Senegal Valley",
+          "place": "Senegal River valley, Senegal and Mauritania",
+          "center": [
+            -14.96,
+            16.65
+          ],
+          "mapLabel": "Fuuta Tooro",
+          "summary": "The middle Senegal Valley, including the region of medieval Takrur and later Fuuta Tooro, is a major historical homeland of the Fulɓe. Archaeologists have proposed that distinctive forms of Fulɓe pastoralism developed from earlier local farming and herding economies. Pulaar is a western name for Fula.",
+          "note": "The homeland and pastoral origins are regional historical reconstructions. The pin marks the valley near Podor.",
+          "sources": [
+            [
+              "Thinking Across the African Past · archaeology and Fulɓe origins",
+              "https://www.academia.edu/5846192/Thinking_Across_the_African_Past_Interdisciplinarity_and_Early_History"
+            ],
+            [
+              "Pozdniakov, Segerer & Vydrin · Mande–Atlantic Contacts",
+              "https://academic.oup.com/edited-volume/61882/chapter-abstract/547690384"
+            ]
+          ],
+          "atlasYear": 1050,
+          "atlasEntry": "takrur",
+          "atlasLabel": "See Takrur on the timeline",
+          "retainPresence": "center"
+        },
+        {
+          "id": "maasina",
+          "date": "By the 15th century",
+          "label": "Eastward to Maasina",
+          "place": "Senegal Valley to the Inland Niger Delta, Mali",
+          "center": [
+            -14.96,
+            16.65
+          ],
+          "mapLabel": "Senegal Valley",
+          "summary": "Herding routes and settlement took Fulɓe communities east through the western Sahel into Maasina. Access to the Inland Niger Delta’s pastures supported community formation and further movement.",
+          "note": "The dashed segment shows a broad direction reconstructed from historical sources. The timing and paths of individual groups vary.",
+          "sources": [
+            [
+              "Thinking Across the African Past · archaeology and Fulɓe origins",
+              "https://www.academia.edu/5846192/Thinking_Across_the_African_Past_Interdisciplinarity_and_Early_History"
+            ],
+            [
+              "UNESCO · General History of Africa, volume IV",
+              "https://unesdoc.unesco.org/ark:/48223/pf0000184287"
+            ]
+          ],
+          "destination": "Maasina",
+          "destinationCenter": [
+            -4.1,
+            14.5
+          ],
+          "destinationLabel": "Approximate destination",
+          "atlasYear": 1450,
+          "atlasEntry": "fulbe-maasina",
+          "atlasLabel": "See Maasina on the timeline",
+          "retainPresence": "destination"
+        },
+        {
+          "id": "hausa-country",
+          "date": "Later 15th century onward",
+          "label": "From Maasina to Hausa country",
+          "place": "Inland Niger Delta to Katsina and Kano",
+          "center": [
+            -4.1,
+            14.5
+          ],
+          "mapLabel": "Maasina",
+          "summary": "Accounts associated with the Kano Chronicle place Fulɓe communities in Katsina and Kano by the later 15th century. This was one stage of movement eastward across the Sahel.",
+          "note": "The line connects representative regional locations. The chronicle gives an approximate historical anchor.",
+          "sources": [
+            [
+              "Thinking Across the African Past · archaeology and Fulɓe origins",
+              "https://www.academia.edu/5846192/Thinking_Across_the_African_Past_Interdisciplinarity_and_Early_History"
+            ],
+            [
+              "UNESCO · General History of Africa, volume IV",
+              "https://unesdoc.unesco.org/ark:/48223/pf0000184287"
+            ]
+          ],
+          "destination": "Katsina and Kano area",
+          "destinationCenter": [
+            8.52,
+            12
+          ],
+          "destinationLabel": "Approximate destination",
+          "atlasYear": 1500,
+          "atlasEntry": "fulbe-hausa-country",
+          "atlasLabel": "See Fulɓe settlement in Hausa country",
+          "retainPresence": "destination"
+        },
+        {
+          "id": "denyanke",
+          "date": "Mid-16th century",
+          "label": "Denyanke rule in Fuuta Tooro",
+          "place": "Middle Senegal River Valley",
+          "center": [
+            -14.96,
+            16.65
+          ],
+          "mapLabel": "Fuuta Tooro",
+          "summary": "Denyanke rule associated with Koli Tengella consolidated in the Senegal Valley while Fulɓe settlement continued to spread east. The dynasty’s rise was a development in the western homeland.",
+          "note": "The earliest dynastic chronology remains uncertain.",
+          "sources": [
+            [
+              "Robinson, Curtin & Johnson · A tentative chronology of Futa Toro",
+              "https://www.persee.fr/doc/cea_0008-0055_1972_num_12_48_2738?pageId=T1_556"
+            ],
+            [
+              "UNESCO · General History of Africa, volume IV",
+              "https://unesdoc.unesco.org/ark:/48223/pf0000184287"
+            ]
+          ],
+          "atlasYear": 1550,
+          "atlasEntry": "fuuta-tooro-denyanke",
+          "atlasLabel": "See the Denyanke rise on the timeline"
+        },
+        {
+          "id": "adamawa",
+          "date": "Later centuries · into the 19th century",
+          "label": "Further east toward Adamawa",
+          "place": "Northern Nigeria and the Cameroon borderlands",
+          "center": [
+            8.52,
+            12
+          ],
+          "mapLabel": "Hausa country",
+          "summary": "Fulɓe dispersal extended toward Borno and Adamawa over several generations. In the 19th century, the Sokoto Caliphate arose in Hausa country and Adamawa developed as an emirate linked to it. Fulɓe communities remained in Fuuta Tooro, Maasina and northern Nigeria as other communities established themselves farther east.",
+          "note": "The dashed connection shows the general direction of movement. Sokoto and Adamawa represent later political developments.",
+          "sources": [
+            [
+              "Thinking Across the African Past · archaeology and Fulɓe origins",
+              "https://www.academia.edu/5846192/Thinking_Across_the_African_Past_Interdisciplinarity_and_Early_History"
+            ],
+            [
+              "UNESCO · General History of Africa (series index)",
+              "https://www.unesco.org/en/general-history-africa"
+            ],
+            [
+              "Studies in African Languages and Cultures · regional Fula varieties",
+              "https://wuw.pl/data/include/cms//Studies_in_African_2023_57.pdf#page=143"
+            ]
+          ],
+          "destination": "Adamawa region",
+          "destinationCenter": [
+            12.48,
+            9.2
+          ],
+          "destinationLabel": "Approximate destination",
+          "atlasYear": 1804,
+          "atlasEntry": "sokoto",
+          "atlasLabel": "See the Sokoto Caliphate on the timeline",
+          "retainPresence": "destination"
+        }
+      ],
+      "context": [
+        {
+          "label": "Fula and Seereer",
+          "text": "Comparative linguists reconstruct a common ancestor for Fula and Seereer within the Atlantic language family. Pulaar, Pular and Fulfulde are names used for regional varieties of Fula. Seereer is a distinct language spoken in Senegal and The Gambia. Shared language ancestry supports a regional connection. The linguistic evidence leaves the date and location of the split uncertain.",
+          "source": "https://zenodo.org/records/5820515"
+        }
+      ],
+      "eraHighlights": [
+        {
+          "entry": "takrur",
+          "year": 1050
+        },
+        {
+          "entry": "fulbe-maasina",
+          "year": 1450
+        },
+        {
+          "entry": "fulbe-hausa-country",
+          "year": 1500
+        },
+        {
+          "entry": "fuuta-tooro-denyanke",
+          "year": 1550
+        },
+        {
+          "entry": "sokoto",
+          "year": 1804
+        }
+      ]
+    },
+    {
       "id": "punpun",
       "name": "Punpun foragers",
       "intro": "A proposed movement profile for West African Late Stone Age foragers, from western Central Africa toward Ghana and later contact with the Kintampo Complex.",
@@ -2248,38 +3624,103 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "date": "Earlier than c. 30,050 BCE",
           "label": "Western Central African presence",
           "place": "Western Central Africa",
-          "center": [14.5, 3.5],
+          "center": [
+            14.5,
+            3.5
+          ],
           "mapLabel": "Western Central Africa",
           "summary": "The proposed Punpun forager tradition is mapped in western Central Africa before c. 30,050 BCE. This chapter presents the period and region as a long-range archaeological reconstruction, not a precisely traced lineage or boundary.",
           "note": "Preliminary interpretation. The current map should not be read as a fixed ethnic territory or as evidence of continuous occupation of every location inside the marker area. The older chronology and western Central African extent require direct archaeological citation review.",
-          "coreRegion": [32, 24],
-          "sources": [["Watson & Woodhouse · The Kintampo Archaeological Research Project", "https://doi.org/10.1017/S0003598X00089389"]]
+          "coreRegion": [
+            32,
+            24
+          ],
+          "sources": [
+            [
+              "Watson & Woodhouse · The Kintampo Archaeological Research Project",
+              "https://doi.org/10.1017/S0003598X00089389"
+            ]
+          ],
+          "atlasEntry": "punpun-central",
+          "atlasYear": -30050
         },
         {
           "id": "west-africa",
           "date": "c. 14,050–10,050 BCE",
           "label": "Movement into West Africa",
           "place": "Western Central Africa toward Ghana",
-          "center": [14.5, 3.5],
+          "center": [
+            14.5,
+            3.5
+          ],
           "mapLabel": "Western Central Africa",
           "destination": "Ghana · West African Late Stone Age range",
-          "destinationCenter": [-1.2, 7.1],
+          "destinationCenter": [
+            -1.2,
+            7.1
+          ],
           "summary": "A westward movement is proposed for Punpun foragers, placing them in the Ghana region between c. 14,050 and 10,050 BCE. The dashed connection is schematic: it represents a proposed broad movement rather than a documented trail or a proven migration of an intact population.",
           "note": "The c. 14,050–10,050 BCE interval and the route remain scholarly reconstructions. The map does not imply displacement of other groups or exact travel corridors. Direct publication review is required before this phase is marked cross-verified.",
-          "sources": [["Watson & Woodhouse · The Kintampo Archaeological Research Project", "https://doi.org/10.1017/S0003598X00089389"], ["Casey · The Kintampo Complex: The Late Holocene on the Gambaga Escarpment", "https://doi.org/10.30861/9781841712024"]]
+          "sources": [
+            [
+              "Watson & Woodhouse · The Kintampo Archaeological Research Project",
+              "https://doi.org/10.1017/S0003598X00089389"
+            ],
+            [
+              "Casey · The Kintampo Complex: The Late Holocene on the Gambaga Escarpment",
+              "https://doi.org/10.30861/9781841712024"
+            ]
+          ],
+          "atlasEntry": "punpun-west",
+          "atlasYear": -14050
         },
         {
           "id": "kintampo-contact",
           "date": "c. 2500–1400 BCE",
           "label": "Contact with the Kintampo Complex",
           "place": "Central Ghana and neighboring western West Africa",
-          "center": [-1.2, 7.1],
+          "center": [
+            -1.2,
+            7.1
+          ],
           "mapLabel": "Punpun–Kintampo contact zone",
           "destination": "Kintampo agropastoral zone",
-          "destinationCenter": [-1.73, 7.84],
+          "destinationCenter": [
+            -1.73,
+            7.84
+          ],
           "summary": "Kintampo archaeology represents an agropastoral tradition in central Ghana and nearby regions. The atlas shows a proposed overlap between this tradition and existing Punpun forager communities. Archaeological separation does not, by itself, establish that one group replaced or displaced the other.",
           "note": "Preliminary contact interpretation. Kintampo dates and cultural boundaries vary by site and remain under discussion. The dashed contact line is schematic, and no claim is made here about language, genetic continuity, conversion, or population replacement.",
-          "sources": [["Watson & Woodhouse · KARP identifies Late Stone Age Punpun and agropastoral Kintampo", "https://doi.org/10.1017/S0003598X00089389"], ["D’Andrea & Casey · Pearl Millet and Kintampo Subsistence", "https://doi.org/10.1023/A:1016518919072"], ["Joanna Casey · The Kintampo Complex", "https://doi.org/10.30861/9781841712024"]]
+          "sources": [
+            [
+              "Watson & Woodhouse · KARP identifies Late Stone Age Punpun and agropastoral Kintampo",
+              "https://doi.org/10.1017/S0003598X00089389"
+            ],
+            [
+              "D’Andrea & Casey · Pearl Millet and Kintampo Subsistence",
+              "https://doi.org/10.1023/A:1016518919072"
+            ],
+            [
+              "Joanna Casey · The Kintampo Complex",
+              "https://doi.org/10.30861/9781841712024"
+            ]
+          ],
+          "atlasEntry": "kintampo-complex",
+          "atlasYear": -2500
+        }
+      ],
+      "eraHighlights": [
+        {
+          "entry": "punpun-central",
+          "year": -30050
+        },
+        {
+          "entry": "punpun-west",
+          "year": -14050
+        },
+        {
+          "entry": "kintampo-complex",
+          "year": -2500
         }
       ]
     },
@@ -2294,7 +3735,10 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "date": "c. 2500–400 BCE · approximate",
           "label": "Tichitt-Walata-Néma and the Proto-Soninke hypothesis",
           "place": "Hodh region, south-central Mauritania",
-          "center": [-9.5, 18.4],
+          "center": [
+            -9.5,
+            18.4
+          ],
           "mapLabel": "Tichitt-Walata-Néma",
           "summary": "The Tichitt-Walata-Néma archaeological tradition has been proposed as a possible antecedent in reconstructions of Soninke history. The connection is unverified: the archaeological evidence does not itself identify the inhabitants as Soninke speakers.",
           "note": "The sources listed document the Tichitt archaeological context and later Soninke/Wagadu history, but do not establish direct ethnic, linguistic, or population continuity between them. Treat the Proto-Soninke connection as preliminary, not cross-verified.",
@@ -2316,7 +3760,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
               "Nehemia Levtzion · Ancient Ghana and Mali",
               "https://sahistory.org.za/sites/default/files/archive-files3/nehemia_levtzion_ancient_ghana_and_malibook4you.pdf"
             ]
-          ]
+          ],
+          "atlasYear": -2500
         },
         {
           "id": "wagadu",
@@ -2368,7 +3813,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
               "Monique Chastanet · research review",
               "https://www.persee.fr/doc/cea_0008-0055_1999_num_39_153_1970"
             ]
-          ]
+          ],
+          "retainPresence": "center"
         },
         {
           "id": "france",
@@ -2396,7 +3842,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "destinationCenter": [
             2.2,
             46.6
-          ]
+          ],
+          "retainPresence": "destination"
         },
         {
           "id": "language",
@@ -2416,6 +3863,36 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
               "https://glottolog.org/resource/languoid/id/soni1259"
             ]
           ]
+        }
+      ],
+      "eraHighlights": [
+        {
+          "entry": "tichitt-complex",
+          "year": -2500
+        },
+        {
+          "entry": "ghana",
+          "year": 1000
+        },
+        {
+          "entry": "diara",
+          "year": 1150
+        },
+        {
+          "entry": "mema",
+          "year": 1175
+        },
+        {
+          "entry": "sosso",
+          "year": 1210
+        },
+        {
+          "entry": "manden-chiefdoms",
+          "year": 1190
+        },
+        {
+          "entry": "mali",
+          "year": 1235
         }
       ]
     },
@@ -2501,14 +3978,92 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
             ]
           ]
         }
+      ],
+      "eraHighlights": [
+        {
+          "entry": "benin",
+          "year": 1500
+        },
+        {
+          "entry": "benin",
+          "year": 1897,
+          "label": "Benin in 1897"
+        }
       ]
     },
     {
       "id": "akan",
-      "name": "Akan · Asante and Baule",
-      "intro": "Follow the Asante polity and the emergence of Baule society across the region that includes present-day Ghana and Côte d’Ivoire.",
+      "name": "Akan · Bono, Fante, Asante and Baule",
+      "intro": "Explore Bono, Fante, Asante and Baule histories and ties with coastal Guan, Etsi and other communities in Ghana and Côte d’Ivoire.",
       "polity": "asante",
       "chapters": [
+        {
+          "id": "bono-takyiman",
+          "date": "By the 12th century CE",
+          "label": "Bono and the Techiman area",
+          "place": "Bono Manso and Techiman (Takyiman), Ghana",
+          "center": [
+            -1.94,
+            7.59
+          ],
+          "mapLabel": "Techiman area",
+          "summary": "The Bono are an Akan people associated with the Techiman area. Archaeological research places the rise of Bono Manso as a trading center around the 12th century. Fante oral histories remember the Bono area as a place of origin for the Borbor Fante.",
+          "note": "The pin marks modern Techiman as a regional reference. The archaeological date refers to Bono Manso’s development as a town.",
+          "sources": [
+            [
+              "Reconnecting the Forest, Savanna, and Sahel (2024)",
+              "https://doi.org/10.1007/s10814-024-09201-w"
+            ],
+            [
+              "Bono-Takyiman Oral Traditions · The Ghana Reader",
+              "https://muse.jhu.edu/book/70939"
+            ],
+            [
+              "Nkwantananso Cultural Center · Pinihi and Amowi",
+              "https://sites.lsa.umich.edu/techiman/experience-techiman/historical-sites/pinihi-amowi/"
+            ]
+          ],
+          "belief": "Bono oral traditions remember Amowi, a sacred cave near Pinihi, as the place where ancestors emerged from the earth. This tradition connects Bono identity to an ancestral landscape.",
+          "atlasEntry": "bono-manso",
+          "atlasYear": 1150,
+          "retainPresence": "center"
+        },
+        {
+          "id": "fante-southward",
+          "date": "Around the 14th century CE · oral tradition",
+          "label": "Borbor Fante move south from the Bono area",
+          "place": "Techiman (Takyiman) → Kwaman → Mankessim, Ghana",
+          "center": [
+            -1.94,
+            7.59
+          ],
+          "mapLabel": "Techiman",
+          "destination": "Mankessim",
+          "destinationCenter": [
+            -1,
+            5.27
+          ],
+          "destinationLabel": "Destination in oral tradition",
+          "summary": "Borbor Fante traditions trace a southward migration from the Bono area through Kwaman to Mankessim around the 14th century. Accounts collected by John Kofi Fynn recall migrants encountering established communities, including the Etsi, Efutu, Asebu and Eguafo. Later interaction with coastal Guan-speaking communities, Etsi and other neighbors helped shape the wider Fante population and identity.",
+          "note": "The date is approximate and the exact timing of the separation is uncertain. The dashed line connects the remembered endpoints. Kwaman is named in the tradition and appears in the itinerary text.",
+          "sources": [
+            [
+              "Rebecca Shumway · The Fante and the Transatlantic Slave Trade",
+              "https://ndl.ethernet.edu.et/bitstream/123456789/2617/1/33..pdf.pdf#page=44"
+            ],
+            [
+              "John K. Fynn · Fante Oral Traditions, The Ghana Reader",
+              "https://muse.jhu.edu/book/70939"
+            ],
+            [
+              "Rebecca Shumway · Making Fante Culture",
+              "https://www.cambridge.org/core/books/abs/fante-and-the-transatlantic-slave-trade/making-fante-culture/F04B6F05F76DAE84225C6D1B8403FDBC"
+            ]
+          ],
+          "atlasEntry": "fante-early-states",
+          "atlasYear": 1350,
+          "retainPresence": "destination"
+        },
         {
           "id": "kumasi",
           "date": "Early 18th century",
@@ -2528,6 +4083,39 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
             [
               "The Met · Art of the Asante Kingdom",
               "https://www.metmuseum.org/pt/essays/art-of-the-asante-kingdom"
+            ],
+            [
+              "Peter Shinnie · Preliminary excavations at Asantemanso",
+              "https://static1.squarespace.com/static/5bd0e66f8d97400eb0099556/t/5bd907084fa51ae2f225ca93/1540949812375/Nyame%2BAkuma%2BIssue%2B028.pdf#page=18"
+            ],
+            [
+              "The Ghana Reader · Forest settlements and traditions",
+              "https://api.pageplace.de/preview/DT0400.9780822374961_A35619839/preview-9780822374961_A35619839.pdf#page=48"
+            ]
+          ],
+          "belief": "Asante traditions place ancestral emergence in the sacred grove at Asantemanso. At Asantemanso and Adansemanso, occupation evidence and traditions about ancestry and land illuminate different aspects of the past.",
+          "retainPresence": "center"
+        },
+        {
+          "id": "fante-coastal-communities",
+          "date": "18th century",
+          "label": "Fante, coastal Guan and Etsi communities",
+          "place": "Central coast of Ghana · Mankessim, Asebu, Fetu (Efutu), Eguafo and Agona",
+          "center": [
+            -1,
+            5.27
+          ],
+          "mapLabel": "Mankessim area",
+          "summary": "Modern Fante communities likely reflect both descendants of migrants remembered as leaving the Bono area and descendants of established coastal communities, including some Guan-speaking groups and Etsi. Shumway describes wider adoption of Fante among Etsi, Asebu, Fetu, Eguafo and Agona communities as coastal ties and political alliances grew.",
+          "note": "Guan and Etsi are distinguished in Shumway’s reconstruction. Language adoption and shared identity can document integration, while the ancestry of individual communities and families varies.",
+          "sources": [
+            [
+              "Rebecca Shumway · Making Fante Culture",
+              "https://www.cambridge.org/core/books/abs/fante-and-the-transatlantic-slave-trade/making-fante-culture/F04B6F05F76DAE84225C6D1B8403FDBC"
+            ],
+            [
+              "John K. Fynn · Fante Oral Traditions",
+              "https://muse.jhu.edu/book/70939"
             ]
           ]
         },
@@ -2556,7 +4144,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
               "The Met · Arts of Africa, Birth of the Baule",
               "https://www.metmuseum.org/ru/exhibitions/arts-of-africa/inside-the-exhibition"
             ]
-          ]
+          ],
+          "retainPresence": "destination"
         },
         {
           "id": "independence",
@@ -2583,6 +4172,69 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
               "https://www.metmuseum.org/ru/exhibitions/arts-of-africa/inside-the-exhibition"
             ]
           ]
+        }
+      ],
+      "context": [
+        {
+          "label": "Akan, Bia and Guang languages",
+          "text": "Akan and the closely related Bia languages belong to Central Tano within Kwa. Bono, Fante and Asante are Akan varieties. Bia includes Nzema, Ahanta, Sefwi, Anyi and Baule, spoken across Ghana and Côte d’Ivoire. Guan (Guang in linguistic classifications) is a related branch of the broader Tano grouping.",
+          "source": "https://www.sejongjul.org/archive/view_article?pid=jul-17-1-1"
+        },
+        {
+          "label": "A proposed regional language history",
+          "text": "One reconstruction proposes an eastward spread of Guang, a southward spread of Bia, and later southward expansion of Akan with Bono remaining farther north. This model is consistent with regional language differentiation. Routes, dates and population movements require independent evidence. Kintampo communities could have contributed to several later populations, but their languages and specific descendants remain unknown.",
+          "source": "https://africabib.org/rec.php?RID=155820419"
+        },
+        {
+          "label": "Ancestral places in Bono, Asante and Adanse",
+          "text": "Some Akan origin traditions place ancestral emergence at caves, openings in the earth, waters or sacred groves. Bono traditions connect Amowi to ancestral emergence. Asante traditions identify the sacred grove at Asantemanso, and Adansemanso is another ancestral settlement in Adanse. Archaeology at these places helps date occupation. The traditions may preserve memories of settlement and convey claims to land, matrilineal origins or the incorporation of earlier communities.",
+          "source": "https://api.pageplace.de/preview/DT0400.9780822374961_A35619839/preview-9780822374961_A35619839.pdf#page=48"
+        }
+      ],
+      "eraHighlights": [
+        {
+          "entry": "kintampo-complex",
+          "year": -2000
+        },
+        {
+          "entry": "birimi",
+          "year": -1700
+        },
+        {
+          "entry": "daboya-early-iron-age",
+          "year": -500
+        },
+        {
+          "entry": "akrokrowa-earthwork",
+          "year": 800
+        },
+        {
+          "entry": "begho",
+          "year": 1050
+        },
+        {
+          "entry": "bono-manso",
+          "year": 1150
+        },
+        {
+          "entry": "fante-early-states",
+          "year": 1350
+        },
+        {
+          "entry": "asante-early-settlements",
+          "year": 1350
+        },
+        {
+          "entry": "denkyira-rise",
+          "year": 1570
+        },
+        {
+          "entry": "asante-consolidation",
+          "year": 1701
+        },
+        {
+          "entry": "baule-formation",
+          "year": 1750
         }
       ]
     }
@@ -2676,7 +4328,7 @@ const numerals = ['I','II','III','IV','V','VI'];
 let era;
 let profile = null;
 let atlasPosition;
-const [soninke] = people;
+const soninke = people.find(person => person.id === 'soninke');
 const textureUrls = JSON.parse(byId('textures').textContent);
 const regions = {
   'North Africa':'#dcc17c','Nile Valley':'#b7d78d','West Africa':'#edab65',
@@ -2945,7 +4597,12 @@ function drawLegend(active) {
       legend.append(item);
     }
     if(active.some(entry=>entry.id==='punpun-west')) legend.append(make('small','Proposed Punpun movement (schematic; not a documented route)'));
+    if(active.some(entry=>entry.pinEra===era.id)) legend.append(make('small','● Historical geography study sites (approximate)'));
+    if (era.id === 'kingdoms' && active.some(entry=>entry.plantRemains)) legend.append(make('small','◆ Plant remains'));
     if(active.length) legend.append(make('small','Approximate locations'));
+  }
+  for (const entry of legacyMarkers(active, currentYear())) {
+    legend.append(make('small','Faint earlier marker · ' + entry.mapLegacy.label));
   }
   appendLayerLegend(legend);
 }
@@ -2977,7 +4634,7 @@ function activeEntries(year=currentYear()) {
     (entry.groups || [entry.era]).includes(era.id) &&
     entry.start <= year &&
     year <= entry.end &&
-    (entry.mapLayer !== 'paleogeography' || byId('paleogeography').checked)
+    (entry.mapLayer !== 'paleogeography' || entry.pinEra === era.id || byId('paleogeography').checked)
   );
 }
 
@@ -3011,17 +4668,48 @@ function showEra(id) {
   setYear(era.initial);
 }
 
-function drawMarker(entry) {
+function markerOpacity(entry, year) {
+  const fadeYears = Math.min(150, (entry.end - entry.start) / 5);
+  if (fadeYears <= 0 || year <= entry.end - fadeYears) return 1;
+  return 0.32 + 0.68 * (entry.end - year) / fadeYears;
+}
+
+const legacyDisplayYears = 100;
+function legacyMarkers(active, year) {
+  return entries.filter(entry => entry.mapLegacy && year > entry.end &&
+    year < entry.end + legacyDisplayYears &&
+    active.some(successor => successor.id === entry.mapLegacy.successor));
+}
+
+function drawMarker(entry, opacity = 1, legacy = false) {
   const point = mapPoint(...entry.center);
   if (!point) return;
   const [x,y] = point;
   const group = svg('g',{class:'marker',tabindex:0,role:'button','aria-label':entry.name,'aria-pressed':entry.id === selected,'data-entry':entry.id,'data-kind':entry.kind || 'region'});
+  group.setAttribute('opacity',opacity);
+  if (legacy) {
+    for (const attribute of ['tabindex','role','aria-label','aria-pressed','data-entry']) group.removeAttribute(attribute);
+    group.setAttribute('aria-hidden','true');
+    group.style.pointerEvents = 'none';
+  }
   if(entry.kind!=='fossil') group.style.color=regions[mapRegion(entry.center)];
+  const studyPin = entry.pinEra === era.id;
+  const showHalo = !studyPin || byId('paleogeography').checked;
   const [rx, ry] = entry.radius || [12,12];
-  group.append(svg('ellipse',{class:'region',cx:x,cy:y,rx,ry}),svg('circle',{class:'pin',cx:x,cy:y,r:5}));
-  const text = svg('text',{class:'map-label',x:x+rx+6,y:y+(entry.labelDrop || 4)});
+  if (studyPin) group.setAttribute('data-study-pin','');
+  if (showHalo) group.append(svg('ellipse',{class:'region',cx:x,cy:y,rx,ry}));
+  if (era.id === 'kingdoms' && entry.plantRemains) {
+    group.append(svg('rect',{class:'pin',x:x-4.5,y:y-4.5,width:9,height:9,transform:'rotate(45 '+x+' '+y+')'}));
+  } else {
+    group.append(svg('circle',{class:'pin',cx:x,cy:y,r:5}));
+  }
+  const text = svg('text',{class:'map-label',x:x+(showHalo ? rx : 5)+6,y:y+(entry.labelDrop || 4)});
   text.textContent = entry.mapLabel;
-  if (map.classList.contains('zoomed') || entry.id === selected) group.append(text);
+  if (studyPin || map.classList.contains('zoomed') || entry.id === selected) group.append(text);
+  if (legacy) {
+    byId('markers').append(group);
+    return;
+  }
   group.addEventListener('click', () => selectEntry(entry.id));
   group.addEventListener('keydown', event => {
     if (event.key === 'Enter' || event.key === ' ') {event.preventDefault(); selectEntry(entry.id);}
@@ -3047,6 +4735,34 @@ function showRecord(entry) {
     record.append(facts);
   }
   if (entry.evidence) record.append(make('p',entry.evidence));
+  if (entry.continuity) {
+    const continuity = make('section','');
+    continuity.append(make('h4','Kintampo continuity'),make('p',entry.continuity.summary));
+    const sites = make('ul','');
+    for (const site of entry.continuity.sites) {
+      const row = make('li','');
+      const button = make('button',site.label);
+      button.type = 'button';
+      button.addEventListener('click', () => { selected = site.id; setYear(site.year); });
+      row.append(button);
+      sites.append(row);
+    }
+    continuity.append(sites);
+    if (entry.continuity.later?.length) {
+      const context = make('details','');
+      context.append(make('summary','Later settlements and forest earthworks'));
+      context.append(make('p','These settlements document regional history after Kintampo. Direct descent from Kintampo communities remains unestablished.'));
+      for (const site of entry.continuity.later) {
+        const link = make('a',site.label);
+        link.href = site.source;
+        const heading = make('h5','');
+        heading.append(link);
+        context.append(heading,make('p',site.text));
+      }
+      continuity.append(context);
+    }
+    record.append(continuity);
+  }
   if (entry.researchCaution) record.append(make('p',entry.researchCaution,'muted'));
   if (entry.kind === 'anchor') record.append(make('p','Approximate map reference. Territorial extent changed over time.','muted'));
   if (entry.site) record.append(make('p','Find site · ' + entry.site,'muted'));
@@ -3079,6 +4795,13 @@ function showRecord(entry) {
       row.append(more);
       record.append(row);
     }
+  }
+  for (const [label, href] of entry.additionalSources || []) {
+    const link = make('a',label);
+    link.href = href;
+    const row = make('p','');
+    row.append(link);
+    record.append(row);
   }
 }
 function render() {
@@ -3210,10 +4933,11 @@ function renderProfile() {
   renderMapEntries();
   const legend=byId('legend');
   legend.replaceChildren(make('small',chapter.destinationCenter ? '● Approximate locations · dashed connection is schematic' : '● Approximate chapter location'));
+  if (earlierPeopleLocations(profile.chapters,index).length) legend.append(make('small','○ Earlier areas of continued presence'));
   appendLayerLegend(legend);
   const destination = byId('destination');
   destination.hidden = !chapter.destination;
-  destination.textContent = chapter.destination ? 'Documented destination · ' + chapter.destination : '';
+  destination.textContent = chapter.destination ? (chapter.destinationLabel || 'Documented destination') + ' · ' + chapter.destination : '';
   byId('active').replaceChildren();
   const record = byId('record');
   record.replaceChildren(make('h3',chapter.label),make('p',chapter.place,'muted'),make('p',chapter.summary),make('p',chapter.note,'muted'));
@@ -3231,20 +4955,74 @@ function renderProfile() {
     li.append(link);
     list.append(li);
   }
+  if (profile.context?.length) {
+    const context = make('details','');
+    context.append(make('summary','Languages and ancestral traditions'));
+    for (const topic of profile.context) {
+      const source = make('a',topic.label);
+      source.href = topic.source;
+      const heading = make('h4','');
+      heading.append(source);
+      context.append(heading,make('p',topic.text));
+    }
+    record.append(context);
+  }
   details.append(make('summary','Sources (' + chapter.sources.length + ')'),list);
   record.append(details);
-  if (chapter.atlasYear) {
-    const button = make('button',chapter.atlasLabel || (profile.id==='edo'?'See Benin on the timeline':'See Wagadu on the timeline'),'profile-link');
-    button.type = 'button';
-    button.addEventListener('click',() => {
-      const polity=chapter.atlasEntry || profile.polity;
-      showEra(chapter.atlasYear>1600?'modern':'kingdoms');
-      selected = polity;
-      setYear(chapter.atlasYear);
-      byId('active').querySelector('[aria-pressed=true]')?.focus();
-    });
-    record.append(button);
+  if (chapter.atlasYear !== undefined) {
+    const entry = entries.find(item => item.id === (chapter.atlasEntry || profile.polity));
+    if (entry) appendTimelineLink(record,entry,chapter.atlasYear,chapter.atlasLabel);
   }
+  if (profile.eraHighlights?.length) {
+    const highlights = make('details','');
+    highlights.append(make('summary','Explore this history across the eras'));
+    for (const {entry: id, year, label} of profile.eraHighlights) {
+      const entry = entries.find(item => item.id === id);
+      const target = entry && timelineEra(entry,year);
+      if (!target) continue;
+      const item = make('section','');
+      item.append(make('h4',label || entry.name),make('p',target.name + ' · ' + formatYear(year,'BCE'),'muted'));
+      if (entry.summary) item.append(make('p',entry.summary));
+      appendTimelineLink(item,entry,year);
+      highlights.append(item);
+    }
+    record.append(highlights);
+  }
+}
+
+function timelineEra(entry, year) {
+  const supported = entry.groups || [entry.era];
+  return eras.find(item => supported.includes(item.id) && item.start <= year && year <= item.end);
+}
+
+function appendTimelineLink(container, entry, year, label) {
+  const target = timelineEra(entry,year);
+  if (!target || year < entry.start || year > entry.end) return;
+  const button = make('button',label || 'See ' + entry.name + ' on the timeline','profile-link');
+  button.type = 'button';
+  button.addEventListener('click',() => {
+    showEra(target.id);
+    selected = entry.id;
+    setYear(year);
+    byId('active').querySelector('[aria-pressed=true]')?.focus();
+  });
+  container.append(button);
+}
+
+function earlierPeopleLocations(chapters, index) {
+  const current = chapters[index];
+  const seen = new Set([current.center.join(),current.destinationCenter?.join()]);
+  const locations = [];
+  for (const chapter of chapters.slice(0,index)) {
+    const destination = chapter.retainPresence === 'destination';
+    if (!destination && chapter.retainPresence !== 'center') continue;
+    const center = destination ? chapter.destinationCenter : chapter.center;
+    const key = center?.join();
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    locations.push({center,label:destination ? chapter.destination : chapter.mapLabel});
+  }
+  return locations;
 }
 
 function renderMapEntries() {
@@ -3271,10 +5049,23 @@ function renderMapEntries() {
       }
     }
     const order=[...active.filter(entry=>entry.id!==selected),...active.filter(entry=>entry.id===selected)];
-    for(const entry of order) drawMarker(entry);
+    for (const entry of legacyMarkers(active, year)) {
+      drawMarker(entry, 0.32 * (1 - (year - entry.end) / legacyDisplayYears), true);
+    }
+    for (const entry of order) drawMarker(entry, markerOpacity(entry, year));
     return;
   }
-  const chapter=profile.chapters[Number(slider.value)];
+  const index = Number(slider.value);
+  const chapter = profile.chapters[index];
+  for (const location of earlierPeopleLocations(profile.chapters,index)) {
+    const point = mapPoint(...location.center);
+    if (!point) continue;
+    const [x,y] = point;
+    const marker = svg('circle',{cx:x,cy:y,r:5,class:'story-presence'});
+    const label = svg('text',{class:'map-label',x:x+8,y:y+4});
+    label.textContent = location.label;
+    markers.append(marker,label);
+  }
   const point=mapPoint(...chapter.center);
   const destination=chapter.destinationCenter && mapPoint(...chapter.destinationCenter);
   if (point&&destination) {
