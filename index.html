@@ -102,6 +102,13 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 .legend{display:flex;flex-wrap:wrap;gap:.35rem .65rem}
 .legend-dot{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;margin-right:.25rem}
 .migration-link{stroke:var(--gold);stroke-width:2;stroke-dasharray:4 5}
+.waterway-line{fill:none;stroke:#67d7e5;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
+.marker[data-kind=paleogeography]{color:#6bd6c3!important}
+.marker[data-kind=paleogeography] .region{fill-opacity:.16;stroke-dasharray:5 4}
+.marker[data-kind=paleogeography] .pin{display:none}
+.legend-line{display:inline-block;width:1rem;height:0;border-top:2px solid #67d7e5;margin:0 .25rem .15rem 0}
+.study-legend{display:inline-block;width:.8rem;height:.45rem;border:1px dashed #6bd6c3;background:#6bd6c333;margin:0 .25rem .02rem 0}
+.legend a{color:var(--gold);text-underline-offset:.2em}
 #people-search{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:.55rem .7rem;border:1px solid var(--line);border-radius:.65rem}
 #people-results{display:flex;gap:.4rem;flex-wrap:wrap}
 #people-results button[aria-pressed=true]{color:var(--gold);border-color:#9c8250}
@@ -127,12 +134,12 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 <label>Basemap <select id="basemap" aria-label="Basemap"><option value="standard">Standard</option><option value="satellite">Satellite</option><option value="terrain" selected>Terrain</option></select></label>
 <label>View <select id="projection" aria-label="Map projection"><option value="flat">2D map</option><option value="globe">3D globe</option></select></label>
 <button id="zoom-in" type="button" aria-label="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out">−</button><button id="reset-map" type="button">Reset view</button>
-<label><input type="checkbox" id="borders"> Modern borders</label><span id="destination" hidden></span></div>
+<label><input type="checkbox" id="borders"> Modern borders</label><label><input type="checkbox" id="waterways"> Major African rivers (modern reference)</label><label><input type="checkbox" id="paleogeography"> Historical geography (pilot regions)</label><span id="destination" hidden></span></div>
 <div class="map-date" id="map-date" aria-hidden="true"></div>
 <span id="map-status" role="status"></span>
 <svg viewBox="0 0 650 640" tabindex="0" role="group" aria-labelledby="map-title map-desc">
 <title id="map-title">Historical atlas of Africa</title>
-<desc id="map-desc">Colored markers show approximate core regions or documented fossil sites at the selected time.</desc>
+<desc id="map-desc">Colored markers show approximate core regions or documented fossil sites at the selected time. Optional overlays show modern African river reference courses and broad, source-linked Egypt and Sahara study areas, not reconstructed shorelines.</desc>
 <defs><linearGradient id="land-tone" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#a68856"/><stop offset=".42" stop-color="#766946"/><stop offset=".66" stop-color="#3c5e3e"/><stop offset="1" stop-color="#6d6341"/></linearGradient><marker id="migration-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#f1ca78"/></marker></defs>
 <g class="flat-layer"><defs><clipPath id="land-mask"><path d="M474.8,335.8L476.2,336.7L505.9,353.4L506.5,358.2L518.3,366.3L514.5,376.4L515.0,381.1L520.2,384.1L520.4,386.2L518.2,391.2L518.7,393.7L518.1,397.6L521.0,402.7L524.4,410.8L527.4,412.6L520.9,417.3L511.9,420.5L507.0,420.4L504.1,422.9L498.4,423.1L496.2,424.1L486.3,421.8L480.2,422.5L477.9,411.3L475.1,407.5L473.5,405.2L465.4,403.7L460.8,401.2L455.6,399.8L452.3,398.5L448.9,396.4L444.4,386.1L439.7,381.5L438.1,376.7L438.9,372.4L437.4,364.9L440.8,364.5L443.8,361.5L446.9,357.3L449.0,355.5L448.9,352.9L447.1,351.0L446.6,347.8L449.0,346.8L449.5,341.9L446.2,337.3L449.1,336.3L458.1,336.4L474.8,335.8Z"/>
 <path d="M125.7,101.2L125.8,101.8L125.6,103.4L125.6,115.8L98.7,115.3L98.9,136.3L91.2,137.1L89.2,141.3L90.8,153.1L58.7,153.1L56.9,155.8L57.2,152.3L57.4,152.4L75.8,151.7L76.8,148.7L80.2,145.1L82.9,133.7L94.3,124.9L98.2,114.6L100.7,113.9L103.4,107.6L110.3,106.7L113.2,107.7L117.0,107.7L119.6,105.9L124.7,105.6L124.5,101.2L125.7,101.2Z"/>
@@ -344,6 +351,126 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "source": "https://www.ucl.ac.uk/museums-static/digitalegypt/chronology/index.html",
       "era": "kingdoms",
       "mapLabel": "Egypt"
+    },
+    {
+      "id": "nile-delta-holocene",
+      "name": "Nile Delta: Holocene growth and shoreline evidence",
+      "era": "hunter",
+      "groups": [
+        "hunter",
+        "farmers"
+      ],
+      "start": -9750,
+      "end": -2050,
+      "dateSystem": "BCE",
+      "period": "Early–mid Holocene, broadly c. 9750–2050 BCE",
+      "center": [
+        32.2,
+        31
+      ],
+      "radius": [
+        32,
+        18
+      ],
+      "region": "Northeastern Nile Delta · broad study area",
+      "summary": "Geoarchaeological studies describe early-to-mid-Holocene growth of the Delta plain. At one borehole east of the Suez Canal, an early-Holocene shoreline was reconstructed more than 20 km inland; that local finding is not a reconstruction of the whole Delta coast.",
+      "sourceLabel": "Sneh et al. · Holocene Evolution of the Northeastern Corner of the Nile Delta (1986)",
+      "source": "https://doi.org/10.1016/0033-5894(86)90104-3",
+      "evidenceLabel": "Marriner et al. · Tracking Nile Delta Vulnerability to Holocene Change (2013)",
+      "evidenceSource": "https://doi.org/10.1371/journal.pone.0069195",
+      "researchCaution": "Preliminary research layer. The dashed halo marks a broad study area, not the sampled borehole, shoreline, or a dated boundary. This claim has not been cross-verified against two academic books.",
+      "kind": "paleogeography",
+      "mapLayer": "paleogeography",
+      "mapLabel": "Eastern Delta study area"
+    },
+    {
+      "id": "nile-delta-erosion",
+      "name": "Nile Delta: later sediment loss and erosion",
+      "era": "farmers",
+      "groups": [
+        "farmers",
+        "kingdoms",
+        "modern"
+      ],
+      "start": -2050,
+      "end": 2026,
+      "dateSystem": "BCE",
+      "period": "After c. 4000 years ago, roughly 2050 BCE onward",
+      "center": [
+        31.5,
+        31
+      ],
+      "radius": [
+        36,
+        20
+      ],
+      "region": "Nile Delta · broad study area",
+      "summary": "Marriner et al. describe a shift from Delta-plain growth toward sediment loss and erosion recorded after about 4,000 years ago. Timing and intensity vary across the Delta; this marker does not depict a coastline.",
+      "sourceLabel": "Marriner et al. · Tracking Nile Delta Vulnerability to Holocene Change (2013)",
+      "source": "https://doi.org/10.1371/journal.pone.0069195",
+      "researchCaution": "Preliminary regional synthesis, not a reconstructed shoreline or boundary. This claim has not been cross-verified against two academic books.",
+      "kind": "paleogeography",
+      "mapLayer": "paleogeography",
+      "mapLabel": "Delta study area"
+    },
+    {
+      "id": "sahara-humid-period",
+      "name": "Sahara: early-Holocene waterway network",
+      "era": "farmers",
+      "groups": [
+        "farmers"
+      ],
+      "start": -9750,
+      "end": -6250,
+      "dateSystem": "BCE",
+      "period": "Early Holocene, approximately 9750–6250 BCE",
+      "center": [
+        15,
+        24
+      ],
+      "radius": [
+        78,
+        34
+      ],
+      "region": "Central Sahara and Chad Basin · broad study area",
+      "summary": "During early-Holocene humid conditions, some Saharan basins contained connected lakes, rivers, and inland deltas. The evidence supports a dynamic waterway network, not uniform lake coverage or a single boundary for a 'Green Sahara.'",
+      "sourceLabel": "Drake et al. · Ancient watercourses and biogeography of the Sahara explain the peopling of the desert (2011)",
+      "source": "https://doi.org/10.1073/pnas.1012231108",
+      "evidenceLabel": "Kröpelin et al. · Climate-Driven Ecosystem Succession in the Sahara (2008)",
+      "evidenceSource": "https://doi.org/10.1126/science.1154913",
+      "researchCaution": "Preliminary research layer. The dashed halo is a schematic study area, not mapped lakes, rivers, or a climate boundary. Basin timing and extent varied; this synthesis has not been cross-verified against two academic books.",
+      "kind": "paleogeography",
+      "mapLayer": "paleogeography",
+      "mapLabel": "Saharan waterways"
+    },
+    {
+      "id": "northern-chad-drying",
+      "name": "Northern Chad: gradual Holocene drying",
+      "era": "kingdoms",
+      "groups": [
+        "farmers",
+        "kingdoms"
+      ],
+      "start": -2350,
+      "end": -750,
+      "dateSystem": "BCE",
+      "period": "Approx. 2350–750 BCE, converted from calibrated source dates",
+      "center": [
+        20.5,
+        23.5
+      ],
+      "radius": [
+        27,
+        25
+      ],
+      "region": "Northern Chad · broad study area",
+      "summary": "A continuous northern-Chad record describes gradual drying over roughly six millennia, with large-scale dust mobilization beginning around 2350 BCE and the present desert ecosystem and regional wind regime established around 750 BCE. This is one regional record, not a Sahara-wide boundary.",
+      "sourceLabel": "Kröpelin et al. · Climate-Driven Ecosystem Succession in the Sahara (2008)",
+      "source": "https://doi.org/10.1126/science.1154913",
+      "researchCaution": "Preliminary regional interpretation. The dashed halo marks a broad study area, not an exact core location or regional boundary. This claim has not been cross-verified against two academic books.",
+      "kind": "paleogeography",
+      "mapLayer": "paleogeography",
+      "mapLabel": "Northern Chad study area"
     },
     {
       "id": "kerma",
@@ -1299,13 +1426,14 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "era": "sapiens",
       "kind": "region",
       "mapLabel": "Punpun",
-      "start": -32000,
-      "end": -32000,
-      "period": "Earlier than c. 32,000 BP · preliminary",
+      "start": -30050,
+      "end": -30050,
+      "period": "Earlier than c. 30,050 BCE · preliminary",
+      "dateSystem": "BCE",
       "center": [14.5, 3.5],
       "radius": [32, 24],
       "region": "Western Central Africa · broad schematic region",
-      "summary": "A proposed Punpun forager presence in western Central Africa is shown before c. 32,000 BP. This population-history reconstruction is not a precisely bounded archaeological territory.",
+      "summary": "A proposed Punpun forager presence in western Central Africa is shown before c. 30,050 BCE. This population-history reconstruction is not a precisely bounded archaeological territory.",
       "researchCaution": "Preliminary chronology and geography. Direct source review is needed before a cross-verified label.",
       "sourceLabel": "Watson & Woodhouse · Kintampo Archaeological Research Project",
       "source": "https://doi.org/10.1017/S0003598X00089389"
@@ -1316,13 +1444,14 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "era": "hunter",
       "kind": "region",
       "mapLabel": "Punpun · Ghana",
-      "start": -16000,
-      "end": -12000,
-      "period": "c. 16,000–12,000 BP · preliminary",
+      "start": -14050,
+      "end": -10050,
+      "period": "c. 14,050–10,050 BCE · preliminary",
+      "dateSystem": "BCE",
       "center": [-1.2, 7.1],
       "radius": [24, 18],
       "region": "Ghana and neighboring West African zone",
-      "summary": "Punpun foragers are proposed to have occupied or used a West African range between c. 16,000 and 12,000 BP. The location is a broad interpretive zone, not a mapped boundary.",
+      "summary": "Punpun foragers are proposed to have occupied or used a West African range between c. 14,050 and 10,050 BCE. The location is a broad interpretive zone, not a mapped boundary.",
       "researchCaution": "The route and date range require direct source confirmation. No replacement or displacement is asserted.",
       "sourceLabel": "Watson & Woodhouse · Kintampo Archaeological Research Project",
       "source": "https://doi.org/10.1017/S0003598X00089389",
@@ -1347,6 +1476,25 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "source": "https://doi.org/10.1023/A:1016518919072",
       "evidenceLabel": "Watson & Woodhouse · KARP research project",
       "evidenceSource": "https://doi.org/10.1017/S0003598X00089389"
+    },
+    {
+      "id": "tichitt-complex",
+      "name": "Tichitt-Walata-Néma Neolithic tradition",
+      "era": "kingdoms",
+      "kind": "region",
+      "mapLabel": "Tichitt-Walata-Néma",
+      "start": -2500,
+      "end": -400,
+      "period": "c. 2500–400 BCE · approximate",
+      "center": [-9.5, 18.4],
+      "radius": [36, 20],
+      "region": "Hodh region, south-central Mauritania · schematic distribution",
+      "summary": "Archaeological evidence from the Tichitt-Walata-Néma region documents agro-pastoral communities, millet cultivation, and stone-built settlements, alongside fishing, hunting, and gathering. This is an archaeological tradition, not a direct identification of its inhabitants' language or ethnicity.",
+      "researchCaution": "The plotted point and halo are schematic, not a surveyed boundary. A possible Proto-Soninke connection is included as an unverified hypothesis; the sources reviewed here do not establish direct ethnic, linguistic, or population continuity with later Soninke communities or Wagadu.",
+      "sourceLabel": "Augustin F.-C. Holl · Dhar Tichitt, Walata et Nema",
+      "source": "https://journals.openedition.org/nda/1584",
+      "evidenceLabel": "Kevin C. MacDonald · The Tichitt tradition in the West African Sahel",
+      "evidenceSource": "https://doi.org/10.1017/cbo9780511978807.020"
     },
     {
       "id": "acacus-early",
@@ -1389,6 +1537,85 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "source": "https://whc.unesco.org/archive/advisory_body_evaluation/287.pdf#page=2",
       "evidenceLabel": "UNESCO · World Heritage property and coordinates",
       "evidenceSource": "https://whc.unesco.org/en/list/287/"
+    },
+    {
+      "id": "dufuna-canoe",
+      "name": "Dufuna dugout canoe",
+      "era": "farmers",
+      "kind": "site",
+      "mapLabel": "Dufuna canoe",
+      "start": -6000,
+      "end": -6000,
+      "dateSystem": "BCE",
+      "period": "c. 6000 BCE · approximate",
+      "center": [11.2, 12.3],
+      "region": "Dufuna locality, Fune, Yobe State, Nigeria · approximate",
+      "summary": "A dugout canoe found near Dufuna in northeastern Nigeria's Chad Basin is dated to around 6000 BCE. It is evidence of early watercraft in the region; the find alone does not identify its makers or establish a continuous maritime tradition.",
+      "researchCaution": "Preliminary archaeological record. The date follows a published book-chapter title whose text has not been consulted, and this entry has not been cross-verified against two independent academic books. The map marker shows the approximate locality, not the excavation coordinates.",
+      "sourceLabel": "Breunig, Neumann & Van Neer · New research on the Holocene settlement and environment of the Chad Basin in Nigeria (1996)",
+      "source": "https://doi.org/10.1007/bf01956304",
+      "evidenceLabel": "Stewart Gordon · Dufuna Dugout (c. 6000 BCE), book-chapter lead; text not consulted",
+      "evidenceSource": "https://doi.org/10.2307/j.ctv1xx9c0b.4"
+    },
+    {
+      "id": "egyptian-copper-metallurgy",
+      "name": "Early copper use in Egypt",
+      "era": "farmers",
+      "kind": "region",
+      "mapLabel": "Early copper · Egypt",
+      "start": -4000,
+      "end": -4000,
+      "dateSystem": "BCE",
+      "period": "Fourth millennium BCE · broad date",
+      "center": [31, 27],
+      "radius": [28, 18],
+      "region": "Nile Valley, Egypt · broad reference area",
+      "summary": "Copper appears in Egypt's archaeological record by the fourth millennium BCE. This marks early evidence in Egypt, not a proven single point of invention or the beginning of metallurgy across Africa.",
+      "researchCaution": "The date and map area are broad. Archaeological evidence for copper objects does not by itself establish where or when ore was first smelted. This entry has not been cross-verified against two independent academic books.",
+      "sourceLabel": "Rademakers, Odler & Auenmüller · Copper-based Metallurgy (up to 332 BCE) (2024)",
+      "source": "https://doi.org/10.5070/g9.4307",
+      "evidenceLabel": "Rademakers et al. · Copper for the afterlife in Predynastic to Old Kingdom Egypt (2018)",
+      "evidenceSource": "https://doi.org/10.1016/j.jas.2018.04.005"
+    },
+    {
+      "id": "tilemsi-pearl-millet",
+      "name": "Early domesticated pearl millet evidence at Tilemsi",
+      "era": "kingdoms",
+      "kind": "region",
+      "mapLabel": "Pearl millet · Tilemsi Valley",
+      "start": -2500,
+      "end": -2500,
+      "dateSystem": "BCE",
+      "period": "c. 2500 BCE · c. 4500 BP rounded using 1950",
+      "center": [0.4, 17.2],
+      "radius": [26, 17],
+      "region": "Tilemsi Valley, northern Mali · approximate",
+      "summary": "Archaeobotanical evidence from the Tilemsi Valley indicates domesticated pearl millet by about 4500 BP. This is an early documented find, not proof of a single origin point; genomic research has proposed a broader western-Sahara domestication centre.",
+      "researchCaution": "The date is rounded to c. 2500 BCE using 1950 as the BP reference, and the marker shows an approximate valley area. The relationship between early archaeological evidence and broader genetic origin models remains under study. This entry has not been cross-verified against two independent academic books.",
+      "sourceLabel": "Manning et al. · 4500-Year old domesticated pearl millet from the Tilemsi Valley, Mali (2011)",
+      "source": "https://doi.org/10.1016/j.jas.2010.09.007",
+      "evidenceLabel": "Burgarella et al. · A western Sahara centre of domestication inferred from pearl millet genomes (2018)",
+      "evidenceSource": "https://doi.org/10.1038/s41559-018-0643-y"
+    },
+    {
+      "id": "african-rice-domestication",
+      "name": "African rice domestication · multiregional evidence",
+      "era": "kingdoms",
+      "kind": "region",
+      "mapLabel": "African rice · broad region",
+      "start": -1000,
+      "end": -1000,
+      "dateSystem": "BCE",
+      "period": "c. 1000 BCE · approximate",
+      "center": [0, 8],
+      "radius": [108, 38],
+      "region": "West and Central Africa · broad schematic zone",
+      "summary": "Genomic research places the domestication of African rice (Oryza glaberrima) around 3,000 years ago and supports a diffuse process across West and Central Africa rather than one pinpoint origin. Rice-grain impressions in northeastern Nigeria around this time do not alone confirm the species; identified O. glaberrima at Jenne-Jeno is later.",
+      "researchCaution": "This broad map area is schematic, not a reconstructed boundary or exact domestication site. Early grain impressions are not equivalent to species identification or proof of domestication. This entry has not been cross-verified against two independent academic books.",
+      "sourceLabel": "Choi et al. · The complex geography of domestication of the African rice Oryza glaberrima (2019)",
+      "source": "https://doi.org/10.1371/journal.pgen.1007414",
+      "evidenceLabel": "Klee, Zach & Stika · Plant impressions in potsherds from the Final Stone Age Gajiganna Culture (2004)",
+      "evidenceSource": "https://doi.org/10.1007/s00334-004-0037-8"
     },
     {
       "id": "ghana-independence",
@@ -1681,8 +1908,33 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     "kingdoms": [
       {
         "year": -2500,
+        "label": "Domesticated pearl millet evidence at Tilemsi",
+        "entry": "tilemsi-pearl-millet"
+      },
+      {
+        "year": -2500,
         "label": "Kintampo Complex and Punpun contact",
         "entry": "kintampo-complex"
+      },
+      {
+        "year": -2500,
+        "label": "Tichitt-Walata-Néma tradition",
+        "entry": "tichitt-complex"
+      },
+      {
+        "year": -2350,
+        "label": "Northern Chad's gradual drying begins",
+        "entry": "northern-chad-drying"
+      },
+      {
+        "year": -2050,
+        "label": "Nile Delta sediment loss and erosion",
+        "entry": "nile-delta-erosion"
+      },
+      {
+        "year": -1000,
+        "label": "African rice domestication · multiregional evidence",
+        "entry": "african-rice-domestication"
       },
       {
         "year": -3100,
@@ -1802,7 +2054,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     ],
     "sapiens": [
       {
-        "year": -32000,
+        "year": -30050,
         "label": "Punpun foragers in western Central Africa",
         "entry": "punpun-central"
       },
@@ -1814,7 +2066,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     ],
     "hunter": [
       {
-        "year": -16000,
+        "year": -14050,
         "label": "Punpun foragers in West Africa",
         "entry": "punpun-west"
       },
@@ -1826,9 +2078,29 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     ],
     "farmers": [
       {
+        "year": -9750,
+        "label": "Early-Holocene Saharan waterways",
+        "entry": "sahara-humid-period"
+      },
+      {
+        "year": -9750,
+        "label": "Nile Delta Holocene growth",
+        "entry": "nile-delta-holocene"
+      },
+      {
         "year": -4000,
         "label": "Pastoral rock art at Tadrart Acacus",
         "entry": "acacus-pastoral"
+      },
+      {
+        "year": -6000,
+        "label": "Dufuna dugout canoe",
+        "entry": "dufuna-canoe"
+      },
+      {
+        "year": -4000,
+        "label": "Early copper use in Egypt",
+        "entry": "egyptian-copper-metallurgy"
       }
     ],
     "modern": [
@@ -1973,27 +2245,27 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "chapters": [
         {
           "id": "central-africa",
-          "date": "Earlier than c. 32,000 BP",
+          "date": "Earlier than c. 30,050 BCE",
           "label": "Western Central African presence",
           "place": "Western Central Africa",
           "center": [14.5, 3.5],
           "mapLabel": "Western Central Africa",
-          "summary": "The proposed Punpun forager tradition is mapped in western Central Africa before c. 32,000 BP. This chapter presents the period and region as a long-range archaeological reconstruction, not a precisely traced lineage or boundary.",
+          "summary": "The proposed Punpun forager tradition is mapped in western Central Africa before c. 30,050 BCE. This chapter presents the period and region as a long-range archaeological reconstruction, not a precisely traced lineage or boundary.",
           "note": "Preliminary interpretation. The current map should not be read as a fixed ethnic territory or as evidence of continuous occupation of every location inside the marker area. The older chronology and western Central African extent require direct archaeological citation review.",
           "coreRegion": [32, 24],
           "sources": [["Watson & Woodhouse · The Kintampo Archaeological Research Project", "https://doi.org/10.1017/S0003598X00089389"]]
         },
         {
           "id": "west-africa",
-          "date": "c. 16,000–12,000 BP",
+          "date": "c. 14,050–10,050 BCE",
           "label": "Movement into West Africa",
           "place": "Western Central Africa toward Ghana",
           "center": [14.5, 3.5],
           "mapLabel": "Western Central Africa",
           "destination": "Ghana · West African Late Stone Age range",
           "destinationCenter": [-1.2, 7.1],
-          "summary": "A westward movement is proposed for Punpun foragers, placing them in the Ghana region between c. 16,000 and 12,000 BP. The dashed connection is schematic: it represents a proposed broad movement rather than a documented trail or a proven migration of an intact population.",
-          "note": "The 16,000–12,000 BP interval and the route remain scholarly reconstructions. The map does not imply displacement of other groups or exact travel corridors. Direct publication review is required before this phase is marked cross-verified.",
+          "summary": "A westward movement is proposed for Punpun foragers, placing them in the Ghana region between c. 14,050 and 10,050 BCE. The dashed connection is schematic: it represents a proposed broad movement rather than a documented trail or a proven migration of an intact population.",
+          "note": "The c. 14,050–10,050 BCE interval and the route remain scholarly reconstructions. The map does not imply displacement of other groups or exact travel corridors. Direct publication review is required before this phase is marked cross-verified.",
           "sources": [["Watson & Woodhouse · The Kintampo Archaeological Research Project", "https://doi.org/10.1017/S0003598X00089389"], ["Casey · The Kintampo Complex: The Late Holocene on the Gambaga Escarpment", "https://doi.org/10.30861/9781841712024"]]
         },
         {
@@ -2017,6 +2289,35 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "intro": "A Mande-speaking people with histories in the western Sahel, the upper Senegal River valley, and diasporas farther afield.",
       "polity": "ghana",
       "chapters": [
+        {
+          "id": "tichitt",
+          "date": "c. 2500–400 BCE · approximate",
+          "label": "Tichitt-Walata-Néma and the Proto-Soninke hypothesis",
+          "place": "Hodh region, south-central Mauritania",
+          "center": [-9.5, 18.4],
+          "mapLabel": "Tichitt-Walata-Néma",
+          "summary": "The Tichitt-Walata-Néma archaeological tradition has been proposed as a possible antecedent in reconstructions of Soninke history. The connection is unverified: the archaeological evidence does not itself identify the inhabitants as Soninke speakers.",
+          "note": "The sources listed document the Tichitt archaeological context and later Soninke/Wagadu history, but do not establish direct ethnic, linguistic, or population continuity between them. Treat the Proto-Soninke connection as preliminary, not cross-verified.",
+          "atlasEntry": "tichitt-complex",
+          "sources": [
+            [
+              "Kevin C. MacDonald · The Tichitt tradition in the West African Sahel",
+              "https://doi.org/10.1017/cbo9780511978807.020"
+            ],
+            [
+              "Augustin F.-C. Holl · Dhar Tichitt, Walata et Nema",
+              "https://journals.openedition.org/nda/1584"
+            ],
+            [
+              "Sylvie Amblard-Pison · Communities at Tichitt and Oualata (research lead)",
+              "https://doi.org/10.30861/9781841717593"
+            ],
+            [
+              "Nehemia Levtzion · Ancient Ghana and Mali",
+              "https://sahistory.org.za/sites/default/files/archive-files3/nehemia_levtzion_ancient_ghana_and_malibook4you.pdf"
+            ]
+          ]
+        },
         {
           "id": "wagadu",
           "date": "c. 1000 CE",
@@ -2304,6 +2605,14 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "url": "https://sahistory.org.za/sites/default/files/archive-files3/nehemia_levtzion_ancient_ghana_and_malibook4you.pdf"
     },
     {
+      "title": "Communautés villageoises néolithiques des Dhars Tichitt et Oualata (Mauritanie)",
+      "author": "Sylvie Amblard-Pison",
+      "year": "2006",
+      "publisher": "BAR Publishing",
+      "topics": "Tichitt, Oualata, Neolithic village communities, Mauritania",
+      "url": "https://doi.org/10.30861/9781841717593"
+    },
+    {
       "title": "General History of Africa, Volume II: Ancient Civilizations of Africa",
       "author": "G. Mokhtar (editor)",
       "year": "1981",
@@ -2318,6 +2627,30 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "publisher": "UNESCO",
       "topics": "Mali, Songhai, kingdoms, trade",
       "url": "https://www.unesco.org/en/general-history-africa"
+    },
+    {
+      "title": "The African Humid Period and the 'Green Sahara' (chapter)",
+      "author": "Jasper Knight",
+      "year": "2023",
+      "publisher": "Springer International Publishing",
+      "topics": "Academic book-chapter research lead; full text not consulted; not used for cross-verification",
+      "url": "https://doi.org/10.1007/978-3-031-47160-5_15"
+    },
+    {
+      "title": "A History of the World in Sixteen Shipwrecks (Dufuna Dugout chapter)",
+      "author": "Stewart Gordon",
+      "year": "2015",
+      "publisher": "University Press of New England",
+      "topics": "Dufuna canoe; research lead, full text not consulted; not used for cross-verification",
+      "url": "https://doi.org/10.2307/j.ctv1xx9c0b.4"
+    },
+    {
+      "title": "Origins of African Plant Domestication",
+      "author": "Jack R. Harlan, J. M. J. De Wet & A. B. L. Stemler (editors)",
+      "year": "1976",
+      "publisher": "Mouton",
+      "topics": "Academic book research lead on African crop domestication; full text not consulted; not used for cross-verification",
+      "url": "https://doi.org/10.1515/9783110806373"
     }
   ]
 }
@@ -2326,15 +2659,15 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 <script>const {eras, entries, landmarks, people, books} = JSON.parse(document.querySelector('#atlas-data').textContent);
 const sapiensEra = eras.find(item => item.id === 'sapiens');
 if (sapiensEra) {
-  sapiensEra.range = '300,000–32,000 years ago';
-  sapiensEra.end = -32000;
-  sapiensEra.initial = -32000;
+  sapiensEra.range = '300,000 years ago–30,050 BCE';
+  sapiensEra.end = -30050;
+  sapiensEra.initial = -30050;
   sapiensEra.featured = 'punpun-central';
 }
 const hunterEra = eras.find(item => item.id === 'hunter');
 if (hunterEra) {
-  hunterEra.range = '32,000 years ago–10,000 BCE';
-  hunterEra.start = -32000;
+  hunterEra.range = '30,050 BCE–10,000 BCE';
+  hunterEra.start = -30050;
 }
 const byId = id => document.getElementById(id);
 const slider = byId('timeline');
@@ -2357,27 +2690,271 @@ function mapRegion([lon,lat]) {
   if (lon > 29 && lat > -14) return 'East Africa';
   return 'Central Africa';
 }
+const majorWaterways = [
+  {"name":"Cunene","points":[[16.022,-13.72],[15.714,-14.161]]},
+  {"name":"Cunene","points":[[15.714,-14.161],[15.049,-14.689],[15.316,-15.108],[15.267,-16.445],[14.734,-17.081]]},
+  {"name":"Cunene","points":[[14.507,-17.273],[14.253,-17.348]]},
+  {"name":"Cunene","points":[[14.253,-17.348],[13.363,-16.964],[12.314,-17.218]]},
+  {"name":"Cunene","points":[[12.314,-17.218],[11.766,-17.253]]},
+  {"name":"Tana","points":[[37.811,-0.799],[38.002,-0.282],[38.546,-0.024],[39.443,-0.195],[39.821,-0.737]]},
+  {"name":"Tana","points":[[39.821,-0.737],[40.146,-2.3]]},
+  {"name":"Tana","points":[[40.146,-2.3],[40.513,-2.525]]},
+  {"name":"Tana","points":[[36.704,-0.35],[37.086,-0.529]]},
+  {"name":"Tana","points":[[37.086,-0.529],[37.292,-0.791]]},
+  {"name":"Pangani","points":[[37.194,-3.44],[37.342,-3.608]]},
+  {"name":"Pangani","points":[[37.45,-3.772],[37.579,-4.459],[38.399,-5.127]]},
+  {"name":"Pangani","points":[[38.399,-5.127],[38.982,-5.422]]},
+  {"name":"Gambia","points":[[-12.315,11.433],[-11.931,11.673]]},
+  {"name":"Gambia","points":[[-11.931,11.673],[-11.758,11.948],[-12.248,12.44],[-12.143,12.708],[-13.089,12.797],[-13.365,13.341],[-13.623,13.249]]},
+  {"name":"Gambia","points":[[-13.623,13.243],[-13.87,13.517]]},
+  {"name":"Gambia","points":[[-13.87,13.517],[-14.349,13.328],[-14.87,13.551]]},
+  {"name":"Gambia","points":[[-14.87,13.551],[-15.3,13.495]]},
+  {"name":"Cuanza","points":[[17.351,-13.538],[17.454,-13.123]]},
+  {"name":"Cuanza","points":[[17.454,-13.123],[17.665,-11.83],[17.372,-10.927],[16.909,-10.759]]},
+  {"name":"Cuanza","points":[[16.909,-10.759],[16.182,-9.749],[14.538,-9.782],[13.832,-9.344]]},
+  {"name":"Cuanza","points":[[13.832,-9.344],[13.143,-9.33]]},
+  {"name":"Cuando","points":[[19.205,-13.044],[19.53,-13.429]]},
+  {"name":"Cuando","points":[[19.53,-13.429],[19.743,-14.233],[20.394,-14.991]]},
+  {"name":"Cuando","points":[[20.4,-14.991],[21.211,-15.25],[22.151,-16.598],[23.382,-17.601],[23.592,-18.478]]},
+  {"name":"Betsiboka","points":[[47.839,-19.246],[47.544,-18.931]]},
+  {"name":"Betsiboka","points":[[47.544,-18.931],[46.981,-18.555],[46.869,-17.502]]},
+  {"name":"Betsiboka","points":[[46.869,-17.502],[46.691,-16.458]]},
+  {"name":"Betsiboka","points":[[46.691,-16.458],[46.474,-15.953]]},
+  {"name":"Save","points":[[31.125,-18.547],[31.927,-19.13]]},
+  {"name":"Save","points":[[31.927,-19.13],[32.399,-19.803],[32.135,-20.928],[32.561,-21.384]]},
+  {"name":"Save","points":[[32.561,-21.384],[33.07,-21.596],[34.579,-21.138]]},
+  {"name":"Save","points":[[34.579,-21.138],[35.106,-20.953]]},
+  {"name":"Shebelle","points":[[38.803,6.941],[39.278,7.104]]},
+  {"name":"Shebelle","points":[[39.278,7.104],[41.483,8.137],[42.176,7.408],[42.123,6.464],[44.518,5.47],[45.008,4.964]]},
+  {"name":"Tugela","points":[[29.433,-28.661],[29.005,-28.659]]},
+  {"name":"Tugela","points":[[29.433,-28.661],[31.035,-28.874]]},
+  {"name":"Tugela","points":[[31.035,-28.874],[31.482,-29.217]]},
+  {"name":"Rufiji","points":[[37.272,-9.09],[37.858,-7.815],[38.577,-7.878]]},
+  {"name":"Rufiji","points":[[38.577,-7.878],[39.211,-8.049],[39.253,-7.823]]},
+  {"name":"Cuando","points":[[23.592,-18.478],[23.916,-18.201]]},
+  {"name":"Cuando","points":[[23.916,-18.201],[24.399,-17.952]]},
+  {"name":"Bani","points":[[-6.518,12.674],[-5.544,13.201]]},
+  {"name":"Bani","points":[[-5.544,13.208],[-4.591,13.647],[-4.211,14.512]]},
+  {"name":"Shebelle","points":[[45.008,4.964],[45.666,3.7],[45.504,2.53],[43.233,0.798]]},
+  {"name":"Cuando","points":[[24.399,-17.952],[25.259,-17.794]]},
+  {"name":"Okavango","points":[[23.272,-19.406],[23.594,-19.671]]},
+  {"name":"Okavango","points":[[22.522,-18.922],[22.839,-19.451],[23.344,-19.561]]},
+  {"name":"Okavango","points":[[24.739,-21.265],[24.367,-20.996],[24.478,-20.389],[23.328,-20.124]]},
+  {"name":"Okavango","points":[[23.528,-19.522],[23.328,-20.124]]},
+  {"name":"Okavango","points":[[21.503,-18.06],[23.526,-19.521]]},
+  {"name":"Okavango","points":[[16.145,-12.654],[16.365,-13.01]]},
+  {"name":"Okavango","points":[[16.365,-13.01],[16.264,-14.454],[17.604,-15.838],[18.588,-17.57]]},
+  {"name":"Okavango","points":[[18.588,-17.57],[21.503,-18.06]]},
+  {"name":"Orange","points":[[29.058,-29.082],[28.767,-29.481]]},
+  {"name":"Orange","points":[[28.767,-29.481],[28.624,-30.035],[27.366,-30.311]]},
+  {"name":"Orange","points":[[27.376,-30.313],[26.852,-30.677],[25.972,-30.545]]},
+  {"name":"Orange","points":[[25.506,-30.612],[24.978,-30.263]]},
+  {"name":"Orange","points":[[24.731,-29.979],[23.628,-29.074]]},
+  {"name":"Chari","points":[[18.886,8.836],[18.231,9.319]]},
+  {"name":"Chari","points":[[15.042,12.057],[14.185,12.447]]},
+  {"name":"Chari","points":[[18.231,9.319],[17.025,10.56],[15.549,10.926],[15.332,11.84],[14.516,12.98]]},
+  {"name":"Chari","points":[[19.733,7.538],[19.321,7.804],[19.064,8.599]]},
+  {"name":"Chari","points":[[19.064,8.599],[18.886,8.836]]},
+  {"name":"Genale","points":[[38.774,6.605],[38.92,6.253]]},
+  {"name":"Genale","points":[[38.92,6.253],[39.399,5.968]]},
+  {"name":"Genale","points":[[39.376,5.985],[40.188,5.355],[41.047,5.71],[41.966,4.324]]},
+  {"name":"Atbarah","points":[[35.586,16.004],[35.902,14.936]]},
+  {"name":"Atbarah","points":[[35.583,16],[34.941,17.048],[33.985,17.666]]},
+  {"name":"White Volta","points":[[-2.083,14.01],[-2.055,13.68]]},
+  {"name":"White Volta","points":[[-2.055,13.68],[-2.149,13.081],[-1.193,12.9],[-0.336,10.638]]},
+  {"name":"White Volta","points":[[-0.336,10.638],[-1.067,10.485],[-0.966,9.686],[-1.395,9.569],[-1.152,9.117]]},
+  {"name":"Kafue","points":[[27.157,-11.626],[27.317,-12.039]]},
+  {"name":"Kafue","points":[[27.317,-12.039],[28.267,-12.839],[27.365,-14.247],[26.959,-14.409]]},
+  {"name":"Kafue","points":[[26.959,-14.409],[25.918,-14.921],[25.996,-15.734],[27.664,-15.642]]},
+  {"name":"Kafue","points":[[27.664,-15.642],[28.946,-15.957]]},
+  {"name":"Omo","points":[[37.032,9.151],[37.204,8.838]]},
+  {"name":"Omo","points":[[37.204,8.838],[37.604,8.23],[37.419,6.901],[35.983,6.198]]},
+  {"name":"Omo","points":[[35.983,6.198],[35.902,5.41],[36.216,5.455],[36.045,4.539]]},
+  {"name":"Ruvuma","points":[[35.599,-10.807],[35.199,-10.879]]},
+  {"name":"Ruvuma","points":[[35.199,-10.879],[35.531,-11.612],[35.826,-11.413],[36.199,-11.701],[37.45,-11.722],[37.938,-11.284],[38.492,-11.413]]},
+  {"name":"Ruvuma","points":[[38.492,-11.413],[39.989,-10.821]]},
+  {"name":"Ruvuma","points":[[39.989,-10.821],[40.437,-10.475]]},
+  {"name":"Limpopo","points":[[26.962,-23.737],[28.301,-22.604],[29.377,-22.193]]},
+  {"name":"Limpopo","points":[[29.377,-22.193],[31.571,-22.458],[32.825,-24.297]]},
+  {"name":"Limpopo","points":[[32.825,-24.297],[33.58,-24.76],[33.529,-25.191]]},
+  {"name":"Bahr el Zeraf","points":[[30.536,7.767],[31.139,9.426]]},
+  {"name":"Jubba","points":[[41.966,4.324],[42.564,3.875],[42.556,2.994],[42.116,2.295],[42.751,0.362]]},
+  {"name":"Jubba","points":[[42.751,0.362],[42.631,-0.245]]},
+  {"name":"Black Volta","points":[[-5.263,11.139],[-4.879,11.282]]},
+  {"name":"Black Volta","points":[[-4.879,11.282],[-4.225,11.546],[-3.42,12.749],[-2.837,12.359],[-2.83,11.008]]},
+  {"name":"Black Volta","points":[[-2.83,11.008],[-2.775,9.055],[-2.131,8.158],[-1.767,8.239],[-1.713,8.631]]},
+  {"name":"Volta","points":[[0.103,6.338],[0.672,5.761]]},
+  {"name":"Orange","points":[[23.628,-29.074],[22.895,-29.573]]},
+  {"name":"Orange","points":[[22.895,-29.573],[22.271,-29.313],[21.548,-28.392],[20.755,-28.766],[19.981,-28.422],[19.12,-28.957],[18.166,-28.902],[17.403,-28.704],[17.056,-28.031]]},
+  {"name":"Orange","points":[[17.056,-28.031],[16.487,-28.573]]},
+  {"name":"Vaal","points":[[30.135,-26.383],[30.049,-26.709]]},
+  {"name":"Vaal","points":[[28.124,-26.867],[26.932,-26.865],[26.091,-27.603]]},
+  {"name":"Vaal","points":[[30.049,-26.709],[29.062,-27.044]]},
+  {"name":"Vaal","points":[[29.056,-27.044],[28.519,-26.997]]},
+  {"name":"Vaal","points":[[25.622,-27.668],[23.628,-29.073]]},
+  {"name":"Bafing","points":[[-12.088,10.59],[-11.691,10.809]]},
+  {"name":"Bafing","points":[[-11.691,10.809],[-10.326,12.2],[-10.197,12.776],[-10.392,13.197],[-10.808,13.255],[-10.851,13.814]]},
+  {"name":"Benue","points":[[13.524,7.777],[13.85,8.138]]},
+  {"name":"Benue","points":[[13.85,8.138],[13.986,8.791],[13.507,9.339],[12.927,9.335]]},
+  {"name":"Benue","points":[[12.927,9.335],[11.924,9.491]]},
+  {"name":"Senegal","points":[[-10.851,13.814],[-12.061,14.73]]},
+  {"name":"Senegal","points":[[-13.09,15.497],[-13.486,16.155],[-14.407,16.661],[-16.274,16.523],[-16.542,15.806]]},
+  {"name":"Senegal","points":[[-13.083,15.492],[-12.061,14.73]]},
+  {"name":"Benue","points":[[11.924,9.491],[9.847,8.272]]},
+  {"name":"Benue","points":[[9.847,8.272],[8.64,7.736],[7.829,7.99]]},
+  {"name":"Benue","points":[[7.829,7.99],[6.767,7.786]]},
+  {"name":"Niger","points":[[-3.222,16.4],[-3.983,15.311]]},
+  {"name":"Niger","points":[[-3.466,16.074],[-3.457,16.161]]},
+  {"name":"Niger","points":[[-4.233,15.233],[-4.922,14.172]]},
+  {"name":"Niger","points":[[-10.732,9.09],[-10.656,9.566]]},
+  {"name":"Niger","points":[[-10.656,9.566],[-10.786,10.317],[-9.587,10.686],[-8.028,12.622],[-7.078,13.224]]},
+  {"name":"Niger","points":[[-7.078,13.224],[-4.201,14.551]]},
+  {"name":"Niger","points":[[-4.304,15.507],[-4.174,15.902],[-3.067,16.654],[-1.548,17.025],[-0.385,16.964],[0.003,16.17]]},
+  {"name":"Niger","points":[[-4.201,14.551],[-3.979,15.281]]},
+  {"name":"Niger","points":[[0.003,16.17],[2.844,12.399]]},
+  {"name":"Niger","points":[[2.844,12.399],[3.851,11.57]]},
+  {"name":"Niger","points":[[3.851,11.57],[4.586,11.088],[4.656,10.607]]},
+  {"name":"Niger","points":[[6.257,4.951],[6.236,4.498]]},
+  {"name":"Niger","points":[[4.626,9.865],[4.771,9.149],[5.802,8.742]]},
+  {"name":"Niger","points":[[6.503,5.382],[6.055,4.42]]},
+  {"name":"Niger","points":[[6.556,5.541],[6.05,5.105],[5.496,5.142]]},
+  {"name":"Niger","points":[[6.565,5.54],[6.427,5.019],[6.736,4.608]]},
+  {"name":"Niger","points":[[5.802,8.742],[6.358,8.694],[6.688,8.214],[6.71,7.362]]},
+  {"name":"Niger","points":[[6.71,7.362],[6.691,6.44]]},
+  {"name":"Niger","points":[[6.691,6.44],[6.556,5.541]]},
+  {"name":"Ubangi","points":[[18.597,3.679],[18.012,1.422]]},
+  {"name":"Ubangi","points":[[18.012,1.422],[17.749,-0.523]]},
+  {"name":"Blue Nile","points":[[37.179,11.036],[37.015,11.416]]},
+  {"name":"Blue Nile","points":[[37.015,11.416],[37.113,11.855]]},
+  {"name":"Zambezi","points":[[24.266,-11.379],[24.295,-11.092],[24.022,-11.126]]},
+  {"name":"Zambezi","points":[[24.022,-11.126],[22.557,-12.258],[22.964,-13.305]]},
+  {"name":"Zambezi","points":[[35.614,-18.034],[35.758,-18.081]]},
+  {"name":"Zambezi","points":[[36.072,-18.348],[36.47,-18.561]]},
+  {"name":"Zambezi","points":[[22.964,-13.305],[23.239,-14.035],[22.936,-15.224],[23.315,-16.389],[24.238,-17.478]]},
+  {"name":"Zambezi","points":[[24.238,-17.478],[25.259,-17.794]]},
+  {"name":"Zambezi","points":[[25.259,-17.794],[27.021,-17.958]]},
+  {"name":"Zambezi","points":[[28.76,-16.532],[28.932,-15.964],[29.73,-15.645]]},
+  {"name":"Zambezi","points":[[29.73,-15.645],[30.796,-15.642]]},
+  {"name":"Zambezi","points":[[32.708,-15.58],[33.885,-16.508]]},
+  {"name":"Zambezi","points":[[33.885,-16.508],[34.981,-17.28]]},
+  {"name":"Zambezi","points":[[34.981,-17.28],[36.088,-18.368],[36.134,-18.808]]},
+  {"name":"Shire","points":[[35.257,-14.504],[35.236,-14.401]]},
+  {"name":"Shire","points":[[35.278,-14.758],[35.107,-15.303]]},
+  {"name":"Shire","points":[[34.795,-15.991],[35.291,-17.129]]},
+  {"name":"Shire","points":[[35.107,-15.303],[34.795,-15.991]]},
+  {"name":"Shire","points":[[35.291,-17.129],[35.326,-17.704]]},
+  {"name":"Blue Nile","points":[[35.351,10.149],[35.147,10.573]]},
+  {"name":"Blue Nile","points":[[35.147,10.573],[35.193,11.108],[34.778,11.296]]},
+  {"name":"Blue Nile","points":[[34.38,11.783],[33.552,13.849]]},
+  {"name":"Blue Nile","points":[[33.552,13.849],[33.681,14.158],[33.177,15.117],[32.489,15.633]]},
+  {"name":"Kasai","points":[[22.237,-11.249],[22.217,-11.013]]},
+  {"name":"Kasai","points":[[22.217,-11.013],[22.313,-10.368],[21.792,-9.406],[21.785,-7.275]]},
+  {"name":"Kasai","points":[[21.785,-7.275],[21.206,-6.692]]},
+  {"name":"Kasai","points":[[21.206,-6.692],[20.58,-6.018],[20.898,-5.596]]},
+  {"name":"Kasai","points":[[20.898,-5.596],[21.045,-4.648],[20.394,-4.278]]},
+  {"name":"Kasai","points":[[20.394,-4.278],[18.616,-3.601]]},
+  {"name":"Kasai","points":[[18.616,-3.601],[16.96,-3.012]]},
+  {"name":"Kasai","points":[[16.966,-3.009],[16.2,-3.19]]},
+  {"name":"Blue Nile","points":[[37.387,11.634],[38.443,11.08],[38.498,10.371],[37.703,9.843],[37.046,10.303]]},
+  {"name":"Blue Nile","points":[[37.046,10.303],[36.5,10.477],[35.72,9.973],[35.351,10.149]]},
+  {"name":"Lualaba","points":[[26.249,-11.743],[25.938,-11.653]]},
+  {"name":"Lualaba","points":[[25.938,-11.653],[25.545,-11.145],[25.74,-10.657],[25.401,-10.451],[25.502,-9.455]]},
+  {"name":"Lualaba","points":[[25.502,-9.455],[26.441,-8.272]]},
+  {"name":"Congo","points":[[26.441,-8.272],[26.972,-7.918],[26.93,-5.61]]},
+  {"name":"Lualaba","points":[[26.93,-5.61],[26.912,-4.766],[25.998,-4.04],[25.876,-2.745]]},
+  {"name":"Lualaba","points":[[25.876,-2.752],[25.682,-1.012]]},
+  {"name":"Lualaba","points":[[24.934,0.539],[24.292,0.782]]},
+  {"name":"Lualaba","points":[[25.682,-1.012],[25.409,0.346]]},
+  {"name":"Lualaba","points":[[25.409,0.346],[24.934,0.539]]},
+  {"name":"Congo","points":[[24.292,0.782],[22.735,1.95]]},
+  {"name":"Congo","points":[[22.735,1.95],[21.597,2.148],[19.143,1.574]]},
+  {"name":"Congo","points":[[19.143,1.574],[18.391,0.889],[18.199,0.1]]},
+  {"name":"Congo","points":[[18.199,0.1],[16.622,-1.699]]},
+  {"name":"Congo","points":[[14.418,-4.883],[13.184,-5.856]]},
+  {"name":"Congo","points":[[15.755,-3.986],[14.418,-4.883]]},
+  {"name":"Congo","points":[[16.622,-1.699],[16.194,-2.182],[16.225,-3.313],[15.755,-3.986]]},
+  {"name":"Nile","points":[[33.791,18.352],[33.693,18.49]]},
+  {"name":"Nile","points":[[32.49,15.635],[32.551,16.176],[33.624,16.79],[33.982,17.635],[33.38,19.423]]},
+  {"name":"Nile","points":[[33.38,19.423],[32.899,19.456],[31.207,17.984],[30.758,18.187],[30.303,19.828]]},
+  {"name":"Nile","points":[[30.303,19.828],[30.604,20.04],[30.34,20.787],[31.091,21.609]]},
+  {"name":"Nile","points":[[32.879,23.988],[32.882,25.015],[32.523,25.612]]},
+  {"name":"Nile","points":[[32.523,25.612],[32.763,26.112],[32.016,26.181],[31.304,27.099]]},
+  {"name":"Nile","points":[[31.304,27.099],[30.858,27.441],[30.837,28.038]]},
+  {"name":"Nile","points":[[30.837,28.038],[31.237,30.124]]},
+  {"name":"White Nile","points":[[32.893,1.311],[33.187,0.428]]},
+  {"name":"White Nile","points":[[32.475,1.552],[32.545,1.522]]},
+  {"name":"White Nile","points":[[31.366,2.193],[32.277,2.249],[32.241,1.666]]},
+  {"name":"Kagera","points":[[29.594,-2.984],[30.021,-3.256]]},
+  {"name":"Kagera","points":[[30.021,-3.256],[30.844,-2.326],[30.632,-1.368]]},
+  {"name":"Kagera","points":[[30.632,-1.368],[30.48,-1.059],[31.358,-1.251],[31.768,-0.936]]},
+  {"name":"White Nile","points":[[32.016,3.614],[31.415,2.994],[31.475,2.401]]},
+  {"name":"White Nile","points":[[31.673,5.93],[31.522,4.241],[32.016,3.614]]},
+  {"name":"White Nile","points":[[31.673,5.93],[31.148,6.83]]},
+  {"name":"White Nile","points":[[31.148,6.83],[30.54,7.509],[30.191,8.99],[30.505,9.536],[31.125,9.432]]},
+  {"name":"White Nile","points":[[31.125,9.432],[31.551,9.386],[32.218,10.035],[32.105,10.53],[32.647,11.034],[32.749,11.995]]},
+  {"name":"White Nile","points":[[32.749,11.995],[32.81,13.037],[32.159,14.379],[32.49,15.635]]},
+  {"name":"Rosetta Branch","points":[[31.237,30.124],[30.833,30.334],[30.399,31.443]]},
+  {"name":"Damietta Branch","points":[[31.145,30.175],[31.255,30.964],[31.845,31.525]]},
+];
+function drawMajorWaterways(markers) {
+  for (const line of majorWaterways) {
+    let points=[];
+    const appendSegment=() => {
+      if (points.length > 1) markers.append(svg('polyline',{
+        points:points.map(point=>point.join(',')).join(' '),
+        class:'waterway-line',
+        'aria-label':line.name,
+        'aria-hidden':'true'
+      }));
+      points=[];
+    };
+    for (const [lon,lat] of line.points) {
+      const point=mapPoint(lon,lat);
+      if (!point) { appendSegment(); continue; }
+      points.push(point);
+    }
+    appendSegment();
+  }
+}
+function appendLayerLegend(legend) {
+  if (byId('waterways').checked) {
+    const note=make('small','Major African rivers · modern reference courses, not historic channels');
+    note.prepend(make('i','','legend-line'));
+    const source=make('a','Natural Earth 10m river centerlines');
+    source.href='https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/';
+    note.append(' · ',source);
+    legend.append(note);
+  }
+  if (byId('paleogeography').checked) {
+    const note=make('small',profile ? 'Historical geography is available in Timeline view.' : 'Pilot study areas are schematic, not reconstructed shorelines.');
+    note.prepend(make('i','','study-legend'));
+    legend.append(note);
+  }
+}
 function drawLegend(active) {
   const legend=byId('legend');
   legend.replaceChildren();
-  if (era.id==='origins') { legend.textContent='● Documented fossil sites'; return; }
-  for(const [name,color] of Object.entries(regions)) {
-    if (!active.some(entry=>mapRegion(entry.center)===name)) continue;
-    const item=make('span',name);
-    const dot=make('i','','legend-dot');
-    dot.style.background=color;
-    item.prepend(dot);
-    legend.append(item);
+  if (era.id==='origins') legend.append(make('small','● Documented fossil sites'));
+  else {
+    for(const [name,color] of Object.entries(regions)) {
+      if (!active.some(entry=>mapRegion(entry.center)===name)) continue;
+      const item=make('span',name);
+      const dot=make('i','','legend-dot');
+      dot.style.background=color;
+      item.prepend(dot);
+      legend.append(item);
+    }
+    if(active.some(entry=>entry.id==='punpun-west')) legend.append(make('small','Proposed Punpun movement (schematic; not a documented route)'));
+    if(active.length) legend.append(make('small','Approximate locations'));
   }
-  if(active.some(entry=>entry.id==='punpun-west')) legend.append(make('small','Proposed Punpun movement (schematic; not a documented route)'));
-  if(active.length) legend.append(make('small','Approximate locations'));
+  appendLayerLegend(legend);
 }
 
 let selected = 'egypt';
 let lastWheel = -Infinity;
 
-function formatYear(value) {
-  if (era?.deep && value <= -10000) return Math.abs(value).toLocaleString('en') + ' years ago';
+function formatYear(value, dateSystem) {
+  if (dateSystem !== 'BCE' && era?.deep && value < -10000) return Math.abs(value).toLocaleString('en') + ' years ago';
   return value < 0 ? Math.abs(value).toLocaleString('en') + ' BCE' : value.toLocaleString('en') + ' CE';
 }
 function toPosition(year) { return (era.deep || year > 0) ? year : year + 1; }
@@ -2395,6 +2972,14 @@ function svg(tag, attributes) {
   return node;
 }
 function selectEntry(id) { selected = id; render(); }
+function activeEntries(year=currentYear()) {
+  return entries.filter(entry =>
+    (entry.groups || [entry.era]).includes(era.id) &&
+    entry.start <= year &&
+    year <= entry.end &&
+    (entry.mapLayer !== 'paleogeography' || byId('paleogeography').checked)
+  );
+}
 
 function showEra(id) {
   profile = null;
@@ -2403,20 +2988,20 @@ function showEra(id) {
   for (const button of byId('eras').children) button.setAttribute('aria-pressed', button.dataset.era === id);
   slider.min = toPosition(era.start);
   slider.max = toPosition(era.end);
-  byId('first-year').textContent = formatYear(era.start);
-  byId('last-year').textContent = era.id === 'modern' ? 'Present' : formatYear(era.end);
+  byId('first-year').textContent = formatYear(era.start, era.id === 'hunter' ? 'BCE' : undefined);
+  byId('last-year').textContent = era.id === 'modern' ? 'Present' : formatYear(era.end, ['sapiens','hunter'].includes(era.id) ? 'BCE' : undefined);
   byId('earlier').textContent = '−' + era.increment.toLocaleString('en') + ' years';
   byId('later').textContent = '+' + era.increment.toLocaleString('en') + ' years';
   selected = era.featured;
   byId('milestones').replaceChildren();
-  for (const stop of landmarks[id] || []) {
+  for (const stop of [...(landmarks[id] || [])].sort((a,b) => a.year - b.year)) {
     const li = make('li','');
     const button = make('button','');
     button.type = 'button';
     button.dataset.year = stop.year;
     if (stop.entry) button.dataset.milestoneEntry = stop.entry;
     const entry=entries.find(item=>item.id===stop.entry);
-    const date=entry?.kind==='event' ? entry.period : formatYear(stop.year);
+    const date=entry?.kind==='event' ? entry.period : formatYear(stop.year, entry?.dateSystem);
     button.append(make('time',date), document.createTextNode(stop.label));
     button.addEventListener('click', () => { selected = stop.entry; setYear(stop.year); });
     li.append(button);
@@ -2451,7 +3036,7 @@ function showRecord(entry) {
     record.append(make('p','No entries are mapped for this time yet.','muted'));
     return;
   }
-  const date = entry.period || 'c. ' + formatYear(entry.start) + ' – ' + formatYear(entry.end);
+  const date = entry.period || 'c. ' + formatYear(entry.start, entry.dateSystem) + ' – ' + formatYear(entry.end, entry.dateSystem);
   record.append(make('h3',entry.name),make('p',date,'muted'),make('p',entry.region));
   if (entry.summary) record.append(make('p',entry.summary));
   if (entry.orientation) {
@@ -2499,16 +3084,16 @@ function showRecord(entry) {
 function render() {
   if (profile) { renderProfile(); return; }
   const year = currentYear();
-  const label = formatYear(year);
+  const active = activeEntries(year);
+  const current = active.find(entry => entry.id === selected) || active[0];
+  selected = current?.id;
+  const label = formatYear(year, current?.dateSystem);
   byId('year').value = label;
   byId('map-date').textContent = label;
   slider.setAttribute('aria-valuetext',label);
   byId('earlier').disabled = +slider.value <= +slider.min;
   byId('later').disabled = +slider.value >= +slider.max;
 
-  const active = entries.filter(entry => (entry.groups || [entry.era]).includes(era.id) && entry.start <= year && year <= entry.end);
-  const current = active.find(entry => entry.id === selected) || active[0];
-  selected = current?.id;
   const focused = document.activeElement;
   const focusedId = focused?.dataset.entry;
   byId('markers').replaceChildren();
@@ -2570,6 +3155,8 @@ byId('later').addEventListener('click',() => nudge(1));
 function setView(isPeople) {
   byId('people-view').setAttribute('aria-pressed', isPeople);
   byId('atlas-view').setAttribute('aria-pressed', !isPeople);
+  byId('paleogeography').disabled = isPeople;
+  byId('paleogeography').title = isPeople ? 'Available in Timeline view.' : '';
   byId('eras').hidden = isPeople;
   byId('people-search').hidden = !isPeople;
   byId('milestone-title').textContent = isPeople ? profile.name : 'Timeline';
@@ -2621,7 +3208,9 @@ function renderProfile() {
   byId('later').disabled = index === profile.chapters.length - 1;
   byId('milestones').querySelectorAll('button').forEach((button,i) => button.setAttribute('aria-current', i === index));
   renderMapEntries();
-  byId('legend').textContent = chapter.destinationCenter ? '● Approximate locations · dashed connection is schematic' : '● Approximate chapter location';
+  const legend=byId('legend');
+  legend.replaceChildren(make('small',chapter.destinationCenter ? '● Approximate locations · dashed connection is schematic' : '● Approximate chapter location'));
+  appendLayerLegend(legend);
   const destination = byId('destination');
   destination.hidden = !chapter.destination;
   destination.textContent = chapter.destination ? 'Documented destination · ' + chapter.destination : '';
@@ -2661,9 +3250,10 @@ function renderProfile() {
 function renderMapEntries() {
   const markers=byId('markers');
   markers.replaceChildren();
+  if (byId('waterways').checked) drawMajorWaterways(markers);
   if (!profile) {
     const year=currentYear();
-    const active=entries.filter(entry=>(entry.groups||[entry.era]).includes(era.id)&&entry.start<=year&&year<=entry.end);
+    const active=activeEntries(year);
     if(active.some(entry=>entry.id==='punpun-west')) {
       const origin=entries.find(entry=>entry.id==='punpun-central');
       const destination=active.find(entry=>entry.id==='punpun-west');
@@ -2748,6 +3338,8 @@ byId('atlas-view').addEventListener('click',restoreAtlas);
 byId('borders').addEventListener('change', event => {
   document.querySelector('.map').classList.toggle('show-borders',event.target.checked);
 });
+byId('waterways').addEventListener('change',render);
+byId('paleogeography').addEventListener('change',render);
 const map = document.querySelector('.map');
 const mapSvg = map.querySelector('svg');
 const canvas = byId('globe');
