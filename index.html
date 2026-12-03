@@ -51,6 +51,7 @@ h2,h3{font:1.35rem/1.13 Georgia,serif;margin:0}
 .marker:hover .region,.marker[aria-pressed=true] .region,.marker:focus-visible .region{fill-opacity:.67;stroke-width:2.5}
 .marker:focus-visible .pin,.marker[aria-pressed=true] .pin{stroke:#fff3d0;stroke-width:calc(3px * var(--map-pin-scale, 1))}
 .map-label{font:calc(16px * var(--map-label-scale, 1)) Georgia,serif;fill:#fff3dc;stroke:#111a1b;stroke-width:calc(3px * var(--map-label-scale, 1));paint-order:stroke;pointer-events:none}
+.map-marker-tooltip{position:absolute;z-index:3;width:max-content;max-width:min(18rem,calc(100% - 16px));padding:.3rem .5rem;border:1px solid #a79471;border-radius:.35rem;background:#10191e;color:#fff3dc;box-shadow:0 2px 8px #0009;font:600 .9rem/1.25 system-ui,sans-serif;overflow-wrap:anywhere;pointer-events:none}
 .map-date{position:absolute;top:.7rem;left:.7rem;z-index:1;color:var(--gold);background:#10191eea;border:1px solid #566064;border-radius:.5rem;padding:.38rem .64rem;font:1.05rem Georgia,serif}
 .legend{position:absolute;bottom:.55rem;left:.65rem;right:.65rem;margin:0;color:#e1e6df;background:#0b141bea;width:max-content;max-width:calc(100% - 1.3rem);padding:.3rem .55rem;border-radius:.35rem;font-size:.75rem}
 .detail h2{color:var(--gold)}
@@ -93,8 +94,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 .people-overview-marker[aria-pressed=true] .people-overview-pin{stroke:var(--ink)}
 .people-overview-leader{stroke:var(--gold);stroke-width:1;pointer-events:none}
 .people-overview-marker .map-label,.era-overview-marker[aria-pressed=false] .map-label{display:none}
-.era-overview-marker[aria-pressed=false]:hover .map-label,.era-overview-marker[aria-pressed=false]:focus-visible .map-label{display:block}
-.people-overview-marker[aria-pressed=true] .map-label,.people-overview-marker:hover .map-label,.people-overview-marker:focus-visible .map-label{display:block}
+.people-overview-marker[aria-pressed=true]:not(.has-marker-tooltip) .map-label{display:block}
 .record details{margin-top:.75rem}
 .record summary{color:var(--gold);cursor:pointer}
 .record ul{padding-left:1.05rem;font-size:.88rem}
@@ -150,6 +150,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 .marker[data-geographic-reference]{color:#6bd6c3}
 .marker[data-geographic-reference] .pin{fill:#10262b;stroke:currentColor}
 .marker[data-geographic-reference] .map-label{font-size:calc(12px * var(--map-label-scale, 1))}
+.marker.has-marker-tooltip .map-label{display:none}
 .legend-line{display:inline-block;width:1rem;height:0;border-top:2px solid #67d7e5;margin:0 .25rem .15rem 0}
 .study-legend{display:inline-block;width:.8rem;height:.45rem;border:1px dashed #6bd6c3;background:#6bd6c333;margin:0 .25rem .02rem 0}
 .legend a{color:var(--gold);text-underline-offset:.2em}
@@ -233,8 +234,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 <label><input type="checkbox" id="borders"> Modern borders</label><label><input type="checkbox" id="waterways"> Major African rivers (modern reference)</label><label><input type="checkbox" id="trade-routes"> Trade routes</label><label id="people-migration-option" hidden><input id="people-migration-layer" type="checkbox"> Migration routes</label><label id="people-connection-option" hidden><input id="people-connection-layer" type="checkbox"> Descent &amp; integration</label><label><input type="checkbox" id="paleogeography"> Historical geography</label><span id="destination" hidden></span></div>
 <div class="map-date" id="map-date" aria-hidden="true"></div>
 <span id="map-status" role="status"></span>
-<svg viewBox="0 0 650 640" tabindex="0" role="group" aria-labelledby="map-title map-desc">
-<title id="map-title">Historical atlas of Africa</title>
+<div id="map-marker-tooltip" class="map-marker-tooltip" aria-hidden="true" hidden></div>
+<svg viewBox="0 0 650 640" tabindex="0" role="group" aria-label="Historical atlas of Africa" aria-describedby="map-desc">
 <desc id="map-desc">Colored markers show approximate regions or documented sites at the selected time. Optional overlays show modern rivers and sourced studies of past landscapes and climate. Dashed outlines indicate approximate study areas.</desc>
 <defs><linearGradient id="land-tone" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#a68856"/><stop offset=".42" stop-color="#766946"/><stop offset=".66" stop-color="#3c5e3e"/><stop offset="1" stop-color="#6d6341"/></linearGradient><marker id="demographic-arrow-campaign" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#ff9e80" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-administration" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#d7b8ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-contact" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#7de8bc" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#f1ca78"/></marker><marker id="timeline-migration-arrow" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#f5c0ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker></defs>
 <g class="flat-layer"><defs><clipPath id="land-mask"><path d="M474.8,335.8L476.2,336.7L505.9,353.4L506.5,358.2L518.3,366.3L514.5,376.4L515.0,381.1L520.2,384.1L520.4,386.2L518.2,391.2L518.7,393.7L518.1,397.6L521.0,402.7L524.4,410.8L527.4,412.6L520.9,417.3L511.9,420.5L507.0,420.4L504.1,422.9L498.4,423.1L496.2,424.1L486.3,421.8L480.2,422.5L477.9,411.3L475.1,407.5L473.5,405.2L465.4,403.7L460.8,401.2L455.6,399.8L452.3,398.5L448.9,396.4L444.4,386.1L439.7,381.5L438.1,376.7L438.9,372.4L437.4,364.9L440.8,364.5L443.8,361.5L446.9,357.3L449.0,355.5L448.9,352.9L447.1,351.0L446.6,347.8L449.0,346.8L449.5,341.9L446.2,337.3L449.1,336.3L458.1,336.4L474.8,335.8Z"/>
@@ -433,6 +434,304 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     }
   ],
   "entries": [
+    {
+      "id": "faleme-ravin-blanc-iv",
+      "name": "Ravin Blanc IV: Acheulean tools in the Falémé Valley",
+      "mapLabel": "Ravin Blanc IV",
+      "era": "sapiens",
+      "start": -248050,
+      "end": -248050,
+      "center": [
+        -12.22,
+        13.98
+      ],
+      "region": "Falémé Valley, eastern Senegal",
+      "period": "Around 250,000 years ago",
+      "summary": "Large shaped stone tools and flakes at Ravin Blanc IV are associated with sediments dated by optically stimulated luminescence to about 250,000 years ago. Acheulean finds at Karé and other Falémé sites document a wider regional record.",
+      "researchCaution": "The older estimate of 345,000-300,000 years for the Karé terrace is based on geological correlation. It does not securely date the tools or the first human presence in Senegal.",
+      "kind": "site",
+      "milestoneDate": "Around 250,000 years ago",
+      "sourceLabel": "Mesfin et al., Earlier Stone Age in Atlantic Africa",
+      "source": "https://horizon.documentation.ird.fr/exl-doc/pleins_textes/2024-03/010089777.pdf#page=3",
+      "additionalSources": []
+    },
+    {
+      "id": "faleme-ravin-blanc-x",
+      "name": "Ravin Blanc X: quartz working and a fireplace",
+      "mapLabel": "Ravin Blanc X",
+      "era": "farmers",
+      "start": -7450,
+      "end": -7000,
+      "center": [
+        -12.22,
+        13.98
+      ],
+      "region": "Falémé Valley, eastern Senegal",
+      "period": "Around 7100 BCE",
+      "summary": "An Early Holocene floor preserves quartz-knapping debris and a fireplace with radiocarbon-dated charcoal. The site documents local toolmaking by Later Stone Age foragers during a period when some communities elsewhere in West Africa already made pottery.",
+      "researchCaution": "The dated workshop and pottery-bearing layers at this locality belong to different occupations. The evidence does not imply a single regional transition to food production.",
+      "kind": "site",
+      "milestoneDate": "Around 7100 BCE",
+      "sourceLabel": "Pruvost et al., excavations at Ravin Blanc X",
+      "source": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0329824",
+      "additionalSources": []
+    },
+    {
+      "id": "wassu-stone-circles",
+      "name": "Wassu stone circles and burials",
+      "mapLabel": "Wassu circles",
+      "era": "kingdoms",
+      "start": 927,
+      "end": 1305,
+      "center": [
+        -14.873,
+        13.692
+      ],
+      "region": "Wassu, The Gambia",
+      "period": "c. 927-1305 CE, one dated context",
+      "summary": "Excavation at Wassu found a burial with pottery, a copper bracelet and spearheads. Eleven circles and a probable nearby quarry document local laterite working and burial monument construction. Wassu is part of the same regional heritage listing as Kerbatch, Wanar and Sine Ngayene.",
+      "researchCaution": "The site range represents the reported calibrated interval for one charcoal sample. The broader third-century BCE to sixteenth-century CE span refers to material across the four listed complexes. The builders cannot be securely identified with a present-day people.",
+      "kind": "site",
+      "milestoneDate": "c. 927-1305 CE, one dated context",
+      "sourceLabel": "Wassu excavation summary, Senegambia management plan",
+      "source": "https://whc.unesco.org/document/160142#page=25",
+      "additionalSources": [
+        [
+          "UNESCO, Stone Circles of Senegambia",
+          "https://whc.unesco.org/en/list/1226/"
+        ]
+      ]
+    },
+    {
+      "id": "goree-atlantic-port",
+      "name": "Gorée and Atlantic slavery",
+      "mapLabel": "Gorée",
+      "era": "modern",
+      "start": 1677,
+      "end": 1848,
+      "center": [
+        -17.398,
+        14.667
+      ],
+      "region": "Gorée Island, off Dakar, Senegal",
+      "period": "1677-1848 CE, selected phase",
+      "summary": "France took Gorée in 1677. Subsequent Anglo-French contests included British occupation during the Seven Years War and restoration to France in 1763. African intermediaries and European merchants operated within Atlantic commercial networks that included the forced sale and shipment of enslaved people.",
+      "researchCaution": "The period marks selected political and commercial developments. Holding an island or a fort conferred neither control of the hinterland nor sovereignty over its peoples.",
+      "kind": "trade",
+      "milestoneDate": "1677-1848 CE, selected phase",
+      "sourceLabel": "UNESCO, Island of Gorée",
+      "source": "https://whc.unesco.org/en/list/26/",
+      "additionalSources": [
+        [
+          "Treaty of Paris, 1763, Article X",
+          "https://avalon.law.yale.edu/18th_century/paris763.asp"
+        ]
+      ]
+    },
+    {
+      "id": "gambia-river-atlantic-posts",
+      "name": "Albreda and Kunta Kinteh Island",
+      "mapLabel": "Albreda and Kunta Kinteh",
+      "era": "modern",
+      "start": 1681,
+      "end": 1783,
+      "center": [
+        -16.36,
+        13.32
+      ],
+      "region": "Lower Gambia River, The Gambia",
+      "period": "1681-1783 CE, selected phase",
+      "summary": "A French post at Albreda from 1681 faced the English fort on the island then known as James Island, now Kunta Kinteh. European traders negotiated access to river markets with African rulers and brokers. These posts took part in Atlantic trafficking in enslaved people. Fighting during the American War of Independence included the destruction of the island fort by a French force in 1779, as dated in the UNESCO nomination.",
+      "researchCaution": "The dates bracket selected events. European trading posts coexisted with African political authorities and did not define territorial control of the river basin.",
+      "kind": "trade",
+      "milestoneDate": "1681-1783 CE, selected phase",
+      "sourceLabel": "UNESCO, Kunta Kinteh Island and Related Sites",
+      "source": "https://whc.unesco.org/uploads/nominations/761rev.pdf#page=62",
+      "additionalSources": [
+        [
+          "Historical treaties and trade in Senegambia",
+          "https://www.cambridge.org/core/journals/history-in-africa/article/vivre-en-paix-et-en-bonne-intelligence-avec-les-princes-locaux-in-senegambia-in-the-age-of-slave-economy-diplomatic-treaties-trade-conflicts-and-peace-in-interaction-16791815/3D78436EE79DD7C86CF0CBDC3AD00DD5"
+        ]
+      ]
+    },
+    {
+      "id": "senegambia-colonial-province",
+      "name": "British Senegambia and the Treaty of Versailles",
+      "mapLabel": "British Senegambia",
+      "era": "modern",
+      "start": 1765,
+      "end": 1783,
+      "center": [
+        -16.5,
+        16.03
+      ],
+      "region": "Saint-Louis and the Senegal and Gambia river corridors",
+      "period": "1765-1783 CE",
+      "summary": "Britain administered its Senegal and Gambia possessions together as Senegambia from 1765. The 1783 Treaty of Versailles restored the Senegal River posts and confirmed Gorée to France. Britain retained its Gambia River posts under the treaty, which also preserved a French trading exception at Albreda.",
+      "researchCaution": "Treaty terms concern European claims and commercial privileges. They do not define African state boundaries. This colonial administration is distinct from the twentieth-century confederation.",
+      "kind": "trade",
+      "milestoneDate": "1765-1783 CE",
+      "sourceLabel": "Treaty of Versailles, 1783, Articles 9-10",
+      "source": "https://mjp.univ-perp.fr/traites/1783versailles.htm",
+      "additionalSources": [
+        [
+          "United Nations record, historical background of The Gambia",
+          "https://digitallibrary.un.org/record/587304/files/S_PV-1190-EN.pdf#page=11"
+        ]
+      ]
+    },
+    {
+      "id": "senegambia-confederation",
+      "name": "Senegal and The Gambia form the Senegambia Confederation",
+      "mapLabel": "Senegambia Confederation",
+      "era": "modern",
+      "start": 1982,
+      "end": 1989,
+      "center": [
+        -16.58,
+        13.45
+      ],
+      "region": "Senegal and The Gambia, Banjul reference point",
+      "period": "1 February 1982 to 21 September 1989",
+      "summary": "After the failed 1981 coup in The Gambia, Senegal and The Gambia signed an agreement to share selected institutions while each retained sovereignty. The confederation took effect on 1 February 1982. A 1989 agreement terminated it.",
+      "researchCaution": "This was an agreement between independent states. The marker is a reference point, with no implication of population movement or a unified ethnic territory.",
+      "kind": "event",
+      "milestoneDate": "1 February 1982 to 21 September 1989",
+      "sourceLabel": "UN Treaty Series, establishment agreement",
+      "source": "https://treaties.un.org/doc/Publication/UNTS/Volume%201261/volume-1261-I-20735-English.pdf",
+      "additionalSources": [
+        [
+          "UN Treaty Series, termination agreement",
+          "https://treaties.un.org/doc/publication/unts/volume%201546/v1546.pdf#page=204"
+        ]
+      ]
+    },
+    {
+      "id": "kayor-danki",
+      "name": "Danki and the independence of Kayor",
+      "mapLabel": "Danki",
+      "era": "kingdoms",
+      "kind": "event",
+      "start": 1549,
+      "end": 1549,
+      "center": [
+        -16.6,
+        15.08
+      ],
+      "region": "Kayor, present-day Senegal (regional reference)",
+      "period": "1549 CE in the chronology used here",
+      "summary": "In the chronology followed by the atlas, Amari Ngoone Sobel defeated the ruler of Jolof at Danki in 1549. Kayor established its independence and the wider political network fragmented. Jolof continued as an inland kingdom. Waalo, Bawol, Siin and Saalum followed their own political trajectories.",
+      "researchCaution": "The marker locates Kayor broadly. Accounts differ on the timing and sequence of political separation. Political change does not date the formation or disappearance of any ethnic group.",
+      "sourceLabel": "James F. Searing, West African Slavery and Atlantic Commerce",
+      "source": "https://ndl.ethernet.edu.et/bitstream/123456789/45979/1/29.JAMES%20F.%20SEARING.pdf#page=26",
+      "additionalSources": [
+        [
+          "Boubacar Barry, Senegambia in UNESCO General History of Africa V",
+          "https://repository.out.ac.tz/407/1/Vol_5._Africa_from_the_Sixteenth_to_the_Eighteenth_Century_editor_B.A.OGOT%28FILEminimizer%29.pdf#page=289"
+        ]
+      ],
+      "peopleMilestone": {
+        "year": 1549,
+        "kind": "Political realignment",
+        "profiles": [
+          "wolof"
+        ],
+        "impact": "Kayor gained autonomy as Jolof lost its wider overlordship. Wolof-speaking communities continued across different states."
+      }
+    },
+    {
+      "id": "waalo-lower-senegal-exchange",
+      "name": "Waalo and lower Senegal River commerce",
+      "mapLabel": "Waalo river trade",
+      "era": "modern",
+      "kind": "trade",
+      "start": 1700,
+      "end": 1855,
+      "center": [
+        -16.42,
+        16.49
+      ],
+      "region": "Waalo and the lower Senegal Valley, present-day Senegal and Mauritania",
+      "period": "18th to mid-19th centuries CE",
+      "summary": "Waalo lay near the river mouth and Saint-Louis, where African merchants and boat crews linked inland and Atlantic exchange. Wolof-speaking Waalo communities dealt with traders from the Fuuta Tooro and upper valley, Mauritanian groups and French buyers. Gum arabic and provisions circulated alongside the forced sale and transport of enslaved people.",
+      "researchCaution": "The route connects representative river markets. Commerce varied by period and involved different communities and intermediaries.",
+      "tradePartners": "Waalo producers and merchants, inland and riverine traders, Mauritanian suppliers, and French and African merchants at Saint-Louis.",
+      "tradeStops": [
+        {
+          "label": "Saint-Louis",
+          "center": [
+            -16.5,
+            16.03
+          ]
+        },
+        {
+          "label": "Middle Senegal Valley",
+          "center": [
+            -14.96,
+            16.65
+          ]
+        }
+      ],
+      "sourceLabel": "James F. Searing, West African Slavery and Atlantic Commerce",
+      "source": "https://assets.cambridge.org/97805215/34529/excerpt/9780521534529_excerpt.pdf",
+      "additionalSources": [
+        [
+          "Searing, The Atlantic kingdom",
+          "https://www.cambridge.org/core/books/west-african-slavery-and-atlantic-commerce/atlantic-kingdom-maritime-commerce-and-social-change/97260454A5D5C25A9F551FC62F0F5B85"
+        ],
+        [
+          "Barry, Senegambia in UNESCO General History of Africa V",
+          "https://repository.out.ac.tz/407/1/Vol_5._Africa_from_the_Sixteenth_to_the_Eighteenth_Century_editor_B.A.OGOT%28FILEminimizer%29.pdf#page=289"
+        ]
+      ],
+      "peopleMilestone": {
+        "year": 1750,
+        "kind": "River and Atlantic exchange",
+        "profiles": [
+          "wolof",
+          "fulbe"
+        ],
+        "impact": "River commerce connected Waalo to Senegambian and Atlantic markets and expanded the role of slavery and coerced labor in the regional economy."
+      }
+    },
+    {
+      "id": "lebu-cap-vert-autonomy",
+      "name": "Lebu autonomy on the Cap-Vert Peninsula",
+      "mapLabel": "Lebu Cap-Vert",
+      "era": "modern",
+      "kind": "event",
+      "start": 1790,
+      "end": 1815,
+      "center": [
+        -17.4,
+        14.76
+      ],
+      "region": "Cap-Vert Peninsula, present-day Senegal",
+      "period": "Late 18th to early 19th century CE",
+      "summary": "Lebu fishing and farming settlements on the Cap-Vert Peninsula broke with the authority of the damel of Kayor around the turn of the nineteenth century. The Lebu developed their own institutions while remaining connected to nearby Wolof-speaking communities. Lebu speech is closely associated with Wolof, alongside a distinct community identity.",
+      "researchCaution": "The date is approximate. Political autonomy, language and community identity describe different aspects of Lebu history.",
+      "sourceLabel": "Jean Boulègue, Les royaumes wolof dans l’espace sénégambien",
+      "source": "https://www.karthala.com/accueil/2678-les-royaumes-wolof-dans-l-espace-senegambien-xiiie-xviiie-siecle-9782811108809.html",
+      "additionalSources": [
+        [
+          "Searing, Lebu settlements and the regional language landscape",
+          "https://assets.cambridge.org/97805215/34529/excerpt/9780521534529_excerpt.pdf#page=4"
+        ],
+        [
+          "Comptoirs et villes coloniales du Sénégal, Cap-Vert and Kayor",
+          "https://horizon.documentation.ird.fr/exl-doc/pleins_textes/pleins_textes_7/b_fdi_03_05/37474.pdf#page=82"
+        ]
+      ],
+      "peopleMilestone": {
+        "year": 1810,
+        "kind": "Political realignment",
+        "profiles": [
+          "wolof",
+          "lebu"
+        ],
+        "impact": "Lebu communities established political autonomy from Kayor while maintaining ties with neighboring Wolof-speaking communities."
+      }
+    },
     {
       "id": "turkana-pastoral-cemetery-beads",
       "name": "Lake Turkana · stone beads and material sourcing",
@@ -705,7 +1004,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         -11.25,
         12.85
       ],
-      "region": "Faleme and upper Senegal basin, near the Senegal-Mali border",
+      "region": "Falémé and upper Senegal basin, near the Senegal-Mali border",
       "period": "11th-12th centuries CE",
       "summary": "By the time of the eleventh-century accounts of Wagadu, gold was a major commodity in the western Sahel. Bambuk is conventionally associated with part of that supply. Gold from the upper Senegal basin entered exchange networks that connected Sahelian markets to Awdaghost and Sijilmasa.",
       "researchCaution": "The pin represents the mining district, and the line shows a schematic chain of markets. The first working of Bambuk is undated, and the medieval name Wangara cannot be assigned securely to Bambuk alone.",
@@ -1818,7 +2117,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         -12.55,
         14.24
       ],
-      "region": "Bundu near the Faleme valley, eastern Senegal",
+      "region": "Bundu near the Falémé valley, eastern Senegal",
       "period": "Late 17th to mid-19th century CE - selected phase",
       "milestoneDate": "Late 17th to mid-19th century CE - selected phase",
       "summary": "Malik Sy helped establish Bundu as an Islamic state in the late seventeenth century. Its leaders adapted to a mixed frontier society and maintained political and commercial ties with their neighbors.",
@@ -6268,7 +6567,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "period": "c. 23,000 BCE",
       "dateSystem": "BCE",
       "summary": "One of the youngest dated occupations at Tiémassas preserves prepared-core flaking and other Middle Stone Age techniques. The assemblage adds to evidence that these methods persisted on parts of the West African coast.",
-      "researchCaution": "The original publication gives the youngest rounded age as about 25,000 years ago. The milestone represents a documented late phase of the site.",
+      "researchCaution": "The original publication gives the youngest rounded age as about 25,000 years ago. The milestone represents a documented late phase of the site. Earlier interpretations placed the industry in the Neolithic or upper Palaeolithic. Recent excavations and dating assign the sampled occupations to the Middle Stone Age.",
       "sourceLabel": "Niang and colleagues · Middle Stone Age occupations at Tiémassas",
       "source": "https://www.sciencedirect.com/science/article/pii/S2352409X20304491",
       "mapLabel": "Tiémassas",
@@ -6900,7 +7199,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "region": "Petite Côte, Senegal · approximate locality",
       "period": "c. 62,000–25,000 years ago",
       "summary": "Several dated occupations preserve recurring ways of preparing stone cores and producing flakes or points. Similar toolmaking approaches reappear across widely separated levels.",
-      "researchCaution": "The range brackets dated occupations. It does not show uninterrupted occupation or establish population continuity.",
+      "researchCaution": "The range brackets dated occupations. It does not show uninterrupted occupation or establish population continuity. Earlier interpretations placed the industry in the Neolithic or upper Palaeolithic. Recent excavations and dating assign the sampled occupations to the Middle Stone Age.",
       "sourceLabel": "Niang and colleagues · Middle Stone Age occupations at Tiémassas",
       "source": "https://www.sciencedirect.com/science/article/pii/S2352409X20304491",
       "mapLabel": "Tiémassas",
@@ -7631,14 +7930,20 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ],
       "region": "Wanar, Senegal · representative site within the Senegambian complex",
       "period": "c. 1200 CE",
-      "summary": "More than 1,000 stone circles and associated burial mounds extend across a belt about 350 km long and 100 km wide in Senegal and The Gambia. The builders quarried, shaped, moved and erected laterite monoliths. Wanar has 21 stone circles.",
+      "summary": "More than 1,000 stone circles and associated burial mounds extend across a belt about 350 km long and 100 km wide in Senegal and The Gambia. The builders quarried, shaped, moved and erected laterite monoliths. Wanar has 21 stone circles. Wanar and Sine Ngayene in Senegal, and Wassu and Kerbatch in The Gambia, form the four UNESCO-listed complexes.",
       "researchCaution": "The date refers to the twelfth- and thirteenth-century construction identified at Wanar. Dating across the wider complex spans approximately the third century BCE to the sixteenth century CE and includes associated burials and deposits.",
       "sourceLabel": "Laporte and colleagues · Megalithic monumentality in Africa: from graves to stone circles at Wanar",
       "source": "https://www.cambridge.org/core/journals/antiquity/article/megalithic-monumentality-in-africa-from-graves-to-stone-circles-at-wanar-senegal/2BF0137B6702B925F74B9983DCB76BB1",
       "evidenceLabel": "UNESCO World Heritage Centre · Stone Circles of Senegambia",
       "evidenceSource": "https://whc.unesco.org/en/list/1226/",
       "mapLabel": "Senegambian stone circles at Wanar",
-      "milestoneDate": "c. 1200 CE"
+      "milestoneDate": "c. 1200 CE",
+      "additionalSources": [
+        [
+          "UNESCO, Stone Circles of Senegambia",
+          "https://whc.unesco.org/en/list/1226/"
+        ]
+      ]
     },
     {
       "id": "gao-ancien-stone-complex",
@@ -9781,8 +10086,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ],
       "region": "Siin and Saalum, present-day Senegal",
       "period": "15th–16th-century context · approximate regional chronology",
-      "summary": "Siin and Saalum became important centers in Seereer history. Oral traditions and archaeology suggest population movements from the Senegal Valley, with varied timing and participants.",
-      "researchCaution": "The period highlights late medieval state formation. Siin and Saalum had distinct chronologies. The marker is an approximate regional reference.",
+      "summary": "Siin and Saalum became important centers in Seereer history. Oral traditions and archaeology suggest population movements from the Senegal Valley, with varied timing and participants. Seereer traditions associate the Gelwaar (Guelowar) ruling lineages with Kaabu. Accounts describe their integration with locally established families and lamanes, whose authority was connected to landholding. This was a dynastic and institutional relationship in communities that remained predominantly Seereer-speaking.",
+      "researchCaution": "The period highlights late medieval state formation. Siin and Saalum had distinct chronologies. The marker is an approximate regional reference. Dynastic traditions do not establish mass migration or a fixed founding year. The death of the last Gelwaar king of Siin in 1969 marks a later end of kingship there.",
       "sourceLabel": "Konstantin Pozdniakov · Proto-Fula–Sereer",
       "source": "https://langsci-press.org/LangSci-Press/catalog/book/325",
       "evidenceLabel": "James F. Searing · West African Slavery and Atlantic Commerce",
@@ -9791,6 +10096,14 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         [
           "François G. Richard · Archaeological research in Siin",
           "https://static1.squarespace.com/static/5bd0e66f8d97400eb0099556/t/5bdc5fbb4fa51a4c4624074d/1541169083586/Nyame%2BAkuma%2BIssue%2B063-Richard.pdf#page=1"
+        ],
+        [
+          "Martin and Becker, Histoire du Sine-Saloum",
+          "https://horizon.documentation.ird.fr/exl-doc/pleins_textes/pleins_textes_5/b_fdi_31-32/35086.pdf"
+        ],
+        [
+          "Prophéties et politique au Sénégal, Siin kingship",
+          "https://api.pageplace.de/preview/DT0400.9782336383354_A49340883/preview-9782336383354_A49340883.pdf#page=25"
         ]
       ],
       "religiousHistory": [
@@ -11254,8 +11567,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "workbookReference": "UNESCO Vol. IV–V",
       "sourceLabel": "UNESCO · General History of Africa (series index)",
       "source": "https://www.unesco.org/en/general-history-africa",
-      "summary": "Jolof was a Wolof-led confederacy with its core in inland Senegal. Ndiadiane Ndiaye is remembered as its founder. Its authority extended over western kingdoms including Waalo, Cayor and Baol at different times.",
-      "researchCaution": "Founding dates vary across traditions. The marker gives an approximate position for inland Jolof.",
+      "summary": "Jolof was a Wolof-led confederacy with its core in inland Senegal. Ndiadiane Ndiaye is remembered as its founder. Its authority extended over western kingdoms including Waalo, Cayor and Baol at different times. Traditions associate the rise of Jolof with Njajaan Njaay. Wolof-speaking courts interacted with Seereer polities in Siin and Saalum and with Fulbe and other Pulaar-speaking communities in the Senegal Valley. Mande-speaking communities also formed part of the wider Senegambian landscape.",
+      "researchCaution": "Founding dates vary across traditions. The marker gives an approximate position for inland Jolof. Oral traditions do not establish an exact founding date. Political and tributary relationships varied by period and do not imply replacement of local populations.",
       "evidenceLabel": "Cambridge University Press · Senegal’s precolonial states",
       "evidenceSource": "https://doi.org/10.1017/9781009286176.003",
       "religiousHistory": [
@@ -11263,6 +11576,16 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "entry": "wolof-islam-wider",
           "year": 1900
         }
+      ],
+      "additionalSources": [
+        [
+          "Michael A. Gomez, African Dominion",
+          "https://assets.cambridge.org/97805218/40958/excerpt/9780521840958_excerpt.pdf#page=8"
+        ],
+        [
+          "James F. Searing, Wolof origins and Jolof political organization",
+          "https://ndl.ethernet.edu.et/bitstream/123456789/45979/1/29.JAMES%20F.%20SEARING.pdf#page=26"
+        ]
       ]
     },
     {
@@ -15571,6 +15894,12 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     "Foraging and settlement": [
       [
         "farmers",
+        -7100,
+        "faleme-ravin-blanc-x",
+        "Ravin Blanc X: quartz working and a fireplace"
+      ],
+      [
+        "farmers",
         -6500,
         "sahel-holocene-interaction-corridor",
         "Possible Holocene Sahelian connections"
@@ -15794,6 +16123,12 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     ],
     "Early human origins": [
       [
+        "sapiens",
+        -248050,
+        "faleme-ravin-blanc-iv",
+        "Ravin Blanc IV: Acheulean tools in the Falémé Valley"
+      ],
+      [
         "origins",
         -315000,
         "jebel-irhoud-fossils",
@@ -15813,6 +16148,12 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ]
     ],
     "Domestication & herding": [
+      [
+        "kingdoms",
+        -250,
+        "jenne-jeno-fishing",
+        "Fishing and farming at Jenne-jeno"
+      ],
       [
         "kingdoms",
         -3000,
@@ -16340,6 +16681,12 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     ],
     "Crafts & art": [
       [
+        "farmers",
+        -6000,
+        "dufuna-canoe",
+        "Dufuna dugout canoe"
+      ],
+      [
         "kingdoms",
         -3050,
         "turkana-pastoral-cemetery-beads",
@@ -16610,27 +16957,13 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         "Igbo-Ukwu · bronze and copper work"
       ]
     ],
-    "Boats & waterways": [
+    "Architecture": [
       [
         "kingdoms",
-        -250,
-        "jenne-jeno-fishing",
-        "Fishing and farming at Jenne-jeno"
+        1100,
+        "wassu-stone-circles",
+        "Wassu stone circles and burials"
       ],
-      [
-        "modern",
-        1750,
-        "bozo-somono-segu",
-        "Bozo, Somono and river service at Segu"
-      ],
-      [
-        "farmers",
-        -6000,
-        "dufuna-canoe",
-        "Dufuna dugout canoe"
-      ]
-    ],
-    "Architecture": [
       [
         "modern",
         1870,
@@ -16783,6 +17116,36 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ]
     ],
     "Trade": [
+      [
+        "modern",
+        1783,
+        "senegambia-colonial-province",
+        "British Senegambia and the Treaty of Versailles"
+      ],
+      [
+        "modern",
+        1681,
+        "gambia-river-atlantic-posts",
+        "Albreda and Kunta Kinteh Island"
+      ],
+      [
+        "modern",
+        1677,
+        "goree-atlantic-port",
+        "Gorée and Atlantic slavery"
+      ],
+      [
+        "modern",
+        1750,
+        "waalo-lower-senegal-exchange",
+        "Waalo and lower Senegal River commerce"
+      ],
+      [
+        "modern",
+        1750,
+        "bozo-somono-segu",
+        "Bozo, Somono and river service at Segu"
+      ],
       [
         "kingdoms",
         -3000,
@@ -17343,6 +17706,18 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ]
     ],
     "Demographic change": [
+      [
+        "modern",
+        1810,
+        "lebu-cap-vert-autonomy",
+        "Lebu autonomy on the Cap-Vert Peninsula"
+      ],
+      [
+        "kingdoms",
+        1549,
+        "kayor-danki",
+        "Danki and the independence of Kayor"
+      ],
       [
         "modern",
         1818,
@@ -18258,6 +18633,16 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       }
     ],
     "kingdoms": [
+      {
+        "year": 1100,
+        "entry": "wassu-stone-circles",
+        "label": "Wassu stone circles and burials"
+      },
+      {
+        "year": 1549,
+        "label": "Danki and the independence of Kayor",
+        "entry": "kayor-danki"
+      },
       {
         "year": -3000,
         "entry": "wadi-howar-leiterband",
@@ -19363,6 +19748,11 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     ],
     "sapiens": [
       {
+        "year": -248050,
+        "entry": "faleme-ravin-blanc-iv",
+        "label": "Ravin Blanc IV: Acheulean tools in the Falémé Valley"
+      },
+      {
         "entry": "makgadikgadi-drying",
         "year": -110000,
         "label": "Makgadikgadi Basin · Late Pleistocene drying"
@@ -19666,6 +20056,11 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       }
     ],
     "farmers": [
+      {
+        "year": -7100,
+        "entry": "faleme-ravin-blanc-x",
+        "label": "Ravin Blanc X: quartz working and a fireplace"
+      },
       {
         "year": -3100,
         "entry": "turkana-pastoral-cemetery-beads",
@@ -19998,6 +20393,41 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       }
     ],
     "modern": [
+      {
+        "year": 1989,
+        "entry": "senegambia-confederation",
+        "label": "The Senegambia Confederation ends"
+      },
+      {
+        "year": 1982,
+        "entry": "senegambia-confederation",
+        "label": "Senegal and The Gambia form the Senegambia Confederation"
+      },
+      {
+        "year": 1783,
+        "entry": "senegambia-colonial-province",
+        "label": "British Senegambia and the Treaty of Versailles"
+      },
+      {
+        "year": 1681,
+        "entry": "gambia-river-atlantic-posts",
+        "label": "Albreda and Kunta Kinteh Island"
+      },
+      {
+        "year": 1677,
+        "entry": "goree-atlantic-port",
+        "label": "Gorée and Atlantic slavery"
+      },
+      {
+        "year": 1810,
+        "label": "Lebu autonomy on the Cap-Vert Peninsula",
+        "entry": "lebu-cap-vert-autonomy"
+      },
+      {
+        "year": 1750,
+        "label": "Waalo and lower Senegal River commerce",
+        "entry": "waalo-lower-senegal-exchange"
+      },
       {
         "entry": "bozo-somono-segu",
         "year": 1750,
@@ -21090,6 +21520,62 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ],
       "intro": "Wolof-speaking communities of the Cap-Vert peninsula with a distinct political and social history.",
       "chapters": [
+        {
+          "id": "goree-atlantic-port",
+          "date": "1677-1848 CE, selected phase",
+          "label": "Gorée and Atlantic slavery",
+          "place": "Gorée Island, off Dakar, Senegal",
+          "center": [
+            -17.398,
+            14.667
+          ],
+          "mapLabel": "Gorée",
+          "summary": "France took Gorée in 1677. Subsequent Anglo-French contests included British occupation during the Seven Years War and restoration to France in 1763. African intermediaries and European merchants operated within Atlantic commercial networks that included the forced sale and shipment of enslaved people.",
+          "note": "The period marks selected political and commercial developments. Holding an island or a fort conferred neither control of the hinterland nor sovereignty over its peoples.",
+          "sources": [
+            [
+              "UNESCO, Island of Gorée",
+              "https://whc.unesco.org/en/list/26/"
+            ],
+            [
+              "Treaty of Paris, 1763, Article X",
+              "https://avalon.law.yale.edu/18th_century/paris763.asp"
+            ]
+          ],
+          "atlasEntry": "goree-atlantic-port",
+          "atlasYear": 1677,
+          "atlasEra": "modern"
+        },
+        {
+          "id": "lebu-cap-vert-autonomy",
+          "date": "Late 18th to early 19th century CE",
+          "label": "Lebu autonomy on the Cap-Vert Peninsula",
+          "place": "Cap-Vert Peninsula, present-day Senegal",
+          "center": [
+            -17.4,
+            14.76
+          ],
+          "mapLabel": "Lebu Cap-Vert",
+          "summary": "Lebu fishing and farming settlements on the Cap-Vert Peninsula broke with the authority of the damel of Kayor around the turn of the nineteenth century. The Lebu developed their own institutions while remaining connected to nearby Wolof-speaking communities. Lebu speech is closely associated with Wolof, alongside a distinct community identity.",
+          "note": "The date is approximate. Political autonomy, language and community identity describe different aspects of Lebu history.",
+          "sources": [
+            [
+              "Jean Boulègue, Les royaumes wolof dans l’espace sénégambien",
+              "https://www.karthala.com/accueil/2678-les-royaumes-wolof-dans-l-espace-senegambien-xiiie-xviiie-siecle-9782811108809.html"
+            ],
+            [
+              "Searing, Lebu settlements and the regional language landscape",
+              "https://assets.cambridge.org/97805215/34529/excerpt/9780521534529_excerpt.pdf#page=4"
+            ],
+            [
+              "Comptoirs et villes coloniales du Sénégal, Cap-Vert and Kayor",
+              "https://horizon.documentation.ird.fr/exl-doc/pleins_textes/pleins_textes_7/b_fdi_03_05/37474.pdf#page=82"
+            ]
+          ],
+          "atlasEntry": "lebu-cap-vert-autonomy",
+          "atlasYear": 1810,
+          "atlasEra": "modern"
+        },
         {
           "id": "dakar-lebu-french-post",
           "date": "1857-1898 CE",
@@ -24639,6 +25125,28 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "languageGroup": "unknown",
       "chapters": [
         {
+          "id": "faleme-ravin-blanc-iv",
+          "date": "Around 250,000 years ago",
+          "label": "Ravin Blanc IV: Acheulean tools in the Falémé Valley",
+          "place": "Falémé Valley, eastern Senegal",
+          "center": [
+            -12.22,
+            13.98
+          ],
+          "mapLabel": "Ravin Blanc IV",
+          "summary": "Large shaped stone tools and flakes at Ravin Blanc IV are associated with sediments dated by optically stimulated luminescence to about 250,000 years ago. Acheulean finds at Karé and other Falémé sites document a wider regional record.",
+          "note": "The older estimate of 345,000-300,000 years for the Karé terrace is based on geological correlation. It does not securely date the tools or the first human presence in Senegal.",
+          "sources": [
+            [
+              "Mesfin et al., Earlier Stone Age in Atlantic Africa",
+              "https://horizon.documentation.ird.fr/exl-doc/pleins_textes/2024-03/010089777.pdf#page=3"
+            ]
+          ],
+          "atlasEntry": "faleme-ravin-blanc-iv",
+          "atlasYear": -248050,
+          "atlasEra": "sapiens"
+        },
+        {
           "id": "bargny-coastal-msa",
           "date": "c. 150,000 years ago",
           "label": "Bargny · coastal Middle Stone Age",
@@ -25147,6 +25655,28 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "atlasYear": -7200
         },
         {
+          "id": "faleme-ravin-blanc-x",
+          "date": "Around 7100 BCE",
+          "label": "Ravin Blanc X: quartz working and a fireplace",
+          "place": "Falémé Valley, eastern Senegal",
+          "center": [
+            -12.22,
+            13.98
+          ],
+          "mapLabel": "Ravin Blanc X",
+          "summary": "An Early Holocene floor preserves quartz-knapping debris and a fireplace with radiocarbon-dated charcoal. The site documents local toolmaking by Later Stone Age foragers during a period when some communities elsewhere in West Africa already made pottery.",
+          "note": "The dated workshop and pottery-bearing layers at this locality belong to different occupations. The evidence does not imply a single regional transition to food production.",
+          "sources": [
+            [
+              "Pruvost et al., excavations at Ravin Blanc X",
+              "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0329824"
+            ]
+          ],
+          "atlasEntry": "faleme-ravin-blanc-x",
+          "atlasYear": -7100,
+          "atlasEra": "farmers"
+        },
+        {
           "id": "tamaya-mellet",
           "date": "c. 7,000–3,000 BCE",
           "label": "Tamaya Mellet · Holocene occupations",
@@ -25233,6 +25763,32 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "atlasEntry": "gobero-later-cemetery",
           "atlasEra": "farmers",
           "atlasYear": -5200
+        },
+        {
+          "id": "wassu-stone-circles",
+          "date": "c. 927-1305 CE, one dated context",
+          "label": "Wassu stone circles and burials",
+          "place": "Wassu, The Gambia",
+          "center": [
+            -14.873,
+            13.692
+          ],
+          "mapLabel": "Wassu circles",
+          "summary": "Excavation at Wassu found a burial with pottery, a copper bracelet and spearheads. Eleven circles and a probable nearby quarry document local laterite working and burial monument construction. Wassu is part of the same regional heritage listing as Kerbatch, Wanar and Sine Ngayene.",
+          "note": "The site range represents the reported calibrated interval for one charcoal sample. The broader third-century BCE to sixteenth-century CE span refers to material across the four listed complexes. The builders cannot be securely identified with a present-day people.",
+          "sources": [
+            [
+              "Wassu excavation summary, Senegambia management plan",
+              "https://whc.unesco.org/document/160142#page=25"
+            ],
+            [
+              "UNESCO, Stone Circles of Senegambia",
+              "https://whc.unesco.org/en/list/1226/"
+            ]
+          ],
+          "atlasEntry": "wassu-stone-circles",
+          "atlasYear": 1100,
+          "atlasEra": "kingdoms"
         }
       ],
       "context": [
@@ -25318,6 +25874,15 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
             "farmers",
             "kingdoms"
           ]
+        },
+        {
+          "label": "Diakité pottery and stone tools",
+          "source": "https://www.panafprehistory.org/en/resources/entry/Typologie-ceramique-et-lithique-du-gisement-neolithique-de-Diakite-Thies",
+          "eras": [
+            "kingdoms",
+            "farmers"
+          ],
+          "text": "A typological study describes pottery and substantial stone tools from the Diakité quarry site near Thiès. The evidence documents local craft traditions. A precise occupation date or a 600 km mobility route requires stronger chronological and geological sourcing evidence."
         }
       ],
       "eraHighlights": [
@@ -28576,7 +29141,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "id": "gold-bambuk-western-sahara",
           "date": "11th-12th centuries CE",
           "label": "Bambuk goldfields and western Saharan trade",
-          "place": "Faleme and upper Senegal basin, near the Senegal-Mali border",
+          "place": "Falémé and upper Senegal basin, near the Senegal-Mali border",
           "center": [
             -11.25,
             12.85
@@ -29487,7 +30052,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "name": "Wolof",
       "profileType": "Community",
       "catalogLabel": "Wolof · Jolof and the Senegambian kingdoms",
-      "intro": "Explore the inland Wolof kingdoms and the Jolof confederacy alongside the distinct history of Lebu communities on the Cape Verde Peninsula in present-day Senegal.",
+      "intro": "Wolof histories span the Jolof political network and the kingdoms of Kayor, Waalo and Bawol. Their communities interacted with Seereer, Lebu, Fulbe and Mande-speaking neighbors through courts, commerce and Islamic learning.",
       "aliases": [
         "Jolof",
         "Djolof",
@@ -29507,20 +30072,25 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
             15.5
           ],
           "mapLabel": "Jolof (Wolof)",
-          "summary": "Jolof was a Wolof-led confederacy with its core in inland Senegal. Ndiadiane Ndiaye is remembered as its founder. Its authority extended over western kingdoms including Waalo, Cayor and Baol at different times.",
-          "note": "Founding dates vary across traditions. The marker gives an approximate position for inland Jolof.",
+          "summary": "Jolof was a Wolof-led confederacy with its core in inland Senegal. Ndiadiane Ndiaye is remembered as its founder. Its authority extended over western kingdoms including Waalo, Cayor and Baol at different times. Traditions associate the rise of Jolof with Njajaan Njaay. Wolof-speaking courts interacted with Seereer polities in Siin and Saalum and with Fulbe and other Pulaar-speaking communities in the Senegal Valley. Mande-speaking communities also formed part of the wider Senegambian landscape.",
+          "note": "Founding dates vary across traditions. The marker gives an approximate position for inland Jolof. Oral traditions do not establish an exact founding date. Political and tributary relationships varied by period and do not imply replacement of local populations.",
           "sources": [
             [
               "UNESCO · General History of Africa (series index)",
               "https://www.unesco.org/en/general-history-africa"
             ],
             [
-              "Cambridge University Press · Senegal’s precolonial states",
-              "https://doi.org/10.1017/9781009286176.003"
+              "Michael A. Gomez, African Dominion",
+              "https://assets.cambridge.org/97805218/40958/excerpt/9780521840958_excerpt.pdf#page=8"
+            ],
+            [
+              "James F. Searing, Wolof origins and Jolof political organization",
+              "https://ndl.ethernet.edu.et/bitstream/123456789/45979/1/29.JAMES%20F.%20SEARING.pdf#page=26"
             ]
           ],
           "atlasYear": 1350,
-          "atlasEntry": "jolof"
+          "atlasEntry": "jolof",
+          "atlasEra": "kingdoms"
         },
         {
           "id": "cayor-cadamosto-1455",
@@ -29545,6 +30115,130 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "atlasYear": 1455
         },
         {
+          "id": "kayor-danki",
+          "date": "1549 CE in the chronology used here",
+          "label": "Danki and the independence of Kayor",
+          "place": "Kayor, present-day Senegal (regional reference)",
+          "center": [
+            -16.6,
+            15.08
+          ],
+          "mapLabel": "Danki",
+          "summary": "In the chronology followed by the atlas, Amari Ngoone Sobel defeated the ruler of Jolof at Danki in 1549. Kayor established its independence and the wider political network fragmented. Jolof continued as an inland kingdom. Waalo, Bawol, Siin and Saalum followed their own political trajectories.",
+          "note": "The marker locates Kayor broadly. Accounts differ on the timing and sequence of political separation. Political change does not date the formation or disappearance of any ethnic group.",
+          "sources": [
+            [
+              "James F. Searing, West African Slavery and Atlantic Commerce",
+              "https://ndl.ethernet.edu.et/bitstream/123456789/45979/1/29.JAMES%20F.%20SEARING.pdf#page=26"
+            ],
+            [
+              "Boubacar Barry, Senegambia in UNESCO General History of Africa V",
+              "https://repository.out.ac.tz/407/1/Vol_5._Africa_from_the_Sixteenth_to_the_Eighteenth_Century_editor_B.A.OGOT%28FILEminimizer%29.pdf#page=289"
+            ]
+          ],
+          "atlasEntry": "kayor-danki",
+          "atlasYear": 1549,
+          "atlasEra": "kingdoms"
+        },
+        {
+          "id": "fuuta-tooro-muslim-networks",
+          "date": "16th–17th centuries CE · regional development",
+          "label": "Muslim learning between Wolof lands and the Senegal Valley",
+          "place": "Middle Senegal River Valley, present-day Senegal and Mauritania · approximate regional reference",
+          "center": [
+            -14.96,
+            16.65
+          ],
+          "mapLabel": "Fuuta Tooro",
+          "summary": "Muslim scholars and traders connected Wolof lands and Fuuta Tooro. Communities and clerics influenced law, literacy and trade over generations, while rulers and subjects followed different religious paths.",
+          "note": "A date for the regional network does not date conversion of the Wolof as a whole.",
+          "sources": [
+            [
+              "Searing, commercial and Islamic networks in Senegambia",
+              "https://assets.cambridge.org/97805215/34529/excerpt/9780521534529_excerpt.pdf#page=4"
+            ],
+            [
+              "Boulègue, Wolof kingdoms and Islamic movements",
+              "https://www.karthala.com/accueil/2678-les-royaumes-wolof-dans-l-espace-senegambien-xiiie-xviiie-siecle-9782811108809.html"
+            ]
+          ],
+          "atlasEntry": "fuuta-tooro-muslim-networks",
+          "atlasYear": 1600,
+          "atlasEra": "modern"
+        },
+        {
+          "id": "goree-atlantic-port",
+          "date": "1677-1848 CE, selected phase",
+          "label": "Gorée and Atlantic slavery",
+          "place": "Gorée Island, off Dakar, Senegal",
+          "center": [
+            -17.398,
+            14.667
+          ],
+          "mapLabel": "Gorée",
+          "summary": "France took Gorée in 1677. Subsequent Anglo-French contests included British occupation during the Seven Years War and restoration to France in 1763. African intermediaries and European merchants operated within Atlantic commercial networks that included the forced sale and shipment of enslaved people.",
+          "note": "The period marks selected political and commercial developments. Holding an island or a fort conferred neither control of the hinterland nor sovereignty over its peoples.",
+          "sources": [
+            [
+              "UNESCO, Island of Gorée",
+              "https://whc.unesco.org/en/list/26/"
+            ],
+            [
+              "Treaty of Paris, 1763, Article X",
+              "https://avalon.law.yale.edu/18th_century/paris763.asp"
+            ]
+          ],
+          "atlasEntry": "goree-atlantic-port",
+          "atlasYear": 1677,
+          "atlasEra": "modern"
+        },
+        {
+          "id": "waalo-lower-senegal-exchange",
+          "date": "18th to mid-19th centuries CE",
+          "label": "Waalo and lower Senegal River commerce",
+          "place": "Waalo and the lower Senegal Valley, present-day Senegal and Mauritania",
+          "center": [
+            -16.42,
+            16.49
+          ],
+          "mapLabel": "Waalo river trade",
+          "summary": "Waalo lay near the river mouth and Saint-Louis, where African merchants and boat crews linked inland and Atlantic exchange. Wolof-speaking Waalo communities dealt with traders from the Fuuta Tooro and upper valley, Mauritanian groups and French buyers. Gum arabic and provisions circulated alongside the forced sale and transport of enslaved people.",
+          "note": "The route connects representative river markets. Commerce varied by period and involved different communities and intermediaries.",
+          "sources": [
+            [
+              "James F. Searing, West African Slavery and Atlantic Commerce",
+              "https://assets.cambridge.org/97805215/34529/excerpt/9780521534529_excerpt.pdf"
+            ],
+            [
+              "Searing, The Atlantic kingdom",
+              "https://www.cambridge.org/core/books/west-african-slavery-and-atlantic-commerce/atlantic-kingdom-maritime-commerce-and-social-change/97260454A5D5C25A9F551FC62F0F5B85"
+            ],
+            [
+              "Barry, Senegambia in UNESCO General History of Africa V",
+              "https://repository.out.ac.tz/407/1/Vol_5._Africa_from_the_Sixteenth_to_the_Eighteenth_Century_editor_B.A.OGOT%28FILEminimizer%29.pdf#page=289"
+            ]
+          ],
+          "atlasEntry": "waalo-lower-senegal-exchange",
+          "atlasYear": 1750,
+          "atlasEra": "modern",
+          "tradeStops": [
+            {
+              "label": "Saint-Louis",
+              "center": [
+                -16.5,
+                16.03
+              ]
+            },
+            {
+              "label": "Middle Senegal Valley",
+              "center": [
+                -14.96,
+                16.65
+              ]
+            }
+          ]
+        },
+        {
           "id": "jolof-later-kingdom",
           "date": "1800-1890 CE",
           "label": "Jolof after the empire",
@@ -29564,6 +30258,36 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           ],
           "atlasEntry": "jolof-later-kingdom",
           "atlasYear": 1800,
+          "atlasEra": "modern"
+        },
+        {
+          "id": "lebu-cap-vert-autonomy",
+          "date": "Late 18th to early 19th century CE",
+          "label": "Lebu autonomy on the Cap-Vert Peninsula",
+          "place": "Cap-Vert Peninsula, present-day Senegal",
+          "center": [
+            -17.4,
+            14.76
+          ],
+          "mapLabel": "Lebu Cap-Vert",
+          "summary": "Lebu fishing and farming settlements on the Cap-Vert Peninsula broke with the authority of the damel of Kayor around the turn of the nineteenth century. The Lebu developed their own institutions while remaining connected to nearby Wolof-speaking communities. Lebu speech is closely associated with Wolof, alongside a distinct community identity.",
+          "note": "The date is approximate. Political autonomy, language and community identity describe different aspects of Lebu history.",
+          "sources": [
+            [
+              "Jean Boulègue, Les royaumes wolof dans l’espace sénégambien",
+              "https://www.karthala.com/accueil/2678-les-royaumes-wolof-dans-l-espace-senegambien-xiiie-xviiie-siecle-9782811108809.html"
+            ],
+            [
+              "Searing, Lebu settlements and the regional language landscape",
+              "https://assets.cambridge.org/97805215/34529/excerpt/9780521534529_excerpt.pdf#page=4"
+            ],
+            [
+              "Comptoirs et villes coloniales du Sénégal, Cap-Vert and Kayor",
+              "https://horizon.documentation.ird.fr/exl-doc/pleins_textes/pleins_textes_7/b_fdi_03_05/37474.pdf#page=82"
+            ]
+          ],
+          "atlasEntry": "lebu-cap-vert-autonomy",
+          "atlasYear": 1810,
           "atlasEra": "modern"
         },
         {
@@ -29617,6 +30341,26 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         {
           "entry": "dakar-lebu-french-post",
           "year": 1857
+        },
+        {
+          "entry": "siin-saalum",
+          "year": 1500
+        },
+        {
+          "entry": "fuuta-tooro-denyanke",
+          "year": 1550
+        },
+        {
+          "entry": "fuuta-tooro-islam-reform",
+          "year": 1776
+        },
+        {
+          "entry": "senegambia-colonial-province",
+          "year": 1783
+        },
+        {
+          "entry": "senegambia-confederation",
+          "year": 1982
         }
       ]
     },
@@ -33040,7 +33784,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "id": "bundu-imamate",
           "date": "Late 17th to mid-19th century CE - selected phase",
           "label": "Bundu and Malik Sy",
-          "place": "Bundu near the Faleme valley, eastern Senegal",
+          "place": "Bundu near the Falémé valley, eastern Senegal",
           "center": [
             -12.55,
             14.24
@@ -33492,6 +34236,10 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "entry": "west-african-goat-types",
           "label": "West Africa · differentiated goat populations",
           "year": 2026
+        },
+        {
+          "entry": "waalo-lower-senegal-exchange",
+          "year": 1750
         }
       ],
       "regions": [
@@ -33802,6 +34550,47 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "atlasEntry": "gambia-river-early-portuguese-contacts",
           "atlasEra": "kingdoms",
           "atlasYear": 1456
+        },
+        {
+          "id": "gambia-river-atlantic-posts",
+          "date": "1681-1783 CE, selected phase",
+          "label": "Albreda and Kunta Kinteh Island",
+          "place": "Lower Gambia River, The Gambia",
+          "center": [
+            -16.36,
+            13.32
+          ],
+          "mapLabel": "Albreda and Kunta Kinteh",
+          "summary": "A French post at Albreda from 1681 faced the English fort on the island then known as James Island, now Kunta Kinteh. European traders negotiated access to river markets with African rulers and brokers. These posts took part in Atlantic trafficking in enslaved people. Fighting during the American War of Independence included the destruction of the island fort by a French force in 1779, as dated in the UNESCO nomination.",
+          "note": "The dates bracket selected events. European trading posts coexisted with African political authorities and did not define territorial control of the river basin.",
+          "sources": [
+            [
+              "UNESCO, Kunta Kinteh Island and Related Sites",
+              "https://whc.unesco.org/uploads/nominations/761rev.pdf#page=62"
+            ],
+            [
+              "Historical treaties and trade in Senegambia",
+              "https://www.cambridge.org/core/journals/history-in-africa/article/vivre-en-paix-et-en-bonne-intelligence-avec-les-princes-locaux-in-senegambia-in-the-age-of-slave-economy-diplomatic-treaties-trade-conflicts-and-peace-in-interaction-16791815/3D78436EE79DD7C86CF0CBDC3AD00DD5"
+            ]
+          ],
+          "atlasEntry": "gambia-river-atlantic-posts",
+          "atlasYear": 1681,
+          "atlasEra": "modern"
+        }
+      ],
+      "eraHighlights": [
+        {
+          "entry": "jolof",
+          "year": 1450,
+          "label": "Jolof and the wider Senegambian political landscape"
+        },
+        {
+          "entry": "senegambia-colonial-province",
+          "year": 1783
+        },
+        {
+          "entry": "senegambia-confederation",
+          "year": 1982
         }
       ]
     },
@@ -34134,7 +34923,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "id": "gold-bambuk-western-sahara",
           "date": "11th-12th centuries CE",
           "label": "Bambuk goldfields and western Saharan trade",
-          "place": "Faleme and upper Senegal basin, near the Senegal-Mali border",
+          "place": "Falémé and upper Senegal basin, near the Senegal-Mali border",
           "center": [
             -11.25,
             12.85
@@ -36718,8 +37507,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
             14.35
           ],
           "mapLabel": "Siin area",
-          "summary": "Siin and Saalum became important centers in Seereer history. Oral traditions and archaeology suggest population movements from the Senegal Valley, with varied timing and participants.",
-          "note": "The pin is a broad regional reference. A language relationship gives evidence of shared linguistic ancestry.",
+          "summary": "Siin and Saalum became important centers in Seereer history. Oral traditions and archaeology suggest population movements from the Senegal Valley, with varied timing and participants. Seereer traditions associate the Gelwaar (Guelowar) ruling lineages with Kaabu. Accounts describe their integration with locally established families and lamanes, whose authority was connected to landholding. This was a dynastic and institutional relationship in communities that remained predominantly Seereer-speaking.",
+          "note": "The period highlights late medieval state formation. Siin and Saalum had distinct chronologies. The marker is an approximate regional reference. Dynastic traditions do not establish mass migration or a fixed founding year. The death of the last Gelwaar king of Siin in 1969 marks a later end of kingship there.",
           "sources": [
             [
               "Konstantin Pozdniakov · Proto-Fula–Sereer",
@@ -36732,6 +37521,18 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
             [
               "Ibrahima Thiaw · From the Senegal River to Siin",
               "https://www.academia.edu/5560876/From_the_Senegal_River_to_Siin_the_archaeology_of_Sereer_migration_in_northern_Senegambia_In_Ulbe_Bosma_Gijs_Kessler_and_Leo_Lucassen_eds_Belonging_Membership_and_Mobility_in_Global_History_pp_93_111_Leiden_Brill_Publishers"
+            ],
+            [
+              "François G. Richard · Archaeological research in Siin",
+              "https://static1.squarespace.com/static/5bd0e66f8d97400eb0099556/t/5bdc5fbb4fa51a4c4624074d/1541169083586/Nyame%2BAkuma%2BIssue%2B063-Richard.pdf#page=1"
+            ],
+            [
+              "Martin and Becker, Histoire du Sine-Saloum",
+              "https://horizon.documentation.ird.fr/exl-doc/pleins_textes/pleins_textes_5/b_fdi_31-32/35086.pdf"
+            ],
+            [
+              "Prophéties et politique au Sénégal, Siin kingship",
+              "https://api.pageplace.de/preview/DT0400.9782336383354_A49340883/preview-9782336383354_A49340883.pdf#page=25"
             ]
           ],
           "atlasEntry": "siin-saalum",
@@ -36795,6 +37596,13 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "overviewCenter": [
         -16.4,
         14.35
+      ],
+      "eraHighlights": [
+        {
+          "entry": "jolof",
+          "year": 1450,
+          "label": "Jolof and the wider Senegambian political landscape"
+        }
       ]
     },
     {
@@ -37839,6 +38647,28 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
   ],
   "books": [
     {
+      "title": "West African Slavery and Atlantic Commerce: The Senegal River Valley, 1700-1860",
+      "author": "James F. Searing",
+      "publisher": "Cambridge University Press",
+      "eras": [
+        "kingdoms",
+        "modern"
+      ],
+      "topics": "Wolof, Seereer and Lebu histories, river commerce, and Atlantic slavery. Relevant introduction and chapter material consulted.",
+      "url": "https://assets.cambridge.org/97805215/34529/excerpt/9780521534529_excerpt.pdf"
+    },
+    {
+      "title": "Les royaumes wolof dans l’espace sénégambien (XIIIe-XVIIIe siècle)",
+      "author": "Jean Boulègue",
+      "publisher": "Karthala",
+      "eras": [
+        "kingdoms",
+        "modern"
+      ],
+      "topics": "Jolof, Kayor, Waalo, Muslim movements and Lebu autonomy. Publisher chapter outline consulted.",
+      "url": "https://www.karthala.com/accueil/2678-les-royaumes-wolof-dans-l-espace-senegambien-xiiie-xviiie-siecle-9782811108809.html"
+    },
+    {
       "title": "A Neolithic Cemetery in the Northern Dongola Reach: Excavations at Site R12",
       "author": "Sandro Salvatori and Donatella Usai (eds.)",
       "year": "2008",
@@ -38658,6 +39488,8 @@ function drawLegend(active) {
   const legend=byId('legend');
   legend.replaceChildren();
   const markers = timelineLayerMarkers(active);
+  const topic = selectedMilestoneTopic();
+  if (topic) legend.append(make('small',topic + ' · Other sites dimmed'));
   if (era.id==='origins') legend.append(make('small','● Documented fossil sites'));
   else {
     for(const [name,color] of Object.entries(regions)) {
@@ -38794,6 +39626,15 @@ function timelineEntries(year=currentYear()) {
 function themeStops(topic) {
   return Object.entries(thematicMilestones).flatMap(([name,rows]) =>
     topic && topic !== name ? [] : rows.filter(([eraId])=>eraId===era.id).map(([,year,entry,label])=>({year,entry,label})));
+}
+
+function selectedMilestoneTopic() {
+  return timelinePane==='milestones' ? byId('milestone-topic').value : '';
+}
+
+function milestoneMarkerOpacity(topic) {
+  const matching = topic ? new Set(themeStops(topic).map(stop=>stop.entry)) : null;
+  return entry=>!matching || matching.has(entry.id) ? 1 : 0.2;
 }
 
 function renderTimelineMilestones() {
@@ -39116,9 +39957,9 @@ function render() {
   }
 }
 
-function appendLinkedPeople(container, entry) {
+function linkedPeopleForEntry(entry) {
   const members = allPeoplePolities[entry.id] || [];
-  const links = people.flatMap(person=>{
+  return people.flatMap(person=>{
     const matches = item=>(item.atlasEntry || person.polity)===entry.id;
     const exact = eraOverview ? -1 : person.chapters.findIndex(item=>matches(item) && item.atlasYear===currentYear());
     const chapter = exact>=0 ? exact : person.chapters.findIndex(matches);
@@ -39129,6 +39970,10 @@ function appendLinkedPeople(container, entry) {
     const linkedChapter = exact>=0 ? exact : memberChapter>=0 ? memberChapter : chapter;
     return linkedChapter>=0 || person.polity===entry.id || related ? [{person,chapter:linkedChapter,member}] : [];
   }).sort((a,b)=>a.person.name.localeCompare(b.person.name));
+}
+
+function appendLinkedPeople(container, entry) {
+  const links = linkedPeopleForEntry(entry);
   if (!links.length) return;
   const section = make('section','');
   section.append(make('h4','Related Peoples profiles'));
@@ -39372,6 +40217,7 @@ function renderProfile() {
     appendMilestoneImpact(record,currentEntry.peopleMilestone);
     appendTimelineLink(record,currentEntry,chapter.atlasYear,chapter.atlasLabel);
   }
+  appendRelatedPeople(record,[profile],currentEntry);
   appendPeopleMilestones(record,new Set([profile.id]),chapter.atlasYear === undefined ? undefined : currentEntry);
   const polities = entries.filter(entry=>entry.id!==(chapter.atlasEntry || profile.polity)
     && allPeoplePolities[entry.id]?.some(([id])=>id===profile.id))
@@ -39625,6 +40471,7 @@ function drawGeographicReferences(markers) {
 
 function renderMapEntries() {
   const markers=byId('markers');
+  hideMapMarkerTooltip();
   markers.style.removeProperty('--people-color');
   if (profile) markers.style.setProperty('--people-color',peopleColor(profile));
   markers.replaceChildren();
@@ -39637,6 +40484,7 @@ function renderMapEntries() {
     const year=currentYear();
     const active=timelineEntries(year);
     const mapEntries=timelineLayerMarkers(active);
+    const topicOpacity = milestoneMarkerOpacity(selectedMilestoneTopic());
     for (const entry of active) {
       if (!showsPrehistoricCorridor(entry)) continue;
       const points = entry.schematicCorridor.map(point=>mapPoint(...point));
@@ -39654,9 +40502,9 @@ function renderMapEntries() {
       const featured = mapEntries.find(entry=>entry.id===selected);
       const otherEntries = mapEntries.filter(entry=>entry.id!==selected);
       const positions = overviewMarkerPositions(featured ? [featured,...otherEntries] : otherEntries);
-      for (const entry of otherEntries) drawMarker(entry,0.88,false,positions.get(entry.id));
+      for (const entry of otherEntries) drawMarker(entry,0.88*topicOpacity(entry),false,positions.get(entry.id));
       if (byId('paleogeography').checked) drawGeographicReferences(markers);
-      if (featured) drawMarker(featured,1,false,positions.get(featured.id));
+      if (featured) drawMarker(featured,topicOpacity(featured),false,positions.get(featured.id));
       return;
     }
     for (const route of visibleTradeRoutes(active)) drawTradeRoute(markers,route,true,()=>selectEntry(route.id));
@@ -39666,12 +40514,12 @@ function renderMapEntries() {
     const visibleSelection = mapEntries.find(entry=>entry.id===selected);
     const order=[...mapEntries.filter(entry=>entry.id!==selected),...mapEntries.filter(entry=>entry.id===selected)];
     for (const entry of timelineLayerMarkers(legacyMarkers(active, year))) {
-      drawMarker(entry, 0.32 * (1 - (year - entry.end) / legacyDisplayYears), true);
+      drawMarker(entry, 0.32 * (1 - (year - entry.end) / legacyDisplayYears) * topicOpacity(entry), true);
     }
     const positions = overviewMarkerPositions(visibleSelection ? [visibleSelection,...order.slice(0,-1)] : order);
     for (const entry of order) {
       const markerYear = Math.max(entry.start,Math.min(entry.end,year));
-      drawMarker(entry,markerOpacity(entry,markerYear),false,positions.get(entry.id));
+      drawMarker(entry,markerOpacity(entry,markerYear)*topicOpacity(entry),false,positions.get(entry.id));
     }
     if (byId('paleogeography').checked) drawGeographicReferences(markers);
     return;
@@ -39862,6 +40710,65 @@ function appendPeopleProfileNavigation(container, person) {
     button.addEventListener('click',()=>openProfile(member));
     container.append(button);
   }
+}
+
+function appendRelatedPeople(container, profiles, currentEntry) {
+  const ids = new Set(profiles.map(person=>person.id));
+  const related = new Map();
+  function add(person, label, chapter=-1) {
+    if (!person || ids.has(person.id)) return;
+    if (!related.has(person.id)) related.set(person.id,{person,chapter,reasons:new Set()});
+    const item = related.get(person.id);
+    if (item.chapter<0 && chapter>=0) item.chapter=chapter;
+    item.reasons.add(label);
+  }
+  for (const person of people) {
+    for (const topic of person.context || []) {
+      if (ids.has(person.id)) add(people.find(candidate=>candidate.id===topic.profile),topic.label);
+      else if (ids.has(topic.profile)) add(person,topic.label);
+    }
+  }
+  for (const [id,chapterId,label,others=[]] of peopleMapConnections.connection || []) {
+    const person = people.find(candidate=>candidate.id===id);
+    if (ids.has(id)) {
+      for (const other of others) add(people.find(candidate=>candidate.id===other),label);
+    } else if (others.some(other=>ids.has(other))) {
+      add(person,label || 'Documented community connection',person?.chapters.findIndex(chapter=>chapter.id===chapterId));
+    }
+  }
+  const chapterEntries = new Set(profiles.flatMap(person=>person.chapters.map(chapter=>chapter.atlasEntry || person.polity)));
+  const referencedEntries = new Set(profiles.flatMap(person=>(person.eraHighlights || []).map(item=>item.entry)));
+  const priority = entry=>entry===currentEntry ? 0 : entry.peopleMilestone ? 1 : 2;
+  for (const entry of [...entries].sort((a,b)=>priority(a)-priority(b))) {
+    const sharedPolity = allPeoplePolities[entry.id]?.some(([id])=>ids.has(id));
+    const sharedMilestone = entry.peopleMilestone?.profiles.some(id=>ids.has(id));
+    const sharedChapter = chapterEntries.has(entry.id) || referencedEntries.has(entry.id);
+    if (!(sharedPolity || sharedMilestone || sharedChapter)) continue;
+    for (const {person,chapter,member} of linkedPeopleForEntry(entry)) {
+      if (!(sharedPolity && member) && !(sharedMilestone && entry.peopleMilestone.profiles.includes(person.id))
+        && !(sharedChapter && (entry===currentEntry || chapterEntries.has(entry.id) || chapter>=0) &&
+          !person.prehistoric && profiles.some(profile=>!profile.prehistoric))) continue;
+      add(person,entry.name,chapter);
+    }
+  }
+  if (!related.size) return;
+  const details = make('details','');
+  details.open = profiles.length===1;
+  details.append(make('summary','Related peoples (' + related.size + ')'));
+  const list = make('ul','');
+  for (const {person,chapter,reasons} of [...related.values()].sort((a,b)=>comparePeopleLabels(a.person.name,b.person.name))) {
+    const item = make('li','');
+    const button = make('button',person.name,'profile-link');
+    button.type = 'button';
+    button.addEventListener('click',()=>{
+      openProfile(person,Math.max(chapter,0));
+      byId('milestones').querySelector('[aria-current=true]')?.focus();
+    });
+    item.append(button,make('p',[...reasons].slice(0,3).join(' · '),'muted'));
+    list.append(item);
+  }
+  details.append(list);
+  container.append(details);
 }
 
 function appendPeopleLanguageKey(legend, profiles) {
@@ -40101,6 +41008,7 @@ function renderPeopleGroupHistory(history, members) {
     if (entry) appendTimelineLink(section,entry,chapter.atlasYear,chapter.atlasLabel);
     record.append(section);
   }
+  appendRelatedPeople(record,[history,...members]);
 }
 
 function renderPeoplePolity(polity) {
@@ -40173,9 +41081,6 @@ function drawPeopleOverview(markers) {
     const item = svg('g',{class:'marker people-overview-marker',role:'button',tabindex:0,'aria-label':person.name});
     item.dataset.profileId = person.id;
     if (peopleMultiSelect) item.setAttribute('aria-pressed',selectedPeople.has(person.id));
-    const title = svg('title',{});
-    title.textContent = person.name;
-    item.append(title);
     if (markerX !== x || markerY !== y) item.append(svg('line',{class:'people-overview-leader',x1:x,y1:y,x2:markerX,y2:markerY}));
     item.append(svg('circle',{class:'people-overview-pin',cx:markerX,cy:markerY,r:radius,style:'--people-color:'+peopleColor(person)}));
     const label = svg('text',{class:'map-label',x:markerX+8,y:markerY+4});
@@ -40541,6 +41446,48 @@ byId('prehistoric-routes').addEventListener('change',render);
 byId('layer-markers-only').addEventListener('change',render);
 const map = document.querySelector('.map');
 const mapSvg = map.querySelector('svg');
+const markerTooltip = byId('map-marker-tooltip');
+let tooltipMarker;
+
+function hideMapMarkerTooltip() {
+  tooltipMarker?.classList.remove('has-marker-tooltip');
+  tooltipMarker = undefined;
+  markerTooltip.hidden = true;
+}
+
+function showMapMarkerTooltip(marker) {
+  hideMapMarkerTooltip();
+  const pin = marker.querySelector('.pin,.people-overview-pin');
+  if (!pin) return;
+  tooltipMarker = marker;
+  marker.classList.add('has-marker-tooltip');
+  markerTooltip.textContent = marker.querySelector('.map-label')?.textContent || marker.getAttribute('aria-label');
+  markerTooltip.hidden = false;
+  const anchor = pin.getBoundingClientRect();
+  const bounds = map.getBoundingClientRect();
+  const viewport = mapSvg.getBoundingClientRect();
+  const {width,height} = markerTooltip.getBoundingClientRect();
+  const left = Math.max(8,Math.min(bounds.width-width-8,(anchor.left+anchor.right-width)/2-bounds.left));
+  const above = anchor.top-height-8;
+  const top = Math.max(viewport.top+4,Math.min(viewport.bottom-height-4,above>=viewport.top+4 ? above : anchor.bottom+8));
+  markerTooltip.style.left = left+'px';
+  markerTooltip.style.top = (top-bounds.top)+'px';
+}
+
+mapSvg.addEventListener('pointerover',event=>{
+  const marker = event.target.closest('.marker[role="button"]');
+  if (event.pointerType!=='touch' && marker && !marker.contains(event.relatedTarget)) showMapMarkerTooltip(marker);
+});
+mapSvg.addEventListener('pointerout',event=>{
+  if (tooltipMarker?.contains(event.target) && !tooltipMarker.contains(event.relatedTarget)) hideMapMarkerTooltip();
+});
+mapSvg.addEventListener('focusin',event=>{
+  const marker = event.target.closest('.marker[role="button"]');
+  if (marker?.matches(':focus-visible')) showMapMarkerTooltip(marker);
+});
+mapSvg.addEventListener('focusout',event=>{
+  if (event.target===tooltipMarker) hideMapMarkerTooltip();
+});
 const canvas = byId('globe');
 const globeContext = canvas.getContext('2d');
 const baseSelect = byId('basemap');
