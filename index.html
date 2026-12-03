@@ -131,10 +131,9 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 .trade-stop{fill:#d7addf;stroke:#18252b;stroke-width:calc(1.6px * var(--map-pin-scale, 1));pointer-events:none}
 .trade-legend{display:inline-block;width:1rem;border-top:2px dashed #d7addf;margin:0 .25rem .15rem 0}
 .waterway-line{fill:none;stroke:#67d7e5;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
-.marker[data-kind=paleogeography]{color:#6bd6c3!important}
-.marker[data-kind=paleogeography] .region{fill-opacity:.16;stroke-dasharray:5 4}
-.marker[data-kind=paleogeography]:not([data-study-pin]) .pin{display:none}
-.marker[data-kind=paleogeography]:not([data-study-pin]):not([aria-hidden=true]) .region{pointer-events:visibleStroke}
+.marker[data-kind=paleogeography],.marker[data-geography-study]{color:#6bd6c3!important}
+.marker[data-geography-study] .region{fill-opacity:.16;stroke-width:2;stroke-dasharray:5 4}
+.marker[data-geography-study] .map-label{display:block}
 .legend-line{display:inline-block;width:1rem;height:0;border-top:2px solid #67d7e5;margin:0 .25rem .15rem 0}
 .study-legend{display:inline-block;width:.8rem;height:.45rem;border:1px dashed #6bd6c3;background:#6bd6c333;margin:0 .25rem .02rem 0}
 .legend a{color:var(--gold);text-underline-offset:.2em}
@@ -206,12 +205,12 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 <label>Basemap <select id="basemap" aria-label="Basemap"><option value="standard">Standard</option><option value="satellite">Satellite</option><option value="terrain" selected>Terrain</option></select></label>
 <label>View <select id="projection" aria-label="Map projection"><option value="flat">2D map</option><option value="globe">3D globe</option></select></label>
 <button id="zoom-in" type="button" aria-label="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out">−</button><button id="reset-map" type="button">Reset view</button>
-<label><input type="checkbox" id="borders"> Modern borders</label><label><input type="checkbox" id="waterways"> Major African rivers (modern reference)</label><label><input type="checkbox" id="trade-routes"> Trade routes</label><label id="people-migration-option" hidden><input id="people-migration-layer" type="checkbox"> Migration routes</label><label id="people-connection-option" hidden><input id="people-connection-layer" type="checkbox"> Descent &amp; integration</label><label><input type="checkbox" id="paleogeography"> Historical geography (pilot regions)</label><span id="destination" hidden></span></div>
+<label><input type="checkbox" id="borders"> Modern borders</label><label><input type="checkbox" id="waterways"> Major African rivers (modern reference)</label><label><input type="checkbox" id="trade-routes"> Trade routes</label><label id="people-migration-option" hidden><input id="people-migration-layer" type="checkbox"> Migration routes</label><label id="people-connection-option" hidden><input id="people-connection-layer" type="checkbox"> Descent &amp; integration</label><label><input type="checkbox" id="paleogeography"> Historical geography</label><span id="destination" hidden></span></div>
 <div class="map-date" id="map-date" aria-hidden="true"></div>
 <span id="map-status" role="status"></span>
 <svg viewBox="0 0 650 640" tabindex="0" role="group" aria-labelledby="map-title map-desc">
 <title id="map-title">Historical atlas of Africa</title>
-<desc id="map-desc">Colored markers show approximate core regions or documented fossil sites at the selected time. Optional overlays show modern African river reference courses and broad, source-linked Egypt and Sahara study areas, not reconstructed shorelines.</desc>
+<desc id="map-desc">Colored markers show approximate regions or documented sites at the selected time. Optional overlays show modern rivers and sourced studies of past landscapes and climate. Dashed outlines indicate approximate study areas.</desc>
 <defs><linearGradient id="land-tone" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#a68856"/><stop offset=".42" stop-color="#766946"/><stop offset=".66" stop-color="#3c5e3e"/><stop offset="1" stop-color="#6d6341"/></linearGradient><marker id="demographic-arrow-campaign" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff9e80"/></marker><marker id="demographic-arrow-administration" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#d7b8ff"/></marker><marker id="demographic-arrow-contact" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#7de8bc"/></marker><marker id="migration-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#f1ca78"/></marker></defs>
 <g class="flat-layer"><defs><clipPath id="land-mask"><path d="M474.8,335.8L476.2,336.7L505.9,353.4L506.5,358.2L518.3,366.3L514.5,376.4L515.0,381.1L520.2,384.1L520.4,386.2L518.2,391.2L518.7,393.7L518.1,397.6L521.0,402.7L524.4,410.8L527.4,412.6L520.9,417.3L511.9,420.5L507.0,420.4L504.1,422.9L498.4,423.1L496.2,424.1L486.3,421.8L480.2,422.5L477.9,411.3L475.1,407.5L473.5,405.2L465.4,403.7L460.8,401.2L455.6,399.8L452.3,398.5L448.9,396.4L444.4,386.1L439.7,381.5L438.1,376.7L438.9,372.4L437.4,364.9L440.8,364.5L443.8,361.5L446.9,357.3L449.0,355.5L448.9,352.9L447.1,351.0L446.6,347.8L449.0,346.8L449.5,341.9L446.2,337.3L449.1,336.3L458.1,336.4L474.8,335.8Z"/>
 <path d="M125.7,101.2L125.8,101.8L125.6,103.4L125.6,115.8L98.7,115.3L98.9,136.3L91.2,137.1L89.2,141.3L90.8,153.1L58.7,153.1L56.9,155.8L57.2,152.3L57.4,152.4L75.8,151.7L76.8,148.7L80.2,145.1L82.9,133.7L94.3,124.9L98.2,114.6L100.7,113.9L103.4,107.6L110.3,106.7L113.2,107.7L117.0,107.7L119.6,105.9L124.7,105.6L124.5,101.2L125.7,101.2Z"/>
@@ -923,6 +922,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "konduga-mega-chad",
+      "geographyStudy": "Mega-Chad lake margin",
       "name": "Konduga · pottery near Mega-Chad",
       "era": "farmers",
       "kind": "site",
@@ -1063,6 +1063,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "lake-yoa-saharan-drying",
+      "geographyStudy": "Lake Yoa sediments",
       "name": "Lake Yoa · gradual Saharan drying",
       "era": "farmers",
       "groups": [
@@ -1323,6 +1324,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "wadi-howar-holocene",
+      "geographyStudy": "Wadi Howar paleoriver",
       "name": "Wadi Howar · settlement along a former river",
       "era": "farmers",
       "kind": "site",
@@ -1661,6 +1663,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "sahara-drying-occupation",
+      "geographyStudy": "Eastern Sahara drying",
       "name": "Eastern Sahara · drying and changing settlement",
       "era": "farmers",
       "kind": "site",
@@ -1687,6 +1690,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "bosumtwi-last-glacial-maximum",
+      "geographyStudy": "Lake Bosumtwi pollen",
       "name": "Last Glacial Maximum · Lake Bosumtwi vegetation",
       "era": "hunter",
       "kind": "site",
@@ -1710,6 +1714,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "ounjougou-ogolian-hiatus",
+      "geographyStudy": "Ounjougou dry interval",
       "name": "Ounjougou · Ogolian aridity and a gap in the record",
       "era": "hunter",
       "kind": "site",
@@ -1733,6 +1738,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "african-humid-period-onset",
+      "geographyStudy": "West African marine core",
       "name": "African Humid Period · initial increase in rainfall",
       "era": "hunter",
       "kind": "site",
@@ -1756,6 +1762,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "lake-child-younger-dryas",
+      "geographyStudy": "Lake Child pollen",
       "name": "Younger Dryas · drying at Lake Child",
       "era": "hunter",
       "kind": "site",
@@ -1779,6 +1786,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "masoko-early-holocene-monsoon",
+      "geographyStudy": "Lake Masoko sediments",
       "name": "Early Holocene · monsoon change at Lake Masoko",
       "era": "farmers",
       "kind": "site",
@@ -2293,6 +2301,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "bargny-coastal-msa",
+      "geographyStudy": "Bargny coastal deposits",
       "name": "Bargny · coastal Middle Stone Age",
       "era": "sapiens",
       "kind": "site",
@@ -25577,7 +25586,32 @@ function drawMajorWaterways(markers) {
     appendSegment();
   }
 }
-function appendLayerLegend(legend) {
+function isGeographyStudy(entry) {
+  return entry.mapLayer === 'paleogeography' || Boolean(entry.geographyStudy);
+}
+
+function nearestGeographyStudy() {
+  const year = currentYear();
+  let nearest;
+  for (const entry of entries) {
+    if (!isGeographyStudy(entry)) continue;
+    for (const target of eras) {
+      if (!(entry.groups || [entry.era]).includes(target.id)) continue;
+      const start = Math.max(entry.start,target.start);
+      const end = Math.min(entry.end,target.end);
+      if (start > end) continue;
+      const date = Math.max(start,Math.min(year,end));
+      const distance = Math.abs(year-date);
+      if (!nearest || (target === era && nearest.target !== era) ||
+          ((target === era) === (nearest.target === era) && distance < nearest.distance)) {
+        nearest = {entry,target,date,distance};
+      }
+    }
+  }
+  return nearest;
+}
+
+function appendLayerLegend(legend, active = []) {
   if (byId('waterways').checked) {
     const note=make('small','Major African rivers · modern reference courses, not historic channels');
     note.prepend(make('i','','legend-line'));
@@ -25586,10 +25620,24 @@ function appendLayerLegend(legend) {
     note.append(' · ',source);
     legend.append(note);
   }
-  if (byId('paleogeography').checked) {
-    const note=make('small',profile ? 'Historical geography is available in Timeline view.' : 'Pilot study areas are schematic, not reconstructed shorelines.');
+  if (byId('paleogeography').checked && !peopleView) {
+    const count = active.filter(isGeographyStudy).length;
+    const note=make('small',count ? 'Historical geography · teal pins and approximate study areas' :
+      eraOverview ? 'No historical geography studies in this era.' : 'No historical geography studies at this date.');
     note.prepend(make('i','','study-legend'));
     legend.append(note);
+    if (!count) {
+      const nearest = nearestGeographyStudy();
+      if (!nearest) return;
+      const button = make('button','See '+(nearest.entry.geographyStudy || nearest.entry.mapLabel),'profile-link');
+      button.type = 'button';
+      button.addEventListener('click',()=>{
+        if (nearest.target !== era) showEra(nearest.target.id);
+        jumpToTimelineRecord(nearest.entry,nearest.date);
+        byId('active').querySelector('[aria-pressed=true]')?.focus();
+      });
+      legend.append(button);
+    }
   }
 }
 function visibleTradeRoutes(active) {
@@ -25628,7 +25676,7 @@ function drawLegend(active) {
   }
   if (eraOverview) {
     legend.append(make('small','Sites from across this era. Select a marker or move the slider to view a date.'));
-    appendLayerLegend(legend);
+    appendLayerLegend(legend,active);
     return;
   }
   if (active.some(entry=>entry.id===selected && entry.migration)) legend.append(make('small','Dashed arrow · approximate migration direction'));
@@ -25643,7 +25691,7 @@ function drawLegend(active) {
   for (const entry of legacyMarkers(active, currentYear())) {
     legend.append(make('small','Faint earlier marker · ' + entry.mapLegacy.label));
   }
-  appendLayerLegend(legend);
+  appendLayerLegend(legend,active);
 }
 
 let selected = 'egypt';
@@ -25814,9 +25862,10 @@ function drawMarker(entry, opacity = 1, legacy = false, overviewPoint) {
   }
   if(entry.kind!=='fossil') group.style.color=regions[mapRegion(entry.center)];
   const studyPin = entry.pinEra === era.id;
-  const showHalo = (!eraOverview || entry.id === selected) && (!studyPin || byId('paleogeography').checked);
+  const showGeography = byId('paleogeography').checked && isGeographyStudy(entry);
+  const showHalo = showGeography || ((!eraOverview || entry.id === selected) && !studyPin);
   const [rx, ry] = entry.radius || [12,12];
-  if (studyPin) group.setAttribute('data-study-pin','');
+  if (showGeography) group.setAttribute('data-geography-study','');
   if (showHalo) group.append(svg('ellipse',{class:'region',cx:point[0],cy:point[1],rx,ry}));
   if (x!==point[0] || y!==point[1]) {
     group.append(svg('line',{class:'era-overview-leader',x1:point[0],y1:point[1],x2:x,y2:y,'aria-hidden':'true'}));
@@ -25831,8 +25880,8 @@ function drawMarker(entry, opacity = 1, legacy = false, overviewPoint) {
   const labelOnLeft = !globeMode && !map.classList.contains('zoomed') && x > 610;
   const text = svg('text',{class:'map-label',x:x+(labelOnLeft ? -labelOffset : labelOffset),
     y:y+(entry.labelDrop || 4),'text-anchor':labelOnLeft ? 'end' : 'start'});
-  text.textContent = entry.mapLabel;
-  if (eraOverview || studyPin || map.classList.contains('zoomed') || entry.id === selected) group.append(text);
+  text.textContent = showGeography ? entry.geographyStudy || entry.mapLabel : entry.mapLabel;
+  if (eraOverview || studyPin || showGeography || map.classList.contains('zoomed') || entry.id === selected) group.append(text);
   if (legacy) {
     byId('markers').append(group);
     return;
@@ -25841,12 +25890,7 @@ function drawMarker(entry, opacity = 1, legacy = false, overviewPoint) {
   group.addEventListener('keydown', event => {
     if (event.key === 'Enter' || event.key === ' ') {event.preventDefault(); selectEntry(entry.id);}
   });
-  const markers = byId('markers');
-  if (entry.kind === 'paleogeography' && !studyPin) {
-    markers.prepend(group);
-  } else {
-    markers.append(group);
-  }
+  byId('markers').append(group);
 }
 
 function appendHistoricalChange(container, related) {
