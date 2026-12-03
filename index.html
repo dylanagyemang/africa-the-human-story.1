@@ -126,6 +126,14 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 .migration-link{stroke:var(--gold);stroke-width:2;stroke-dasharray:4 5}
 .migration-link.migration-tentative{stroke-dasharray:1 6;opacity:.65}
 .trade-route{stroke:#d7addf;stroke-width:2;stroke-dasharray:8 4;pointer-events:none}
+.prehistoric-corridor{stroke:#92d6df;stroke-width:2;stroke-dasharray:2 5;vector-effect:non-scaling-stroke;pointer-events:none}
+.outlined-route{stroke-width:3.5;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none}
+.outlined-route.trade-route-exchange{stroke:#ffdc91;stroke-dasharray:2 7}
+.outlined-route.migration-link{stroke:#f5c0ff;stroke-dasharray:6 5;opacity:1}
+.outlined-route.migration-tentative{stroke-dasharray:2 6}
+.outlined-route.prehistoric-corridor{stroke:#a4f1fa;stroke-dasharray:2 7}
+.outlined-route.route-outline{stroke:#152830;stroke-width:6.5}
+.trade-legend.prehistoric-corridor-key{border-color:#92d6df;border-top-style:dotted}
 .map-route-hit{fill:none;stroke:transparent;stroke-width:12;vector-effect:non-scaling-stroke;pointer-events:stroke;cursor:pointer}
 .map-route-action:hover .map-route-hit,.map-route-action:focus-visible .map-route-hit{stroke:rgba(255,235,188,.24)}
 .marker[data-kind=trade]{color:#d7addf!important}
@@ -217,6 +225,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 </div></aside>
 <section class="map with-relief" aria-label="Map of Africa">
 <div class="map-toolbar">
+<label id="prehistoric-routes-option" hidden><input id="prehistoric-routes" type="checkbox" checked> Prehistoric connections</label>
+<label id="layer-markers-option"><input id="layer-markers-only" type="checkbox"> Layer markers only</label>
 <label>Basemap <select id="basemap" aria-label="Basemap"><option value="standard">Standard</option><option value="satellite">Satellite</option><option value="terrain" selected>Terrain</option></select></label>
 <label>View <select id="projection" aria-label="Map projection"><option value="flat">2D map</option><option value="globe">3D globe</option></select></label>
 <button id="zoom-in" type="button" aria-label="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out">−</button><button id="reset-map" type="button">Reset view</button>
@@ -226,7 +236,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 <svg viewBox="0 0 650 640" tabindex="0" role="group" aria-labelledby="map-title map-desc">
 <title id="map-title">Historical atlas of Africa</title>
 <desc id="map-desc">Colored markers show approximate regions or documented sites at the selected time. Optional overlays show modern rivers and sourced studies of past landscapes and climate. Dashed outlines indicate approximate study areas.</desc>
-<defs><linearGradient id="land-tone" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#a68856"/><stop offset=".42" stop-color="#766946"/><stop offset=".66" stop-color="#3c5e3e"/><stop offset="1" stop-color="#6d6341"/></linearGradient><marker id="demographic-arrow-campaign" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff9e80"/></marker><marker id="demographic-arrow-administration" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#d7b8ff"/></marker><marker id="demographic-arrow-contact" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#7de8bc"/></marker><marker id="migration-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#f1ca78"/></marker></defs>
+<defs><linearGradient id="land-tone" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#a68856"/><stop offset=".42" stop-color="#766946"/><stop offset=".66" stop-color="#3c5e3e"/><stop offset="1" stop-color="#6d6341"/></linearGradient><marker id="demographic-arrow-campaign" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#ff9e80" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-administration" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#d7b8ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-contact" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#7de8bc" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#f1ca78"/></marker><marker id="timeline-migration-arrow" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#f5c0ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker></defs>
 <g class="flat-layer"><defs><clipPath id="land-mask"><path d="M474.8,335.8L476.2,336.7L505.9,353.4L506.5,358.2L518.3,366.3L514.5,376.4L515.0,381.1L520.2,384.1L520.4,386.2L518.2,391.2L518.7,393.7L518.1,397.6L521.0,402.7L524.4,410.8L527.4,412.6L520.9,417.3L511.9,420.5L507.0,420.4L504.1,422.9L498.4,423.1L496.2,424.1L486.3,421.8L480.2,422.5L477.9,411.3L475.1,407.5L473.5,405.2L465.4,403.7L460.8,401.2L455.6,399.8L452.3,398.5L448.9,396.4L444.4,386.1L439.7,381.5L438.1,376.7L438.9,372.4L437.4,364.9L440.8,364.5L443.8,361.5L446.9,357.3L449.0,355.5L448.9,352.9L447.1,351.0L446.6,347.8L449.0,346.8L449.5,341.9L446.2,337.3L449.1,336.3L458.1,336.4L474.8,335.8Z"/>
 <path d="M125.7,101.2L125.8,101.8L125.6,103.4L125.6,115.8L98.7,115.3L98.9,136.3L91.2,137.1L89.2,141.3L90.8,153.1L58.7,153.1L56.9,155.8L57.2,152.3L57.4,152.4L75.8,151.7L76.8,148.7L80.2,145.1L82.9,133.7L94.3,124.9L98.2,114.6L100.7,113.9L103.4,107.6L110.3,106.7L113.2,107.7L117.0,107.7L119.6,105.9L124.7,105.6L124.5,101.2L125.7,101.2Z"/>
 <path d="M437.4,364.9L438.9,372.4L438.1,376.7L439.7,381.5L444.4,386.1L448.9,396.4L445.6,395.6L434.6,396.9L432.4,397.9L430.1,403.1L431.9,406.8L430.5,416.5L429.5,424.7L431.7,426.2L437.4,429.4L439.6,427.9L440.3,436.7L434.1,436.6L430.7,432.1L427.7,428.6L421.4,427.5L419.5,423.2L414.5,425.8L408.0,424.6L405.2,420.9L400.0,420.2L396.2,420.4L395.7,417.8L392.9,417.6L389.1,417.1L384.1,418.3L380.5,418.1L378.5,418.9L378.9,409.1L376.2,406.1L375.6,401.1L376.8,396.1L375.1,392.9L375.0,387.8L365.0,387.9L365.7,384.9L361.5,384.9L361.1,386.4L356.0,386.7L354.0,391.4L352.7,393.5L348.2,392.4L345.5,393.5L340.1,394.2L336.9,389.9L335.1,387.2L332.7,382.3L330.7,376.2L306.5,376.1L303.6,377.1L301.2,376.9L297.8,378.0L296.7,375.5L298.8,374.6L299.0,371.0L300.4,368.9L303.4,367.2L305.5,368.0L308.3,364.9L312.8,365.0L313.3,367.3L316.4,368.8L321.2,363.6L326.0,359.6L328.1,357.0L327.8,350.2L331.3,342.3L335.1,338.1L340.5,334.1L341.4,331.5L341.6,328.5L343.0,325.6L342.6,321.0L343.6,313.7L345.2,308.6L347.6,304.2L348.1,299.3L348.8,293.5L352.0,289.4L356.4,286.7L363.2,289.5L368.4,292.5L374.4,293.4L380.5,295.0L383.0,290.0L384.1,289.4L387.8,290.2L397.0,286.1L400.2,287.8L402.9,287.6L404.1,285.6L407.1,284.9L413.3,285.8L418.6,286.0L421.3,285.1L426.2,291.9L429.9,292.8L432.1,291.5L435.9,292.0L440.5,290.3L442.4,293.8L449.6,299.2L449.2,308.8L452.4,309.9L449.8,312.8L446.6,315.0L443.5,319.3L441.8,323.1L441.3,329.7L439.4,332.8L439.4,339.0L437.0,341.3L436.7,346.2L435.6,346.8L434.8,351.3L436.9,355.0L437.4,364.9Z"/>
@@ -423,6 +433,257 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     }
   ],
   "entries": [
+    {
+      "id": "turkana-pastoral-cemetery-beads",
+      "name": "Lake Turkana · stone beads and material sourcing",
+      "mapLabel": "Turkana beads",
+      "era": "farmers",
+      "groups": [
+        "farmers",
+        "kingdoms"
+      ],
+      "kind": "site",
+      "start": -3100,
+      "end": -2050,
+      "dateSystem": "BCE",
+      "period": "c. 3100?2050 BCE ? cemetery assemblages",
+      "milestoneDate": "Around 3100 BCE and later",
+      "center": [
+        36.06,
+        2.96
+      ],
+      "region": "Lake Turkana, Kenya ? Lothagam North regional reference",
+      "prehistoricEvidence": "provenance",
+      "summary": "Mineralogical analyses of beads from Lothagam North, Manemanya and Jarigole document many locally available materials. Known sources of two materials, amazonite and fluorite, lie more than 200 km away.",
+      "researchCaution": "The reported distance is to known sources. The precise deposits, source-to-cemetery itineraries, and scale of any exchange remain uncertain. The marker locates a find area.",
+      "sourceLabel": "Mineralogy and sourcing of stone beads from early pastoral cemeteries",
+      "source": "https://doi.org/10.1080/00934690.2023.2232703",
+      "additionalSources": [
+        [
+          "Hildebrand et al., Lothagam North cemetery",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC6130363/"
+        ]
+      ]
+    },
+    {
+      "id": "eastern-african-pastoral-expansion",
+      "name": "Eastern African pastoral expansion and admixture",
+      "mapLabel": "Rift herders",
+      "era": "kingdoms",
+      "kind": "site",
+      "start": -2250,
+      "end": -1300,
+      "dateSystem": "BCE",
+      "period": "c. 2250?1300 BCE ? successive dispersals",
+      "center": [
+        36.25,
+        -1.1
+      ],
+      "region": "South-central Kenyan Rift and northern Tanzania ? regional reference",
+      "summary": "After early herding in Turkana, sheep, goats and pottery associated with herders appear in the south-central Kenyan Rift by about 2250 BCE. Specialized pastoralism spread more widely across Kenya and northern Tanzania around 1350 BCE. Ancient DNA supports earlier admixture between northeastern African-related herders and eastern African foragers, and later population histories varied.",
+      "researchCaution": "The marker represents a regional synthesis. Dates refer to successive phases in different places. Genetic ancestry and changes in subsistence do not identify a particular language.",
+      "sourceLabel": "Prendergast et al., multistep spread of early herders",
+      "source": "https://doi.org/10.1126/science.aaw6275"
+    },
+    {
+      "id": "sahel-holocene-interaction-corridor",
+      "name": "Possible Holocene Sahelian connections",
+      "mapLabel": "Sahel corridor",
+      "era": "farmers",
+      "kind": "site",
+      "start": -8500,
+      "end": -4000,
+      "center": [
+        19,
+        17
+      ],
+      "period": "c. 8500?4000 BCE ? schematic comparison window",
+      "region": "Niger Basin, Lake Chad, Ennedi, Wadi Howar and the Nile",
+      "summary": "Lakes, rivers, wetlands and uplands created changing opportunities for mobility during the African Humid Period. Compare the Niger basin and Aïr, Lake Chad, Tibesti and Ennedi, and Wadi Howar toward the Nile. Settlements, radiocarbon dates, fishing implements, pottery, livestock and human remains offer distinct lines of evidence.",
+      "researchCaution": "The dotted line links broad regions for comparison. Its sections were occupied at different times. It does not show a continuous itinerary, a dated migration, or an established trade route. Links proposed between language families and prehistoric herding or fishing remain hypotheses. Harpoons, pottery and ancient DNA do not independently identify languages. A continuous Atlantic West Africa-to-Horn route is unproven.",
+      "schematicCorridor": [
+        [
+          -1.5,
+          15.2
+        ],
+        [
+          14,
+          13.6
+        ],
+        [
+          22,
+          17.2
+        ],
+        [
+          27.2,
+          17.7
+        ],
+        [
+          31.3,
+          18.5
+        ]
+      ],
+      "sourceLabel": "Drake et al., ancient Saharan waterways",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3021035/",
+      "additionalSources": [
+        [
+          "Kuper and Kröpelin, eastern Saharan occupation",
+          "https://pubmed.ncbi.nlm.nih.gov/16857900/"
+        ]
+      ],
+      "dateSystem": "BCE",
+      "milestoneDate": "c. 8500?4000 BCE ? schematic comparison window",
+      "prehistoricEvidence": "water"
+    },
+    {
+      "id": "wadi-howar-leiterband",
+      "name": "Wadi Howar: Leiterband pottery and pastoral specialization",
+      "mapLabel": "Leiterband",
+      "era": "farmers",
+      "groups": [
+        "farmers",
+        "kingdoms"
+      ],
+      "kind": "site",
+      "start": -4000,
+      "end": -2200,
+      "center": [
+        26.8,
+        17.7
+      ],
+      "period": "c. 4000?2200 BCE",
+      "region": "Wadi Howar and adjacent areas, Sudan",
+      "summary": "Leiterband decorative styles followed the Dotted Wavy Line and Laqiya horizon around 4000 BCE. The later occupations point to a greater emphasis on herding, with pastoral communities continuing in parts of the region after 2200 BCE as aridity increased.",
+      "researchCaution": "The phases describe a regional archaeological sequence. Their boundaries and changes in subsistence varied by site.",
+      "sourceLabel": "Friederike Jesse, Wadi Howar pottery horizons",
+      "source": "https://doi.org/10.4000/pm.129",
+      "dateSystem": "BCE",
+      "milestoneDate": "c. 4000?2200 BCE",
+      "prehistoricEvidence": "tradition"
+    },
+    {
+      "id": "r12-kenticha-amazonite",
+      "name": "Kenticha amazonite at Sudan’s R12 cemetery",
+      "mapLabel": "R12 beads",
+      "era": "farmers",
+      "kind": "trade",
+      "start": -4900,
+      "end": -4250,
+      "center": [
+        30.47,
+        19.19
+      ],
+      "period": "Fifth millennium BCE ? R12 cemetery context",
+      "region": "Seleim Basin, Sudan, and Kenticha, southern Ethiopia",
+      "summary": "Geochemical analysis identified the Kenticha area of southern Ethiopia as the source of sampled green amazonite from the R12 cemetery in the Sudanese Nile Valley. The material moved more than 1,700 km between source and find area.",
+      "researchCaution": "The dotted line joins the geological reference and burial area. The burial dates constrain the finds, while the route, intermediaries and timing of transport are unknown. Few source-to-find matches of comparable scale are documented in West Africa before 3100 BCE.",
+      "tradeExchange": true,
+      "tradeStops": [
+        {
+          "label": "Kenticha source district, southern Ethiopia",
+          "center": [
+            39.02,
+            5.45
+          ],
+          "showInOverview": true,
+          "mapLabel": "Kenticha"
+        }
+      ],
+      "sourceLabel": "Zerboni and colleagues, geochemical sourcing of R12 amazonite",
+      "source": "https://www.cambridge.org/core/journals/antiquity/article/abs/longdistance-exchange-of-amazonite-and-increasing-social-complexity-in-the-sudanese-neolithic/39912589BEFAAA6AFCF15DB20A030131",
+      "additionalSources": [
+        [
+          "Salvatori and Usai, R12 cemetery excavation",
+          "https://www.sudarchrs.org.uk/wp-content/uploads/2019/03/SARS_SN05_Salvatori_Usai_opt.pdf#page=4"
+        ]
+      ],
+      "dateSystem": "BCE",
+      "milestoneDate": "Fifth millennium BCE ? R12 cemetery context",
+      "prehistoricEvidence": "provenance"
+    },
+    {
+      "id": "saharo-sahelian-fishing-ceramic-comparisons",
+      "name": "Early pottery and fishing across the Sahara, Sahel and Middle Nile",
+      "mapLabel": "Early pottery",
+      "kind": "region",
+      "start": -10000,
+      "end": -6000,
+      "center": [
+        18.7,
+        17.8
+      ],
+      "radius": [
+        20,
+        12
+      ],
+      "period": "c. 10,000?6,000 BCE ? comparison window",
+      "region": "Niger, Chad and Sudan ? regional comparison reference",
+      "summary": "A 2025 Bayesian study of radiocarbon dates identifies a roughly 2,000?3,000 km zone of early ceramic adoption across the central and southern Sahara, northern Sahel and Middle Nile. Ounjougou in Mali provides tenth-millennium BCE evidence. Compare Tagalagal in the Aïr, Acacus in Libya, Nabta Playa in Egypt, Early Khartoum in Sudan and Kansyore pottery around Lake Victoria as a separate eastern comparison.",
+      "researchCaution": "The model allows for innovations in the Sahelo-Sudanian region to spread north as rainfall and settlement shifted. Overlapping centers and multiple inventions remain possible. Similar barbed bone implements and ceramic styles do not identify a single migrating population.",
+      "sourceLabel": "Drake et al., Saharan watercourses and early Holocene archaeology",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3021035/",
+      "additionalSources": [
+        [
+          "2025 Bayesian analysis of early African ceramics",
+          "https://www.nature.com/articles/s41467-025-63887-0"
+        ],
+        [
+          "Hoelzmann et al., eastern Saharan palaeolake and archaeological sequence",
+          "https://www.sciencedirect.com/science/article/abs/pii/S0031018201002115"
+        ],
+        [
+          "Huysecom et al., early pottery at Ounjougou",
+          "https://www.cambridge.org/core/journals/antiquity/article/emergence-of-pottery-in-africa-during-the-tenth-millennium-cal-bc-new-evidence-from-ounjougou-mali/EC383CF3E1B961102319433214C6E034"
+        ]
+      ],
+      "era": "farmers",
+      "dateSystem": "BCE",
+      "milestoneDate": "c. 10,000?6,000 BCE ? comparison window"
+    },
+    {
+      "id": "predynastic-obsidian-red-sea",
+      "name": "Southern Red Sea obsidian in Predynastic Egypt",
+      "mapLabel": "Nile obsidian",
+      "kind": "trade",
+      "start": -4000,
+      "end": -3100,
+      "center": [
+        32.72,
+        25.9
+      ],
+      "region": "Upper Egypt and southern Red Sea source region",
+      "period": "c. 4,000?3,100 BCE ? Predynastic contexts",
+      "summary": "Obsidian recovered from Predynastic Egyptian contexts includes material attributed to southern Red Sea volcanic sources. The finds document long-distance movement of stone between northeastern Africa and the southern Red Sea region. In Lower Nubia, imported finds at Qustul independently document exchange with Egypt. Some analyzed material has been linked to sources in northeastern Africa, including the Ethiopian Rift. Proposed itineraries include overland or Nile-associated exchange and a southern Red Sea route followed by transport across the Eastern Desert.",
+      "researchCaution": "The map links broad source and find regions. A 2015 provenance study favored terrestrial and Nile-associated routes for the artifacts it examined. Maritime movement remains possible, and much later evidence cannot establish the itinerary used in Predynastic times.",
+      "sourceLabel": "Hendrickx and Bavay, geochemical evidence from early Egyptian obsidian",
+      "source": "https://fundacionieae.es/wp-content/uploads/2024/11/Hendrickx_S_and_Bavay_L_The_relative_chr_compressed.pdf#page=4",
+      "additionalSources": [
+        [
+          "Sourcing obsidian and earlier southern Red Sea imports",
+          "https://www.sciencedirect.com/science/article/abs/pii/S1040618220301002"
+        ],
+        [
+          "2015 study of Ethiopian obsidian sources and proposed routes to Upper Egypt",
+          "https://journals.sagepub.com/doi/10.1177/030751331510100122"
+        ]
+      ],
+      "tradeExchange": true,
+      "tradeStops": [
+        {
+          "label": "Southern Red Sea volcanic source region",
+          "center": [
+            40.5,
+            13.5
+          ],
+          "showInOverview": true,
+          "mapLabel": "S. Red Sea"
+        }
+      ],
+      "era": "farmers",
+      "dateSystem": "BCE",
+      "milestoneDate": "c. 4,000?3,100 BCE ? Predynastic contexts",
+      "prehistoricEvidence": "provenance"
+    },
     {
       "id": "gold-bambuk-western-sahara",
       "milestoneDate": "By the 11th century CE",
@@ -3904,7 +4165,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ],
       "region": "Merimde Beni Salama, western Nile Delta",
       "mapLabel": "Sheep and goats at Merimde",
-      "summary": "Domestic sheep (Ovis aries), descended from Southwest Asian mouflon, and goats (Capra hircus), with ancestry from managed wild goats in Southwest Asia, arrived in northeastern Africa in early herding and farming systems. Herds spread into parts of the Sahara and farther south via multiple routes.",
+      "summary": "Domestic sheep (Ovis aries), descended from Southwest Asian mouflon, and goats (Capra hircus), with ancestry from managed wild goats in Southwest Asia, arrived in northeastern Africa in early herding and farming systems. Herds spread into parts of the Sahara and farther south via multiple routes. Sheep and goats of Southwest Asian origin were present in parts of northeastern Africa by about 6000 BCE. North African and Saharan herding spread unevenly, with western adoption of livestock distinct from the later dispersal into the eastern Rift.",
       "researchCaution": "Approximate dates and location. Preliminary under the atlas’s two-book cross-verification standard.",
       "sourceLabel": "Neolithic in the Nile Valley · Fayum, Merimde, el-Omari and Badarian",
       "source": "https://www.persee.fr/doc/arnil_1161-0492_2011_num_21_1_1023",
@@ -3916,6 +4177,14 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         [
           "The Population History of Domestic Sheep Revealed by Paleogenomes",
           "https://doi.org/10.1093/molbev/msae158"
+        ],
+        [
+          "Prendergast et al., multistep spread of herders",
+          "https://doi.org/10.1126/science.aaw6275"
+        ],
+        [
+          "Manning et al., the sporadic spread of Saharan pastoralism",
+          "https://www.sciencedirect.com/science/article/pii/S027737912300118X"
         ]
       ]
     },
@@ -3938,9 +4207,9 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         2.96
       ],
       "region": "Lothagam area, western Lake Turkana, Kenya",
-      "mapLabel": "Turkana pastoralism",
-      "summary": "Livestock entered the Turkana Basin by about 5,000 years ago. Early herders combined stock keeping with fishing and other food sources. The spread of cattle, sheep and goats into the south-central Rift and then into Kenya and northern Tanzania took place in several phases. Lothagam North’s cemetery documents the social life of early mobile herders.",
-      "researchCaution": "Approximate dates and location. Preliminary under the atlas’s two-book cross-verification standard.",
+      "mapLabel": "Turkana herders",
+      "summary": "Livestock entered the Turkana Basin by about 5,000 years ago. Early herders combined stock keeping with fishing and other food sources. The spread of cattle, sheep and goats into the south-central Rift and then into Kenya and northern Tanzania took place in several phases. Lothagam North’s cemetery documents the social life of early mobile herders. Ancient DNA from eastern African herders supports multiple stages of movement and admixture between people with northeastern African-related ancestry and local foragers. Sheep and goats had originally reached Africa from Southwest Asia.",
+      "researchCaution": "Approximate dates and location. Preliminary under the atlas’s two-book cross-verification standard. The dashed arrow shows a broad northeastern-to-eastern dispersal direction. Later genomes do not identify the route or ancestry of every early Turkana herding community.",
       "sourceLabel": "Prendergast et al. · Multistep spread of the first herders",
       "source": "https://doi.org/10.1126/science.aaw6275",
       "additionalSources": [
@@ -3948,7 +4217,23 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "Hildebrand et al. · Lothagam North Pillar Site",
           "https://digitalcommons.du.edu/anthropology_faculty/33/"
         ]
-      ]
+      ],
+      "prehistoricEvidence": "tradition",
+      "migration": {
+        "origin": "Northeastern Africa · broad ancestral reference",
+        "originCenter": [
+          32.5,
+          15.6
+        ],
+        "destination": "Lake Turkana, Kenya",
+        "destinationCenter": [
+          36.06,
+          2.96
+        ],
+        "tentative": true,
+        "originMapLabel": "NE Africa",
+        "destinationMapLabel": "Turkana"
+      }
     },
     {
       "id": "spoegrivier-domestic-sheep",
@@ -4777,7 +5062,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "summary": "Dated deposits preserve early Kansyore ceramics made by foragers in the Lake Victoria region. Related assemblages occur at Gogo Falls and Wadh Lang’o in Kenya and at Namundiri in Uganda, where fish and other aquatic foods contributed to subsistence. Settlement and food use differed by site.",
       "researchCaution": "Approximate dates and map locations. Preliminary under the atlas’s two-book cross-verification standard.",
       "sourceLabel": "Kakapel excavations · 9,000 years of settlement",
-      "source": "https://doi.org/10.1371/journal.pone.0328805"
+      "source": "https://doi.org/10.1371/journal.pone.0328805",
+      "prehistoricEvidence": "tradition"
     },
     {
       "id": "shum-laka-early-dna",
@@ -4797,7 +5083,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "summary": "Two sampled children were buried around 6000 BCE. Their genomes show affinities with present-day Central African rainforest hunter-gatherers, alongside ancestry from a deeper branch. Their ancestry profile differs from that of most present-day Bantu-speaking populations; the genomes cannot establish what language the children spoke.",
       "researchCaution": "Approximate dates and map locations. Preliminary under the atlas’s two-book cross-verification standard.",
       "sourceLabel": "Lipson et al. · Ancient West African foragers",
-      "source": "https://discovery.ucl.ac.uk/id/eprint/10093895/"
+      "source": "https://discovery.ucl.ac.uk/id/eprint/10093895/",
+      "prehistoricEvidence": "dna"
     },
     {
       "id": "shum-laka-later-dna",
@@ -4983,10 +5270,11 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ],
       "region": "Tadrart Acacus, Libya",
       "mapLabel": "Takarkori",
-      "summary": "Two women buried at Takarkori carried predominantly deeply differentiated North African ancestry, with limited detectable recent gene flow from populations south of the Sahara. The authors propose cultural transmission as a possible route for pastoralism in this sampled community.",
-      "researchCaution": "Approximate dates and map locations. Preliminary under the atlas’s two-book cross-verification standard.",
+      "summary": "Two women buried at Takarkori carried predominantly deeply differentiated North African ancestry, with limited detectable recent gene flow from populations south of the Sahara. The authors propose cultural transmission as a possible route for pastoralism in this sampled community. The two genomes share ancestry with ancient North African populations represented at Taforalt. Their genetic differentiation persisted despite opportunities for contact during wetter conditions.",
+      "researchCaution": "Approximate dates and map locations. Preliminary under the atlas’s two-book cross-verification standard. Two individuals provide evidence for this community. The findings do not describe all Saharan pastoralists.",
       "sourceLabel": "Salem et al. · Ancient DNA from the Green Sahara",
-      "source": "https://doi.org/10.1038/s41586-025-08793-7"
+      "source": "https://doi.org/10.1038/s41586-025-08793-7",
+      "prehistoricEvidence": "dna"
     },
     {
       "id": "takarkori-dairying",
@@ -5024,9 +5312,25 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "region": "Tétouan area, Morocco · regional reference point",
       "mapLabel": "Kaf Taht el-Ghar",
       "summary": "Sampled people associated with early farming had substantial ancestry related to European Neolithic farmers, alongside local Maghrebi ancestry. The study links this component to movement through Iberia.",
-      "researchCaution": "Approximate dates and map locations. Preliminary under the atlas’s two-book cross-verification standard.",
+      "researchCaution": "Genome-wide data support migration of early farmers with ancestry related to Iberian Neolithic groups. The arrow starts at an inland reference point in southern Iberia to make the direction visible. The exact departure point and crossing path are unknown.",
       "sourceLabel": "Simões et al. · Northwest African Neolithic genomes",
-      "source": "https://doi.org/10.1038/s41586-023-06166-6"
+      "source": "https://doi.org/10.1038/s41586-023-06166-6",
+      "migration": {
+        "origin": "Southern Iberia (regional reference)",
+        "originCenter": [
+          -4.7,
+          38.3
+        ],
+        "destination": "Kaf Taht el-Ghar, northern Morocco",
+        "destinationCenter": [
+          -5.38,
+          35.58
+        ],
+        "tentative": true,
+        "originMapLabel": "S. Iberia",
+        "destinationMapLabel": "N. Morocco"
+      },
+      "prehistoricEvidence": "dna"
     },
     {
       "id": "ifri-n-amr-moussa-dna",
@@ -5046,7 +5350,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "summary": "Sampled individuals in an Early Neolithic context retained predominantly local Maghrebi ancestry. The site shows that populations with different ancestry profiles used Neolithic technologies in the region.",
       "researchCaution": "Approximate dates and map locations. Preliminary under the atlas’s two-book cross-verification standard.",
       "sourceLabel": "Simões et al. · Northwest African Neolithic genomes",
-      "source": "https://doi.org/10.1038/s41586-023-06166-6"
+      "source": "https://doi.org/10.1038/s41586-023-06166-6",
+      "prehistoricEvidence": "dna"
     },
     {
       "id": "skhirat-rouazi-dna",
@@ -5064,9 +5369,10 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "region": "Skhirat area, Morocco · regional reference point",
       "mapLabel": "Skhirat-Rouazi",
       "summary": "Genomes from this Middle Neolithic cemetery show substantial Levant-related ancestry alongside local ancestry. The findings document another source of gene flow in sampled Neolithic Moroccan populations.",
-      "researchCaution": "Approximate dates and map locations. Preliminary under the atlas’s two-book cross-verification standard.",
+      "researchCaution": "Levant-related ancestry documents population movement into the Maghreb by this period. The exact route and the timing of individual movements remain uncertain. Preliminary under the atlas?s two-book cross-verification standard.",
       "sourceLabel": "Simões et al. · Northwest African Neolithic genomes",
-      "source": "https://doi.org/10.1038/s41586-023-06166-6"
+      "source": "https://doi.org/10.1038/s41586-023-06166-6",
+      "prehistoricEvidence": "dna"
     },
     {
       "id": "lake-yoa-saharan-drying",
@@ -5155,7 +5461,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "summary": "Charcoal associated with pottery and thermoluminescence dates on sherds support an early ceramic tradition in the southern Aïr. A 2025 Bayesian study suggests multiple African centres of ceramic innovation, with uncertainty about their timing and interaction.",
       "researchCaution": "Approximate archaeological chronology and locality. Preliminary under the atlas’s two-book cross-verification standard.",
       "sourceLabel": "Bayesian analyses of early Holocene African ceramics",
-      "source": "https://www.nature.com/articles/s41467-025-63887-0"
+      "source": "https://www.nature.com/articles/s41467-025-63887-0",
+      "prehistoricEvidence": "tradition"
     },
     {
       "id": "adrar-bous-early",
@@ -5195,7 +5502,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "summary": "Early Holocene occupations around a seasonal lake preserve pottery, grinding equipment, evidence of hunting and settlement structures. The earliest cattle claims remain debated.",
       "researchCaution": "Approximate archaeological chronology and locality. Preliminary under the atlas’s two-book cross-verification standard.",
       "sourceLabel": "Schild and Wendorf · Geoarchaeology at Nabta Playa",
-      "source": "https://doi.org/10.1002/1520-6548%28200101%2916%3A1%3C7%3A%3AAID-GEA3%3E3.0.CO%3B2-J"
+      "source": "https://doi.org/10.1002/1520-6548%28200101%2916%3A1%3C7%3A%3AAID-GEA3%3E3.0.CO%3B2-J",
+      "prehistoricEvidence": "tradition"
     },
     {
       "id": "takarkori-foraging",
@@ -5215,7 +5523,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "summary": "Residues on vessels from Takarkori and Uan Afuda show repeated processing of gathered grasses and aquatic plants. Takarkori preserves occupations beginning around 8200 BCE and later evidence of herding.",
       "researchCaution": "Approximate archaeological chronology and locality. Preliminary under the atlas’s two-book cross-verification standard.",
       "sourceLabel": "Dunne et al. · Plant processing in Saharan pottery",
-      "source": "https://doi.org/10.1038/nplants.2016.194"
+      "source": "https://doi.org/10.1038/nplants.2016.194",
+      "prehistoricEvidence": "tradition"
     },
     {
       "id": "takarkori-herding",
@@ -5237,9 +5546,15 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "region": "Tadrart Acacus, Libya",
       "mapLabel": "Takarkori",
       "summary": "Later rock-shelter layers preserve pastoral occupations, with pottery and sustained exploitation of wild plants. The change in subsistence spans several phases.",
-      "researchCaution": "Approximate archaeological chronology and locality. Preliminary under the atlas’s two-book cross-verification standard.",
+      "researchCaution": "Approximate archaeological chronology and locality. Preliminary under the atlas’s two-book cross-verification standard. Livestock reached communities across North Africa and the central Sahara unevenly. Adoption and exchange can move herding practices without large-scale population replacement.",
       "sourceLabel": "Takarkori archaeobotanical excavation study",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11498675/"
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11498675/",
+      "additionalSources": [
+        [
+          "Manning et al., habitat fragmentation and Saharan pastoralism",
+          "https://www.sciencedirect.com/science/article/pii/S027737912300118X"
+        ]
+      ]
     },
     {
       "id": "gobero-later-cemetery",
@@ -5283,7 +5598,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "summary": "Riverine foraging communities made incised and dotted wavy-line pottery and left tools associated with fishing and plant processing. Related ceramic styles occur across regions and cannot identify a single language or population.",
       "researchCaution": "Approximate archaeological chronology and locality. Preliminary under the atlas’s two-book cross-verification standard.",
       "sourceLabel": "Northern Sudan Early and Middle Holocene ceramics",
-      "source": "https://doi.org/10.1007/s10437-025-09617-9"
+      "source": "https://doi.org/10.1007/s10437-025-09617-9",
+      "prehistoricEvidence": "tradition"
     },
     {
       "id": "sai-island-holocene",
@@ -5345,10 +5661,17 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ],
       "region": "Wadi Howar, Sudan · regional reference point",
       "mapLabel": "Wadi Howar",
-      "summary": "Archaeological sites along the former river preserve settlement and pottery evidence, including dotted wavy-line decoration. The marker represents a river corridor with occupations of different dates.",
-      "researchCaution": "Approximate archaeological chronology and locality. Preliminary under the atlas’s two-book cross-verification standard.",
+      "summary": "Wadi Howar was a former tributary system stretching from the eastern Chad borderlands toward the Nile in Sudan. Occupations along the valley preserve evidence of hunting, fishing and pottery. Dotted Wavy Line and Laqiya pottery mark a regional horizon around 5200?4000 BCE.",
+      "researchCaution": "Survey evidence varies along the valley. The archaeological horizons date local occupation and changing practices. They do not trace a population continuously from the Niger to the Nile.",
       "sourceLabel": "Early Khartoum ceramics in the Wadi Howar",
-      "source": "https://books.ub.uni-heidelberg.de/propylaeum/catalog/view/223/294/77117"
+      "source": "https://books.ub.uni-heidelberg.de/propylaeum/catalog/view/223/294/77117",
+      "additionalSources": [
+        [
+          "Friederike Jesse, Wadi Howar pottery horizons",
+          "https://doi.org/10.4000/pm.129"
+        ]
+      ],
+      "prehistoricEvidence": "water"
     },
     {
       "id": "jebel-moya-mesolithic",
@@ -5690,7 +6013,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ],
       "region": "Eastern Sahara · regional climate reference point",
       "mapLabel": "Eastern Sahara",
-      "summary": "Dated archaeological sites record declining occupation in parts of the Eastern Sahara as rainfall belts shifted, alongside continued occupation in some better-watered areas. The shift varied by region and does not trace specific migrations or identities. The changing distribution of sites is consistent with some movement toward the Nile and Sahel. Movement of livestock and techniques could also occur through contact and exchange.",
+      "summary": "Dated archaeological sites record declining occupation in parts of the Eastern Sahara as rainfall belts shifted, alongside continued occupation in some better-watered areas. The shift varied by region and does not trace specific migrations or identities. The changing distribution of sites is consistent with some movement toward the Nile and Sahel. Movement of livestock and techniques could also occur through contact and exchange. Regional redistribution and contact provide context for later developments in the southern Sahara and Sahel. A direct migration into the Ghanaian forest before 3100 BCE and ancestry links to later Kintampo, Tilemsi and Dhar Tichitt communities have not been established.",
       "researchCaution": "Approximate archaeological chronology and locality. Preliminary under the atlas’s two-book cross-verification standard.",
       "sourceLabel": "Kuper and Kröpelin · Climate-controlled Holocene occupation",
       "source": "https://doi.org/10.1126/science.1130989",
@@ -5698,6 +6021,10 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         [
           "Kröpelin et al. · Lake Yoa environmental history",
           "https://doi.org/10.1126/science.1154913"
+        ],
+        [
+          "Manning et al., habitat fragmentation and Saharan pastoralism",
+          "https://www.sciencedirect.com/science/article/pii/S027737912300118X"
         ]
       ]
     },
@@ -5764,7 +6091,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "region": "Atlantic sediment core off Mauritania · marine proxy",
       "period": "c. 12,800 BCE · initial wetting",
       "dateSystem": "BCE",
-      "summary": "A marine core off northwest Africa records a decline in windblown dust around 14,800 calibrated years BP. This is one indicator of increased rainfall and vegetation during the early African Humid Period. Nile sediments preserve evidence of a stepwise onset.",
+      "summary": "A marine core off northwest Africa records a decline in windblown dust around 14,800 calibrated years BP. This is one indicator of increased rainfall and vegetation during the early African Humid Period. Nile sediments preserve evidence of a stepwise onset. Wetter conditions later made more lakes and river corridors habitable, although the timing and extent of settlement varied by region.",
       "researchCaution": "The onset and intensity of wet conditions varied across Africa. The marker locates a proxy record rather than the boundary of a uniformly wet region.",
       "sourceLabel": "deMenocal and colleagues · Abrupt onset and termination of the African Humid Period",
       "source": "https://www.sciencedirect.com/science/article/pii/S0277379199000815",
@@ -5842,7 +6169,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "evidenceLabel": "Ounjougou project · The beginning of the Holocene",
       "evidenceSource": "https://www.ounjougou.org/en/projects/mali/archaeology/the-beginning-of-the-holocene-at-ounjougou/",
       "mapLabel": "Ounjougou",
-      "milestoneDate": "10th millennium BCE"
+      "milestoneDate": "10th millennium BCE",
+      "prehistoricEvidence": "tradition"
     },
     {
       "id": "gobero-early-holocene-cemetery",
@@ -5903,7 +6231,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "period": "c. 30,000 BCE · early occupation",
       "dateSystem": "BCE",
       "summary": "The Shum Laka rockshelter preserves successive occupations and Later Stone Age stone-tool assemblages. Its sequence documents changes in technology and use of the Cameroon Grassfields.",
-      "researchCaution": "The earliest levels and the sampled ancient DNA burials are separated by many millennia. The genomes come from the Holocene, roughly 8,000 and 3,000 years ago.",
+      "researchCaution": "The earliest levels and the sampled ancient DNA burials are separated by many millennia. The genomes come from the Holocene, roughly 8,000 and 3,000 years ago. Regional stone-tool production documents activity in this period. Without matching stone to a geological source, the finds cannot distinguish direct procurement from exchange.",
       "sourceLabel": "Moeyersons and colleagues · Sedimentary and archaeological sequence at Shum Laka",
       "source": "https://www.africamuseum.be/publication_docs/PALAEO_Geomorphological%20processes%20and%20their%20palaeoenvironmental%20significance%20at%20the%20Shum%20Laka%20cave_Bamenda%20%20western%20Cameroon.pdf",
       "evidenceLabel": "Lipson and colleagues · Ancient genomes from Shum Laka, archaeological context",
@@ -5947,7 +6275,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "period": "c. 24,000–20,000 BCE",
       "dateSystem": "BCE",
       "summary": "Younger layers at Ounjougou preserve several stone-tool industries near the end of the regional Pleistocene sequence. Excavated levels differ in the ways people worked stone.",
-      "researchCaution": "Dates apply to particular deposits. The sequence contains gaps and precedes the later pottery-bearing occupations.",
+      "researchCaution": "Dates apply to particular deposits. The sequence contains gaps and precedes the later pottery-bearing occupations. Similar tools alone cannot demonstrate shared ancestry or establish a long-distance route between West Africa and the Nile.",
       "sourceLabel": "Ounjougou research project · Middle Stone Age sequence",
       "source": "https://www.ounjougou.org/en/projects/mali/archaeology/middle-stone-age/",
       "mapLabel": "Ounjougou",
@@ -6013,8 +6341,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "region": "Grotte des Pigeons, eastern Morocco",
       "period": "c. 20,000–10,700 BCE · selected occupation layers",
       "dateSystem": "BCE",
-      "summary": "The cave preserves backed bladelets, ornaments, dense deposits of land-snail shells and burials. Isotope analysis indicates a substantial contribution of wild plants to diet. Ancient genomes come from a subset of the burials.",
-      "researchCaution": "The milestone falls within the younger cemetery phase. The occupation sequence, burials and sequenced individuals have distinct date ranges. The ancestry findings do not establish descent to a particular modern people.",
+      "summary": "The cave preserves backed bladelets, ornaments, dense deposits of land-snail shells and burials. Isotope analysis indicates a substantial contribution of wild plants to diet. Ancient genomes come from a subset of the burials. Seven sampled individuals date to roughly 13,150?11,950 BCE. The 2018 analysis found affinities with ancient Levantine populations and modeled about a third of their ancestry with proxies related to populations south of the Sahara. Later comparisons with Takarkori emphasize deeply differentiated ancient North African ancestry.",
+      "researchCaution": "The milestone falls within the younger cemetery phase. The occupation sequence, burials and sequenced individuals have distinct date ranges. The ancestry findings do not establish descent to a particular modern people. These proxy populations do not identify the ancient sources, a direct migration from present-day West or East African groups, or a dated route.",
       "sourceLabel": "Barton and colleagues · Dating the Iberomaurusian deposits at Taforalt",
       "source": "https://www.sciencedirect.com/science/article/pii/S0047248413001383",
       "evidenceLabel": "Moubtahij and colleagues · Plant foods in the Taforalt diet",
@@ -6023,10 +6351,15 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         [
           "van de Loosdrecht and colleagues · Pleistocene North African genomes",
           "https://doi.org/10.1126/science.aar8380"
+        ],
+        [
+          "Salem et al., ancient North African ancestry at Takarkori",
+          "https://doi.org/10.1038/s41586-025-08793-7"
         ]
       ],
       "mapLabel": "Taforalt",
-      "milestoneDate": "c. 20,000–10,700 BCE · selected occupation layers"
+      "milestoneDate": "c. 20,000–10,700 BCE · selected occupation layers",
+      "prehistoricEvidence": "dna"
     },
     {
       "id": "tamar-hat-iberomaurusian",
@@ -6636,12 +6969,18 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ],
       "region": "Lake Eyasi area, Tanzania · locality reference",
       "period": "c. 57,000–40,000 years ago · selected deposits",
-      "summary": "Selected younger deposits at Mumba preserve small backed tools and ostrich eggshell beads alongside stone forms associated with Middle Stone Age assemblages.",
-      "researchCaution": "The site preserves several phases. Researchers differ over how to classify the changing assemblages and date individual artefacts.",
+      "summary": "Selected younger deposits at Mumba preserve small backed tools and ostrich eggshell beads alongside stone forms associated with Middle Stone Age assemblages. Geochemical studies of obsidian from the shelter document movement of volcanic glass through the eastern African Rift over multiple phases.",
+      "researchCaution": "The site preserves several phases. Researchers differ over how to classify the changing assemblages and date individual artefacts. Source attribution establishes the movement of material. Direct procurement and exchange through intermediaries are both possible. The different deposits cannot be treated as one Late Pleistocene route.",
       "sourceLabel": "Gliganic and colleagues · Luminescence dating of Mumba deposits",
       "source": "https://www.sciencedirect.com/science/article/abs/pii/S0047248412000346",
       "mapLabel": "Mumba",
-      "milestoneDate": "c. 57,000–40,000 years ago · selected deposits"
+      "milestoneDate": "c. 57,000–40,000 years ago · selected deposits",
+      "additionalSources": [
+        [
+          "Tryon et al., obsidian sourcing at Mumba",
+          "https://www.sciencedirect.com/science/article/pii/S2352409X23004376"
+        ]
+      ]
     },
     {
       "id": "magubike-eggshell-beads",
@@ -10042,16 +10381,23 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         34
       ],
       "region": "Central Sahara and Chad Basin · broad study area",
-      "summary": "During early-Holocene humid conditions, some Saharan basins contained connected lakes, rivers, and inland deltas. The evidence supports a dynamic waterway network, not uniform lake coverage or a single boundary for a 'Green Sahara.'",
+      "summary": "During early-Holocene humid conditions, some Saharan basins contained connected lakes, rivers, and inland deltas. The evidence supports a dynamic waterway network, not uniform lake coverage or a single boundary for a 'Green Sahara.' Biogeographic evidence supports possible links between parts of the Niger, Chad and Nile basins. These connections changed with water levels and provided opportunities for movement. Kuper and Kröpelin compared radiocarbon evidence from 150 excavations in Egypt, Sudan, Libya and Chad. Their eastern Saharan sequence places widespread reoccupation from about 8500 BCE and gradual settlement withdrawal from drying areas after about 5300 BCE.",
       "sourceLabel": "Drake et al. · Ancient watercourses and biogeography of the Sahara explain the peopling of the desert (2011)",
       "source": "https://doi.org/10.1073/pnas.1012231108",
       "evidenceLabel": "Kröpelin et al. · Climate-Driven Ecosystem Succession in the Sahara (2008)",
       "evidenceSource": "https://doi.org/10.1126/science.1154913",
-      "researchCaution": "Preliminary research layer. The dashed halo is a schematic study area, not mapped lakes, rivers, or a climate boundary. Basin timing and extent varied; this synthesis has not been cross-verified against two academic books.",
+      "researchCaution": "Preliminary research layer. The dashed halo is a schematic study area, not mapped lakes, rivers, or a climate boundary. Basin timing and extent varied; this synthesis has not been cross-verified against two academic books. Hydrological connections do not demonstrate human migration or an uninterrupted trade route.",
       "kind": "paleogeography",
       "mapLayer": "paleogeography",
       "mapLabel": "Saharan waterways",
-      "pinEra": "farmers"
+      "pinEra": "farmers",
+      "additionalSources": [
+        [
+          "Kuper and Kröpelin, dated settlement changes in the eastern Sahara",
+          "https://pubmed.ncbi.nlm.nih.gov/16857900/"
+        ]
+      ],
+      "prehistoricEvidence": "water"
     },
     {
       "id": "northern-chad-drying",
@@ -11234,7 +11580,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         18
       ],
       "region": "Ghana and neighboring West African zone",
-      "summary": "Punpun foragers are proposed to have occupied or used a West African range between c. 14,050 and 10,050 BCE. The location is a broad interpretive zone, not a mapped boundary.",
+      "summary": "Punpun foragers are proposed to have occupied or used a West African range between c. 14,050 and 10,050 BCE. The location is a broad interpretive zone, not a mapped boundary. Dated Late Pleistocene stone-tool occupations in West Africa establish regional activity. They do not by themselves demonstrate a long-distance exchange route to the Nile.",
       "researchCaution": "The route and date range require direct source confirmation. No replacement or displacement is asserted.",
       "sourceLabel": "Watson & Woodhouse · Kintampo Archaeological Research Project",
       "source": "https://doi.org/10.1017/S0003598X00089389",
@@ -11242,11 +11588,13 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "evidenceSource": "https://doi.org/10.30861/9781841712024",
       "migration": {
         "origin": "Western Central Africa",
+        "originMapLabel": "W. Central Africa",
         "originCenter": [
           14.5,
           3.5
         ],
         "destination": "Ghana · West African Late Stone Age range",
+        "destinationMapLabel": "Ghana",
         "destinationCenter": [
           -1.2,
           7.1
@@ -15203,6 +15551,12 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     "Foraging and settlement": [
       [
         "farmers",
+        -6500,
+        "sahel-holocene-interaction-corridor",
+        "Possible Holocene Sahelian connections"
+      ],
+      [
+        "farmers",
         -10000,
         "oakhurst-lithic-complex",
         "Oakhurst · early Holocene stone tools"
@@ -15439,6 +15793,18 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ]
     ],
     "Domestication & herding": [
+      [
+        "kingdoms",
+        -2250,
+        "eastern-african-pastoral-expansion",
+        "Eastern African pastoral expansion and admixture"
+      ],
+      [
+        "farmers",
+        -4000,
+        "wadi-howar-leiterband",
+        "Wadi Howar: Leiterband pottery and pastoral specialization"
+      ],
       [
         "kingdoms",
         -2400,
@@ -15948,6 +16314,12 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     ],
     "Crafts & art": [
       [
+        "farmers",
+        -7500,
+        "saharo-sahelian-fishing-ceramic-comparisons",
+        "Early pottery and fishing across the Sahara, Sahel and Middle Nile"
+      ],
+      [
         "modern",
         1900,
         "senufo-dyula-arts",
@@ -16373,6 +16745,30 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ]
     ],
     "Trade": [
+      [
+        "kingdoms",
+        -3000,
+        "turkana-pastoral-cemetery-beads",
+        "Lake Turkana · stone beads and material sourcing"
+      ],
+      [
+        "farmers",
+        -3100,
+        "turkana-pastoral-cemetery-beads",
+        "Lake Turkana · stone beads and material sourcing"
+      ],
+      [
+        "farmers",
+        -4600,
+        "r12-kenticha-amazonite",
+        "Kenticha amazonite at Sudan’s R12 cemetery"
+      ],
+      [
+        "farmers",
+        -3750,
+        "predynastic-obsidian-red-sea",
+        "Southern Red Sea obsidian in Predynastic Egypt"
+      ],
       [
         "kingdoms",
         1068,
@@ -17825,6 +18221,16 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     ],
     "kingdoms": [
       {
+        "year": -3000,
+        "entry": "turkana-pastoral-cemetery-beads",
+        "label": "Lake Turkana · stone beads and material sourcing"
+      },
+      {
+        "year": -2250,
+        "entry": "eastern-african-pastoral-expansion",
+        "label": "Eastern African pastoral expansion and admixture"
+      },
+      {
         "year": 1068,
         "label": "Bambuk goldfields and western Saharan trade",
         "entry": "gold-bambuk-western-sahara"
@@ -19217,6 +19623,36 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       }
     ],
     "farmers": [
+      {
+        "year": -3100,
+        "entry": "turkana-pastoral-cemetery-beads",
+        "label": "Lake Turkana · stone beads and material sourcing"
+      },
+      {
+        "year": -6500,
+        "entry": "sahel-holocene-interaction-corridor",
+        "label": "Possible Holocene Sahelian connections"
+      },
+      {
+        "year": -4000,
+        "entry": "wadi-howar-leiterband",
+        "label": "Wadi Howar: Leiterband pottery and pastoral specialization"
+      },
+      {
+        "year": -4600,
+        "entry": "r12-kenticha-amazonite",
+        "label": "Kenticha amazonite at Sudan’s R12 cemetery"
+      },
+      {
+        "entry": "saharo-sahelian-fishing-ceramic-comparisons",
+        "year": -7500,
+        "label": "Early pottery and fishing across the Sahara, Sahel and Middle Nile"
+      },
+      {
+        "entry": "predynastic-obsidian-red-sea",
+        "year": -3750,
+        "label": "Southern Red Sea obsidian in Predynastic Egypt"
+      },
       {
         "entry": "donkey-african-domestication",
         "label": "Africa · early donkey domestication",
@@ -24843,14 +25279,14 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ],
       "eraHighlights": [
         {
-          "entry": "iho-eleru-holocene",
-          "year": -9400,
-          "label": "Iho Eleru · Holocene plant use"
-        },
-        {
           "entry": "bosumpra-early-pottery",
           "year": -10000,
           "label": "Bosumpra Cave · early pottery"
+        },
+        {
+          "entry": "iho-eleru-holocene",
+          "year": -9400,
+          "label": "Iho Eleru · Holocene plant use"
         },
         {
           "entry": "ounjougou-early-ceramics",
@@ -24863,6 +25299,14 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "label": "Gobero · lakeside foragers and cemetery"
         },
         {
+          "entry": "saharo-sahelian-fishing-ceramic-comparisons",
+          "year": -7500
+        },
+        {
+          "entry": "sahel-holocene-interaction-corridor",
+          "year": -6500
+        },
+        {
           "entry": "sahara-drying-occupation",
           "year": -5300,
           "label": "Eastern Sahara · drying and changing settlement"
@@ -24873,9 +25317,24 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "label": "AZ 22"
         },
         {
+          "entry": "western-sahara-humid-end",
+          "year": -3540,
+          "label": "Western Sahara · renewed dust deposition"
+        },
+        {
           "entry": "mt-25",
           "year": -3500,
           "label": "MT 25"
+        },
+        {
+          "entry": "mega-chad-recession",
+          "year": -3100,
+          "label": "Lake Mega-Chad · lake recession and dune reactivation"
+        },
+        {
+          "entry": "dahomey-gap-expansion",
+          "year": -2550,
+          "label": "Lake Sélé · savanna expansion in the Dahomey Gap"
         },
         {
           "entry": "tilemsi-pearl-millet",
@@ -24893,6 +25352,11 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "label": "Tichitt-Walata-Néma Neolithic tradition"
         },
         {
+          "entry": "kintampo-domestic-cowpea",
+          "label": "Kintampo · directly dated domesticated cowpea",
+          "year": -1700
+        },
+        {
           "entry": "gajiganna",
           "year": -1500,
           "label": "Gajiganna complex"
@@ -24903,34 +25367,14 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "label": "Nok region plant remains"
         },
         {
-          "entry": "nok-taruga-iron",
-          "year": -600,
-          "label": "Nok region · iron smelting at Taruga"
-        },
-        {
-          "entry": "western-sahara-humid-end",
-          "year": -3540,
-          "label": "Western Sahara · renewed dust deposition"
-        },
-        {
-          "entry": "mega-chad-recession",
-          "year": -3100,
-          "label": "Lake Mega-Chad · lake recession and dune reactivation"
-        },
-        {
-          "entry": "dahomey-gap-expansion",
-          "year": -2550,
-          "label": "Lake Sélé · savanna expansion in the Dahomey Gap"
-        },
-        {
           "entry": "kintampo-oil-palm",
           "label": "Kintampo · oil palm use and tree management",
           "year": -1500
         },
         {
-          "entry": "kintampo-domestic-cowpea",
-          "label": "Kintampo · directly dated domesticated cowpea",
-          "year": -1700
+          "entry": "nok-taruga-iron",
+          "year": -600,
+          "label": "Nok region · iron smelting at Taruga"
         }
       ]
     },
@@ -25370,9 +25814,25 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ],
       "eraHighlights": [
         {
+          "entry": "saharo-sahelian-fishing-ceramic-comparisons",
+          "year": -7500
+        },
+        {
+          "entry": "sahel-holocene-interaction-corridor",
+          "year": -6500
+        },
+        {
           "entry": "donkey-african-domestication",
           "label": "Africa · early donkey domestication",
           "year": -5000
+        },
+        {
+          "entry": "wadi-howar-leiterband",
+          "year": -4000
+        },
+        {
+          "entry": "predynastic-obsidian-red-sea",
+          "year": -3750
         }
       ]
     },
@@ -25777,9 +26237,26 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ],
       "eraHighlights": [
         {
+          "entry": "r12-kenticha-amazonite",
+          "year": -4600
+        },
+        {
+          "entry": "predynastic-obsidian-red-sea",
+          "year": -3750
+        },
+        {
           "entry": "turkana-wet-dry-transition",
           "year": -3320,
           "label": "Lake Turkana · mid-Holocene lake-level fall"
+        },
+        {
+          "entry": "turkana-first-herders",
+          "label": "Lake Turkana · cattle, sheep and goats in early herding",
+          "year": -3100
+        },
+        {
+          "entry": "turkana-pastoral-cemetery-beads",
+          "year": -3100
         },
         {
           "entry": "jebel-moya-sorghum",
@@ -25787,9 +26264,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "year": -2400
         },
         {
-          "entry": "turkana-first-herders",
-          "label": "Lake Turkana · cattle, sheep and goats in early herding",
-          "year": -3100
+          "entry": "eastern-african-pastoral-expansion",
+          "year": -2250
         }
       ]
     },
@@ -27000,7 +27476,17 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "tradeHypothesis": true
         }
       ],
-      "prehistoric": "archaeology"
+      "prehistoric": "archaeology",
+      "eraHighlights": [
+        {
+          "entry": "turkana-pastoral-cemetery-beads",
+          "year": -3100
+        },
+        {
+          "entry": "eastern-african-pastoral-expansion",
+          "year": -2250
+        }
+      ]
     },
     {
       "id": "early-southeastern-african-farmers",
@@ -27774,6 +28260,18 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "languageFamily": "nubian",
       "languageGroup": "nubian",
       "eraHighlights": [
+        {
+          "entry": "r12-kenticha-amazonite",
+          "year": -4600
+        },
+        {
+          "entry": "wadi-howar-leiterband",
+          "year": -4000
+        },
+        {
+          "entry": "predynastic-obsidian-red-sea",
+          "year": -3750
+        },
         {
           "entry": "qasr-ibrim-sorghum",
           "label": "Qasr Ibrim · sorghum cultivation and differentiation",
@@ -30018,7 +30516,17 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ],
       "languageFamily": "unknown",
       "languageGroup": "unknown",
-      "prehistoric": "archaeology"
+      "prehistoric": "archaeology",
+      "eraHighlights": [
+        {
+          "entry": "saharo-sahelian-fishing-ceramic-comparisons",
+          "year": -7500
+        },
+        {
+          "entry": "sahel-holocene-interaction-corridor",
+          "year": -6500
+        }
+      ]
     },
     {
       "id": "songhai-people",
@@ -31651,20 +32159,32 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ],
       "eraHighlights": [
         {
-          "entry": "sahara-humid-period",
-          "year": -9750
-        },
-        {
-          "entry": "northern-chad-drying",
-          "year": -2350
-        },
-        {
           "entry": "acacus-early",
           "year": -13950
         },
         {
+          "entry": "sahara-humid-period",
+          "year": -9750
+        },
+        {
           "entry": "nabta-cattle",
           "year": -5600
+        },
+        {
+          "entry": "takarkori-ancient-dna",
+          "year": -5000
+        },
+        {
+          "entry": "sahara-drying-occupation",
+          "year": -4500
+        },
+        {
+          "entry": "wadi-howar-leiterband",
+          "year": -4000
+        },
+        {
+          "entry": "northern-chad-drying",
+          "year": -2350
         }
       ],
       "regions": [
@@ -37883,33 +38403,65 @@ function appendLayerLegend(legend, active = []) {
 }
 function visibleTradeRoutes(active) {
   const showAll = byId('trade-routes').checked;
-  return active.filter(entry=>entry.tradeStops && (showAll || (!eraOverview && entry.id===selected)));
+  return active.filter(entry=>entry.tradeStops &&
+    (showAll || (showPrehistoricRoutes() && entry.prehistoricEvidence==='provenance') || (!eraOverview && entry.id===selected)));
 }
 
 function visibleMigrationRoutes(active) {
   const showAll = byId('people-migration-layer').checked;
   return active.filter(entry=>entry.migration &&
-    (showAll || (!eraOverview && (entry.id===selected || entry.id==='punpun-west'))));
+    (showAll || (showPrehistoricRoutes() && entry.prehistoricEvidence) ||
+      (!eraOverview && (entry.id===selected || entry.id==='punpun-west'))));
+}
+
+function showPrehistoricRoutes() {
+  return era.id==='farmers' && byId('prehistoric-routes').checked;
+}
+
+function showsPrehistoricCorridor(entry) {
+  return entry.schematicCorridor && (showPrehistoricRoutes() || entry.id===selected || byId('paleogeography').checked);
+}
+
+function timelineLayerMarkers(active) {
+  const trade = byId('trade-routes').checked;
+  const migration = byId('people-migration-layer').checked;
+  const geography = byId('paleogeography').checked;
+  const prehistoric = showPrehistoricRoutes();
+  if (!byId('layer-markers-only').checked || !(trade || migration || geography || prehistoric)) return active;
+  return active.filter(entry=>(trade && entry.tradeStops) || (migration && entry.migration)
+    || (geography && (isGeographyStudy(entry) || entry.schematicCorridor))
+    || (prehistoric && (entry.prehistoricEvidence || entry.schematicCorridor))
+    || (entry.id===selected && (entry.tradeStops || entry.migration || entry.demographicRoute || entry.schematicCorridor)));
 }
 
 function drawLegend(active) {
   const legend=byId('legend');
   legend.replaceChildren();
+  const markers = timelineLayerMarkers(active);
   if (era.id==='origins') legend.append(make('small','● Documented fossil sites'));
   else {
     for(const [name,color] of Object.entries(regions)) {
-      if (!active.some(entry=>mapRegion(entry.center)===name)) continue;
+      if (!markers.some(entry=>mapRegion(entry.center)===name)) continue;
       const item=make('span',name);
       const dot=make('i','','legend-dot');
       dot.style.background=color;
       item.prepend(dot);
       legend.append(item);
     }
-    if(active.some(entry=>entry.pinEra===era.id)) legend.append(make('small','● Historical geography study sites (approximate)'));
-    if (era.id === 'kingdoms' && active.some(entry=>entry.plantRemains)) legend.append(make('small','◆ Plant remains'));
-    if(active.length) legend.append(make('small','Approximate locations'));
+    if(markers.some(entry=>entry.pinEra===era.id)) legend.append(make('small','● Historical geography study sites (approximate)'));
+    if (era.id === 'kingdoms' && markers.some(entry=>entry.plantRemains)) legend.append(make('small','◆ Plant remains'));
+    if(markers.length) legend.append(make('small','Approximate locations'));
+  }
+  const evidenceKeys = {dna:'▲ Ancient DNA',provenance:'◆ Material provenance',tradition:'■ Archaeological traditions',water:'◎ Water corridors'};
+  for (const [kind,label] of Object.entries(evidenceKeys)) {
+    if (markers.some(entry=>entry.prehistoricEvidence===kind)) legend.append(make('small',label));
   }
   const migrations = visibleMigrationRoutes(active);
+  if (active.some(showsPrehistoricCorridor)) {
+    const corridor = make('small','Possible connections between occupied regions');
+    corridor.prepend(make('i','','trade-legend prehistoric-corridor-key'));
+    legend.append(corridor);
+  }
   if (migrations.length) legend.append(make('small',eraOverview ? 'Migration routes from different dates in this era' : 'Migration routes (schematic)'));
   if (migrations.some(entry=>entry.migration.tentative)) legend.append(make('small','Dotted arrow: proposed movement'));
   const routes = visibleTradeRoutes(active);
@@ -38030,7 +38582,9 @@ function renderTimelineMilestones() {
   const panel = byId('timeline-milestone-panel');
   panel.setAttribute('aria-labelledby',thematic?'thematic-tab':'timeline-tab');
   byId('milestone-filter').hidden = !thematic;
-  byId('rail-help').textContent = thematic ? 'Explore milestones in this era by topic.' : 'Jump to a year or site.';
+  byId('rail-help').textContent = thematic ? 'Explore milestones in this era by topic.'
+    : era.id==='hunter' ? 'Select a dated site to see the evidence. Long-distance routes in this era remain uncertain.'
+    : 'Jump to a year or site.';
   const topics = Object.keys(thematicMilestones).filter(topic=>themeStops(topic).length);
   populateFilter('milestone-topic','All topics',topics,topic=>topic);
   const stops = thematic ? themeStops(byId('milestone-topic').value) : landmarks[era.id] || [];
@@ -38070,6 +38624,7 @@ function showEra(id) {
   peopleOverview = false;
   setView(false);
   era = eras.find(item => item.id === id);
+  byId('prehistoric-routes-option').hidden = era.id!=='farmers';
   for (const button of byId('eras').children) button.setAttribute('aria-pressed', button.dataset.era === id);
   slider.min = toPosition(era.start);
   slider.max = toPosition(era.end);
@@ -38125,7 +38680,16 @@ function drawMarker(entry, opacity = 1, legacy = false, overviewPoint) {
   if (x!==point[0] || y!==point[1]) {
     group.append(svg('line',{class:'era-overview-leader',x1:point[0],y1:point[1],x2:x,y2:y,'aria-hidden':'true'}));
   }
-  if (era.id === 'kingdoms' && entry.plantRemains) {
+  if (entry.prehistoricEvidence==='dna') {
+    const size = 6*scale;
+    group.append(svg('path',{class:'pin',d:`M ${x} ${y-size} L ${x+size} ${y+size*.8} H ${x-size} Z`}));
+  } else if (entry.prehistoricEvidence==='tradition') {
+    const half = 4.5*scale;
+    group.append(svg('rect',{class:'pin',x:x-half,y:y-half,width:2*half,height:2*half}));
+  } else if (entry.prehistoricEvidence==='water') {
+    group.append(svg('circle',{class:'pin',cx:x,cy:y,r:5*scale}));
+    group.append(svg('circle',{cx:x,cy:y,r:2*scale,fill:'#17232b','pointer-events':'none'}));
+  } else if (entry.prehistoricEvidence==='provenance' || (era.id === 'kingdoms' && entry.plantRemains)) {
     const half = 4.5*scale;
     group.append(svg('rect',{class:'pin',x:x-half,y:y-half,width:2*half,height:2*half,transform:'rotate(45 '+x+' '+y+')'}));
   } else {
@@ -38405,7 +38969,11 @@ byId('era-overview').addEventListener('click',()=>{
   render();
 });
 function setView(isPeople) {
-  if (isPeople) byId('early-holocene-guide').hidden = true;
+  byId('layer-markers-option').hidden = isPeople && !peopleOverview;
+  if (isPeople) {
+    byId('early-holocene-guide').hidden = true;
+    byId('prehistoric-routes-option').hidden = true;
+  }
   byId('people-view').setAttribute('aria-pressed', isPeople);
   byId('atlas-view').setAttribute('aria-pressed', !isPeople);
   byId('paleogeography').disabled = isPeople;
@@ -38699,7 +39267,14 @@ function appendRouteStroke(route, stroke) {
   hit.setAttribute('class','map-route-hit');
   hit.removeAttribute('marker-end');
   hit.setAttribute('aria-hidden','true');
-  route.append(hit,stroke);
+  route.append(hit);
+  if (stroke.classList.contains('outlined-route')) {
+    const outline = stroke.cloneNode();
+    outline.classList.add('route-outline');
+    outline.removeAttribute('marker-end');
+    route.append(outline);
+  }
+  route.append(stroke);
 }
 
 function drawTradeRoute(markers, chapter, showLabels = true, open) {
@@ -38709,7 +39284,7 @@ function drawTradeRoute(markers, chapter, showLabels = true, open) {
     const point = mapPoint(...stop.center);
     if (previous && point) {
       action ??= mapRouteAction(markers,chapter.label || chapter.name,open);
-      appendRouteStroke(action,svg('line',{x1:previous[0],y1:previous[1],x2:point[0],y2:point[1],class:['trade-route',tradeRouteStyle(chapter)].filter(Boolean).join(' '),'aria-hidden':'true'}));
+      appendRouteStroke(action,svg('line',{x1:previous[0],y1:previous[1],x2:point[0],y2:point[1],class:['trade-route',tradeRouteStyle(chapter),chapter.prehistoricEvidence==='provenance' && 'outlined-route'].filter(Boolean).join(' '),'aria-hidden':'true'}));
     }
     if (point) {
       const [x,y] = point;
@@ -38717,7 +39292,7 @@ function drawTradeRoute(markers, chapter, showLabels = true, open) {
       markers.append(marker);
       if (showLabels || stop.showInOverview) {
         const label = svg('text',{class:'map-label',x:x+8,y:y+4});
-        label.textContent = stop.label;
+        label.textContent = stop.mapLabel || stop.label;
         markers.append(label);
       }
     }
@@ -38725,8 +39300,10 @@ function drawTradeRoute(markers, chapter, showLabels = true, open) {
   }
 }
 
-function drawDemographicRoute(markers, route) {
+function drawDemographicRoute(markers, entry) {
+  const route = entry.demographicRoute;
   const points = route.points.map(point=>mapPoint(...point));
+  let action;
   let segment = [];
   for (const [index, point] of [...points, null].entries()) {
     if (point) {
@@ -38738,16 +39315,17 @@ function drawDemographicRoute(markers, route) {
         const [x,y] = segment.at(-1);
         const [fromX,fromY] = segment.at(-2);
         const distance = Math.hypot(x-fromX,y-fromY);
-        const trim = distance ? Math.min(9 / distance, 0.45) : 0;
+        const trim = distance ? Math.min(9 / (distance * (globeMode ? 1 : flat.zoom)), 0.45) : 0;
         segment[segment.length-1] = [x+(fromX-x)*trim,y+(fromY-y)*trim];
       }
       const line = svg('polyline',{
         points:segment.map(pair=>pair.join(',')).join(' '),
-        class:'demographic-route ' + route.kind,
+        class:'demographic-route outlined-route ' + route.kind,
         'aria-hidden':'true'
       });
       if (index === points.length) line.setAttribute('marker-end','url(#demographic-arrow-' + route.kind + ')');
-      markers.append(line);
+      action ??= mapRouteAction(markers,entry.name);
+      appendRouteStroke(action,line);
     }
     segment = [];
   }
@@ -38759,10 +39337,12 @@ function drawTimelineMigration(markers, entry, showLabels = true) {
   const to = mapPoint(...movement.destinationCenter);
   if (from && to) {
     const action = mapRouteAction(markers,entry.name,()=>selectEntry(entry.id));
-    appendRouteStroke(action,svg('line',{x1:from[0],y1:from[1],x2:to[0],y2:to[1],class:movement.tentative ? 'migration-link migration-tentative' : 'migration-link','marker-end':'url(#migration-arrow)','aria-hidden':'true'}));
+    const style = 'migration-link outlined-route' + (movement.tentative ? ' migration-tentative' : '');
+    appendRouteStroke(action,svg('line',{x1:from[0],y1:from[1],x2:to[0],y2:to[1],class:style,
+      'marker-end':'url(#timeline-migration-arrow)','aria-hidden':'true'}));
   }
   if (!showLabels) return;
-  for (const [point,label] of [[from,movement.origin],[to,movement.destination]]) {
+  for (const [point,label] of [[from,movement.originMapLabel || movement.origin],[to,movement.destinationMapLabel || movement.destination]]) {
     if (!point) continue;
     const [x,y] = point;
     const text = svg('text',{class:'map-label',x:x+9,y:y-8});
@@ -38836,11 +39416,23 @@ function renderMapEntries() {
   if (!profile) {
     const year=currentYear();
     const active=timelineEntries(year);
+    const mapEntries=timelineLayerMarkers(active);
+    for (const entry of active) {
+      if (!showsPrehistoricCorridor(entry)) continue;
+      const points = entry.schematicCorridor.map(point=>mapPoint(...point));
+      let action;
+      for (let i=1;i<points.length;i++) {
+        const from = points[i-1], to = points[i];
+        if (!from || !to) continue;
+        action ??= mapRouteAction(markers,entry.name,()=>selectEntry(entry.id));
+        appendRouteStroke(action,svg('line',{class:'prehistoric-corridor outlined-route',x1:from[0],y1:from[1],x2:to[0],y2:to[1],'aria-hidden':'true'}));
+      }
+    }
     if (eraOverview) {
       for (const route of visibleTradeRoutes(active)) drawTradeRoute(markers,route,false,()=>selectEntry(route.id));
       for (const route of visibleMigrationRoutes(active)) drawTimelineMigration(markers,route,false);
-      const featured = active.find(entry=>entry.id===selected);
-      const otherEntries = active.filter(entry=>entry.id!==selected);
+      const featured = mapEntries.find(entry=>entry.id===selected);
+      const otherEntries = mapEntries.filter(entry=>entry.id!==selected);
       const positions = overviewMarkerPositions(featured ? [featured,...otherEntries] : otherEntries);
       for (const entry of otherEntries) drawMarker(entry,0.88,false,positions.get(entry.id));
       if (byId('paleogeography').checked) drawGeographicReferences(markers);
@@ -38850,17 +39442,18 @@ function renderMapEntries() {
     for (const route of visibleTradeRoutes(active)) drawTradeRoute(markers,route,true,()=>selectEntry(route.id));
     const selectedEntry = active.find(entry=>entry.id===selected);
     for (const route of visibleMigrationRoutes(active)) drawTimelineMigration(markers,route,route===selectedEntry);
-    const order=[...active.filter(entry=>entry.id!==selected),...active.filter(entry=>entry.id===selected)];
-    for (const entry of legacyMarkers(active, year)) {
+    if (selectedEntry?.demographicRoute) drawDemographicRoute(markers,selectedEntry);
+    const visibleSelection = mapEntries.find(entry=>entry.id===selected);
+    const order=[...mapEntries.filter(entry=>entry.id!==selected),...mapEntries.filter(entry=>entry.id===selected)];
+    for (const entry of timelineLayerMarkers(legacyMarkers(active, year))) {
       drawMarker(entry, 0.32 * (1 - (year - entry.end) / legacyDisplayYears), true);
     }
-    const positions = overviewMarkerPositions(selectedEntry ? [selectedEntry,...order.slice(0,-1)] : order);
+    const positions = overviewMarkerPositions(visibleSelection ? [visibleSelection,...order.slice(0,-1)] : order);
     for (const entry of order) {
       const markerYear = Math.max(entry.start,Math.min(entry.end,year));
       drawMarker(entry,markerOpacity(entry,markerYear),false,positions.get(entry.id));
     }
     if (byId('paleogeography').checked) drawGeographicReferences(markers);
-    if (selectedEntry?.demographicRoute) drawDemographicRoute(markers,selectedEntry.demographicRoute);
     return;
   }
   const index = Number(slider.value);
@@ -39109,21 +39702,28 @@ function peopleOverviewLayers(region, polity) {
   const visible = peopleOnOverviewMap(region,polity);
   const visibleIds = new Set(visible.map(person=>person.id));
   const results = [];
-  function add(kind,person,chapter,label) {
-    if (polity && chapter.atlasYear !== undefined) {
-      const record = entries.find(entry=>entry.id===chapter.atlasEntry);
-      if ((record?.end ?? chapter.atlasYear)<polity.entry.start || (record?.start ?? chapter.atlasYear)>polity.entry.end) return;
-    }
-    results.push({kind,person,chapter,label:label || chapter.label});
-    return true;
+  function overlapsPolity(chapter) {
+    if (!polity || chapter.atlasYear === undefined) return true;
+    const record = entries.find(entry=>entry.id===chapter.atlasEntry);
+    return (record?.end ?? chapter.atlasYear)>=polity.entry.start && (record?.start ?? chapter.atlasYear)<=polity.entry.end;
+  }
+  function add(kind,person,chapter,label,related=[]) {
+    if (!overlapsPolity(chapter)) return;
+    const route = {kind,person,chapter,label:label || chapter.label,related};
+    results.push(route);
+    return route;
   }
   if (byId('trade-routes').checked) {
-    const seen = new Set();
+    const seen = new Map();
     for (const person of visible) for (const chapter of person.chapters) {
       if (!chapter.tradeStops?.length) continue;
       const key = JSON.stringify([chapter.center,...chapter.tradeStops.map(stop=>stop.center)]);
-      if (seen.has(key)) continue;
-      if (add('trade',person,chapter)) seen.add(key);
+      if (seen.has(key)) {
+        if (overlapsPolity(chapter)) seen.get(key).related.push(person.id);
+        continue;
+      }
+      const route = add('trade',person,chapter);
+      if (route) seen.set(key,route);
     }
   }
   for (const [kind,links] of Object.entries(peopleMapConnections)) {
@@ -39132,7 +39732,7 @@ function peopleOverviewLayers(region, polity) {
       if (!visibleIds.has(id) && !related.some(id=>visibleIds.has(id))) continue;
       const person = people.find(person=>person.id===id);
       const chapter = person.chapters.find(chapter=>chapter.id===chapterId);
-      add(kind,person,chapter,label);
+      add(kind,person,chapter,label,related);
     }
   }
   return results;
@@ -39232,7 +39832,8 @@ function renderPeopleOverview() {
   for (const id of ['milestones','active','record']) byId(id).replaceChildren();
   const legend = byId('legend');
   legend.replaceChildren(make('small',prehistoric ? '● Approximate fossil, site or regional locations' : '● Approximate profile locations · colored by language grouping'));
-  appendPeopleLanguageKey(legend,peopleOnOverviewMap(region.value,polity));
+  const layers = peopleOverviewLayers(region.value,polity);
+  appendPeopleLanguageKey(legend,peopleLayerMarkers(peopleOnOverviewMap(region.value,polity),layers));
   byId('active-heading').textContent = polity ? 'Communities and connections' : 'People profile';
   if (polity) renderPeoplePolity(polity);
   const showGroupEvents = byId('people-browse').value === 'language' && (group || family);
@@ -39244,7 +39845,7 @@ function renderPeopleOverview() {
     appendPeopleMilestones(byId('record'),new Set(members.map(person=>person.id)));
   }
   if (prehistoric) byId('record').append(make('p','Fossil species and archaeological communities are grouped here for browsing. Evidence for a particular relationship to later peoples appears in the relevant profile.'));
-  renderPeopleLayerList(legend,peopleOverviewLayers(region.value,polity),!showGroupEvents);
+  renderPeopleLayerList(legend,layers,!showGroupEvents);
   if (showGroupEvents) renderPeopleGroupEvents(members);
   if (peopleMultiSelect) {
     const help = byId('rail-help');
@@ -39326,11 +39927,18 @@ function drawPeopleOverviewLayers(markers, layers, selectedConnection = false) {
   }
 }
 
+function peopleLayerMarkers(profiles, layers) {
+  if (!byId('layer-markers-only').checked || !['trade-routes','people-migration-layer','people-connection-layer'].some(id=>byId(id).checked)) return profiles;
+  const ids = new Set(layers.flatMap(layer=>[layer.person.id,...layer.related]));
+  return profiles.filter(person=>ids.has(person.id));
+}
+
 function drawPeopleOverview(markers) {
   const region = byId('people-region').value;
   const polity = selectedPeoplePolity();
-  drawPeopleOverviewLayers(markers,peopleOverviewLayers(region,polity));
-  const entries = peopleOnOverviewMap(region,polity).map(person=>({
+  const layers = peopleOverviewLayers(region,polity);
+  drawPeopleOverviewLayers(markers,layers);
+  const entries = peopleLayerMarkers(peopleOnOverviewMap(region,polity),layers).map(person=>({
     id:person.id,
     person,
     center:polityProfileChapter(person,polity)?.center || person.regionCenters?.[region] || person.overviewCenter || person.chapters[0].center
@@ -39709,6 +40317,8 @@ byId('borders').addEventListener('change', event => {
 byId('waterways').addEventListener('change',render);
 byId('trade-routes').addEventListener('change',render);
 byId('paleogeography').addEventListener('change',render);
+byId('prehistoric-routes').addEventListener('change',render);
+byId('layer-markers-only').addEventListener('change',render);
 const map = document.querySelector('.map');
 const mapSvg = map.querySelector('svg');
 const canvas = byId('globe');
