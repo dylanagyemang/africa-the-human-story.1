@@ -52,6 +52,13 @@ h2,h3{font:1.35rem/1.13 Georgia,serif;margin:0}
 .marker:focus-visible .pin,.marker[aria-pressed=true] .pin{stroke:#fff3d0;stroke-width:calc(3px * var(--map-pin-scale, 1))}
 .map-label{font:calc(16px * var(--map-label-scale, 1)) Georgia,serif;fill:#fff3dc;stroke:#111a1b;stroke-width:calc(3px * var(--map-label-scale, 1));paint-order:stroke;pointer-events:none}
 .map-marker-tooltip{position:absolute;z-index:3;width:max-content;max-width:min(18rem,calc(100% - 16px));padding:.3rem .5rem;border:1px solid #a79471;border-radius:.35rem;background:#10191e;color:#fff3dc;box-shadow:0 2px 8px #0009;font:600 .9rem/1.25 system-ui,sans-serif;overflow-wrap:anywhere;pointer-events:none}
+.political-site{color:#ffd284}
+.political-site.independent{color:#7de5d1}
+.political-link{stroke:#ffd284;stroke-dasharray:4 6}
+.political-area{fill:#ffd284;fill-opacity:.32;stroke:#ffd284;stroke-opacity:.9;stroke-width:1.5;stroke-dasharray:5 4;vector-effect:non-scaling-stroke;pointer-events:none}
+.political-site .map-label{stroke-width:calc(4px * var(--map-label-scale, 1))}
+.political-view .marker:not(.political-site):not([data-geography-study]) .region,
+.political-view .marker:not(.political-site):not([data-geography-study]) .map-label{display:none}
 .map-date{position:absolute;top:.7rem;left:.7rem;z-index:1;color:var(--gold);background:#10191eea;border:1px solid #566064;border-radius:.5rem;padding:.38rem .64rem;font:1.05rem Georgia,serif}
 .legend{position:absolute;bottom:.55rem;left:.65rem;right:.65rem;margin:0;color:#e1e6df;background:#0b141bea;width:max-content;max-width:calc(100% - 1.3rem);padding:.3rem .55rem;border-radius:.35rem;font-size:.75rem}
 .detail h2{color:var(--gold)}
@@ -230,6 +237,12 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 <div class="map-toolbar">
 <label id="prehistoric-routes-option" hidden><input id="prehistoric-routes" type="checkbox" checked> Prehistoric connections</label>
 <label id="layer-markers-option"><input id="layer-markers-only" type="checkbox"> Layer markers only</label>
+<label id="political-influence-option" hidden><input id="political-influence" type="checkbox"> Political influence</label>
+<label id="political-period-option" hidden>Egypt–Nubia <select id="political-period">
+  <option value="">Choose a snapshot</option>
+  <option value="semna-middle-kingdom-forts">Middle Kingdom · c. 1860 BCE</option>
+  <option value="thutmose-iii-gebel-barkal">New Kingdom · c. 1450 BCE</option>
+</select></label>
 <label>Basemap <select id="basemap" aria-label="Basemap"><option value="standard">Standard</option><option value="satellite">Satellite</option><option value="terrain" selected>Terrain</option></select></label>
 <label>View <select id="projection" aria-label="Map projection"><option value="flat">2D map</option><option value="globe">3D globe</option></select></label>
 <button id="zoom-in" type="button" aria-label="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out">−</button><button id="reset-map" type="button">Reset view</button>
@@ -436,6 +449,32 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     }
   ],
   "entries": [
+    {
+      "id": "sai-new-kingdom-town",
+      "name": "Sai Island and New Kingdom administration",
+      "mapLabel": "Sai Island",
+      "era": "kingdoms",
+      "kind": "site",
+      "start": -1479,
+      "end": -1425,
+      "dateSystem": "BCE",
+      "period": "15th century BCE, selected New Kingdom phase",
+      "center": [
+        30.325,
+        20.7083
+      ],
+      "region": "Sai Island, Upper Nubia (present-day Sudan)",
+      "summary": "Excavations at Sai reveal a fortified New Kingdom town with administrative and temple facilities. Archaeologists document Egyptian-style buildings and continued Nubian practices among the inhabitants.",
+      "researchCaution": "The display window highlights the time of Thutmose III. The town records local administration and settlement rather than the borders of a province.",
+      "sourceLabel": "Julia Budka, life in the New Kingdom town of Sai",
+      "source": "https://link.springer.com/article/10.1007/s10437-023-09547-4",
+      "additionalSources": [
+        [
+          "Sai Island, UNESCO tentative list",
+          "https://whc.unesco.org/en/tentativelists/6595"
+        ]
+      ]
+    },
     {
       "id": "thutmose-iii-gebel-barkal",
       "name": "Thutmose III and the New Kingdom at Gebel Barkal",
@@ -17728,6 +17767,12 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     ],
     "Architecture": [
       [
+        "kingdoms",
+        -1450,
+        "sai-new-kingdom-town",
+        "Sai Island and New Kingdom administration"
+      ],
+      [
         "modern",
         1888,
         "sikasso-wassoulou-siege",
@@ -19474,6 +19519,11 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       }
     ],
     "kingdoms": [
+      {
+        "year": -1450,
+        "entry": "sai-new-kingdom-town",
+        "label": "Sai Island and New Kingdom administration"
+      },
       {
         "year": -1450,
         "entry": "thutmose-iii-gebel-barkal",
@@ -30626,6 +30676,10 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "entry": "kerma",
           "year": -1700,
           "label": "Kerma and the Middle Kingdom frontier"
+        },
+        {
+          "entry": "sai-new-kingdom-town",
+          "year": -1450
         }
       ],
       "regions": [
@@ -30949,6 +31003,10 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "entry": "qasr-ibrim-sorghum",
           "label": "Qasr Ibrim · sorghum cultivation and differentiation",
           "year": 185
+        },
+        {
+          "entry": "sai-new-kingdom-town",
+          "year": -1450
         }
       ]
     },
@@ -41695,16 +41753,19 @@ function timelineLayerMarkers(active) {
   const migration = byId('people-migration-layer').checked;
   const geography = byId('paleogeography').checked;
   const prehistoric = showPrehistoricRoutes();
-  if (!byId('layer-markers-only').checked || !(trade || migration || geography || prehistoric)) return active;
+  const political = visiblePoliticalSnapshot();
+  if (!byId('layer-markers-only').checked || !(trade || migration || geography || prehistoric || political)) return active;
   return active.filter(entry=>(trade && entry.tradeStops) || (migration && entry.migration)
     || (geography && (isGeographyStudy(entry) || entry.schematicCorridor))
     || (prehistoric && (entry.prehistoricEvidence || entry.schematicCorridor))
+    || political?.sites.some(([id])=>id===entry.id)
     || (entry.id===selected && (entry.tradeStops || entry.migration || entry.demographicRoute || entry.schematicCorridor)));
 }
 
 function drawLegend(active) {
   const legend=byId('legend');
   legend.replaceChildren();
+  appendPoliticalLegend(legend);
   const markers = timelineLayerMarkers(active);
   const topic = selectedMilestoneTopic();
   if (topic) legend.append(make('small',topic + ' · Other sites dimmed'));
@@ -41903,6 +41964,7 @@ function showEra(id) {
   peopleOverview = false;
   setView(false);
   era = eras.find(item => item.id === id);
+  byId('political-influence-option').hidden = era.id!=='kingdoms';
   byId('prehistoric-routes-option').hidden = era.id!=='farmers';
   for (const button of byId('eras').children) button.setAttribute('aria-pressed', button.dataset.era === id);
   slider.min = toPosition(era.start);
@@ -42256,6 +42318,8 @@ function setView(isPeople) {
   if (isPeople) {
     byId('early-holocene-guide').hidden = true;
     byId('prehistoric-routes-option').hidden = true;
+    byId('political-influence-option').hidden = true;
+    byId('political-period-option').hidden = true;
   }
   byId('people-view').setAttribute('aria-pressed', isPeople);
   byId('atlas-view').setAttribute('aria-pressed', !isPeople);
@@ -42692,12 +42756,86 @@ function drawGeographicReferences(markers) {
   }
 }
 
+const politicalSnapshots = [
+  {id:'semna-middle-kingdom-forts',year:-1860,start:-1880,end:-1830,label:'Middle Kingdom · c. 1860 BCE',
+    sites:[['semna-middle-kingdom-forts','Semna and Kumma'],['kerma','Kerma',true]]},
+  {id:'thutmose-iii-gebel-barkal',year:-1450,start:-1479,end:-1425,label:'New Kingdom · c. 1450 BCE',
+    sites:[['sai-new-kingdom-town','Sai'],['thutmose-iii-gebel-barkal','Gebel Barkal']]}
+];
+
+function visiblePoliticalSnapshot() {
+  if (peopleView || era.id!=='kingdoms' || !byId('political-influence').checked) return;
+  return eraOverview ? politicalSnapshots[0] : politicalSnapshots.find(({start,end})=>start<=currentYear() && currentYear()<=end);
+}
+
+function appendPoliticalLegend(legend) {
+  if (era.id!=='kingdoms' || !byId('political-influence').checked) return;
+  const snapshot = visiblePoliticalSnapshot();
+  legend.append(make('small',snapshot ? snapshot.label + ' · ■ Egyptian sites' : 'Egypt–Nubia pilot · Choose a dated snapshot'));
+  if (snapshot) legend.append(make('small','Gold shading · schematic Egyptian influence along the Nile; approximate extent'));
+  if (snapshot?.sites.some(([, , independent])=>independent)) legend.append(make('small','◆ Independent Nubian center'));
+  if (snapshot && !snapshot.sites.some(([, , independent])=>independent)) legend.append(make('small','Dashed link · documented sites, schematic connection'));
+}
+
+function drawPoliticalArea(markers,snapshot) {
+  // Widen the river corridor for legibility. The edge represents no surveyed boundary.
+  const southernSite = snapshot.sites.filter(([, , independent])=>!independent).at(-1);
+  const southernEnd = entries.find(entry=>entry.id===southernSite[0]).center;
+  const river = [[31.24,30.12],[30.84,28.04],[31.30,27.10],[32.02,26.18],
+    [32.52,25.61],[32.88,24.00],[32.1,22.6],[31.09,21.61],[30.34,20.79],
+    [30.30,19.83],[30.76,18.19]].filter(([,lat])=>lat>southernEnd[1]+.2);
+  river.push(southernEnd);
+  const edge = (bank,points)=>points.map(([lon,lat],index)=>{
+    const width = lat>29 ? 1 : .43;
+    const isEnd = index===0 || index===points.length-1;
+    const endOffset = isEnd ? (lat>29 ? .25 : -.2) : 0;
+    return mapPoint(lon+bank*width,lat+endOffset);
+  });
+  const points = [...edge(1,river),...edge(-1,[...river].reverse())];
+  if (points.some(point=>!point)) return;
+  markers.append(svg('polygon',{class:'political-area',points:points.map(point=>point.join(',')).join(' '),'aria-hidden':'true'}));
+}
+
+function drawPoliticalInfluence(markers) {
+  const snapshot = visiblePoliticalSnapshot();
+  const enabled = era.id==='kingdoms' && byId('political-influence').checked;
+  byId('political-period-option').hidden = !enabled;
+  byId('political-period').value = snapshot?.id || '';
+  if (!snapshot) return;
+  const sites = snapshot.sites.map(([id,label,independent])=>{
+    const entry = entries.find(item=>item.id===id);
+    return {entry,label,independent,point:mapPoint(...entry.center)};
+  }).filter(site=>site.point);
+  if (sites.length===2 && sites.every(site=>!site.independent)) {
+    const [[x1,y1],[x2,y2]] = sites.map(site=>site.point);
+    const action = mapRouteAction(markers,'New Kingdom sites in Upper Nubia',()=>selectEntry(snapshot.id));
+    appendRouteStroke(action,svg('line',{x1,y1,x2,y2,class:'political-link outlined-route','aria-hidden':'true'}));
+  }
+  for (const [index,{entry,label,point:[x,y],independent}] of sites.entries()) {
+    const marker = mapRouteAction(markers,label,()=>jumpToTimelineRecord(entry,snapshot.year));
+    marker.querySelector('title')?.remove();
+    marker.classList.add('marker','political-site');
+    if (independent) marker.classList.add('independent');
+    const half = 6*mapPinScale();
+    const pin = svg('rect',{class:'pin',x:x-half,y:y-half,width:2*half,height:2*half});
+    if (independent) pin.setAttribute('transform',`rotate(45 ${x} ${y})`);
+    const onLeft = index===0 && sites.length>1;
+    const text = svg('text',{class:'map-label',x:x+(onLeft ? -1 : 1)*(half+6),y:y+4,
+      'text-anchor':onLeft ? 'end' : 'start'});
+    text.textContent = label;
+    marker.append(pin,text);
+  }
+}
+
 function renderMapEntries() {
   const markers=byId('markers');
   hideMapMarkerTooltip();
+  const political = visiblePoliticalSnapshot();
+  markers.classList.toggle('political-view',Boolean(political));
   markers.style.removeProperty('--people-color');
   if (profile) markers.style.setProperty('--people-color',peopleColor(profile));
   markers.replaceChildren();
+  if (political) drawPoliticalArea(markers,political);
   if (byId('waterways').checked) drawMajorWaterways(markers);
   if (peopleOverview) {
     drawPeopleOverview(markers);
@@ -42706,7 +42844,8 @@ function renderMapEntries() {
   if (!profile) {
     const year=currentYear();
     const active=timelineEntries(year);
-    const mapEntries=timelineLayerMarkers(active);
+    const politicalIds = new Set(political?.sites.map(([id])=>id));
+    const mapEntries=timelineLayerMarkers(active).filter(entry=>!politicalIds.has(entry.id));
     const topicOpacity = milestoneMarkerOpacity(selectedMilestoneTopic());
     for (const entry of active) {
       if (!showsPrehistoricCorridor(entry)) continue;
@@ -42728,6 +42867,7 @@ function renderMapEntries() {
       for (const entry of otherEntries) drawMarker(entry,0.88*topicOpacity(entry),false,positions.get(entry.id));
       if (byId('paleogeography').checked) drawGeographicReferences(markers);
       if (featured) drawMarker(featured,topicOpacity(featured),false,positions.get(featured.id));
+      drawPoliticalInfluence(markers);
       return;
     }
     for (const route of visibleTradeRoutes(active)) drawTradeRoute(markers,route,true,()=>selectEntry(route.id));
@@ -42745,6 +42885,7 @@ function renderMapEntries() {
       drawMarker(entry,markerOpacity(entry,markerYear)*topicOpacity(entry),false,positions.get(entry.id));
     }
     if (byId('paleogeography').checked) drawGeographicReferences(markers);
+    drawPoliticalInfluence(markers);
     return;
   }
   const index = Number(slider.value);
@@ -43686,6 +43827,17 @@ byId('trade-routes').addEventListener('change',render);
 byId('paleogeography').addEventListener('change',render);
 byId('prehistoric-routes').addEventListener('change',render);
 byId('layer-markers-only').addEventListener('change',render);
+byId('political-influence').addEventListener('change',()=>{
+  if (visiblePoliticalSnapshot()) framePoliticalPilot();
+  render();
+});
+byId('political-period').addEventListener('change',event=>{
+  const snapshot = politicalSnapshots.find(item=>item.id===event.target.value);
+  if (snapshot) {
+    framePoliticalPilot();
+    jumpToTimelineRecord(entries.find(entry=>entry.id===snapshot.id),snapshot.year);
+  }
+});
 const map = document.querySelector('.map');
 const mapSvg = map.querySelector('svg');
 const markerTooltip = byId('map-marker-tooltip');
@@ -43848,6 +44000,16 @@ function clampFlatCenter(x=flat.x,y=flat.y) {
   const padX=325/flat.zoom, padY=320/flat.zoom;
   flat.x=Math.max(padX,Math.min(650-padX,x));
   flat.y=Math.max(padY,Math.min(640-padY,y));
+}
+function framePoliticalPilot() {
+  // Use one frame for both snapshots so geographic reach can be compared directly.
+  if (globeMode) {
+    Object.assign(sphere,{zoom:3.5,lon:31,lat:24.5});
+  } else {
+    flat.zoom = 4;
+    clampFlatCenter(...mapPoint(31,24.5));
+  }
+  scheduleMap();
 }
 function zoomMap(factor,anchor) {
   const camera=globeMode?sphere:flat;
