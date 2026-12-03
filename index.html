@@ -56,6 +56,7 @@ h2,h3{font:1.35rem/1.13 Georgia,serif;margin:0}
 .political-site.independent{color:#7de5d1}
 .political-link{stroke:#ffd284;stroke-dasharray:4 6}
 .political-area{fill:#ffd284;fill-opacity:.32;stroke:#ffd284;stroke-opacity:.9;stroke-width:1.5;stroke-dasharray:5 4;vector-effect:non-scaling-stroke;pointer-events:none}
+.political-area.kushite{fill:#7de5d1;stroke:#7de5d1}
 .political-site .map-label{stroke-width:calc(4px * var(--map-label-scale, 1))}
 .political-view .marker:not(.political-site):not([data-geography-study]) .region,
 .political-view .marker:not(.political-site):not([data-geography-study]) .map-label{display:none}
@@ -238,10 +239,14 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 <label id="prehistoric-routes-option" hidden><input id="prehistoric-routes" type="checkbox" checked> Prehistoric connections</label>
 <label id="layer-markers-option"><input id="layer-markers-only" type="checkbox"> Layer markers only</label>
 <label id="political-influence-option" hidden><input id="political-influence" type="checkbox"> Political influence</label>
-<label id="political-period-option" hidden>Egypt–Nubia <select id="political-period">
+<label id="political-period-option" hidden>Political snapshots <select id="political-period">
   <option value="">Choose a snapshot</option>
   <option value="semna-middle-kingdom-forts">Middle Kingdom · c. 1860 BCE</option>
   <option value="thutmose-iii-gebel-barkal">New Kingdom · c. 1450 BCE</option>
+  <option value="napatan-kush">Napatan Kush · c. 750 BCE</option>
+  <option value="kushite-dynasty">Kushite Twenty-fifth Dynasty · c. 690 BCE</option>
+  <option value="meroitic-kush">Meroitic Kush · c. 100 CE</option>
+  <option value="early-wagadu">Wagadu · early written references, c. 830 CE</option>
 </select></label>
 <label>Basemap <select id="basemap" aria-label="Basemap"><option value="standard">Standard</option><option value="satellite">Satellite</option><option value="terrain" selected>Terrain</option></select></label>
 <label>View <select id="projection" aria-label="Map projection"><option value="flat">2D map</option><option value="globe">3D globe</option></select></label>
@@ -11477,7 +11482,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         27
       ],
       "region": "Nubia, mainly present-day Sudan and southern Egypt",
-      "summary": "Kush developed major centers at Napata and Meroë. Gold, cattle, ironworking, and Nile trade supported its economy.",
+      "summary": "From Napata, Kashta, Piye and their successors extended Kushite power into Egypt as the Twenty-fifth Dynasty. Assyrian campaigns broke their hold on Egypt, and Kushite rule there ended by c. 664 BCE. Kush continued in Nubia. An Egyptian campaign in 593 BCE probably damaged monuments at Gebel Barkal. Royal activity increasingly centered on Meroë, where most royal burials shifted by c. 270 BCE. Napata remained an important religious center.",
       "sourceLabel": "UNESCO · General History of Africa (series index)",
       "era": "kingdoms",
       "mapLabel": "Kush",
@@ -11492,7 +11497,24 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "change": "Gradual decline, with Aksumite military intervention",
       "workbookReference": "UNESCO Vol. II",
       "source": "https://www.unesco.org/en/general-history-africa",
-      "researchCaution": "The workbook notes Aksumite intervention. The summary does not establish it as the sole cause of Kush’s decline."
+      "researchCaution": "Kushite political authority declined in the fourth century CE. Aksumite campaigning is documented, but the timing and causes of Meroë’s decline remain debated."
+    },
+    {
+      "id": "meroitic-frontier",
+      "name": "Meroitic Kush and the Roman frontier",
+      "start": -20,
+      "end": 290,
+      "center": [33.75, 16.94],
+      "kind": "anchor",
+      "era": "kingdoms",
+      "region": "Nile Valley, from Lower Nubia to central Sudan",
+      "period": "c. 20 BCE–late 3rd century CE",
+      "summary": "After war with Roman Egypt, Kush and Rome reached a settlement at Samos around 21–20 BCE. Maharraqa in Lower Nubia is commonly identified as the Roman frontier on the Nile during the early imperial period. To the south, the Meroitic kingdom was centered on Meroë and extended toward the Khartoum region.",
+      "researchCaution": "The northern frontier was a zone of interaction and changed over time. The southern and desert limits are less securely known. Map shading shows the Nile corridor schematically.",
+      "sourceLabel": "László Török · Meroe: Six Studies on the Cultural Identity of an Ancient African State",
+      "source": "https://real-eod.mtak.hu/20503/1/T%C3%B6r%C3%B6k_meroe-six-studies-on-the-cultural-identity-of-an-ancien-african-state.pdf",
+      "evidenceLabel": "Jana Kuckertz · Meroë and Egypt",
+      "evidenceSource": "https://escholarship.org/content/qt6061m848/qt6061m848.pdf"
     },
     {
       "id": "ghana",
@@ -11512,7 +11534,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         22
       ],
       "region": "Western Sahel, present-day southern Mauritania and western Mali",
-      "summary": "Wagadu drew wealth from taxing trans-Saharan commerce, including gold and salt. Its early chronology is debated. The dates shown follow your research workbook.",
+      "summary": "Wagadu drew wealth from taxing trans-Saharan commerce, including gold and salt. Early Arabic references are generally placed around the late eighth or early ninth century. The kingdom’s founding date is unknown, and c. 500 CE is an approximate starting point in this atlas.",
       "sourceLabel": "UNESCO · General History of Africa, Volume III",
       "era": "kingdoms",
       "mapLabel": "Wagadu",
@@ -30921,12 +30943,16 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
             17.3
           ],
           "mapLabel": "Kush",
-          "summary": "Kush developed major centers at Napata and Meroë. Gold, cattle, ironworking, and Nile trade supported its economy.",
-          "note": "The workbook notes Aksumite intervention. The summary does not establish it as the sole cause of Kush’s decline.",
+          "summary": "The kings of Napata ruled Egypt as the Twenty-fifth Dynasty until c. 664 BCE. Kush continued in Nubia, and royal burials shifted toward Meroë by c. 270 BCE while Napata remained a religious center. After war with Rome, the Samos settlement around 21–20 BCE left Kush independent. Maharraqa became a Roman frontier point, and Kush extended south toward the Khartoum region.",
+          "note": "The outer limits of Meroitic authority, especially to the south and away from the Nile, are uncertain. Aksumite campaigning does not by itself explain Kush’s fourth-century decline.",
           "sources": [
             [
-              "UNESCO · General History of Africa (series index)",
-              "https://www.unesco.org/en/general-history-africa"
+              "Jebel Barkal Archaeological Project · Historical Summary",
+              "https://sites.lsa.umich.edu/jbap/research/historical-summary/"
+            ],
+            [
+              "László Török · Meroe: Six Studies",
+              "https://real-eod.mtak.hu/20503/1/T%C3%B6r%C3%B6k_meroe-six-studies-on-the-cultural-identity-of-an-ancien-african-state.pdf"
             ]
           ],
           "atlasYear": -700,
@@ -42758,9 +42784,17 @@ function drawGeographicReferences(markers) {
 
 const politicalSnapshots = [
   {id:'semna-middle-kingdom-forts',year:-1860,start:-1880,end:-1830,label:'Middle Kingdom · c. 1860 BCE',
-    sites:[['semna-middle-kingdom-forts','Semna and Kumma'],['kerma','Kerma',true]]},
+    sites:[['semna-middle-kingdom-forts','Semna and Kumma'],['kerma','Kerma',true]],area:'egypt'},
   {id:'thutmose-iii-gebel-barkal',year:-1450,start:-1479,end:-1425,label:'New Kingdom · c. 1450 BCE',
-    sites:[['sai-new-kingdom-town','Sai'],['thutmose-iii-gebel-barkal','Gebel Barkal']]}
+    sites:[['sai-new-kingdom-town','Sai'],['thutmose-iii-gebel-barkal','Gebel Barkal']],area:'egypt',siteLink:true},
+  {id:'napatan-kush',recordId:'kush',year:-750,start:-760,end:-747,label:'Napatan Kush · c. 750 BCE',
+    sites:[['kush','Napata · Gebel Barkal',true,'thutmose-iii-gebel-barkal']]},
+  {id:'kushite-dynasty',recordId:'kush',year:-690,start:-700,end:-670,label:'Kushite Twenty-fifth Dynasty · c. 690 BCE',
+    area:'kush',sites:[['kush','Napata · Gebel Barkal',true,'thutmose-iii-gebel-barkal']]},
+  {id:'meroitic-kush',recordId:'meroitic-frontier',year:100,start:75,end:125,label:'Meroitic Kush · c. 100 CE',
+    area:'meroitic',sites:[['kush','Napata · Gebel Barkal',true,'thutmose-iii-gebel-barkal'],['meroitic-frontier','Meroë',true]]},
+  {id:'early-wagadu',recordId:'ghana',year:830,start:825,end:850,label:'Wagadu · early written references, c. 830 CE',
+    sites:[['ghana','Wagadu · approximate location']],frame:[-7.9,15.8]}
 ];
 
 function visiblePoliticalSnapshot() {
@@ -42768,32 +42802,81 @@ function visiblePoliticalSnapshot() {
   return eraOverview ? politicalSnapshots[0] : politicalSnapshots.find(({start,end})=>start<=currentYear() && currentYear()<=end);
 }
 
+function politicalAreasAtYear() {
+  if (peopleView || era.id!=='kingdoms' || !byId('political-influence').checked) return [];
+  if (eraOverview) return [[politicalSnapshots[0],1]];
+  const year = currentYear();
+  const [middleKingdom,newKingdom] = politicalSnapshots;
+  if (year>middleKingdom.end && year<newKingdom.start) {
+    const progress = (year-middleKingdom.end)/(newKingdom.start-middleKingdom.end);
+    return [[newKingdom,.45+.55*Math.abs(2*progress-1),progress]];
+  }
+  const fadeYears = 75;
+  return politicalSnapshots.filter(snapshot=>snapshot.area).flatMap(snapshot=>{
+    const distance = Math.max(snapshot.start-year,year-snapshot.end,0);
+    return distance<fadeYears ? [[snapshot,1-distance/fadeYears]] : [];
+  });
+}
+
 function appendPoliticalLegend(legend) {
   if (era.id!=='kingdoms' || !byId('political-influence').checked) return;
   const snapshot = visiblePoliticalSnapshot();
-  legend.append(make('small',snapshot ? snapshot.label + ' · ■ Egyptian sites' : 'Egypt–Nubia pilot · Choose a dated snapshot'));
-  if (snapshot) legend.append(make('small','Gold shading · schematic Egyptian influence along the Nile; approximate extent'));
-  if (snapshot?.sites.some(([, , independent])=>independent)) legend.append(make('small','◆ Independent Nubian center'));
-  if (snapshot && !snapshot.sites.some(([, , independent])=>independent)) legend.append(make('small','Dashed link · documented sites, schematic connection'));
+  legend.append(make('small',snapshot?.label ?? 'Choose a dated political snapshot'));
+  if (snapshot?.id==='early-wagadu') legend.append(make('small','Marker shows the approximate region of Wagadu'));
+  if (snapshot?.area==='egypt') legend.append(make('small','■ Egyptian sites · Gold shading shows approximate influence along the Nile'));
+  if (snapshot?.area==='kush') legend.append(make('small','Turquoise shading · Schematic axis of Kushite rule in Nubia and Egypt'));
+  if (snapshot?.area==='meroitic') legend.append(make('small','Turquoise shading · Meroitic Nile corridor, from the Maharraqa frontier toward Khartoum. Outer limits uncertain.'));
+  const areas = politicalAreasAtYear();
+  if (areas.some(([, , progress])=>progress!==undefined)) {
+    legend.append(make('small','Gold shading interpolates between snapshots. The intervening frontier is uncertain.'));
+  } else if (!eraOverview && areas.length) {
+    legend.append(make('small','Dashed outlines show approximate influence. Fading indicates distance from the snapshot date range.'));
+  }
+  if (snapshot?.sites.some(([, , independent])=>independent)) legend.append(make('small','◆ Nubian political or settlement center'));
+  if (snapshot?.siteLink) legend.append(make('small','Dashed link · documented sites, schematic connection'));
 }
 
-function drawPoliticalArea(markers,snapshot) {
+function drawPoliticalArea(markers,snapshot,opacity,progress) {
   // Widen the river corridor for legibility. The edge represents no surveyed boundary.
-  const southernSite = snapshot.sites.filter(([, , independent])=>!independent).at(-1);
-  const southernEnd = entries.find(entry=>entry.id===southernSite[0]).center;
+  const [siteId,,,locationId] = snapshot.sites.filter(([, , independent])=>snapshot.area!=='egypt' || !independent).at(-1);
+  const southernEnd = entries.find(entry=>entry.id===(locationId ?? siteId)).center;
   const river = [[31.24,30.12],[30.84,28.04],[31.30,27.10],[32.02,26.18],
     [32.52,25.61],[32.88,24.00],[32.1,22.6],[31.09,21.61],[30.34,20.79],
     [30.30,19.83],[30.76,18.19]].filter(([,lat])=>lat>southernEnd[1]+.2);
   river.push(southernEnd);
+  let corridor = snapshot.area==='meroitic'
+    ? [[32.69,23.05],[32.1,22.6],[31.09,21.61],[30.34,20.79],[30.30,19.83],
+      [30.76,18.19],[31.77,18.54],[32.90,19.46],[33.38,19.42],[33.98,17.64],
+      southernEnd,[32.55,16.18],[32.49,15.64]]
+    : river;
+  if (progress!==undefined) {
+    const middleEnd = entries.find(entry=>entry.id===politicalSnapshots[0].id).center;
+    const transitionRiver = [...river.filter(([,lat])=>lat>middleEnd[1]),middleEnd,
+      ...river.filter(([,lat])=>lat<middleEnd[1])];
+    const frontierLat = middleEnd[1]+progress*(southernEnd[1]-middleEnd[1]);
+    const below = transitionRiver.findIndex(([,lat])=>lat<=frontierLat);
+    const [northLon,northLat] = transitionRiver[below-1];
+    const [southLon,southLat] = transitionRiver[below];
+    const fraction = (northLat-frontierLat)/(northLat-southLat);
+    corridor = [...transitionRiver.slice(0,below),[northLon+fraction*(southLon-northLon),frontierLat]];
+  }
   const edge = (bank,points)=>points.map(([lon,lat],index)=>{
+    if (snapshot.area==='meroitic') {
+      const [prevLon,prevLat] = points[Math.max(0,index-1)];
+      const [nextLon,nextLat] = points[Math.min(points.length-1,index+1)];
+      const dx = nextLon-prevLon, dy = nextLat-prevLat;
+      const offset = .38/Math.hypot(dx,dy);
+      return mapPoint(lon+dy*offset,lat-dx*offset);
+    }
     const width = lat>29 ? 1 : .43;
     const isEnd = index===0 || index===points.length-1;
     const endOffset = isEnd ? (lat>29 ? .25 : -.2) : 0;
     return mapPoint(lon+bank*width,lat+endOffset);
   });
-  const points = [...edge(1,river),...edge(-1,[...river].reverse())];
+  const points = [...edge(1,corridor),...edge(-1,[...corridor].reverse())];
   if (points.some(point=>!point)) return;
-  markers.append(svg('polygon',{class:'political-area',points:points.map(point=>point.join(',')).join(' '),'aria-hidden':'true'}));
+  markers.append(svg('polygon',{class:snapshot.area==='egypt' ? 'political-area' : 'political-area kushite',
+    points:points.map(point=>point.join(',')).join(' '),opacity,'aria-hidden':'true'}));
 }
 
 function drawPoliticalInfluence(markers) {
@@ -42802,11 +42885,12 @@ function drawPoliticalInfluence(markers) {
   byId('political-period-option').hidden = !enabled;
   byId('political-period').value = snapshot?.id || '';
   if (!snapshot) return;
-  const sites = snapshot.sites.map(([id,label,independent])=>{
+  const sites = snapshot.sites.map(([id,label,independent,locationId])=>{
     const entry = entries.find(item=>item.id===id);
-    return {entry,label,independent,point:mapPoint(...entry.center)};
+    const location = locationId ? entries.find(item=>item.id===locationId) : entry;
+    return {entry,label,independent,point:mapPoint(...location.center)};
   }).filter(site=>site.point);
-  if (sites.length===2 && sites.every(site=>!site.independent)) {
+  if (snapshot.siteLink && sites.length===2) {
     const [[x1,y1],[x2,y2]] = sites.map(site=>site.point);
     const action = mapRouteAction(markers,'New Kingdom sites in Upper Nubia',()=>selectEntry(snapshot.id));
     appendRouteStroke(action,svg('line',{x1,y1,x2,y2,class:'political-link outlined-route','aria-hidden':'true'}));
@@ -42835,7 +42919,7 @@ function renderMapEntries() {
   markers.style.removeProperty('--people-color');
   if (profile) markers.style.setProperty('--people-color',peopleColor(profile));
   markers.replaceChildren();
-  if (political) drawPoliticalArea(markers,political);
+  for (const [snapshot,opacity,progress] of politicalAreasAtYear()) drawPoliticalArea(markers,snapshot,opacity,progress);
   if (byId('waterways').checked) drawMajorWaterways(markers);
   if (peopleOverview) {
     drawPeopleOverview(markers);
@@ -43828,14 +43912,15 @@ byId('paleogeography').addEventListener('change',render);
 byId('prehistoric-routes').addEventListener('change',render);
 byId('layer-markers-only').addEventListener('change',render);
 byId('political-influence').addEventListener('change',()=>{
-  if (visiblePoliticalSnapshot()) framePoliticalPilot();
+  const snapshot = visiblePoliticalSnapshot();
+  if (snapshot) framePoliticalPilot(snapshot);
   render();
 });
 byId('political-period').addEventListener('change',event=>{
   const snapshot = politicalSnapshots.find(item=>item.id===event.target.value);
   if (snapshot) {
-    framePoliticalPilot();
-    jumpToTimelineRecord(entries.find(entry=>entry.id===snapshot.id),snapshot.year);
+    framePoliticalPilot(snapshot);
+    jumpToTimelineRecord(entries.find(entry=>entry.id===(snapshot.recordId ?? snapshot.id)),snapshot.year);
   }
 });
 const map = document.querySelector('.map');
@@ -44001,13 +44086,14 @@ function clampFlatCenter(x=flat.x,y=flat.y) {
   flat.x=Math.max(padX,Math.min(650-padX,x));
   flat.y=Math.max(padY,Math.min(640-padY,y));
 }
-function framePoliticalPilot() {
-  // Use one frame for both snapshots so geographic reach can be compared directly.
+function framePoliticalPilot(snapshot) {
+  // Keep the Nile snapshots at a common scale and center for comparison.
+  const [lon,lat] = snapshot.frame ?? [31,24.5];
   if (globeMode) {
-    Object.assign(sphere,{zoom:3.5,lon:31,lat:24.5});
+    Object.assign(sphere,{zoom:3.5,lon,lat});
   } else {
     flat.zoom = 4;
-    clampFlatCenter(...mapPoint(31,24.5));
+    clampFlatCenter(...mapPoint(lon,lat));
   }
   scheduleMap();
 }
