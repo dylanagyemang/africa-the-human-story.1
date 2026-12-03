@@ -245,11 +245,13 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 <label id="political-influence-option" hidden><input id="political-influence" type="checkbox"> Political influence</label>
 <label id="political-period-option" hidden>Political snapshots <select id="political-period">
   <option value="">Choose a snapshot</option>
+  <option value="old-kingdom-elephantine">Old Kingdom · c. 2300 BCE</option>
   <option value="semna-middle-kingdom-forts">Middle Kingdom · c. 1860 BCE</option>
   <option value="thutmose-iii-gebel-barkal">New Kingdom · c. 1450 BCE</option>
   <option value="napatan-kush">Napatan Kush · c. 750 BCE</option>
   <option value="kushite-dynasty">Kushite Twenty-fifth Dynasty · c. 690 BCE</option>
   <option value="meroitic-kush">Meroitic Kush · c. 100 CE</option>
+  <option value="late-roman-nile-frontier">Roman Egypt · First Cataract, c. 300 CE</option>
   <option value="early-wagadu">Wagadu · early written references, c. 830 CE</option>
 </select></label>
 <label>Basemap <select id="basemap" aria-label="Basemap"><option value="standard">Standard</option><option value="satellite">Satellite</option><option value="terrain" selected>Terrain</option></select></label>
@@ -458,6 +460,36 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     }
   ],
   "entries": [
+    {
+      "id": "old-kingdom-elephantine",
+      "name": "Elephantine · Old Kingdom frontier",
+      "start": -2350,
+      "end": -2200,
+      "center": [32.89, 24.08],
+      "kind": "anchor",
+      "era": "kingdoms",
+      "region": "Aswan, First Cataract of the Nile",
+      "period": "Late Old Kingdom · c. 2350–2200 BCE",
+      "summary": "Elephantine was an Egyptian frontier settlement at the First Cataract and a gateway to Nubia. Excavations have uncovered occupation from the Sixth Dynasty. The snapshot uses Elephantine to anchor Egypt’s southern Nile frontier.",
+      "researchCaution": "The shaded corridor is schematic. Egyptian activity beyond Elephantine does not establish a continuous territorial boundary.",
+      "sourceLabel": "German Archaeological Institute · Excavations at Elephantine",
+      "source": "https://www.dainst.org/en/research/projects/noslug/5340"
+    },
+    {
+      "id": "late-roman-nile-frontier",
+      "name": "Roman Egypt · frontier at Philae",
+      "start": 298,
+      "end": 325,
+      "center": [32.88, 24.02],
+      "kind": "anchor",
+      "era": "kingdoms",
+      "region": "Philae and Aswan, First Cataract of the Nile",
+      "period": "Around 300 CE · late Roman frontier reorganization",
+      "summary": "In the late third century, Roman forces withdrew from the Lower Nubian frontier district as part of Diocletian’s reorganization. The First Cataract area around Philae and Syene, modern Aswan, became the main southern frontier of Roman Egypt.",
+      "researchCaution": "The frontier was a zone of military and commercial contact. Philae marks its approximate position on the Nile.",
+      "sourceLabel": "Jitse H. F. Dijkstra · Between Egypt and Meroitic Nubia",
+      "source": "https://academic.oup.com/edited-volume/28112/chapter-abstract/212265272"
+    },
     {
       "id": "sai-new-kingdom-town",
       "name": "Sai Island and New Kingdom administration",
