@@ -126,6 +126,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 .migration-link{stroke:var(--gold);stroke-width:2;stroke-dasharray:4 5}
 .migration-link.migration-tentative{stroke-dasharray:1 6;opacity:.65}
 .trade-route{stroke:#d7addf;stroke-width:2;stroke-dasharray:8 4;pointer-events:none}
+.map-route-hit{fill:none;stroke:transparent;stroke-width:12;vector-effect:non-scaling-stroke;pointer-events:stroke;cursor:pointer}
+.map-route-action:hover .map-route-hit,.map-route-action:focus-visible .map-route-hit{stroke:rgba(255,235,188,.24)}
 .marker[data-kind=trade]{color:#d7addf!important}
 .trade-route-hypothesis{stroke:#8dd7bc;stroke-dasharray:2 6}
 .trade-legend.trade-route-hypothesis{border-color:#8dd7bc;border-top-style:dotted}
@@ -421,6 +423,225 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     }
   ],
   "entries": [
+    {
+      "id": "gold-bambuk-western-sahara",
+      "milestoneDate": "By the 11th century CE",
+      "name": "Bambuk goldfields and western Saharan trade",
+      "mapLabel": "Bambuk goldfields",
+      "start": 1000,
+      "end": 1200,
+      "center": [
+        -11.25,
+        12.85
+      ],
+      "region": "Faleme and upper Senegal basin, near the Senegal-Mali border",
+      "period": "11th-12th centuries CE",
+      "summary": "By the time of the eleventh-century accounts of Wagadu, gold was a major commodity in the western Sahel. Bambuk is conventionally associated with part of that supply. Gold from the upper Senegal basin entered exchange networks that connected Sahelian markets to Awdaghost and Sijilmasa.",
+      "researchCaution": "The pin represents the mining district, and the line shows a schematic chain of markets. The first working of Bambuk is undated, and the medieval name Wangara cannot be assigned securely to Bambuk alone.",
+      "tradePartners": "Local gold producers supplied regional markets. Soninke-linked merchants and Wagadu authorities participated in its circulation, while Saharan caravan merchants and North African buyers handled later stages.",
+      "era": "kingdoms",
+      "kind": "trade",
+      "radius": [
+        6,
+        5
+      ],
+      "sourceLabel": "Nehemia Levtzion, Ancient Ghana and Mali",
+      "source": "https://sahistory.org.za/sites/default/files/archive-files3/nehemia_levtzion_ancient_ghana_and_malibook4you.pdf#page=168",
+      "evidenceLabel": "David Phillipson, Trans-Saharan Gold Trade and Byzantine Coinage",
+      "evidenceSource": "https://www.cambridge.org/core/journals/antiquaries-journal/article/transsaharan-gold-trade-and-byzantine-coinage/1465467520EE42288DCD1CAC7BBFA192",
+      "tradeStops": [
+        {
+          "label": "Upper Senegal and Galam",
+          "center": [
+            -12.45,
+            14.9
+          ],
+          "showInOverview": true
+        },
+        {
+          "label": "Awdaghost",
+          "center": [
+            -10.41,
+            17.42
+          ],
+          "showInOverview": true
+        },
+        {
+          "label": "Sijilmasa",
+          "center": [
+            -4.28,
+            31.28
+          ],
+          "showInOverview": true
+        }
+      ],
+      "peopleMilestone": {
+        "year": 1068,
+        "kind": "Gold production and trade",
+        "profiles": [
+          "soninke",
+          "amazigh"
+        ],
+        "impact": "Local gold producers supplied regional markets. Soninke-linked merchants and Wagadu authorities participated in its circulation, while Saharan caravan merchants and North African buyers handled later stages."
+      }
+    },
+    {
+      "id": "gold-bure-upper-niger",
+      "milestoneDate": "c. 12th century CE",
+      "name": "Bure goldfields and the upper Niger trade",
+      "mapLabel": "Bure goldfields",
+      "start": 1100,
+      "end": 1500,
+      "center": [
+        -9.53,
+        11.42
+      ],
+      "region": "Upper Niger near Siguiri, present-day Guinea",
+      "period": "c. 12th century onward in medieval trade reconstructions",
+      "summary": "Bure is generally reconstructed as gaining commercial importance by around the twelfth century. The district supplied gold within the upper Niger trading world that later included the Mali Empire. Niger markets linked this trade onward to Sahelian and Saharan caravans.",
+      "researchCaution": "The start is an approximate commercial date, with no securely dated discovery. The line to Jenne represents a regional exchange connection, without assigning a single route to all Bure gold.",
+      "tradePartners": "Gold producers in the upper Niger district and Mande-speaking merchants supplied wider markets. Mandinka political networks and Wangara merchant networks played different roles in the wider gold economy.",
+      "era": "kingdoms",
+      "kind": "trade",
+      "radius": [
+        6,
+        5
+      ],
+      "sourceLabel": "Nehemia Levtzion, Ancient Ghana and Mali",
+      "source": "https://sahistory.org.za/sites/default/files/archive-files3/nehemia_levtzion_ancient_ghana_and_malibook4you.pdf#page=168",
+      "evidenceLabel": "James Webb, A Reconsideration of Wangara/Palolus",
+      "evidenceSource": "https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/reconsideration-of-wangarapalolus-island-of-gold/47F7D4E2F8837DC07ADF06896E3EB6CA",
+      "tradeStops": [
+        {
+          "label": "Jenne, Inland Niger Delta",
+          "center": [
+            -4.56,
+            13.91
+          ],
+          "showInOverview": true
+        }
+      ],
+      "peopleMilestone": {
+        "year": 1150,
+        "kind": "Gold production and trade",
+        "profiles": [
+          "mande",
+          "mandinka",
+          "wangara-juula"
+        ],
+        "impact": "Gold producers in the upper Niger district and Mande-speaking merchants supplied wider markets. Mandinka political networks and Wangara merchant networks played different roles in the wider gold economy."
+      }
+    },
+    {
+      "id": "gold-akan-begho-niger",
+      "milestoneDate": "Late 14th century CE",
+      "name": "Akan goldfields and the Begho-Jenne trade",
+      "mapLabel": "Akan forest goldfields",
+      "start": 1375,
+      "end": 1600,
+      "center": [
+        -1.52,
+        6.31
+      ],
+      "region": "Akan forest belt and northern forest-edge markets, present-day Ghana",
+      "period": "Late 14th-16th centuries CE",
+      "summary": "By the late medieval period, Begho and Bono Manso were important markets for gold from the Akan forest belt. Akan producers and traders supplied gold, and Wangara or Juula merchants carried it into the Niger market network, including Jenne.",
+      "researchCaution": "The Adanse-area pin represents a wider gold-producing belt. The date tracks the rise of the documented commercial network. Individual mining sites may have been worked earlier.",
+      "tradePartners": "Akan producers and sellers, Bono traders, and Wangara or Juula merchants linked forest markets to the Inland Niger Delta.",
+      "era": "kingdoms",
+      "kind": "trade",
+      "radius": [
+        6,
+        5
+      ],
+      "sourceLabel": "Akan gold trade and weights, University of Cambridge",
+      "source": "https://www.african.cam.ac.uk/system/files/documents/asante.pdf#page=15",
+      "evidenceLabel": "Nehemia Levtzion, Ancient Ghana and Mali",
+      "evidenceSource": "https://sahistory.org.za/sites/default/files/archive-files3/nehemia_levtzion_ancient_ghana_and_malibook4you.pdf#page=168",
+      "tradeStops": [
+        {
+          "label": "Bono Manso market",
+          "center": [
+            -1.85,
+            7.7
+          ],
+          "showInOverview": true
+        },
+        {
+          "label": "Begho merchant town",
+          "center": [
+            -2.48,
+            7.85
+          ],
+          "showInOverview": true
+        },
+        {
+          "label": "Jenne, Inland Niger Delta",
+          "center": [
+            -4.56,
+            13.91
+          ],
+          "showInOverview": true
+        }
+      ],
+      "peopleMilestone": {
+        "year": 1400,
+        "kind": "Gold production and trade",
+        "profiles": [
+          "akan",
+          "adanse",
+          "bono",
+          "wangara-juula"
+        ],
+        "impact": "Akan producers and sellers, Bono traders, and Wangara or Juula merchants linked forest markets to the Inland Niger Delta."
+      }
+    },
+    {
+      "id": "gold-akan-elmina",
+      "milestoneDate": "1482 CE",
+      "name": "Akan gold reaches Portuguese Elmina",
+      "mapLabel": "Akan gold and Elmina",
+      "start": 1482,
+      "end": 1600,
+      "center": [
+        -1.52,
+        6.31
+      ],
+      "region": "Akan forest belt to Elmina on the Atlantic coast, present-day Ghana",
+      "period": "1482-1600 CE shown",
+      "summary": "Portuguese trade on the Gold Coast began in the late fifteenth century, and the fort at Elmina was established in 1482. Inland producers and merchants supplied coastal markets through African trading intermediaries. Elmina added an Atlantic outlet while northern routes continued.",
+      "researchCaution": "The line shows the inland-to-coast connection schematically. Elmina was a market and export point. The date marks the fort, rather than the beginning of mining or coastal commerce.",
+      "tradePartners": "Akan gold sellers and coastal intermediaries supplied the Elmina market, where Portuguese merchants bought gold.",
+      "era": "kingdoms",
+      "kind": "trade",
+      "radius": [
+        6,
+        5
+      ],
+      "sourceLabel": "Ivor Wilks, Wangara, Akan and Portuguese II",
+      "source": "https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/wangara-akan-and-portuguese-in-the-fifteenth-and-sixteenth-centuries-ii-the-struggle-for-trade/5B8BF887F7EC2CE4CFB4D4EB3DD3A686",
+      "evidenceLabel": "Kwame Arhin, Gold-mining and trading among the Ashanti of Ghana",
+      "evidenceSource": "https://www.persee.fr/doc/jafr_0399-0346_1978_num_48_1_1806",
+      "tradeStops": [
+        {
+          "label": "Elmina, Atlantic coast",
+          "center": [
+            -1.35,
+            5.08
+          ],
+          "showInOverview": true
+        }
+      ],
+      "peopleMilestone": {
+        "year": 1482,
+        "kind": "Gold production and trade",
+        "profiles": [
+          "akan",
+          "adanse"
+        ],
+        "impact": "Akan gold sellers and coastal intermediaries supplied the Elmina market, where Portuguese merchants bought gold."
+      }
+    },
     {
       "id": "jenne-jeno-fishing",
       "name": "Fishing and farming at Jenne-jeno",
@@ -2511,7 +2732,16 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "Sam Nixon, ed. - Essouk-Tadmekka: An Early Islamic Trans-Saharan Market Town",
           "https://doi.org/10.1163/9789004348998"
         ]
-      ]
+      ],
+      "peopleMilestone": {
+        "year": 1068,
+        "kind": "Documented Muslim community",
+        "profiles": [
+          "tadmakka",
+          "amazigh"
+        ],
+        "impact": "Al-Bakri?s account and Arabic funerary inscriptions attest to a Muslim community at Tadmakka. They do not establish a single conversion date for the town or for Amazigh communities elsewhere."
+      }
     },
     {
       "id": "trade-tadmakka-ouargla-kairouan",
@@ -2808,7 +3038,16 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           ]
         }
       ],
-      "tradeExchange": true
+      "tradeExchange": true,
+      "peopleMilestone": {
+        "year": 1100,
+        "kind": "Long-distance exchange",
+        "profiles": [
+          "yoruba-ife",
+          "gao-saney"
+        ],
+        "impact": "Beads of the distinctive Il?-If?? glass composition found at Gao Ancien show the circulation of West African glass. Gao Ancien and Gao-Saney are separate sites in the wider Gao area."
+      }
     },
     {
       "id": "trade-benin-ughoton",
@@ -11177,7 +11416,16 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "entry": "trade-wangara-forest-trade",
           "year": 1500
         }
-      ]
+      ],
+      "peopleMilestone": {
+        "year": 1100,
+        "kind": "Urban settlement and trade",
+        "profiles": [
+          "akan",
+          "bono"
+        ],
+        "impact": "Bono Manso was a major Bono settlement associated with craft production and regional exchange. The atlas date marks the start of its mapped phase."
+      }
     },
     {
       "id": "begho",
@@ -13777,7 +14025,15 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "sourceLabel": "Thurstan Shaw · Igbo-Ukwu excavation report",
       "source": "https://ehrafarchaeology.yale.edu/traditions/fa75/documents/009",
       "evidenceLabel": "Recent excavations · Expanding Space and Time at Igbo-Ukwu",
-      "evidenceSource": "https://www.repository.cam.ac.uk/items/c703a200-659d-4d13-ae25-d6c114564b73"
+      "evidenceSource": "https://www.repository.cam.ac.uk/items/c703a200-659d-4d13-ae25-d6c114564b73",
+      "peopleMilestone": {
+        "year": 900,
+        "kind": "Metalworking and exchange",
+        "profiles": [
+          "igbo-ukwu"
+        ],
+        "impact": "Lost-wax cast vessels and ornaments document sophisticated copper-alloy working. The large bead assemblages also point to long-distance exchange."
+      }
     },
     {
       "id": "nri-ritual-center",
@@ -16118,6 +16374,30 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     ],
     "Trade": [
       [
+        "kingdoms",
+        1068,
+        "gold-bambuk-western-sahara",
+        "Bambuk goldfields and western Saharan trade"
+      ],
+      [
+        "kingdoms",
+        1150,
+        "gold-bure-upper-niger",
+        "Bure goldfields and the upper Niger trade"
+      ],
+      [
+        "kingdoms",
+        1400,
+        "gold-akan-begho-niger",
+        "Akan goldfields and the Begho-Jenne trade"
+      ],
+      [
+        "kingdoms",
+        1482,
+        "gold-akan-elmina",
+        "Akan gold reaches Portuguese Elmina"
+      ],
+      [
         "modern",
         1659,
         "saint-louis-senegal-post",
@@ -17544,6 +17824,26 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       }
     ],
     "kingdoms": [
+      {
+        "year": 1068,
+        "label": "Bambuk goldfields and western Saharan trade",
+        "entry": "gold-bambuk-western-sahara"
+      },
+      {
+        "year": 1150,
+        "label": "Bure goldfields and the upper Niger trade",
+        "entry": "gold-bure-upper-niger"
+      },
+      {
+        "year": 1400,
+        "label": "Akan goldfields and the Begho-Jenne trade",
+        "entry": "gold-akan-begho-niger"
+      },
+      {
+        "year": 1482,
+        "label": "Akan gold reaches Portuguese Elmina",
+        "entry": "gold-akan-elmina"
+      },
       {
         "entry": "jenne-jeno-fishing",
         "year": -250,
@@ -21034,7 +21334,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         -0.08,
         5.97
       ],
-      "intro": "The Guang languages form a Kwa grouping. For this first set of profiles, compare Northern Guang (Gonja and Nkonya), Southern Hill Guang (Leteh, Okere and Gua), and Southern Coastal Guang (Awutu, Efutu and Senya).",
+      "intro": "Compare Northern, Southern Hill, and Southern Coastal Guang communities. Their histories include Gonja state formation and long-standing contact with neighbors through settlement, trade, and multilingualism.",
       "aliases": [
         "Guang",
         "Guan languages"
@@ -22753,6 +23053,98 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         6.28
       ],
       "chapters": [
+        {
+          "id": "gold-akan-begho-niger",
+          "date": "Late 14th-16th centuries CE",
+          "label": "Akan goldfields and the Begho-Jenne trade",
+          "place": "Akan forest belt and northern forest-edge markets, present-day Ghana",
+          "center": [
+            -1.52,
+            6.31
+          ],
+          "mapLabel": "Akan forest goldfields",
+          "summary": "By the late medieval period, Begho and Bono Manso were important markets for gold from the Akan forest belt. Akan producers and traders supplied gold, and Wangara or Juula merchants carried it into the Niger market network, including Jenne. Akan producers and sellers, Bono traders, and Wangara or Juula merchants linked forest markets to the Inland Niger Delta.",
+          "note": "The Adanse-area pin represents a wider gold-producing belt. The date tracks the rise of the documented commercial network. Individual mining sites may have been worked earlier.",
+          "sources": [
+            [
+              "Akan gold trade and weights, University of Cambridge",
+              "https://www.african.cam.ac.uk/system/files/documents/asante.pdf#page=15"
+            ],
+            [
+              "Nehemia Levtzion, Ancient Ghana and Mali",
+              "https://sahistory.org.za/sites/default/files/archive-files3/nehemia_levtzion_ancient_ghana_and_malibook4you.pdf#page=168"
+            ],
+            [
+              "Kwame Arhin, Gold-mining and trading among the Ashanti of Ghana",
+              "https://www.persee.fr/doc/jafr_0399-0346_1978_num_48_1_1806"
+            ]
+          ],
+          "atlasEntry": "gold-akan-begho-niger",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1400,
+          "tradeStops": [
+            {
+              "label": "Bono Manso market",
+              "center": [
+                -1.85,
+                7.7
+              ],
+              "showInOverview": true
+            },
+            {
+              "label": "Begho merchant town",
+              "center": [
+                -2.48,
+                7.85
+              ],
+              "showInOverview": true
+            },
+            {
+              "label": "Jenne, Inland Niger Delta",
+              "center": [
+                -4.56,
+                13.91
+              ],
+              "showInOverview": true
+            }
+          ]
+        },
+        {
+          "id": "gold-akan-elmina",
+          "date": "1482-1600 CE shown",
+          "label": "Akan gold reaches Portuguese Elmina",
+          "place": "Akan forest belt to Elmina on the Atlantic coast, present-day Ghana",
+          "center": [
+            -1.52,
+            6.31
+          ],
+          "mapLabel": "Akan gold and Elmina",
+          "summary": "Portuguese trade on the Gold Coast began in the late fifteenth century, and the fort at Elmina was established in 1482. Inland producers and merchants supplied coastal markets through African trading intermediaries. Elmina added an Atlantic outlet while northern routes continued. Akan gold sellers and coastal intermediaries supplied the Elmina market, where Portuguese merchants bought gold.",
+          "note": "The line shows the inland-to-coast connection schematically. Elmina was a market and export point. The date marks the fort, rather than the beginning of mining or coastal commerce.",
+          "sources": [
+            [
+              "Ivor Wilks, Wangara, Akan and Portuguese II",
+              "https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/wangara-akan-and-portuguese-in-the-fifteenth-and-sixteenth-centuries-ii-the-struggle-for-trade/5B8BF887F7EC2CE4CFB4D4EB3DD3A686"
+            ],
+            [
+              "Kwame Arhin, Gold-mining and trading among the Ashanti of Ghana",
+              "https://www.persee.fr/doc/jafr_0399-0346_1978_num_48_1_1806"
+            ]
+          ],
+          "atlasEntry": "gold-akan-elmina",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1482,
+          "tradeStops": [
+            {
+              "label": "Elmina, Atlantic coast",
+              "center": [
+                -1.35,
+                5.08
+              ],
+              "showInOverview": true
+            }
+          ]
+        },
         {
           "id": "adanse-early-polity",
           "date": "17th century CE - tentative documentary identification",
@@ -27438,7 +27830,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "name": "Amazigh",
       "profileType": "Group profile",
       "catalogLabel": "Imazighen (Amazigh) · Numidia, Almoravids and Almohads",
-      "intro": "A regional profile linking distinct North African kingdoms and movements associated with Amazigh peoples.",
+      "intro": "Explore Amazigh histories across North Africa and the Sahara, including Tuareg communities and Tadmakka’s role in trans-Saharan caravan trade.",
       "aliases": [
         "Berber",
         "Sanhaja",
@@ -27503,6 +27895,58 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
                 -10.43,
                 17.41
               ]
+            }
+          ]
+        },
+        {
+          "id": "gold-bambuk-western-sahara",
+          "date": "11th-12th centuries CE",
+          "label": "Bambuk goldfields and western Saharan trade",
+          "place": "Faleme and upper Senegal basin, near the Senegal-Mali border",
+          "center": [
+            -11.25,
+            12.85
+          ],
+          "mapLabel": "Bambuk goldfields",
+          "summary": "By the time of the eleventh-century accounts of Wagadu, gold was a major commodity in the western Sahel. Bambuk is conventionally associated with part of that supply. Gold from the upper Senegal basin entered exchange networks that connected Sahelian markets to Awdaghost and Sijilmasa. Local gold producers supplied regional markets. Soninke-linked merchants and Wagadu authorities participated in its circulation, while Saharan caravan merchants and North African buyers handled later stages.",
+          "note": "The pin represents the mining district, and the line shows a schematic chain of markets. The first working of Bambuk is undated, and the medieval name Wangara cannot be assigned securely to Bambuk alone.",
+          "sources": [
+            [
+              "Nehemia Levtzion, Ancient Ghana and Mali",
+              "https://sahistory.org.za/sites/default/files/archive-files3/nehemia_levtzion_ancient_ghana_and_malibook4you.pdf#page=168"
+            ],
+            [
+              "David Phillipson, Trans-Saharan Gold Trade and Byzantine Coinage",
+              "https://www.cambridge.org/core/journals/antiquaries-journal/article/transsaharan-gold-trade-and-byzantine-coinage/1465467520EE42288DCD1CAC7BBFA192"
+            ]
+          ],
+          "atlasEntry": "gold-bambuk-western-sahara",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1068,
+          "tradeStops": [
+            {
+              "label": "Upper Senegal and Galam",
+              "center": [
+                -12.45,
+                14.9
+              ],
+              "showInOverview": true
+            },
+            {
+              "label": "Awdaghost",
+              "center": [
+                -10.41,
+                17.42
+              ],
+              "showInOverview": true
+            },
+            {
+              "label": "Sijilmasa",
+              "center": [
+                -4.28,
+                31.28
+              ],
+              "showInOverview": true
             }
           ]
         },
@@ -27767,7 +28211,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "name": "Mande",
       "profileType": "Group profile",
       "catalogLabel": "Mande peoples · Manden and imperial Mali",
-      "intro": "Follow Mande-speaking communities from the upper Niger into Senegambia and across West African trading networks. Dated chapters trace Wangara and Dyula commerce between Saharan caravan routes, Niger River ports and forest-edge markets.",
+      "intro": "Follow Mande-speaking communities from the upper Niger to Senegambia and Borgu. Explore Soninke and Mandinka state formation, Bamana polities, Bozo fishing communities, and Wangara and Juula trade between Saharan routes, Niger River ports, and forest-edge markets.",
       "aliases": [
         "Mandinka",
         "Malinke",
@@ -27818,6 +28262,42 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "atlasEntry": "trade-wagadu-caravans",
           "atlasYear": 1050,
           "atlasLabel": "See Awdaghost–Sijilmasa caravan exchange on the timeline"
+        },
+        {
+          "id": "gold-bure-upper-niger",
+          "date": "c. 12th century onward in medieval trade reconstructions",
+          "label": "Bure goldfields and the upper Niger trade",
+          "place": "Upper Niger near Siguiri, present-day Guinea",
+          "center": [
+            -9.53,
+            11.42
+          ],
+          "mapLabel": "Bure goldfields",
+          "summary": "Bure is generally reconstructed as gaining commercial importance by around the twelfth century. The district supplied gold within the upper Niger trading world that later included the Mali Empire. Niger markets linked this trade onward to Sahelian and Saharan caravans. Gold producers in the upper Niger district and Mande-speaking merchants supplied wider markets. Mandinka political networks and Wangara merchant networks played different roles in the wider gold economy.",
+          "note": "The start is an approximate commercial date, with no securely dated discovery. The line to Jenne represents a regional exchange connection, without assigning a single route to all Bure gold.",
+          "sources": [
+            [
+              "Nehemia Levtzion, Ancient Ghana and Mali",
+              "https://sahistory.org.za/sites/default/files/archive-files3/nehemia_levtzion_ancient_ghana_and_malibook4you.pdf#page=168"
+            ],
+            [
+              "James Webb, A Reconsideration of Wangara/Palolus",
+              "https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/reconsideration-of-wangarapalolus-island-of-gold/47F7D4E2F8837DC07ADF06896E3EB6CA"
+            ]
+          ],
+          "atlasEntry": "gold-bure-upper-niger",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1150,
+          "tradeStops": [
+            {
+              "label": "Jenne, Inland Niger Delta",
+              "center": [
+                -4.56,
+                13.91
+              ],
+              "showInOverview": true
+            }
+          ]
         },
         {
           "id": "manden-chiefdoms",
@@ -28333,7 +28813,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "name": "Wolof",
       "profileType": "Community",
       "catalogLabel": "Wolof · Jolof and the Senegambian kingdoms",
-      "intro": "Jolof brought several Senegambian kingdoms into a confederacy at different times. The profile connects the inland Wolof center with its wider regional history.",
+      "intro": "Explore the inland Wolof kingdoms and the Jolof confederacy alongside the distinct history of Lebu communities on the Cape Verde Peninsula in present-day Senegal.",
       "aliases": [
         "Jolof",
         "Djolof",
@@ -32510,6 +32990,42 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "parentProfile": "mande",
       "chapters": [
         {
+          "id": "gold-bure-upper-niger",
+          "date": "c. 12th century onward in medieval trade reconstructions",
+          "label": "Bure goldfields and the upper Niger trade",
+          "place": "Upper Niger near Siguiri, present-day Guinea",
+          "center": [
+            -9.53,
+            11.42
+          ],
+          "mapLabel": "Bure goldfields",
+          "summary": "Bure is generally reconstructed as gaining commercial importance by around the twelfth century. The district supplied gold within the upper Niger trading world that later included the Mali Empire. Niger markets linked this trade onward to Sahelian and Saharan caravans. Gold producers in the upper Niger district and Mande-speaking merchants supplied wider markets. Mandinka political networks and Wangara merchant networks played different roles in the wider gold economy.",
+          "note": "The start is an approximate commercial date, with no securely dated discovery. The line to Jenne represents a regional exchange connection, without assigning a single route to all Bure gold.",
+          "sources": [
+            [
+              "Nehemia Levtzion, Ancient Ghana and Mali",
+              "https://sahistory.org.za/sites/default/files/archive-files3/nehemia_levtzion_ancient_ghana_and_malibook4you.pdf#page=168"
+            ],
+            [
+              "James Webb, A Reconsideration of Wangara/Palolus",
+              "https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/reconsideration-of-wangarapalolus-island-of-gold/47F7D4E2F8837DC07ADF06896E3EB6CA"
+            ]
+          ],
+          "atlasEntry": "gold-bure-upper-niger",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1150,
+          "tradeStops": [
+            {
+              "label": "Jenne, Inland Niger Delta",
+              "center": [
+                -4.56,
+                13.91
+              ],
+              "showInOverview": true
+            }
+          ]
+        },
+        {
           "id": "mandinka-senegambia",
           "date": "From the 13th century · approximate",
           "label": "Mandinka settlement west toward Senegambia and Kaabu",
@@ -32895,6 +33411,58 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "retainPresence": "center",
           "presenceLabel": "Wagadu region",
           "atlasEntry": "ghana"
+        },
+        {
+          "id": "gold-bambuk-western-sahara",
+          "date": "11th-12th centuries CE",
+          "label": "Bambuk goldfields and western Saharan trade",
+          "place": "Faleme and upper Senegal basin, near the Senegal-Mali border",
+          "center": [
+            -11.25,
+            12.85
+          ],
+          "mapLabel": "Bambuk goldfields",
+          "summary": "By the time of the eleventh-century accounts of Wagadu, gold was a major commodity in the western Sahel. Bambuk is conventionally associated with part of that supply. Gold from the upper Senegal basin entered exchange networks that connected Sahelian markets to Awdaghost and Sijilmasa. Local gold producers supplied regional markets. Soninke-linked merchants and Wagadu authorities participated in its circulation, while Saharan caravan merchants and North African buyers handled later stages.",
+          "note": "The pin represents the mining district, and the line shows a schematic chain of markets. The first working of Bambuk is undated, and the medieval name Wangara cannot be assigned securely to Bambuk alone.",
+          "sources": [
+            [
+              "Nehemia Levtzion, Ancient Ghana and Mali",
+              "https://sahistory.org.za/sites/default/files/archive-files3/nehemia_levtzion_ancient_ghana_and_malibook4you.pdf#page=168"
+            ],
+            [
+              "David Phillipson, Trans-Saharan Gold Trade and Byzantine Coinage",
+              "https://www.cambridge.org/core/journals/antiquaries-journal/article/transsaharan-gold-trade-and-byzantine-coinage/1465467520EE42288DCD1CAC7BBFA192"
+            ]
+          ],
+          "atlasEntry": "gold-bambuk-western-sahara",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1068,
+          "tradeStops": [
+            {
+              "label": "Upper Senegal and Galam",
+              "center": [
+                -12.45,
+                14.9
+              ],
+              "showInOverview": true
+            },
+            {
+              "label": "Awdaghost",
+              "center": [
+                -10.41,
+                17.42
+              ],
+              "showInOverview": true
+            },
+            {
+              "label": "Sijilmasa",
+              "center": [
+                -4.28,
+                31.28
+              ],
+              "showInOverview": true
+            }
+          ]
         },
         {
           "id": "soninke-indigo-resist",
@@ -33346,7 +33914,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "name": "Akan",
       "profileType": "Group profile",
       "catalogLabel": "Akan · Bono, Fante, Asante and Baule",
-      "intro": "Explore Bono, Fante, Asante and Baule histories and ties with coastal Guan, Etsi and other communities in Ghana and Côte d’Ivoire.",
+      "intro": "Trace Akan histories from Bono and Begho through the rise of coastal Fante states, Denkyira, and Asante. Explore Adanse, Akyem, and Kwahu, Baule settlement in Côte d’Ivoire, and ties with coastal Guan, Etsi, and other communities.",
       "polity": "asante",
       "chapters": [
         {
@@ -33453,6 +34021,98 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "atlasEntry": "fante-early-states",
           "atlasYear": 1350,
           "retainPresence": "destination"
+        },
+        {
+          "id": "gold-akan-begho-niger",
+          "date": "Late 14th-16th centuries CE",
+          "label": "Akan goldfields and the Begho-Jenne trade",
+          "place": "Akan forest belt and northern forest-edge markets, present-day Ghana",
+          "center": [
+            -1.52,
+            6.31
+          ],
+          "mapLabel": "Akan forest goldfields",
+          "summary": "By the late medieval period, Begho and Bono Manso were important markets for gold from the Akan forest belt. Akan producers and traders supplied gold, and Wangara or Juula merchants carried it into the Niger market network, including Jenne. Akan producers and sellers, Bono traders, and Wangara or Juula merchants linked forest markets to the Inland Niger Delta.",
+          "note": "The Adanse-area pin represents a wider gold-producing belt. The date tracks the rise of the documented commercial network. Individual mining sites may have been worked earlier.",
+          "sources": [
+            [
+              "Akan gold trade and weights, University of Cambridge",
+              "https://www.african.cam.ac.uk/system/files/documents/asante.pdf#page=15"
+            ],
+            [
+              "Nehemia Levtzion, Ancient Ghana and Mali",
+              "https://sahistory.org.za/sites/default/files/archive-files3/nehemia_levtzion_ancient_ghana_and_malibook4you.pdf#page=168"
+            ],
+            [
+              "Kwame Arhin, Gold-mining and trading among the Ashanti of Ghana",
+              "https://www.persee.fr/doc/jafr_0399-0346_1978_num_48_1_1806"
+            ]
+          ],
+          "atlasEntry": "gold-akan-begho-niger",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1400,
+          "tradeStops": [
+            {
+              "label": "Bono Manso market",
+              "center": [
+                -1.85,
+                7.7
+              ],
+              "showInOverview": true
+            },
+            {
+              "label": "Begho merchant town",
+              "center": [
+                -2.48,
+                7.85
+              ],
+              "showInOverview": true
+            },
+            {
+              "label": "Jenne, Inland Niger Delta",
+              "center": [
+                -4.56,
+                13.91
+              ],
+              "showInOverview": true
+            }
+          ]
+        },
+        {
+          "id": "gold-akan-elmina",
+          "date": "1482-1600 CE shown",
+          "label": "Akan gold reaches Portuguese Elmina",
+          "place": "Akan forest belt to Elmina on the Atlantic coast, present-day Ghana",
+          "center": [
+            -1.52,
+            6.31
+          ],
+          "mapLabel": "Akan gold and Elmina",
+          "summary": "Portuguese trade on the Gold Coast began in the late fifteenth century, and the fort at Elmina was established in 1482. Inland producers and merchants supplied coastal markets through African trading intermediaries. Elmina added an Atlantic outlet while northern routes continued. Akan gold sellers and coastal intermediaries supplied the Elmina market, where Portuguese merchants bought gold.",
+          "note": "The line shows the inland-to-coast connection schematically. Elmina was a market and export point. The date marks the fort, rather than the beginning of mining or coastal commerce.",
+          "sources": [
+            [
+              "Ivor Wilks, Wangara, Akan and Portuguese II",
+              "https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/wangara-akan-and-portuguese-in-the-fifteenth-and-sixteenth-centuries-ii-the-struggle-for-trade/5B8BF887F7EC2CE4CFB4D4EB3DD3A686"
+            ],
+            [
+              "Kwame Arhin, Gold-mining and trading among the Ashanti of Ghana",
+              "https://www.persee.fr/doc/jafr_0399-0346_1978_num_48_1_1806"
+            ]
+          ],
+          "atlasEntry": "gold-akan-elmina",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1482,
+          "tradeStops": [
+            {
+              "label": "Elmina, Atlantic coast",
+              "center": [
+                -1.35,
+                5.08
+              ],
+              "showInOverview": true
+            }
+          ]
         },
         {
           "id": "begho-textile-exchange",
@@ -33930,6 +34590,42 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "atlasLabel": "See Awdaghost–Sijilmasa caravan exchange on the timeline"
         },
         {
+          "id": "gold-bure-upper-niger",
+          "date": "c. 12th century onward in medieval trade reconstructions",
+          "label": "Bure goldfields and the upper Niger trade",
+          "place": "Upper Niger near Siguiri, present-day Guinea",
+          "center": [
+            -9.53,
+            11.42
+          ],
+          "mapLabel": "Bure goldfields",
+          "summary": "Bure is generally reconstructed as gaining commercial importance by around the twelfth century. The district supplied gold within the upper Niger trading world that later included the Mali Empire. Niger markets linked this trade onward to Sahelian and Saharan caravans. Gold producers in the upper Niger district and Mande-speaking merchants supplied wider markets. Mandinka political networks and Wangara merchant networks played different roles in the wider gold economy.",
+          "note": "The start is an approximate commercial date, with no securely dated discovery. The line to Jenne represents a regional exchange connection, without assigning a single route to all Bure gold.",
+          "sources": [
+            [
+              "Nehemia Levtzion, Ancient Ghana and Mali",
+              "https://sahistory.org.za/sites/default/files/archive-files3/nehemia_levtzion_ancient_ghana_and_malibook4you.pdf#page=168"
+            ],
+            [
+              "James Webb, A Reconsideration of Wangara/Palolus",
+              "https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/reconsideration-of-wangarapalolus-island-of-gold/47F7D4E2F8837DC07ADF06896E3EB6CA"
+            ]
+          ],
+          "atlasEntry": "gold-bure-upper-niger",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1150,
+          "tradeStops": [
+            {
+              "label": "Jenne, Inland Niger Delta",
+              "center": [
+                -4.56,
+                13.91
+              ],
+              "showInOverview": true
+            }
+          ]
+        },
+        {
           "id": "bono-begho-early-exchange",
           "date": "12th–13th centuries CE · early evidence",
           "label": "Bono and Begho · early regional exchange",
@@ -34111,6 +34807,62 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
                 -2.48,
                 7.85
               ]
+            }
+          ]
+        },
+        {
+          "id": "gold-akan-begho-niger",
+          "date": "Late 14th-16th centuries CE",
+          "label": "Akan goldfields and the Begho-Jenne trade",
+          "place": "Akan forest belt and northern forest-edge markets, present-day Ghana",
+          "center": [
+            -1.52,
+            6.31
+          ],
+          "mapLabel": "Akan forest goldfields",
+          "summary": "By the late medieval period, Begho and Bono Manso were important markets for gold from the Akan forest belt. Akan producers and traders supplied gold, and Wangara or Juula merchants carried it into the Niger market network, including Jenne. Akan producers and sellers, Bono traders, and Wangara or Juula merchants linked forest markets to the Inland Niger Delta.",
+          "note": "The Adanse-area pin represents a wider gold-producing belt. The date tracks the rise of the documented commercial network. Individual mining sites may have been worked earlier.",
+          "sources": [
+            [
+              "Akan gold trade and weights, University of Cambridge",
+              "https://www.african.cam.ac.uk/system/files/documents/asante.pdf#page=15"
+            ],
+            [
+              "Nehemia Levtzion, Ancient Ghana and Mali",
+              "https://sahistory.org.za/sites/default/files/archive-files3/nehemia_levtzion_ancient_ghana_and_malibook4you.pdf#page=168"
+            ],
+            [
+              "Kwame Arhin, Gold-mining and trading among the Ashanti of Ghana",
+              "https://www.persee.fr/doc/jafr_0399-0346_1978_num_48_1_1806"
+            ]
+          ],
+          "atlasEntry": "gold-akan-begho-niger",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1400,
+          "tradeStops": [
+            {
+              "label": "Bono Manso market",
+              "center": [
+                -1.85,
+                7.7
+              ],
+              "showInOverview": true
+            },
+            {
+              "label": "Begho merchant town",
+              "center": [
+                -2.48,
+                7.85
+              ],
+              "showInOverview": true
+            },
+            {
+              "label": "Jenne, Inland Niger Delta",
+              "center": [
+                -4.56,
+                13.91
+              ],
+              "showInOverview": true
             }
           ]
         },
@@ -34659,6 +35411,62 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
                 -2.48,
                 7.85
               ]
+            }
+          ]
+        },
+        {
+          "id": "gold-akan-begho-niger",
+          "date": "Late 14th-16th centuries CE",
+          "label": "Akan goldfields and the Begho-Jenne trade",
+          "place": "Akan forest belt and northern forest-edge markets, present-day Ghana",
+          "center": [
+            -1.52,
+            6.31
+          ],
+          "mapLabel": "Akan forest goldfields",
+          "summary": "By the late medieval period, Begho and Bono Manso were important markets for gold from the Akan forest belt. Akan producers and traders supplied gold, and Wangara or Juula merchants carried it into the Niger market network, including Jenne. Akan producers and sellers, Bono traders, and Wangara or Juula merchants linked forest markets to the Inland Niger Delta.",
+          "note": "The Adanse-area pin represents a wider gold-producing belt. The date tracks the rise of the documented commercial network. Individual mining sites may have been worked earlier.",
+          "sources": [
+            [
+              "Akan gold trade and weights, University of Cambridge",
+              "https://www.african.cam.ac.uk/system/files/documents/asante.pdf#page=15"
+            ],
+            [
+              "Nehemia Levtzion, Ancient Ghana and Mali",
+              "https://sahistory.org.za/sites/default/files/archive-files3/nehemia_levtzion_ancient_ghana_and_malibook4you.pdf#page=168"
+            ],
+            [
+              "Kwame Arhin, Gold-mining and trading among the Ashanti of Ghana",
+              "https://www.persee.fr/doc/jafr_0399-0346_1978_num_48_1_1806"
+            ]
+          ],
+          "atlasEntry": "gold-akan-begho-niger",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1400,
+          "tradeStops": [
+            {
+              "label": "Bono Manso market",
+              "center": [
+                -1.85,
+                7.7
+              ],
+              "showInOverview": true
+            },
+            {
+              "label": "Begho merchant town",
+              "center": [
+                -2.48,
+                7.85
+              ],
+              "showInOverview": true
+            },
+            {
+              "label": "Jenne, Inland Niger Delta",
+              "center": [
+                -4.56,
+                13.91
+              ],
+              "showInOverview": true
             }
           ]
         },
@@ -37291,7 +38099,8 @@ function legacyMarkers(active, year) {
 }
 
 function mapPinScale() {
-  return globeMode ? 1 : 1/Math.sqrt(flat.zoom);
+  // Keep the screen size reached at 4× while closer views spread nearby pins apart.
+  return globeMode ? 1 : Math.min(Math.sqrt(flat.zoom),2)/flat.zoom;
 }
 
 function drawMarker(entry, opacity = 1, legacy = false, overviewPoint) {
@@ -37676,8 +38485,8 @@ function appendMilestoneImpact(container, milestone) {
   container.append(make('h4',milestone.kind),make('p',milestone.impact));
 }
 
-function appendPeopleMilestones(container, person, currentEntry) {
-  const related = entries.filter(entry=>entry!==currentEntry && entry.peopleMilestone?.profiles.includes(person.id))
+function appendPeopleMilestones(container, peopleIds, currentEntry) {
+  const related = entries.filter(entry=>entry!==currentEntry && entry.peopleMilestone?.profiles.some(id=>peopleIds.has(id)))
     .sort((a,b)=>a.peopleMilestone.year-b.peopleMilestone.year || a.name.localeCompare(b.name));
   if (!related.length) return;
   const details = make('details','');
@@ -37775,7 +38584,7 @@ function renderProfile() {
     appendMilestoneImpact(record,currentEntry.peopleMilestone);
     appendTimelineLink(record,currentEntry,chapter.atlasYear,chapter.atlasLabel);
   }
-  appendPeopleMilestones(record,profile,chapter.atlasYear === undefined ? undefined : currentEntry);
+  appendPeopleMilestones(record,new Set([profile.id]),chapter.atlasYear === undefined ? undefined : currentEntry);
   const polities = entries.filter(entry=>entry.id!==(chapter.atlasEntry || profile.polity)
     && allPeoplePolities[entry.id]?.some(([id])=>id===profile.id))
     .sort((a,b)=>a.name.localeCompare(b.name));
@@ -37863,12 +38672,44 @@ function appendExchangeLegend(legend) {
   legend.append(key);
 }
 
-function drawTradeRoute(markers, chapter, showLabels = true) {
+function mapRouteAction(markers, label, open) {
+  const route = svg('g',{class:'map-route-action',role:'button',tabindex:0,'aria-label':label});
+  const title = svg('title',{});
+  title.textContent = label;
+  route.append(title);
+  const activate = ()=>{
+    open?.();
+    const record = byId('record');
+    record.tabIndex = -1;
+    record.focus();
+  };
+  route.addEventListener('click',activate);
+  route.addEventListener('keydown',event=>{
+    if (event.key==='Enter' || event.key===' ') {
+      event.preventDefault();
+      activate();
+    }
+  });
+  markers.append(route);
+  return route;
+}
+
+function appendRouteStroke(route, stroke) {
+  const hit = stroke.cloneNode();
+  hit.setAttribute('class','map-route-hit');
+  hit.removeAttribute('marker-end');
+  hit.setAttribute('aria-hidden','true');
+  route.append(hit,stroke);
+}
+
+function drawTradeRoute(markers, chapter, showLabels = true, open) {
   let previous = mapPoint(...chapter.center);
+  let action;
   for (const stop of chapter.tradeStops || []) {
     const point = mapPoint(...stop.center);
     if (previous && point) {
-      markers.append(svg('line',{x1:previous[0],y1:previous[1],x2:point[0],y2:point[1],class:['trade-route',tradeRouteStyle(chapter)].filter(Boolean).join(' '),'aria-hidden':'true'}));
+      action ??= mapRouteAction(markers,chapter.label || chapter.name,open);
+      appendRouteStroke(action,svg('line',{x1:previous[0],y1:previous[1],x2:point[0],y2:point[1],class:['trade-route',tradeRouteStyle(chapter)].filter(Boolean).join(' '),'aria-hidden':'true'}));
     }
     if (point) {
       const [x,y] = point;
@@ -37912,11 +38753,13 @@ function drawDemographicRoute(markers, route) {
   }
 }
 
-function drawTimelineMigration(markers, movement, showLabels = true) {
+function drawTimelineMigration(markers, entry, showLabels = true) {
+  const movement = entry.migration;
   const from = mapPoint(...movement.originCenter);
   const to = mapPoint(...movement.destinationCenter);
   if (from && to) {
-    markers.append(svg('line',{x1:from[0],y1:from[1],x2:to[0],y2:to[1],class:movement.tentative ? 'migration-link migration-tentative' : 'migration-link','marker-end':'url(#migration-arrow)','aria-hidden':'true'}));
+    const action = mapRouteAction(markers,entry.name,()=>selectEntry(entry.id));
+    appendRouteStroke(action,svg('line',{x1:from[0],y1:from[1],x2:to[0],y2:to[1],class:movement.tentative ? 'migration-link migration-tentative' : 'migration-link','marker-end':'url(#migration-arrow)','aria-hidden':'true'}));
   }
   if (!showLabels) return;
   for (const [point,label] of [[from,movement.origin],[to,movement.destination]]) {
@@ -37994,8 +38837,8 @@ function renderMapEntries() {
     const year=currentYear();
     const active=timelineEntries(year);
     if (eraOverview) {
-      for (const route of visibleTradeRoutes(active)) drawTradeRoute(markers,route,false);
-      for (const route of visibleMigrationRoutes(active)) drawTimelineMigration(markers,route.migration,false);
+      for (const route of visibleTradeRoutes(active)) drawTradeRoute(markers,route,false,()=>selectEntry(route.id));
+      for (const route of visibleMigrationRoutes(active)) drawTimelineMigration(markers,route,false);
       const featured = active.find(entry=>entry.id===selected);
       const otherEntries = active.filter(entry=>entry.id!==selected);
       const positions = overviewMarkerPositions(featured ? [featured,...otherEntries] : otherEntries);
@@ -38004,9 +38847,9 @@ function renderMapEntries() {
       if (featured) drawMarker(featured,1,false,positions.get(featured.id));
       return;
     }
-    for (const route of visibleTradeRoutes(active)) drawTradeRoute(markers,route);
+    for (const route of visibleTradeRoutes(active)) drawTradeRoute(markers,route,true,()=>selectEntry(route.id));
     const selectedEntry = active.find(entry=>entry.id===selected);
-    for (const route of visibleMigrationRoutes(active)) drawTimelineMigration(markers,route.migration,route===selectedEntry);
+    for (const route of visibleMigrationRoutes(active)) drawTimelineMigration(markers,route,route===selectedEntry);
     const order=[...active.filter(entry=>entry.id!==selected),...active.filter(entry=>entry.id===selected)];
     for (const entry of legacyMarkers(active, year)) {
       drawMarker(entry, 0.32 * (1 - (year - entry.end) / legacyDisplayYears), true);
@@ -38040,7 +38883,10 @@ function renderMapEntries() {
   const point=mapPoint(...chapter.center);
   const destination=chapter.destinationCenter && mapPoint(...chapter.destinationCenter);
   if (point&&destination) {
-    if (!connection) markers.append(svg('line',{x1:point[0],y1:point[1],x2:destination[0],y2:destination[1],class:chapter.migrationTentative ? 'migration-link migration-tentative' : 'migration-link'}));
+    if (!connection) {
+      const action = mapRouteAction(markers,chapter.label);
+      appendRouteStroke(action,svg('line',{x1:point[0],y1:point[1],x2:destination[0],y2:destination[1],class:chapter.migrationTentative ? 'migration-link migration-tentative' : 'migration-link','aria-hidden':'true'}));
+    }
     markers.append(svg('circle',{cx:destination[0],cy:destination[1],r:5,class:'story-dot'}));
     const label=svg('text',{class:'map-label',x:destination[0]+8,y:destination[1]+4});
     label.textContent=chapter.destination;
@@ -38389,15 +39235,17 @@ function renderPeopleOverview() {
   appendPeopleLanguageKey(legend,peopleOnOverviewMap(region.value,polity));
   byId('active-heading').textContent = polity ? 'Communities and connections' : 'People profile';
   if (polity) renderPeoplePolity(polity);
-  if (byId('people-browse').value === 'language' && group && !branch) {
-    const history = people.find(person=>person.languageGroup===group
-      && person.name===languageGroups[group] && peopleInOverview(person,region.value,polity));
-    if (history) renderPeopleGroupHistory(history);
+  const showGroupEvents = byId('people-browse').value === 'language' && (group || family);
+  const members = showGroupEvents ? people.filter(person=>peopleInOverview(person,region.value,polity)) : [];
+  if (showGroupEvents) {
+    const history = !branch && members.find(person=>person.name===languageGroups[group]);
+    if (history) renderPeopleGroupHistory(history,members.filter(person=>person!==history));
+    else byId('active-heading').textContent = label;
+    appendPeopleMilestones(byId('record'),new Set(members.map(person=>person.id)));
   }
   if (prehistoric) byId('record').append(make('p','Fossil species and archaeological communities are grouped here for browsing. Evidence for a particular relationship to later peoples appears in the relevant profile.'));
-  const showGroupEvents = byId('people-browse').value === 'language' && (group || family);
   renderPeopleLayerList(legend,peopleOverviewLayers(region.value,polity),!showGroupEvents);
-  if (showGroupEvents) renderPeopleGroupEvents(people.filter(person=>peopleInOverview(person,region.value,polity)));
+  if (showGroupEvents) renderPeopleGroupEvents(members);
   if (peopleMultiSelect) {
     const help = byId('rail-help');
     const instructions = 'Use the directory to add peoples to the map. Select a highlighted marker to remove it.';
@@ -38407,12 +39255,16 @@ function renderPeopleOverview() {
   renderMapEntries();
 }
 
-function renderPeopleGroupHistory(history) {
+function renderPeopleGroupHistory(history, members) {
   const heading = byId('active-heading');
   heading.textContent = history.name + ' group history';
   heading.tabIndex = -1;
   const record = byId('record');
   record.append(make('p',history.intro));
+  if (members.length) {
+    const names = members.map(person=>person.name).sort(comparePeopleLabels);
+    record.append(make('p','Profiles in this group · ' + names.join(', '),'muted'));
+  }
   for (const [index,chapter] of history.chapters.entries()) {
     const section = make('details','');
     section.open = index===0;
@@ -38424,6 +39276,8 @@ function renderPeopleGroupHistory(history) {
     open.type = 'button';
     open.addEventListener('click',()=>openProfile(history,index));
     section.append(open);
+    const entry = entries.find(item=>item.id===chapter.atlasEntry);
+    if (entry) appendTimelineLink(section,entry,chapter.atlasYear,chapter.atlasLabel);
     record.append(section);
   }
 }
@@ -38446,9 +39300,10 @@ function renderPeoplePolity(polity) {
 }
 
 function drawPeopleOverviewLayers(markers, layers, selectedConnection = false) {
-  for (const {kind,chapter} of layers) {
+  for (const {kind,chapter,person,label} of layers) {
+    const open = ()=>openProfile(person,person.chapters.indexOf(chapter));
     if (kind === 'trade') {
-      drawTradeRoute(markers,chapter,false);
+      drawTradeRoute(markers,chapter,false,open);
       continue;
     }
     const start = mapPoint(...chapter.center);
@@ -38464,8 +39319,10 @@ function drawPeopleOverviewLayers(markers, layers, selectedConnection = false) {
     if (!end) continue;
     const line = svg('line',{class:routeClass,
       x1:start[0],y1:start[1],x2:end[0],y2:end[1],'aria-hidden':'true'});
-    if (kind==='migration') line.setAttribute('marker-end','url(#migration-arrow)');
-    markers.append(line);
+    if (kind==='migration') {
+      line.setAttribute('marker-end','url(#migration-arrow)');
+      appendRouteStroke(mapRouteAction(markers,label,open),line);
+    } else markers.append(line);
   }
 }
 
@@ -38968,10 +39825,19 @@ function scheduleMap() {
   if (frame) return;
   frame=requestAnimationFrame(() => { frame=0; refreshMap(); });
 }
-function zoomMap(factor) {
+function clampFlatCenter(x=flat.x,y=flat.y) {
+  const padX=325/flat.zoom, padY=320/flat.zoom;
+  flat.x=Math.max(padX,Math.min(650-padX,x));
+  flat.y=Math.max(padY,Math.min(640-padY,y));
+}
+function zoomMap(factor,anchor) {
   const camera=globeMode?sphere:flat;
-  camera.zoom=Math.max(1,Math.min(globeMode?3:4,camera.zoom*factor));
-  if (!globeMode && camera.zoom===1) Object.assign(flat,{x:325,y:320});
+  const previous=camera.zoom;
+  camera.zoom=Math.max(1,Math.min(globeMode?6:12,previous*factor));
+  if (!globeMode) {
+    const delta=1/previous-1/flat.zoom;
+    clampFlatCenter(flat.x+(anchor?.[0] ?? 0)*delta,flat.y+(anchor?.[1] ?? 0)*delta);
+  }
   scheduleMap();
 }
 function moveMap(dx,dy) {
@@ -38979,9 +39845,7 @@ function moveMap(dx,dy) {
     sphere.lon-=dx*.23/sphere.zoom;
     sphere.lat=Math.max(-80,Math.min(80,sphere.lat+dy*.23/sphere.zoom));
   } else if (flat.zoom>1) {
-    const padX=325/flat.zoom, padY=320/flat.zoom;
-    flat.x=Math.max(padX,Math.min(650-padX,flat.x-dx/flat.zoom));
-    flat.y=Math.max(padY,Math.min(640-padY,flat.y-dy/flat.zoom));
+    clampFlatCenter(flat.x-dx/flat.zoom,flat.y-dy/flat.zoom);
   }
   scheduleMap();
 }
@@ -38998,11 +39862,21 @@ byId('reset-map').addEventListener('click',()=>{
 mapSvg.addEventListener('wheel',event=>{
   if (event.ctrlKey || !event.deltaY) return;
   event.preventDefault();
-  zoomMap(event.deltaY<0?1.14:1/1.14);
+  let anchor;
+  const matrix = !globeMode && mapSvg.getScreenCTM();
+  if (matrix) {
+    const point = new DOMPoint(event.clientX,event.clientY).matrixTransform(matrix.inverse());
+    const box = mapSvg.viewBox.baseVal;
+    anchor = [
+      ((point.x-box.x)/box.width-.5)*650,
+      ((point.y-box.y)/box.height-.5)*640
+    ];
+  }
+  zoomMap(event.deltaY<0?1.14:1/1.14,anchor);
 },{passive:false});
 let drag;
 mapSvg.addEventListener('pointerdown',event=>{
-  if (event.button!==0 || event.target.closest('.marker')) return;
+  if (event.button!==0 || event.target.closest('.marker,.map-route-action')) return;
   drag={x:event.clientX,y:event.clientY,id:event.pointerId};
   mapSvg.setPointerCapture(event.pointerId);
 });
