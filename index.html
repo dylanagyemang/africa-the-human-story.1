@@ -74,6 +74,9 @@ h2,h3{font:1.35rem/1.13 Georgia,serif;margin:0}
 .timeline{grid-column:1/-1;padding:.7rem 1rem .8rem}
 .eyear,.extents,.controls{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;align-items:center}
 .eyear label,.extents{color:var(--muted);font-size:.82rem}
+.chapter-track:not([hidden]){display:grid;margin:0 10px .45rem}
+.chapter-track button{min-width:0;border-radius:0;border:0;border-top:2px solid var(--muted);border-left:1px solid var(--muted);padding:.28rem 0;text-align:center;white-space:nowrap;font-size:.75rem}
+.chapter-track button[aria-pressed=true]{border-top-color:#ffd284;color:#ffd284;background:#302817}
 .year{font:1.3rem Georgia,serif;color:var(--gold)}
 .timeline input{display:block;width:100%;accent-color:var(--gold);margin:.52rem 0 .16rem}
 .controls{justify-content:center;margin-top:.55rem}
@@ -203,10 +206,11 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 <nav class="eras" id="eras" aria-label="Historical eras"></nav>
 <main class="atlas">
 <section class="timeline" aria-label="Time controls">
-<div class="eyear"><label for="timeline">Selected time</label><output class="year" id="year" for="timeline"></output></div>
+<div class="eyear"><label for="timeline">Selected time</label><span id="active-chapter-name" class="muted" hidden></span><output class="year" id="year" for="timeline"></output></div>
 <input id="timeline" type="range" step="1">
+<div id="chapter-track" class="chapter-track" role="group" aria-label="Timeline chapters" hidden></div>
 <div class="extents"><span id="first-year"></span><span id="last-year"></span></div>
-<div class="controls"><button id="earlier" type="button"></button><button id="later" type="button"></button><button id="era-overview" type="button">Show era overview</button></div>
+<div class="controls"><button id="earlier" type="button"></button><button id="later" type="button"></button><button id="era-overview" type="button">Show era overview</button><button id="entire-era" type="button" hidden>Entire era</button></div>
 </section>
 <aside class="rail" aria-labelledby="milestone-title"><h2 id="milestone-title">Timeline</h2><div id="timeline-tabs" class="timeline-tabs" role="tablist" aria-label="Timeline views">
   <button id="timeline-tab" type="button" role="tab" data-pane="timeline" aria-selected="true" aria-controls="timeline-milestone-panel">Timeline</button>
@@ -41856,6 +41860,21 @@ function drawLegend(active) {
 let selected = 'egypt';
 let selectedGeography;
 let eraOverview = true;
+const eraChapters = {
+  kingdoms: [
+    {label:'Early states and regional networks',start:-3100,end:699},
+    {label:'Caravan states and expanding trade',start:700,end:1199},
+    {label:'Imperial expansion and regional kingdoms',start:1200,end:1499},
+    {label:'Atlantic trade and regional powers',start:1500,end:1600}
+  ],
+  modern: [
+    {label:'Atlantic trade and African states',start:1600,end:1799},
+    {label:'Nineteenth-century states and colonial expansion',start:1800,end:1883},
+    {label:'Colonial rule and resistance',start:1884,end:1944},
+    {label:'Decolonization and contemporary Africa',start:1945,end:2026}
+  ]
+};
+let eraChapter;
 let timelineScrubbing = false;
 let lastWheel = -Infinity;
 
@@ -41893,9 +41912,10 @@ function selectEntry(id) {
       setYear(Math.max(entry.start,Math.min(entry.end,currentYear())));
       return;
     }
-    const stop = landmarks[era.id]?.find(stop=>stop.entry===id && stop.year>=Math.max(era.start,entry.start)
-      && stop.year<=Math.min(era.end,entry.end));
-    setYear(stop?.year ?? Math.max(era.start,entry.start));
+    const [start,end] = timelineRange(currentYear());
+    const stop = landmarks[era.id]?.find(stop=>stop.entry===id && stop.year>=Math.max(start,entry.start)
+      && stop.year<=Math.min(end,entry.end));
+    setYear(stop?.year ?? Math.max(start,entry.start));
     return;
   }
   render();
@@ -41911,7 +41931,7 @@ function entriesInRange(start,end) {
 }
 
 function timelineRange(year) {
-  if (eraOverview) return [era.start,era.end];
+  if (eraOverview) return eraChapter ? [eraChapter.start,eraChapter.end] : [era.start,era.end];
   const pixelWidth = Math.max(1,slider.clientWidth - 24);
   const span = +slider.max - +slider.min;
   if (!timelineScrubbing || span <= pixelWidth) return [year,year];
@@ -41930,7 +41950,34 @@ function timelineEntries(year=currentYear()) {
 
 function themeStops(topic) {
   return Object.entries(thematicMilestones).flatMap(([name,rows]) =>
-    topic && topic !== name ? [] : rows.filter(([eraId])=>eraId===era.id).map(([,year,entry,label])=>({year,entry,label})));
+    topic && topic !== name ? [] : rows.filter(([eraId,year])=>eraId===era.id && chapterIncludesYear(year))
+      .map(([,year,entry,label])=>({year,entry,label})));
+}
+
+function chapterIncludesYear(year) {
+  return !eraChapter || (year>=eraChapter.start && year<=eraChapter.end);
+}
+
+function renderEraChapters() {
+  const chapters = eraChapters[era.id] ?? [];
+  const track = byId('chapter-track');
+  track.replaceChildren();
+  track.hidden = !chapters.length;
+  track.style.gridTemplateColumns = chapters.map(({start},index)=>{
+    const nextStart = chapters[index+1]?.start ?? era.end;
+    return 'minmax(0,' + (toPosition(nextStart)-toPosition(start)) + 'fr)';
+  }).join(' ');
+  for (const [index,{label,start,end}] of chapters.entries()) {
+    const last = era.id==='modern' && end===era.end ? 'Present' : formatYear(end);
+    const caption = label + ' · ' + formatYear(start) + '–' + last;
+    const button = make('button',numerals[index]);
+    button.type = 'button';
+    button.dataset.chapter = start;
+    button.title = caption;
+    button.setAttribute('aria-label',caption);
+    button.addEventListener('click',()=>selectTimelineChapter(String(start)));
+    track.append(button);
+  }
 }
 
 function selectedMilestoneTopic() {
@@ -41948,12 +41995,13 @@ function renderTimelineMilestones() {
   const panel = byId('timeline-milestone-panel');
   panel.setAttribute('aria-labelledby',thematic?'thematic-tab':'timeline-tab');
   byId('milestone-filter').hidden = !thematic;
-  byId('rail-help').textContent = thematic ? 'Explore milestones in this era by topic.'
+  byId('rail-help').textContent = thematic ? (eraChapter ? 'Explore milestones in this chapter by topic.' : 'Explore milestones in this era by topic.')
     : era.id==='hunter' ? 'Select a dated site to see the evidence. Long-distance routes in this era remain uncertain.'
     : 'Jump to a year or site.';
   const topics = Object.keys(thematicMilestones).filter(topic=>themeStops(topic).length);
   populateFilter('milestone-topic','All topics',topics,topic=>topic);
-  const stops = thematic ? themeStops(byId('milestone-topic').value) : landmarks[era.id] || [];
+  const stops = thematic ? themeStops(byId('milestone-topic').value)
+    : (landmarks[era.id] || []).filter(stop=>chapterIncludesYear(stop.year));
   const unique = new Map(stops.map(stop=>[[stop.entry,stop.year].join(),stop]));
   byId('milestones').replaceChildren();
   for (const stop of [...unique.values()].sort((a,b) => a.year - b.year)) {
@@ -41969,7 +42017,8 @@ function renderTimelineMilestones() {
     li.append(button);
     byId('milestones').append(li);
   }
-  if (!byId('milestones').childElementCount) byId('milestones').append(make('li',thematic ? 'No thematic milestones in this era yet.' : 'Milestones to be added.','muted'));
+  if (!byId('milestones').childElementCount) byId('milestones').append(make('li',eraChapter
+    ? 'No entries in this chapter for the current view.' : thematic ? 'No thematic milestones in this era yet.' : 'Milestones to be added.','muted'));
 }
 
 function setTimelinePane(pane) {
@@ -41990,6 +42039,8 @@ function showEra(id) {
   peopleOverview = false;
   setView(false);
   era = eras.find(item => item.id === id);
+  eraChapter = undefined;
+  renderEraChapters();
   byId('political-influence-option').hidden = era.id!=='kingdoms';
   byId('prehistoric-routes-option').hidden = era.id!=='farmers';
   for (const button of byId('eras').children) button.setAttribute('aria-pressed', button.dataset.era === id);
@@ -42203,18 +42254,30 @@ function render() {
   if (peopleOverview) { renderPeopleOverview(); return; }
   if (profile) { renderProfile(); return; }
   const year = currentYear();
+  if (!eraOverview && eraChapter && !chapterIncludesYear(year)) {
+    eraChapter = eraChapters[era.id].find(chapter=>chapter.start<=year && year<=chapter.end);
+    renderTimelineMilestones();
+  }
   const active = timelineEntries(year);
   const current = active.find(entry => entry.id === selected) ||
     active.find(entry => entry.start <= year && year <= entry.end) || active[0];
   selected = current?.id;
   const [start,end] = timelineRange(year);
   const dateSystem = era.id === 'hunter' ? 'BCE' : current?.dateSystem;
-  const label = eraOverview ? 'Era overview' : start !== end
+  byId('active-chapter-name').hidden = !eraChapter;
+  byId('active-chapter-name').textContent = eraChapter?.label ?? '';
+  for (const button of byId('chapter-track').children) {
+    button.setAttribute('aria-pressed',Boolean(eraChapter) && Number(button.dataset.chapter)===eraChapter.start);
+  }
+  const label = eraOverview ? (eraChapter?.label ?? 'Era overview') : start !== end
     ? formatYear(start,dateSystem) + ' – ' + formatYear(end,dateSystem)
     : (current?.start === current?.end && current?.milestoneDate) || formatYear(year,dateSystem);
-  byId('active-heading').textContent = eraOverview ? 'Sites in this era' : 'On the map';
+  byId('active-heading').textContent = eraOverview ? (eraChapter ? 'Sites in this chapter' : 'Sites in this era') : 'On the map';
+  byId('era-overview').textContent = eraChapter ? 'Show chapter overview' : 'Show era overview';
+  byId('entire-era').hidden = !eraChapter;
   byId('era-overview').disabled = eraOverview;
-  byId('year').value = label;
+  byId('year').value = eraOverview && eraChapter ? formatYear(start) + ' – ' +
+    (era.id==='modern' && end===era.end ? 'Present' : formatYear(end)) : label;
   byId('map-date').textContent = label;
   slider.setAttribute('aria-valuetext',label);
   byId('earlier').disabled = +slider.value <= +slider.min;
@@ -42339,6 +42402,16 @@ byId('era-overview').addEventListener('click',()=>{
   eraOverview = true;
   render();
 });
+function selectTimelineChapter(value) {
+  eraChapter = (eraChapters[era.id] ?? []).find(chapter=>String(chapter.start)===value);
+  selectedGeography = undefined;
+  timelineScrubbing = false;
+  eraOverview = true;
+  slider.value = toPosition(eraChapter?.start ?? era.initial);
+  renderTimelineMilestones();
+  render();
+}
+byId('entire-era').addEventListener('click',()=>selectTimelineChapter(''));
 function setView(isPeople) {
   byId('layer-markers-option').hidden = isPeople && !peopleOverview;
   if (isPeople) {
@@ -42353,6 +42426,9 @@ function setView(isPeople) {
   byId('trade-routes').disabled = isPeople && !peopleOverview;
   byId('paleogeography').title = isPeople ? 'Available in Timeline view.' : '';
   byId('eras').hidden = isPeople;
+  byId('entire-era').hidden = isPeople || !eraChapter;
+  byId('chapter-track').hidden = isPeople || !eraChapters[era?.id];
+  byId('active-chapter-name').hidden = isPeople || !eraChapter;
   byId('people-search').hidden = !isPeople;
   byId('people-migration-option').hidden = isPeople && !peopleOverview;
   byId('people-connection-option').hidden = !peopleOverview;
@@ -42370,7 +42446,7 @@ function setView(isPeople) {
 }
 
 function openProfile(person, chapterIndex = 0) {
-  if (!peopleView) atlasPosition = {era:era.id, year:currentYear(), selected, eraOverview};
+  if (!peopleView) atlasPosition = {era:era.id, year:currentYear(), selected, eraOverview, eraChapter};
   const browse = byId('people-browse');
   if (Boolean(person.prehistoric) !== (browse.value === 'prehistoric')) {
     browse.value = person.prehistoric ? 'prehistoric' : 'language';
@@ -42408,6 +42484,8 @@ function openProfile(person, chapterIndex = 0) {
 function restoreAtlas() {
   if (!peopleView) return;
   showEra(atlasPosition.era);
+  eraChapter = atlasPosition.eraChapter;
+  renderTimelineMilestones();
   selected = atlasPosition.selected;
   if (atlasPosition.eraOverview) {
     slider.value = toPosition(atlasPosition.year);
@@ -42799,12 +42877,16 @@ const politicalSnapshots = [
 
 function visiblePoliticalSnapshot() {
   if (peopleView || era.id!=='kingdoms' || !byId('political-influence').checked) return;
-  return eraOverview ? politicalSnapshots[0] : politicalSnapshots.find(({start,end})=>start<=currentYear() && currentYear()<=end);
+  const [first,last] = eraOverview ? timelineRange(currentYear()) : [currentYear(),currentYear()];
+  return politicalSnapshots.find(({start,end})=>start<=last && first<=end);
 }
 
 function politicalAreasAtYear() {
   if (peopleView || era.id!=='kingdoms' || !byId('political-influence').checked) return [];
-  if (eraOverview) return [[politicalSnapshots[0],1]];
+  if (eraOverview) {
+    const snapshot = visiblePoliticalSnapshot();
+    return snapshot?.area ? [[snapshot,1]] : [];
+  }
   const year = currentYear();
   const [middleKingdom,newKingdom] = politicalSnapshots;
   if (year>middleKingdom.end && year<newKingdom.start) {
@@ -43257,7 +43339,7 @@ function togglePeopleSelection(person) {
 }
 
 function openPeopleOverview() {
-  if (!peopleView) atlasPosition = {era:era.id, year:currentYear(), selected, eraOverview};
+  if (!peopleView) atlasPosition = {era:era.id, year:currentYear(), selected, eraOverview, eraChapter};
   peopleView = true;
   peopleOverview = true;
   profile = null;
