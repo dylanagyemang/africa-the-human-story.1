@@ -159,6 +159,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 .people-overview-route{pointer-events:none;vector-effect:non-scaling-stroke}
 .people-connection{fill:none;stroke:#6bd6c3;stroke-width:2;stroke-dasharray:3 4}
 .people-connection-selected{stroke:#8ef1df;stroke-width:3;filter:drop-shadow(0 0 1px #17232b)}
+.outlined-route.people-connection{stroke:#9af3e3;stroke-width:3.5;stroke-dasharray:3 6}
+.outlined-route.people-connection.route-outline{stroke:#152830;stroke-width:6.5}
 .people-route-key.migration{border-color:var(--gold)}
 .people-route-key.connection{border-color:#6bd6c3}
 #people-results{display:flex;align-items:flex-start;gap:.4rem;flex-wrap:wrap;width:100%}
@@ -237,7 +239,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 <div id="map-marker-tooltip" class="map-marker-tooltip" aria-hidden="true" hidden></div>
 <svg viewBox="0 0 650 640" tabindex="0" role="group" aria-label="Historical atlas of Africa" aria-describedby="map-desc">
 <desc id="map-desc">Colored markers show approximate regions or documented sites at the selected time. Optional overlays show modern rivers and sourced studies of past landscapes and climate. Dashed outlines indicate approximate study areas.</desc>
-<defs><linearGradient id="land-tone" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#a68856"/><stop offset=".42" stop-color="#766946"/><stop offset=".66" stop-color="#3c5e3e"/><stop offset="1" stop-color="#6d6341"/></linearGradient><marker id="demographic-arrow-campaign" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#ff9e80" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-administration" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#d7b8ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-contact" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#7de8bc" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#f1ca78"/></marker><marker id="timeline-migration-arrow" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#f5c0ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker></defs>
+<defs><linearGradient id="land-tone" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#a68856"/><stop offset=".42" stop-color="#766946"/><stop offset=".66" stop-color="#3c5e3e"/><stop offset="1" stop-color="#6d6341"/></linearGradient><marker id="demographic-arrow-campaign" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#ff9e80" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-administration" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#d7b8ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-contact" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#7de8bc" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#f5c0ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="connection-arrow" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#9af3e3" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker></defs>
 <g class="flat-layer"><defs><clipPath id="land-mask"><path d="M474.8,335.8L476.2,336.7L505.9,353.4L506.5,358.2L518.3,366.3L514.5,376.4L515.0,381.1L520.2,384.1L520.4,386.2L518.2,391.2L518.7,393.7L518.1,397.6L521.0,402.7L524.4,410.8L527.4,412.6L520.9,417.3L511.9,420.5L507.0,420.4L504.1,422.9L498.4,423.1L496.2,424.1L486.3,421.8L480.2,422.5L477.9,411.3L475.1,407.5L473.5,405.2L465.4,403.7L460.8,401.2L455.6,399.8L452.3,398.5L448.9,396.4L444.4,386.1L439.7,381.5L438.1,376.7L438.9,372.4L437.4,364.9L440.8,364.5L443.8,361.5L446.9,357.3L449.0,355.5L448.9,352.9L447.1,351.0L446.6,347.8L449.0,346.8L449.5,341.9L446.2,337.3L449.1,336.3L458.1,336.4L474.8,335.8Z"/>
 <path d="M125.7,101.2L125.8,101.8L125.6,103.4L125.6,115.8L98.7,115.3L98.9,136.3L91.2,137.1L89.2,141.3L90.8,153.1L58.7,153.1L56.9,155.8L57.2,152.3L57.4,152.4L75.8,151.7L76.8,148.7L80.2,145.1L82.9,133.7L94.3,124.9L98.2,114.6L100.7,113.9L103.4,107.6L110.3,106.7L113.2,107.7L117.0,107.7L119.6,105.9L124.7,105.6L124.5,101.2L125.7,101.2Z"/>
 <path d="M437.4,364.9L438.9,372.4L438.1,376.7L439.7,381.5L444.4,386.1L448.9,396.4L445.6,395.6L434.6,396.9L432.4,397.9L430.1,403.1L431.9,406.8L430.5,416.5L429.5,424.7L431.7,426.2L437.4,429.4L439.6,427.9L440.3,436.7L434.1,436.6L430.7,432.1L427.7,428.6L421.4,427.5L419.5,423.2L414.5,425.8L408.0,424.6L405.2,420.9L400.0,420.2L396.2,420.4L395.7,417.8L392.9,417.6L389.1,417.1L384.1,418.3L380.5,418.1L378.5,418.9L378.9,409.1L376.2,406.1L375.6,401.1L376.8,396.1L375.1,392.9L375.0,387.8L365.0,387.9L365.7,384.9L361.5,384.9L361.1,386.4L356.0,386.7L354.0,391.4L352.7,393.5L348.2,392.4L345.5,393.5L340.1,394.2L336.9,389.9L335.1,387.2L332.7,382.3L330.7,376.2L306.5,376.1L303.6,377.1L301.2,376.9L297.8,378.0L296.7,375.5L298.8,374.6L299.0,371.0L300.4,368.9L303.4,367.2L305.5,368.0L308.3,364.9L312.8,365.0L313.3,367.3L316.4,368.8L321.2,363.6L326.0,359.6L328.1,357.0L327.8,350.2L331.3,342.3L335.1,338.1L340.5,334.1L341.4,331.5L341.6,328.5L343.0,325.6L342.6,321.0L343.6,313.7L345.2,308.6L347.6,304.2L348.1,299.3L348.8,293.5L352.0,289.4L356.4,286.7L363.2,289.5L368.4,292.5L374.4,293.4L380.5,295.0L383.0,290.0L384.1,289.4L387.8,290.2L397.0,286.1L400.2,287.8L402.9,287.6L404.1,285.6L407.1,284.9L413.3,285.8L418.6,286.0L421.3,285.1L426.2,291.9L429.9,292.8L432.1,291.5L435.9,292.0L440.5,290.3L442.4,293.8L449.6,299.2L449.2,308.8L452.4,309.9L449.8,312.8L446.6,315.0L443.5,319.3L441.8,323.1L441.3,329.7L439.4,332.8L439.4,339.0L437.0,341.3L436.7,346.2L435.6,346.8L434.8,351.3L436.9,355.0L437.4,364.9Z"/>
@@ -434,6 +436,318 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     }
   ],
   "entries": [
+    {
+      "id": "trade-sikasso-kong",
+      "name": "Sikasso and Kong market connections",
+      "mapLabel": "Sikasso?Kong trade",
+      "center": [
+        -5.66,
+        11.32
+      ],
+      "start": 1870,
+      "end": 1897,
+      "period": "Late 19th century CE, selected market phase",
+      "region": "Sikasso, southern Mali, to Kong, northern Côte d’Ivoire",
+      "kind": "trade",
+      "summary": "Sikasso linked regional producers and merchants to several market corridors. The southern road led toward Kong. Other routes ran toward Ségou and Djenné, and east through Bobo-Dioulasso. Juula merchants took part in these exchanges in a region where many farming communities spoke Senufo languages.",
+      "researchCaution": "The line shows the southern market connection schematically. The endpoints were not continuously under a single authority.",
+      "tradeStops": [
+        {
+          "label": "Kong",
+          "center": [
+            -4.61,
+            9.15
+          ]
+        }
+      ],
+      "tradePartners": "Juula merchant networks, market communities in Sikasso and Kong, and producers in the surrounding region.",
+      "era": "modern",
+      "milestoneDate": "Late 19th century CE, selected market phase",
+      "sourceLabel": "Le développement de Sikasso, capitale du Kenedugu",
+      "source": "https://www.persee.fr/doc/outre_0300-9513_1981_num_68_250_2316?pageId=T1_437",
+      "additionalSources": [],
+      "peopleMilestone": {
+        "year": 1880,
+        "profiles": [
+          "senufo",
+          "wangara-juula"
+        ],
+        "kind": "Regional market exchange",
+        "impact": "Sikasso linked regional producers and merchants to several market corridors. The southern road led toward Kong. Other routes ran toward Ségou and Djenné, and east through Bobo-Dioulasso. Juula merchants took part in these exchanges in a region where many farming communities spoke Senufo languages."
+      }
+    },
+    {
+      "id": "sikasso-wassoulou-siege",
+      "name": "Sikasso withstands Samori’s siege",
+      "mapLabel": "Siege of Sikasso",
+      "center": [
+        -5.66,
+        11.32
+      ],
+      "start": 1887,
+      "end": 1888,
+      "period": "1887?1888 CE",
+      "region": "Sikasso, southern Mali",
+      "kind": "event",
+      "summary": "Samori Touré’s Wassoulou army besieged Tiéba Traoré at Sikasso in 1887?1888. The fortified capital withstood the siege. It was a conflict between neighboring states, across a region where Manding- and Senufo-speaking communities had their own local ties and political choices.",
+      "researchCaution": "Samori’s forces do not represent all Maninka people, and Kénédougou’s defenders do not represent all Senufo communities.",
+      "era": "modern",
+      "milestoneDate": "1887?1888 CE",
+      "sourceLabel": "Le développement de Sikasso, capitale du Kenedugu",
+      "source": "https://www.persee.fr/doc/outre_0300-9513_1981_num_68_250_2316?pageId=T1_437",
+      "additionalSources": [
+        [
+          "History, Memory and the Legacy of Samori in Southern Mali",
+          "https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/history-memory-and-the-legacy-of-samori-in-southern-mali-c-18801898/168A85508C405E5FF81E2325FAC7B9CD"
+        ]
+      ]
+    },
+    {
+      "id": "kenedougou-minyankala-campaigns",
+      "name": "Kénédougou and the Minyanka country",
+      "mapLabel": "Minyankala",
+      "center": [
+        -5.46,
+        12.39
+      ],
+      "start": 1887,
+      "end": 1898,
+      "period": "Late 1880s to 1898 CE",
+      "region": "Minyankala, southeast Mali (Koutiala area reference)",
+      "kind": "site",
+      "summary": "Minyanka (Mamaala) village communities in Minyankala were affected by campaigns under Tiéba and Babemba Traoré during Kénédougou’s late expansion. Minyanka communities maintained their own kinship and village institutions. Mamara, their language, belongs to the Senufo group.",
+      "researchCaution": "The marker locates Minyankala broadly. Campaigns and local political pressure do not establish a uniform tributary status for all Minyanka villages.",
+      "era": "modern",
+      "milestoneDate": "Late 1880s to 1898 CE",
+      "sourceLabel": "La communauté familiale chez les Minyanka du Mali",
+      "source": "https://www.persee.fr/doc/jafr_0037-9166_1974_num_44_1_1748?pageId=T1_44",
+      "additionalSources": [
+        [
+          "Glottolog, Mamara Senoufo",
+          "https://glottolog.org/resource/languoid/id/mama1271"
+        ]
+      ],
+      "peopleMilestone": {
+        "year": 1887,
+        "profiles": [
+          "minyanka",
+          "senufo"
+        ],
+        "kind": "Expansion and local political change",
+        "impact": "Minyanka (Mamaala) village communities in Minyankala were affected by campaigns under Tiéba and Babemba Traoré during Kénédougou’s late expansion. Minyanka communities maintained their own kinship and village institutions. Mamara, their language, belongs to the Senufo group."
+      }
+    },
+    {
+      "id": "segu-koro-kaladian-tradition",
+      "era": "modern",
+      "start": 1640,
+      "end": 1690,
+      "name": "Kaladian Coulibaly and early Bamana power",
+      "mapLabel": "Early Ségou-Koro",
+      "kind": "site",
+      "center": [
+        -6.26,
+        13.44
+      ],
+      "region": "Ségou-Koro area, Mali (regional reference)",
+      "period": "Mid-17th century CE, approximate",
+      "summary": "Oral traditions remember Kaladian Coulibaly, a hunter and warrior, establishing a short-lived Bamana polity near Ségou-Koro. Some accounts describe ties with established Soninke families. A more durable state emerged in the early eighteenth century under Mamary Coulibaly, known as Bitòn.",
+      "researchCaution": "The date is approximate and reflects traditions about early political power. It does not fix the beginning of Bamana identity or establish precise boundaries or unbroken dynastic rule.",
+      "milestoneDate": "Mid-17th century CE, approximate",
+      "sourceLabel": "The Bamana Ségou State",
+      "source": "https://www.metmuseum.org/essays/the-bamana-segou-state",
+      "additionalSources": [
+        [
+          "UNESCO General History of Africa V, the Bambara kingdoms of Segu and Kaarta",
+          "https://repository.out.ac.tz/407/1/Vol_5._Africa_from_the_Sixteenth_to_the_Eighteenth_Century_editor_B.A.OGOT%28FILEminimizer%29.pdf#page=357"
+        ]
+      ]
+    },
+    {
+      "id": "segu-before-bamana-state",
+      "era": "kingdoms",
+      "start": 500,
+      "end": 1500,
+      "name": "Middle Niger settlements before Bamana rule",
+      "mapLabel": "Early Ségou settlements",
+      "kind": "site",
+      "center": [
+        -6.26,
+        13.44
+      ],
+      "region": "Ségou area, Mali (regional reference)",
+      "period": "From the sixth century CE, selected archaeological evidence",
+      "summary": "Excavations at Dougouba, Farkou and Tougou found occupation dating back to the sixth century CE. Other evidence in the Ségou area dates to the eleventh through fifteenth centuries. These finds show that the Middle Niger had an established settlement landscape before the Bamana state.",
+      "researchCaution": "The dates cover evidence from several sites. They do not establish a single continuous occupation or identify the earliest inhabitants as Bamana.",
+      "milestoneDate": "From the sixth century CE, selected archaeological evidence",
+      "sourceLabel": "Daouda Keïta, excavations in the Ségou region",
+      "source": "https://www.metmuseum.org/it/perspectives/sahel-daouda-keita-archaeology-interview",
+      "additionalSources": []
+    },
+    {
+      "id": "trade-jolof-arguin",
+      "era": "kingdoms",
+      "start": 1445,
+      "end": 1549,
+      "name": "Jolof trade with the western Sahara and Arguin",
+      "mapLabel": "Jolof to Arguin",
+      "kind": "trade",
+      "center": [
+        -15.5,
+        15.5
+      ],
+      "region": "Jolof, lower Senegal River and Arguin",
+      "period": "Mid-15th to mid-16th centuries CE",
+      "summary": "Jolof rulers obtained horses through western Saharan merchants. Some enslaved people from Senegambia were taken north through these networks to Portuguese buyers at Arguin. Atlantic merchants also traded directly with coastal rulers. In 1455, Cadamosto described exchanging horses for enslaved people with Budomel in Kayor.",
+      "researchCaution": "The map links representative places in a network of markets. The line does not trace a single itinerary. Atlantic trade coexisted with Saharan exchange.",
+      "tradePartners": "Jolof and coastal rulers, western Saharan intermediaries including Azenegue traders, and Portuguese buyers and suppliers.",
+      "tradeStops": [
+        {
+          "label": "Lower Senegal River",
+          "center": [
+            -16.49,
+            16.02
+          ]
+        },
+        {
+          "label": "Arguin",
+          "center": [
+            -16.44,
+            20.6
+          ]
+        }
+      ],
+      "milestoneDate": "Mid-15th to mid-16th centuries CE",
+      "sourceLabel": "James L. A. Webb Jr., horse and slave trade between the western Sahara and Senegambia",
+      "source": "https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/horse-and-slave-trade-between-the-western-sahara-and-senegambia/4C8DE5219BB25ED7567D2F8C514D2427",
+      "additionalSources": [
+        [
+          "Toby Green, The Rise of the Trans-Atlantic Slave Trade in Western Africa",
+          "https://ndl.ethernet.edu.et/bitstream/123456789/9706/1/116.pdf.pdf#page=107"
+        ],
+        [
+          "Malyn Newitt (ed.) · The Portuguese in West Africa, The Upper Guinea Coast and Sierra Leone",
+          "https://www.cambridge.org/core/books/abs/portuguese-in-west-africa-14151670/upper-guinea-coast-and-sierra-leone/AF6C506023E2EB2F7482F5F2E189502B"
+        ]
+      ]
+    },
+    {
+      "id": "kaabu-kansala-fall",
+      "name": "The fall of Kansala and Kaabu",
+      "mapLabel": "Kansala",
+      "start": 1865,
+      "end": 1868,
+      "center": [
+        -14.19,
+        12.54
+      ],
+      "region": "Interior Guinea-Bissau, approximate Kaabu reference",
+      "period": "Late 1860s CE, conventionally c. 1867",
+      "kind": "event",
+      "summary": "A coalition from Fuuta Jaloo defeated the rulers of Kaabu at Kansala. Later nineteenth-century politics also saw Fulbe communities challenge Mandinka landlords in the Upper Gambia, where Alfa and Musa Molo helped build Fuladu. Mandinka settlements, family networks and oral histories continued after the fall of the capital.",
+      "researchCaution": "Accounts differ about the date and details of the siege. The map uses an approximate Kaabu reference. Kansala and the rise of Fuladu concern different locations and political processes.",
+      "era": "modern",
+      "milestoneDate": "Late 1860s CE, conventionally c. 1867",
+      "sourceLabel": "First excavations at Kansala",
+      "source": "https://roderic.uv.es/bitstreams/2ec09b7f-bbb3-41dd-a1e2-541587af9ec0/download#page=1",
+      "additionalSources": [
+        [
+          "Quinn, A Nineteenth Century Fulbe State",
+          "https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/nineteenth-century-fulbe-state/D2920504B09622E8D66AF29ED89D5B27"
+        ],
+        [
+          "Giesing and Vydrine, the Bijini chronicle",
+          "https://www.degruyterbrill.com/document/isbn/9789047420705/html"
+        ]
+      ],
+      "peopleMilestone": {
+        "year": 1867,
+        "kind": "Demographic change",
+        "profiles": [
+          "mandinka",
+          "fulbe"
+        ],
+        "impact": "Kansala fell and Fulbe-led polities gained regional power, while Mandinka communities persisted."
+      }
+    },
+    {
+      "id": "kankan-bate-trade",
+      "name": "Kankan, Baté and Upper Guinea commerce",
+      "mapLabel": "Kankan and Baté",
+      "start": 1700,
+      "end": 1891,
+      "center": [
+        -9.31,
+        10.39
+      ],
+      "region": "Milo Valley and Upper Guinea, present-day Guinea",
+      "period": "18th–19th centuries CE, selected trade phase",
+      "kind": "trade",
+      "summary": "Kankan grew into a center of Muslim learning and commerce in Baté. Maninka-Mori trading and clerical families linked forest kola markets with the goldfields of Bure and the wider Niger basin. Other routes connected the town with Fuuta Jaloo and markets farther west. Merchants traded gold, kola, cloth and livestock, and some also participated in the trafficking of enslaved people.",
+      "researchCaution": "The date marks a documented commercial phase. Founding traditions do not give a secure settlement date. The mapped links connect representative markets and producing regions.",
+      "tradeStops": [
+        {
+          "label": "Bure goldfields",
+          "center": [
+            -9.53,
+            11.42
+          ]
+        }
+      ],
+      "tradePartners": "Maninka-Mori and other Manding traders, forest producers and merchants visiting from Fuuta Jaloo and the wider Niger basin.",
+      "era": "modern",
+      "milestoneDate": "18th–19th centuries CE, selected trade phase",
+      "sourceLabel": "Agnès Lambert, trading networks in Guinea",
+      "source": "https://www.persee.fr/doc/cea_0008-0055_1991_num_31_124_1568?pageId=T1_488",
+      "additionalSources": [
+        [
+          "Djibril Tamsir Niane, settlement traditions of Upper Guinea",
+          "https://webguine.site/bibliotheque/archives/rechAfric/1960/02/mpphg.html"
+        ]
+      ],
+      "peopleMilestone": {
+        "year": 1750,
+        "kind": "Trade",
+        "profiles": [
+          "maninka"
+        ],
+        "impact": "Kankan linked Muslim scholarship with regional trade across Upper Guinea."
+      }
+    },
+    {
+      "id": "maninka-nko-literary-movement",
+      "name": "Maninka and the N’Ko literary movement",
+      "mapLabel": "N’Ko in Kankan",
+      "start": 1949,
+      "end": 1987,
+      "center": [
+        -9.31,
+        10.39
+      ],
+      "region": "Guinea and the wider Manding-speaking region, Kankan reference",
+      "period": "From 1949 CE, formative phase shown through 1987",
+      "kind": "site",
+      "summary": "Souleymane Kanté created the N’Ko script in 1949. He wrote in Maninka and translated the Qur’an from Arabic into Maninka. N’Ko readers, teachers and writers subsequently developed networks across Guinea and the wider Manding-speaking world.",
+      "researchCaution": "Kankan marks a center of later N’Ko use and study. The marker does not locate the invention of the script. N’Ko is a writing and literary tradition used across community boundaries.",
+      "era": "modern",
+      "milestoneDate": "From 1949 CE, formative phase shown through 1987",
+      "sourceLabel": "Donaldson, the N’Ko movement in Manding-speaking West Africa",
+      "source": "https://www.cambridge.org/core/journals/signs-and-society/article/linguistic-and-civic-refinement-in-the-nko-movement-of-mandingspeaking-west-africa/22BCE1074BD8F08FD5F998BB259E3E60",
+      "additionalSources": [
+        [
+          "Davydov, Kanté’s Maninka Qur’an translation",
+          "https://llacan.cnrs.fr/PDF/Mandenkan48/48davydov.pdf"
+        ]
+      ],
+      "peopleMilestone": {
+        "year": 1949,
+        "kind": "Crafts & art",
+        "profiles": [
+          "maninka"
+        ],
+        "impact": "N’Ko expanded written Maninka and became a shared literary practice for some speakers of other Manding varieties."
+      }
+    },
     {
       "id": "faleme-ravin-blanc-iv",
       "name": "Ravin Blanc IV: Acheulean tools in the Falémé Valley",
@@ -2810,7 +3124,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "region": "Sikasso, southern Mali",
       "period": "c. 1870-1898 CE - Sikasso as capital",
       "milestoneDate": "c. 1870-1898 CE - Sikasso as capital",
-      "summary": "Tieba Traore made Sikasso the capital of Kenedougou around 1870. Accounts connect the Traore ruling family to Juula origins and long-standing participation in Senufo society. Sikasso grew into a defended urban center with a major earthen wall, or tata.",
+      "summary": "Tieba Traore made Sikasso the capital of Kenedougou around 1870. Accounts connect the Traore ruling family to Juula origins and long-standing participation in Senufo society. Sikasso grew into a defended urban center with a major earthen wall, or tata. Historical accounts describe a court that drew on local Senufo and Juula ties. Sikasso’s expansion involved people from surrounding communities, including people moved under coercion. The French conquest in 1898 ended the kingdom as an independent state.",
       "researchCaution": "The dates cover the capital at Sikasso. Traditions about the ruling family describe a particular dynasty and do not establish the ancestry of the wider population.",
       "sourceLabel": "Le developpement de Sikasso, capitale du Kenedugu",
       "source": "https://www.persee.fr/doc/outre_0300-9513_1981_num_68_250_2316",
@@ -2818,13 +3132,18 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         [
           "UNESCO General History of Africa V - From the Niger to the Volta",
           "https://bokundoli.org/wp-content/uploads/2021/12/T5-15.pdf#page=32"
+        ],
+        [
+          "UNESCO tentative list, Le Tata de Sikasso",
+          "https://whc.unesco.org/fr/listesindicatives/5443"
         ]
       ],
       "peopleMilestone": {
         "year": 1870,
         "kind": "Political formation and dynastic ties",
         "profiles": [
-          "senufo"
+          "senufo",
+          "wangara-juula"
         ],
         "impact": "Sikasso became the fortified capital of Kenedougou. Historical accounts link the Traore dynasty to Juula origins and long participation in Senufo society."
       }
@@ -7719,7 +8038,14 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "sourceLabel": "Malyn Newitt (ed.) · The Portuguese in West Africa, The Upper Guinea Coast and Sierra Leone",
       "source": "https://www.cambridge.org/core/books/abs/portuguese-in-west-africa-14151670/upper-guinea-coast-and-sierra-leone/AF6C506023E2EB2F7482F5F2E189502B",
       "mapLabel": "Cadamosto trades in Budomel’s country",
-      "milestoneDate": "1455 CE"
+      "milestoneDate": "1455 CE",
+      "additionalSources": [
+        [
+          "James L. A. Webb Jr., horse and slave trade between the western Sahara and Senegambia",
+          "https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/horse-and-slave-trade-between-the-western-sahara-and-senegambia/4C8DE5219BB25ED7567D2F8C514D2427"
+        ]
+      ],
+      "tradePartners": "Budomel and Kayor authorities, local brokers and merchants sailing in Portuguese service."
     },
     {
       "id": "gambia-river-early-portuguese-contacts",
@@ -11567,7 +11893,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "workbookReference": "UNESCO Vol. IV–V",
       "sourceLabel": "UNESCO · General History of Africa (series index)",
       "source": "https://www.unesco.org/en/general-history-africa",
-      "summary": "Jolof was a Wolof-led confederacy with its core in inland Senegal. Ndiadiane Ndiaye is remembered as its founder. Its authority extended over western kingdoms including Waalo, Cayor and Baol at different times. Traditions associate the rise of Jolof with Njajaan Njaay. Wolof-speaking courts interacted with Seereer polities in Siin and Saalum and with Fulbe and other Pulaar-speaking communities in the Senegal Valley. Mande-speaking communities also formed part of the wider Senegambian landscape.",
+      "summary": "Jolof was a Wolof-led confederacy with its core in inland Senegal. Ndiadiane Ndiaye is remembered as its founder. Its authority extended over western kingdoms including Waalo, Cayor and Baol at different times. Traditions associate the rise of Jolof with Njajaan Njaay. Wolof-speaking courts interacted with Seereer polities in Siin and Saalum and with Fulbe and other Pulaar-speaking communities in the Senegal Valley. Mande-speaking communities also formed part of the wider Senegambian landscape. Jolof participated in western Saharan trade and, from the fifteenth century, interacted with Portuguese-linked Atlantic markets. Coastal rulers negotiated their own transactions.",
       "researchCaution": "Founding dates vary across traditions. The marker gives an approximate position for inland Jolof. Oral traditions do not establish an exact founding date. Political and tributary relationships varied by period and do not imply replacement of local populations.",
       "evidenceLabel": "Cambridge University Press · Senegal’s precolonial states",
       "evidenceSource": "https://doi.org/10.1017/9781009286176.003",
@@ -11585,6 +11911,10 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         [
           "James F. Searing, Wolof origins and Jolof political organization",
           "https://ndl.ethernet.edu.et/bitstream/123456789/45979/1/29.JAMES%20F.%20SEARING.pdf#page=26"
+        ],
+        [
+          "James L. A. Webb Jr., horse and slave trade between the western Sahara and Senegambia",
+          "https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/horse-and-slave-trade-between-the-western-sahara-and-senegambia/4C8DE5219BB25ED7567D2F8C514D2427"
         ]
       ]
     },
@@ -14285,12 +14615,18 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ],
       "region": "Ségou, Middle Niger, Mali",
       "mapLabel": "Bamana state of Ségou",
-      "summary": "Bitòn Kulibali consolidated a state at Ségou in the early eighteenth century. Its rulers relied on tònjòn military followers, many of whom were captives or formerly enslaved. After a period of instability, Ngolo Diarra founded a new ruling dynasty in the later eighteenth century. Under rulers such as Da Monzon, Ségou extended its reach along the Middle Niger.",
+      "summary": "Bitòn Kulibali consolidated a state at Ségou in the early eighteenth century. Its rulers relied on tònjòn military followers, many of whom were captives or formerly enslaved. After a period of instability, Ngolo Diarra founded a new ruling dynasty in the later eighteenth century. Under rulers such as Da Monzon, Ségou extended its reach along the Middle Niger. Oral traditions describe an earlier, short-lived polity at Ségou-Koro under Kaladian Coulibaly in the seventeenth century.",
       "researchCaution": "The timeline uses c. 1712 as a conventional starting point. The marker locates Ségou, while territory and dependencies changed over time.",
       "sourceLabel": "Richard L. Roberts · Warriors, Merchants, and Slaves",
       "source": "https://www.fulcrum.org/concern/monographs/jw827b851",
       "evidenceLabel": "UNESCO · General History of Africa, Volume V",
-      "evidenceSource": "https://repository.out.ac.tz/407/1/Vol_5._Africa_from_the_Sixteenth_to_the_Eighteenth_Century_editor_B.A.OGOT%28FILEminimizer%29.pdf#page=339"
+      "evidenceSource": "https://repository.out.ac.tz/407/1/Vol_5._Africa_from_the_Sixteenth_to_the_Eighteenth_Century_editor_B.A.OGOT%28FILEminimizer%29.pdf#page=339",
+      "additionalSources": [
+        [
+          "UNESCO General History of Africa V, the Bambara kingdoms of Segu and Kaarta",
+          "https://repository.out.ac.tz/407/1/Vol_5._Africa_from_the_Sixteenth_to_the_Eighteenth_Century_editor_B.A.OGOT%28FILEminimizer%29.pdf#page=357"
+        ]
+      ]
     },
     {
       "id": "bamana-kaarta-state",
@@ -14936,6 +15272,52 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     ],
     "connection": [
       [
+        "wangara-juula",
+        "senufo-kenedougou-sikasso",
+        "Juula dynastic ties and Senufo society at Sikasso",
+        [
+          "senufo"
+        ]
+      ],
+      [
+        "sereer",
+        "siin-saalum",
+        "Gelwaar lineages and Seereer communities in Siin and Saalum",
+        [
+          "mandinka"
+        ]
+      ],
+      [
+        "guan",
+        "akuapem-accord-1733",
+        "Guan and Akyem communities in Akuapem",
+        [
+          "akyem",
+          "akan",
+          "larteh",
+          "kyerepong"
+        ]
+      ],
+      [
+        "bozo",
+        "bozo-somono-segu",
+        "Bozo and other communities in Somono river service",
+        [
+          "soninke",
+          "maninka",
+          "bamana"
+        ]
+      ],
+      [
+        "denkyira",
+        "denkyira-rise",
+        "Denkyira founding tradition from Takyiman toward Adanse",
+        [
+          "bono",
+          "adanse"
+        ]
+      ],
+      [
         "mossi",
         "mossi-tenkodogo",
         "Mossi and Mamprugu - Yennenga founding tradition",
@@ -15225,9 +15607,30 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         [
           "senufo",
           "senufo-kenedougou-sikasso",
-          "Senufo communities were part of the kingdom. Historical accounts describe the Traore dynasty as Juula in origin and closely tied to Senufo society.",
-          "Communities of Kenedougou",
-          "c. 1870-1898"
+          "Senufo-speaking communities formed part of the kingdom around Sikasso and the surrounding countryside.",
+          "Local communities",
+          "c. 1870?1898"
+        ],
+        [
+          "wangara-juula",
+          "senufo-kenedougou-sikasso",
+          "Accounts link the Traoré ruling family to Juula origins and Senufo society. Other Juula families participated in market exchange.",
+          "Dynastic ties and merchant networks",
+          "c. 1870?1898"
+        ],
+        [
+          "minyanka",
+          "kenedougou-minyankala-campaigns",
+          "Tiéba and Babemba sent campaigns into parts of Minyankala. The political effects varied by community.",
+          "Communities affected by expansion",
+          "Late 1880s?1898"
+        ],
+        [
+          "maninka",
+          "sikasso-wassoulou-siege",
+          "Samori’s Wassoulou state besieged Sikasso. The link concerns rival states and their armies.",
+          "Neighboring rival",
+          "1887?1888"
         ]
       ],
       "owo-yoruba-kingdom": [
@@ -15892,6 +16295,12 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ]
     ],
     "Foraging and settlement": [
+      [
+        "kingdoms",
+        600,
+        "segu-before-bamana-state",
+        "Middle Niger settlements before Bamana rule"
+      ],
       [
         "farmers",
         -7100,
@@ -16681,6 +17090,12 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     ],
     "Crafts & art": [
       [
+        "modern",
+        1949,
+        "maninka-nko-literary-movement",
+        "Maninka and the N’Ko literary movement"
+      ],
+      [
         "farmers",
         -6000,
         "dufuna-canoe",
@@ -17116,6 +17531,24 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ]
     ],
     "Trade": [
+      [
+        "modern",
+        1880,
+        "trade-sikasso-kong",
+        "Sikasso and Kong market connections"
+      ],
+      [
+        "kingdoms",
+        1455,
+        "trade-jolof-arguin",
+        "Jolof trade with the western Sahara and Arguin"
+      ],
+      [
+        "modern",
+        1750,
+        "kankan-bate-trade",
+        "Kankan, Baté and Upper Guinea commerce"
+      ],
       [
         "modern",
         1783,
@@ -17706,6 +18139,24 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ]
     ],
     "Demographic change": [
+      [
+        "modern",
+        1887,
+        "kenedougou-minyankala-campaigns",
+        "Kénédougou and the Minyanka country"
+      ],
+      [
+        "modern",
+        1650,
+        "segu-koro-kaladian-tradition",
+        "Kaladian Coulibaly and early Bamana power"
+      ],
+      [
+        "modern",
+        1867,
+        "kaabu-kansala-fall",
+        "The fall of Kansala and Kaabu"
+      ],
       [
         "modern",
         1810,
@@ -18633,6 +19084,16 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       }
     ],
     "kingdoms": [
+      {
+        "year": 600,
+        "entry": "segu-before-bamana-state",
+        "label": "Middle Niger settlements before Bamana rule"
+      },
+      {
+        "year": 1455,
+        "entry": "trade-jolof-arguin",
+        "label": "Jolof trade with the western Sahara and Arguin"
+      },
       {
         "year": 1100,
         "entry": "wassu-stone-circles",
@@ -20394,6 +20855,41 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     ],
     "modern": [
       {
+        "year": 1880,
+        "entry": "trade-sikasso-kong",
+        "label": "Sikasso and Kong market connections"
+      },
+      {
+        "year": 1888,
+        "entry": "sikasso-wassoulou-siege",
+        "label": "Sikasso withstands Samori’s siege"
+      },
+      {
+        "year": 1887,
+        "entry": "kenedougou-minyankala-campaigns",
+        "label": "Kénédougou and the Minyanka country"
+      },
+      {
+        "year": 1650,
+        "entry": "segu-koro-kaladian-tradition",
+        "label": "Kaladian Coulibaly and early Bamana power"
+      },
+      {
+        "year": 1949,
+        "entry": "maninka-nko-literary-movement",
+        "label": "Maninka and the N’Ko literary movement"
+      },
+      {
+        "year": 1750,
+        "entry": "kankan-bate-trade",
+        "label": "Kankan, Baté and Upper Guinea commerce"
+      },
+      {
+        "year": 1867,
+        "entry": "kaabu-kansala-fall",
+        "label": "The fall of Kansala and Kaabu"
+      },
+      {
         "year": 1989,
         "entry": "senegambia-confederation",
         "label": "The Senegambia Confederation ends"
@@ -21247,6 +21743,285 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     ]
   },
   "people": [
+    {
+      "id": "minyanka",
+      "name": "Minyanka",
+      "profileType": "Community",
+      "regions": [
+        "west"
+      ],
+      "languageFamily": "senufo",
+      "languageGroup": "senufo",
+      "languageBranch": "Mamara",
+      "parentProfile": "senufo",
+      "overviewCenter": [
+        -5.46,
+        12.39
+      ],
+      "aliases": [
+        "Mamaala",
+        "Mamara",
+        "Minianka",
+        "Mianka",
+        "Minyankala"
+      ],
+      "intro": "Minyanka communities, also called Mamaala, live in southeastern Mali around Koutiala and the wider Minyankala area. They speak Mamara, a Senufo language. Their history includes village-level institutions and encounters with expanding neighboring kingdoms.",
+      "chapters": [
+        {
+          "id": "kenedougou-minyankala-campaigns",
+          "date": "Late 1880s to 1898 CE",
+          "label": "Kénédougou and the Minyanka country",
+          "place": "Minyankala, southeast Mali (Koutiala area reference)",
+          "center": [
+            -5.46,
+            12.39
+          ],
+          "mapLabel": "Minyankala",
+          "summary": "Minyanka (Mamaala) village communities in Minyankala were affected by campaigns under Tiéba and Babemba Traoré during Kénédougou’s late expansion. Minyanka communities maintained their own kinship and village institutions. Mamara, their language, belongs to the Senufo group.",
+          "note": "The marker locates Minyankala broadly. Campaigns and local political pressure do not establish a uniform tributary status for all Minyanka villages.",
+          "sources": [
+            [
+              "La communauté familiale chez les Minyanka du Mali",
+              "https://www.persee.fr/doc/jafr_0037-9166_1974_num_44_1_1748?pageId=T1_44"
+            ],
+            [
+              "Glottolog, Mamara Senoufo",
+              "https://glottolog.org/resource/languoid/id/mama1271"
+            ]
+          ],
+          "atlasEntry": "kenedougou-minyankala-campaigns",
+          "atlasYear": 1887,
+          "atlasEra": "modern"
+        }
+      ],
+      "context": [
+        {
+          "label": "Mamara and the Senufo languages",
+          "profile": "senufo",
+          "text": "Mamara is a northern Senufo language. This linguistic relationship and the shared regional history coexist with distinct Minyanka community institutions and political experiences.",
+          "source": "https://glottolog.org/resource/languoid/id/mama1271",
+          "eras": [
+            "modern"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maninka",
+      "name": "Maninka",
+      "profileType": "Community",
+      "regions": [
+        "west"
+      ],
+      "languageFamily": "mande",
+      "languageGroup": "mande",
+      "languageBranch": "Manding",
+      "parentProfile": "mande",
+      "overviewCenter": [
+        -9.31,
+        10.39
+      ],
+      "aliases": [
+        "Manninke",
+        "Manninka",
+        "Maninke",
+        "Malinke",
+        "Malinké",
+        "Maninkakan",
+        "Upper Guinea",
+        "Kankan",
+        "Baté",
+        "N’Ko"
+      ],
+      "intro": "Maninka communities, also frequently called Malinke, are associated with the Manden and Upper Niger region and much of Upper Guinea. Their histories include local chiefdoms, participation in the wider Mali world, Muslim trade and scholarship at Kankan, and the N’Ko literary movement.",
+      "chapters": [
+        {
+          "id": "manden-chiefdoms",
+          "date": "c. 1150–1235 CE · pre-imperial Manden",
+          "label": "Manden chiefdoms and Sunjata’s coalition",
+          "place": "Upper Niger, Kangaba area · approximate regional reference",
+          "center": [
+            -8.43,
+            11.94
+          ],
+          "mapLabel": "Manden",
+          "summary": "Manden chiefdoms in the upper Niger already existed as Wagadu weakened. A coalition led by Sunjata Keita defeated Sosso at Kirina around 1235. The coalition formed the political core of imperial Mali, which expanded through alliances, conquest and tributary relationships. Manden is a historical homeland shared across Manding traditions, including Maninka and Mandinka. Modern speech and community boundaries cannot be projected onto every medieval polity.",
+          "note": "The marker orients readers to the Manden heartland. The opening date is an approximate display anchor, and the membership of the coalition varies among accounts.",
+          "sources": [
+            [
+              "UNESCO · General History of Africa, volume IV",
+              "https://unesdoc.unesco.org/ark:/48223/pf0000184287"
+            ]
+          ],
+          "atlasEntry": "manden-chiefdoms",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1190
+        },
+        {
+          "id": "mali",
+          "date": "c. 1235–1600 CE",
+          "label": "Mali Empire",
+          "place": "Western Sahel and upper Niger region",
+          "center": [
+            -5.6,
+            12.2
+          ],
+          "mapLabel": "Mali",
+          "summary": "Sunjata Keita’s Manden coalition defeated Sosso at Kirina around 1235. Mali subsequently incorporated former Sosso dependencies such as Kaniaga, formed ties with Mema and extended authority over trading centers and tributary states, including Takrur. Goldfields, agriculture and trans-Saharan commerce sustained the empire.",
+          "note": "End date approximate; political decline long preceded disappearance",
+          "sources": [
+            [
+              "UNESCO · General History of Africa, Volume IV",
+              "https://unesdoc.unesco.org/ark:/48223/pf0000184287"
+            ]
+          ],
+          "atlasEntry": "mali",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1235
+        },
+        {
+          "id": "kankan-bate-trade",
+          "date": "18th–19th centuries CE, selected trade phase",
+          "label": "Kankan, Baté and Upper Guinea commerce",
+          "place": "Milo Valley and Upper Guinea, present-day Guinea",
+          "center": [
+            -9.31,
+            10.39
+          ],
+          "mapLabel": "Kankan and Baté",
+          "summary": "Kankan grew into a center of Muslim learning and commerce in Baté. Maninka-Mori trading and clerical families linked forest kola markets with the goldfields of Bure and the wider Niger basin. Other routes connected the town with Fuuta Jaloo and markets farther west. Merchants traded gold, kola, cloth and livestock, and some also participated in the trafficking of enslaved people.",
+          "note": "The date marks a documented commercial phase. Founding traditions do not give a secure settlement date. The mapped links connect representative markets and producing regions.",
+          "sources": [
+            [
+              "Agnès Lambert, trading networks in Guinea",
+              "https://www.persee.fr/doc/cea_0008-0055_1991_num_31_124_1568?pageId=T1_488"
+            ],
+            [
+              "Djibril Tamsir Niane, settlement traditions of Upper Guinea",
+              "https://webguine.site/bibliotheque/archives/rechAfric/1960/02/mpphg.html"
+            ]
+          ],
+          "atlasEntry": "kankan-bate-trade",
+          "atlasEra": "modern",
+          "atlasYear": 1750,
+          "tradeStops": [
+            {
+              "label": "Bure goldfields",
+              "center": [
+                -9.53,
+                11.42
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sikasso-wassoulou-siege",
+          "date": "1887?1888 CE",
+          "label": "Sikasso withstands Samori’s siege",
+          "place": "Sikasso, southern Mali",
+          "center": [
+            -5.66,
+            11.32
+          ],
+          "mapLabel": "Siege of Sikasso",
+          "summary": "Samori Touré’s Wassoulou army besieged Tiéba Traoré at Sikasso in 1887?1888. The fortified capital withstood the siege. It was a conflict between neighboring states, across a region where Manding- and Senufo-speaking communities had their own local ties and political choices.",
+          "note": "Samori’s forces do not represent all Maninka people, and Kénédougou’s defenders do not represent all Senufo communities.",
+          "sources": [
+            [
+              "Le développement de Sikasso, capitale du Kenedugu",
+              "https://www.persee.fr/doc/outre_0300-9513_1981_num_68_250_2316?pageId=T1_437"
+            ],
+            [
+              "History, Memory and the Legacy of Samori in Southern Mali",
+              "https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/history-memory-and-the-legacy-of-samori-in-southern-mali-c-18801898/168A85508C405E5FF81E2325FAC7B9CD"
+            ]
+          ],
+          "atlasEntry": "sikasso-wassoulou-siege",
+          "atlasYear": 1888,
+          "atlasEra": "modern"
+        },
+        {
+          "id": "wassoulou-kankan-1891",
+          "date": "1891 CE",
+          "label": "Samory loses Kankan",
+          "place": "Kankan, Guinea",
+          "center": [
+            -9.31,
+            10.39
+          ],
+          "mapLabel": "Samory loses Kankan",
+          "summary": "French forces occupied Kankan in 1891 during the war with Samory Toure. Samory subsequently regrouped farther east before his capture in 1898.",
+          "note": "The location marks Kankan. The published map’s Wassoulou outline cannot represent both the earlier western and later eastern phases.",
+          "sources": [
+            [
+              "The Cambridge History of Islam - Samori and the western Sudan",
+              "https://www.ashtoncentralmosque.com/app/uploads/2014/07/The-Cambridge-History-of-Islam-%E2%80%93-2a.pdf#page=397"
+            ]
+          ],
+          "atlasEntry": "wassoulou-kankan-1891",
+          "atlasEra": "modern",
+          "atlasYear": 1891
+        },
+        {
+          "id": "maninka-nko-literary-movement",
+          "date": "From 1949 CE, formative phase shown through 1987",
+          "label": "Maninka and the N’Ko literary movement",
+          "place": "Guinea and the wider Manding-speaking region, Kankan reference",
+          "center": [
+            -9.31,
+            10.39
+          ],
+          "mapLabel": "N’Ko in Kankan",
+          "summary": "Souleymane Kanté created the N’Ko script in 1949. He wrote in Maninka and translated the Qur’an from Arabic into Maninka. N’Ko readers, teachers and writers subsequently developed networks across Guinea and the wider Manding-speaking world.",
+          "note": "Kankan marks a center of later N’Ko use and study. The marker does not locate the invention of the script. N’Ko is a writing and literary tradition used across community boundaries.",
+          "sources": [
+            [
+              "Donaldson, the N’Ko movement in Manding-speaking West Africa",
+              "https://www.cambridge.org/core/journals/signs-and-society/article/linguistic-and-civic-refinement-in-the-nko-movement-of-mandingspeaking-west-africa/22BCE1074BD8F08FD5F998BB259E3E60"
+            ],
+            [
+              "Davydov, Kanté’s Maninka Qur’an translation",
+              "https://llacan.cnrs.fr/PDF/Mandenkan48/48davydov.pdf"
+            ]
+          ],
+          "atlasEntry": "maninka-nko-literary-movement",
+          "atlasEra": "modern",
+          "atlasYear": 1949
+        }
+      ],
+      "context": [
+        {
+          "label": "Maninka and Mandinka",
+          "profile": "mandinka",
+          "text": "Maninka and Mandinka are neighboring branches of the Manding language continuum. Maninka is associated here with the Upper Niger and Upper Guinea, and Mandinka with western Manding-speaking communities in Senegambia and Guinea-Bissau. Historical usage can overlap.",
+          "source": "https://www.cambridge.org/core/journals/signs-and-society/article/linguistic-and-civic-refinement-in-the-nko-movement-of-mandingspeaking-west-africa/22BCE1074BD8F08FD5F998BB259E3E60",
+          "eras": [
+            "kingdoms",
+            "modern"
+          ]
+        },
+        {
+          "label": "Maninka and Juula merchant networks",
+          "profile": "wangara-juula",
+          "text": "Maninka and Juula are closely related Manding varieties. Merchants and scholars linked towns and trading communities across linguistic and political boundaries.",
+          "source": "https://www.cambridge.org/core/journals/signs-and-society/article/linguistic-and-civic-refinement-in-the-nko-movement-of-mandingspeaking-west-africa/22BCE1074BD8F08FD5F998BB259E3E60",
+          "eras": [
+            "kingdoms",
+            "modern"
+          ]
+        }
+      ],
+      "eraHighlights": [
+        {
+          "entry": "gold-bure-upper-niger",
+          "year": 1150
+        },
+        {
+          "entry": "wassoulou",
+          "year": 1878
+        }
+      ]
+    },
     {
       "id": "bozo",
       "name": "Bozo",
@@ -22902,7 +23677,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         "Sikasso",
         "Kenedougou"
       ],
-      "intro": "Senufo communities speak related languages including Senari, Supyire and Tagba in parts of Côte d’Ivoire, Mali and Burkina Faso. Longstanding contact with Mande-speaking communities shaped markets, language use, court networks and some artistic traditions.",
+      "intro": "Senufo communities speak related languages including Senari, Supyire and Tagba in parts of Côte d’Ivoire, Mali and Burkina Faso. Longstanding contact with Mande-speaking communities shaped markets, language use, court networks and some artistic traditions. In Kénédougou, Juula-linked rulers governed from Sikasso and expanded into parts of Minyankala.",
       "chapters": [
         {
           "id": "senufo-dyula-korhogo",
@@ -22986,7 +23761,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
             11.32
           ],
           "mapLabel": "Kenedougou and the fortified capital of Sikasso",
-          "summary": "Tieba Traore made Sikasso the capital of Kenedougou around 1870. Accounts connect the Traore ruling family to Juula origins and long-standing participation in Senufo society. Sikasso grew into a defended urban center with a major earthen wall, or tata.",
+          "summary": "Tieba Traore made Sikasso the capital of Kenedougou around 1870. Accounts connect the Traore ruling family to Juula origins and long-standing participation in Senufo society. Sikasso grew into a defended urban center with a major earthen wall, or tata. Historical accounts describe a court that drew on local Senufo and Juula ties. Sikasso’s expansion involved people from surrounding communities, including people moved under coercion. The French conquest in 1898 ended the kingdom as an independent state.",
           "note": "The dates cover the capital at Sikasso. Traditions about the ruling family describe a particular dynasty and do not establish the ancestry of the wider population.",
           "sources": [
             [
@@ -22996,11 +23771,98 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
             [
               "UNESCO General History of Africa V - From the Niger to the Volta",
               "https://bokundoli.org/wp-content/uploads/2021/12/T5-15.pdf#page=32"
+            ],
+            [
+              "UNESCO tentative list, Le Tata de Sikasso",
+              "https://whc.unesco.org/fr/listesindicatives/5443"
             ]
           ],
           "atlasEntry": "senufo-kenedougou-sikasso",
           "atlasEra": "modern",
           "atlasYear": 1870
+        },
+        {
+          "id": "trade-sikasso-kong",
+          "date": "Late 19th century CE, selected market phase",
+          "label": "Sikasso and Kong market connections",
+          "place": "Sikasso, southern Mali, to Kong, northern Côte d’Ivoire",
+          "center": [
+            -5.66,
+            11.32
+          ],
+          "mapLabel": "Sikasso?Kong trade",
+          "summary": "Sikasso linked regional producers and merchants to several market corridors. The southern road led toward Kong. Other routes ran toward Ségou and Djenné, and east through Bobo-Dioulasso. Juula merchants took part in these exchanges in a region where many farming communities spoke Senufo languages.",
+          "note": "The line shows the southern market connection schematically. The endpoints were not continuously under a single authority.",
+          "sources": [
+            [
+              "Le développement de Sikasso, capitale du Kenedugu",
+              "https://www.persee.fr/doc/outre_0300-9513_1981_num_68_250_2316?pageId=T1_437"
+            ]
+          ],
+          "atlasEntry": "trade-sikasso-kong",
+          "atlasYear": 1880,
+          "atlasEra": "modern",
+          "tradeStops": [
+            {
+              "label": "Kong",
+              "center": [
+                -4.61,
+                9.15
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kenedougou-minyankala-campaigns",
+          "date": "Late 1880s to 1898 CE",
+          "label": "Kénédougou and the Minyanka country",
+          "place": "Minyankala, southeast Mali (Koutiala area reference)",
+          "center": [
+            -5.46,
+            12.39
+          ],
+          "mapLabel": "Minyankala",
+          "summary": "Minyanka (Mamaala) village communities in Minyankala were affected by campaigns under Tiéba and Babemba Traoré during Kénédougou’s late expansion. Minyanka communities maintained their own kinship and village institutions. Mamara, their language, belongs to the Senufo group.",
+          "note": "The marker locates Minyankala broadly. Campaigns and local political pressure do not establish a uniform tributary status for all Minyanka villages.",
+          "sources": [
+            [
+              "La communauté familiale chez les Minyanka du Mali",
+              "https://www.persee.fr/doc/jafr_0037-9166_1974_num_44_1_1748?pageId=T1_44"
+            ],
+            [
+              "Glottolog, Mamara Senoufo",
+              "https://glottolog.org/resource/languoid/id/mama1271"
+            ]
+          ],
+          "atlasEntry": "kenedougou-minyankala-campaigns",
+          "atlasYear": 1887,
+          "atlasEra": "modern"
+        },
+        {
+          "id": "sikasso-wassoulou-siege",
+          "date": "1887?1888 CE",
+          "label": "Sikasso withstands Samori’s siege",
+          "place": "Sikasso, southern Mali",
+          "center": [
+            -5.66,
+            11.32
+          ],
+          "mapLabel": "Siege of Sikasso",
+          "summary": "Samori Touré’s Wassoulou army besieged Tiéba Traoré at Sikasso in 1887?1888. The fortified capital withstood the siege. It was a conflict between neighboring states, across a region where Manding- and Senufo-speaking communities had their own local ties and political choices.",
+          "note": "Samori’s forces do not represent all Maninka people, and Kénédougou’s defenders do not represent all Senufo communities.",
+          "sources": [
+            [
+              "Le développement de Sikasso, capitale du Kenedugu",
+              "https://www.persee.fr/doc/outre_0300-9513_1981_num_68_250_2316?pageId=T1_437"
+            ],
+            [
+              "History, Memory and the Legacy of Samori in Southern Mali",
+              "https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/history-memory-and-the-legacy-of-samori-in-southern-mali-c-18801898/168A85508C405E5FF81E2325FAC7B9CD"
+            ]
+          ],
+          "atlasEntry": "sikasso-wassoulou-siege",
+          "atlasYear": 1888,
+          "atlasEra": "modern"
         },
         {
           "id": "senufo-dyula-arts",
@@ -23135,7 +23997,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
             10.52
           ],
           "destination": "Gambaga area",
-          "destinationLabel": "Founding tradition - schematic relationship"
+          "destinationLabel": "Founding tradition - schematic relationship",
+          "connectionDirection": "reverse"
         },
         {
           "id": "mossi-ouagadougou",
@@ -24175,7 +25038,14 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           ],
           "atlasEntry": "denkyira-techiman-tradition",
           "atlasEra": "kingdoms",
-          "atlasYear": 1570
+          "atlasYear": 1570,
+          "destination": "Adanse (regional reference)",
+          "destinationCenter": [
+            -1.51,
+            6.28
+          ],
+          "destinationLabel": "Direction in oral tradition",
+          "connectionDirection": "forward"
         },
         {
           "id": "denkyira-overlordship",
@@ -30072,7 +30942,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
             15.5
           ],
           "mapLabel": "Jolof (Wolof)",
-          "summary": "Jolof was a Wolof-led confederacy with its core in inland Senegal. Ndiadiane Ndiaye is remembered as its founder. Its authority extended over western kingdoms including Waalo, Cayor and Baol at different times. Traditions associate the rise of Jolof with Njajaan Njaay. Wolof-speaking courts interacted with Seereer polities in Siin and Saalum and with Fulbe and other Pulaar-speaking communities in the Senegal Valley. Mande-speaking communities also formed part of the wider Senegambian landscape.",
+          "summary": "Jolof was a Wolof-led confederacy with its core in inland Senegal. Ndiadiane Ndiaye is remembered as its founder. Its authority extended over western kingdoms including Waalo, Cayor and Baol at different times. Traditions associate the rise of Jolof with Njajaan Njaay. Wolof-speaking courts interacted with Seereer polities in Siin and Saalum and with Fulbe and other Pulaar-speaking communities in the Senegal Valley. Mande-speaking communities also formed part of the wider Senegambian landscape. Jolof participated in western Saharan trade and, from the fifteenth century, interacted with Portuguese-linked Atlantic markets. Coastal rulers negotiated their own transactions.",
           "note": "Founding dates vary across traditions. The marker gives an approximate position for inland Jolof. Oral traditions do not establish an exact founding date. Political and tributary relationships varied by period and do not imply replacement of local populations.",
           "sources": [
             [
@@ -30113,6 +30983,52 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "atlasEntry": "cayor-cadamosto-1455",
           "atlasEra": "kingdoms",
           "atlasYear": 1455
+        },
+        {
+          "id": "trade-jolof-arguin",
+          "date": "Mid-15th to mid-16th centuries CE",
+          "label": "Jolof trade with the western Sahara and Arguin",
+          "place": "Jolof, lower Senegal River and Arguin",
+          "center": [
+            -15.5,
+            15.5
+          ],
+          "mapLabel": "Jolof to Arguin",
+          "summary": "Jolof rulers obtained horses through western Saharan merchants. Some enslaved people from Senegambia were taken north through these networks to Portuguese buyers at Arguin. Atlantic merchants also traded directly with coastal rulers. In 1455, Cadamosto described exchanging horses for enslaved people with Budomel in Kayor.",
+          "note": "The map links representative places in a network of markets. The line does not trace a single itinerary. Atlantic trade coexisted with Saharan exchange.",
+          "sources": [
+            [
+              "James L. A. Webb Jr., horse and slave trade between the western Sahara and Senegambia",
+              "https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/horse-and-slave-trade-between-the-western-sahara-and-senegambia/4C8DE5219BB25ED7567D2F8C514D2427"
+            ],
+            [
+              "Toby Green, The Rise of the Trans-Atlantic Slave Trade in Western Africa",
+              "https://ndl.ethernet.edu.et/bitstream/123456789/9706/1/116.pdf.pdf#page=107"
+            ],
+            [
+              "Malyn Newitt (ed.) · The Portuguese in West Africa, The Upper Guinea Coast and Sierra Leone",
+              "https://www.cambridge.org/core/books/abs/portuguese-in-west-africa-14151670/upper-guinea-coast-and-sierra-leone/AF6C506023E2EB2F7482F5F2E189502B"
+            ]
+          ],
+          "atlasEntry": "trade-jolof-arguin",
+          "atlasYear": 1455,
+          "atlasEra": "kingdoms",
+          "tradeStops": [
+            {
+              "label": "Lower Senegal River",
+              "center": [
+                -16.49,
+                16.02
+              ]
+            },
+            {
+              "label": "Arguin",
+              "center": [
+                -16.44,
+                20.6
+              ]
+            }
+          ]
         },
         {
           "id": "kayor-danki",
@@ -32637,7 +33553,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
             2.15,
             6.67
           ],
-          "destinationLabel": "Court in the royal tradition"
+          "destinationLabel": "Court in the royal tradition",
+          "connectionDirection": "forward"
         }
       ],
       "eraHighlights": [
@@ -34240,6 +35157,10 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         {
           "entry": "waalo-lower-senegal-exchange",
           "year": 1750
+        },
+        {
+          "entry": "kaabu-kansala-fall",
+          "year": 1867
         }
       ],
       "regions": [
@@ -34443,7 +35364,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "id": "mandinka",
       "name": "Mandinka",
       "profileType": "Community",
-      "intro": "Follow Mandinka settlement in Senegambia and its links to the wider Mande world.",
+      "intro": "Mandinka communities of Senegambia and Guinea-Bissau took shape through westward movement, local settlement, commerce and political ties to Kaabu. Their speech belongs to the Manding continuum and is closely related to Maninka.",
       "aliases": [
         "Manding",
         "Kaabu"
@@ -34508,7 +35429,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           ],
           "destinationLabel": "Approximate settlement region",
           "retainPresence": "destination",
-          "summary": "Mandinka oral histories describe movements west from Manden. Traders, farmers and military groups settled among communities already in the Gambia, Casamance and what is now Guinea-Bissau. Traditions associate some of this movement with Tiramakan Traoré. Kaabu developed as an important Mandinka political and cultural center.",
+          "summary": "Mandinka oral histories describe movements west from Manden. Traders, farmers and military groups settled among communities already in the Gambia, Casamance and what is now Guinea-Bissau. Traditions associate some of this movement with Tiramakan Traoré. Kaabu developed as an important Mandinka political and cultural center. Community histories along the Gambia River describe settlement through migration, political alliances and access to land. Founding traditions vary by locality. Bijini preserves an Arabic and Mandinka chronicle about Kaabu and its regional networks.",
           "note": "The route links broad regions. Oral traditions differ on timing and itineraries. The marker uses the area of Kansala, Kaabu’s later capital, as a regional reference.",
           "sources": [
             [
@@ -34522,6 +35443,14 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
             [
               "Getty Thesaurus of Geographic Names · Kaabu",
               "https://www.getty.edu/vow/TGNFullDisplay?subjectid=8698191"
+            ],
+            [
+              "Founding of Mandinka settlements in the Gambia River basin",
+              "https://www.cambridge.org/core/books/abs/islam-power-and-dependency-in-the-gambia-river-basin/founding-of-mandinka-settlements/CC21692B47C5867A2C1BED218A813C8C"
+            ],
+            [
+              "Giesing and Vydrine, the Bijini chronicle",
+              "https://www.degruyterbrill.com/document/isbn/9789047420705/html"
             ]
           ],
           "atlasEntry": "kaabu",
@@ -34576,6 +35505,36 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "atlasEntry": "gambia-river-atlantic-posts",
           "atlasYear": 1681,
           "atlasEra": "modern"
+        },
+        {
+          "id": "kaabu-kansala-fall",
+          "date": "Late 1860s CE, conventionally c. 1867",
+          "label": "The fall of Kansala and Kaabu",
+          "place": "Interior Guinea-Bissau, approximate Kaabu reference",
+          "center": [
+            -14.19,
+            12.54
+          ],
+          "mapLabel": "Kansala",
+          "summary": "A coalition from Fuuta Jaloo defeated the rulers of Kaabu at Kansala. Later nineteenth-century politics also saw Fulbe communities challenge Mandinka landlords in the Upper Gambia, where Alfa and Musa Molo helped build Fuladu. Mandinka settlements, family networks and oral histories continued after the fall of the capital.",
+          "note": "Accounts differ about the date and details of the siege. The map uses an approximate Kaabu reference. Kansala and the rise of Fuladu concern different locations and political processes.",
+          "sources": [
+            [
+              "First excavations at Kansala",
+              "https://roderic.uv.es/bitstreams/2ec09b7f-bbb3-41dd-a1e2-541587af9ec0/download#page=1"
+            ],
+            [
+              "Quinn, A Nineteenth Century Fulbe State",
+              "https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/nineteenth-century-fulbe-state/D2920504B09622E8D66AF29ED89D5B27"
+            ],
+            [
+              "Giesing and Vydrine, the Bijini chronicle",
+              "https://www.degruyterbrill.com/document/isbn/9789047420705/html"
+            ]
+          ],
+          "atlasEntry": "kaabu-kansala-fall",
+          "atlasEra": "modern",
+          "atlasYear": 1867
         }
       ],
       "eraHighlights": [
@@ -34592,6 +35551,28 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "entry": "senegambia-confederation",
           "year": 1982
         }
+      ],
+      "languageBranch": "Manding",
+      "context": [
+        {
+          "label": "Mandinka and Maninka",
+          "profile": "maninka",
+          "text": "Mandinka and Maninka are closely related Manding varieties. The shared linguistic history does not supply a date when two uniform populations separated.",
+          "source": "https://www.cambridge.org/core/journals/signs-and-society/article/linguistic-and-civic-refinement-in-the-nko-movement-of-mandingspeaking-west-africa/22BCE1074BD8F08FD5F998BB259E3E60",
+          "eras": [
+            "kingdoms",
+            "modern"
+          ]
+        },
+        {
+          "label": "Kaabu and settlement traditions",
+          "text": "Accounts credit Tiramakhan Traore with leading a westward expansion linked to Mali. Local histories also describe land negotiations, incorporation of established communities and later movement between Kaabu and the Gambia. Muslim Mandinka and Jaakanka clerical communities preserved some of this history in Arabic and Mandinka manuscripts.",
+          "source": "https://www.degruyterbrill.com/document/isbn/9789047420705/html",
+          "eras": [
+            "kingdoms",
+            "modern"
+          ]
+        }
       ]
     },
     {
@@ -34599,7 +35580,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "name": "Bamana",
       "profileType": "Community",
       "catalogLabel": "Bamana (Bambara)",
-      "intro": "Follow Bamana communities in Mali through the histories of Ségou and Kaarta, Middle Niger trade, farming traditions, and Bamanankan, a Manding language widely used across Mali.",
+      "intro": "Bamana, also called Bambara, are Manding-speaking communities in Mali. Explore earlier Middle Niger settlements, traditions of seventeenth-century power at Ségou-Koro, and the later states of Ségou and Kaarta.",
       "aliases": [
         "Bambara",
         "Ségou"
@@ -34612,6 +35593,54 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "parentProfile": "mande",
       "chapters": [
         {
+          "id": "segu-before-bamana-state",
+          "date": "From the sixth century CE, selected archaeological evidence",
+          "label": "Middle Niger settlements before Bamana rule",
+          "place": "Ségou area, Mali (regional reference)",
+          "center": [
+            -6.26,
+            13.44
+          ],
+          "mapLabel": "Early Ségou settlements",
+          "summary": "Excavations at Dougouba, Farkou and Tougou found occupation dating back to the sixth century CE. Other evidence in the Ségou area dates to the eleventh through fifteenth centuries. These finds show that the Middle Niger had an established settlement landscape before the Bamana state.",
+          "note": "The dates cover evidence from several sites. They do not establish a single continuous occupation or identify the earliest inhabitants as Bamana.",
+          "sources": [
+            [
+              "Daouda Keïta, excavations in the Ségou region",
+              "https://www.metmuseum.org/it/perspectives/sahel-daouda-keita-archaeology-interview"
+            ]
+          ],
+          "atlasEntry": "segu-before-bamana-state",
+          "atlasYear": 600,
+          "atlasEra": "kingdoms"
+        },
+        {
+          "id": "segu-koro-kaladian-tradition",
+          "date": "Mid-17th century CE, approximate",
+          "label": "Kaladian Coulibaly and early Bamana power",
+          "place": "Ségou-Koro area, Mali (regional reference)",
+          "center": [
+            -6.26,
+            13.44
+          ],
+          "mapLabel": "Early Ségou-Koro",
+          "summary": "Oral traditions remember Kaladian Coulibaly, a hunter and warrior, establishing a short-lived Bamana polity near Ségou-Koro. Some accounts describe ties with established Soninke families. A more durable state emerged in the early eighteenth century under Mamary Coulibaly, known as Bitòn.",
+          "note": "The date is approximate and reflects traditions about early political power. It does not fix the beginning of Bamana identity or establish precise boundaries or unbroken dynastic rule.",
+          "sources": [
+            [
+              "The Bamana Ségou State",
+              "https://www.metmuseum.org/essays/the-bamana-segou-state"
+            ],
+            [
+              "UNESCO General History of Africa V, the Bambara kingdoms of Segu and Kaarta",
+              "https://repository.out.ac.tz/407/1/Vol_5._Africa_from_the_Sixteenth_to_the_Eighteenth_Century_editor_B.A.OGOT%28FILEminimizer%29.pdf#page=357"
+            ]
+          ],
+          "atlasEntry": "segu-koro-kaladian-tradition",
+          "atlasYear": 1650,
+          "atlasEra": "modern"
+        },
+        {
           "id": "bamana-segou-state",
           "date": "Early 18th century–1861 CE",
           "label": "Bamana state of Ségou",
@@ -34621,7 +35650,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
             13.44
           ],
           "mapLabel": "Bamana state of Ségou",
-          "summary": "Bitòn Kulibali consolidated a state at Ségou in the early eighteenth century. Its rulers relied on tònjòn military followers, many of whom were captives or formerly enslaved. After a period of instability, Ngolo Diarra founded a new ruling dynasty in the later eighteenth century. Under rulers such as Da Monzon, Ségou extended its reach along the Middle Niger.",
+          "summary": "Bitòn Kulibali consolidated a state at Ségou in the early eighteenth century. Its rulers relied on tònjòn military followers, many of whom were captives or formerly enslaved. After a period of instability, Ngolo Diarra founded a new ruling dynasty in the later eighteenth century. Under rulers such as Da Monzon, Ségou extended its reach along the Middle Niger. Oral traditions describe an earlier, short-lived polity at Ségou-Koro under Kaladian Coulibaly in the seventeenth century.",
           "note": "The timeline uses c. 1712 as a conventional starting point. The marker locates Ségou, while territory and dependencies changed over time.",
           "atlasEra": "modern",
           "atlasYear": 1712,
@@ -35165,7 +36194,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
             6.34
           ],
           "destination": "Benin City",
-          "destinationLabel": "Court in the oral tradition"
+          "destinationLabel": "Court in the oral tradition",
+          "connectionDirection": "forward"
         },
         {
           "id": "benin-city-earthworks",
@@ -36720,6 +37750,63 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           ]
         },
         {
+          "id": "senufo-kenedougou-sikasso",
+          "date": "c. 1870-1898 CE - Sikasso as capital",
+          "label": "Juula ties at the court and markets of Sikasso",
+          "place": "Sikasso, southern Mali",
+          "center": [
+            -5.66,
+            11.32
+          ],
+          "mapLabel": "Kenedougou and the fortified capital of Sikasso",
+          "summary": "Accounts describe Juula origins for the Traoré ruling family and deep ties with local Senufo society. Sikasso’s markets were connected with wider Juula trade networks. The dynasty and merchant communities had different roles.",
+          "note": "The dates cover the capital at Sikasso. Traditions about the ruling family describe a particular dynasty and do not establish the ancestry of the wider population.",
+          "sources": [
+            [
+              "Le développement de Sikasso, capitale du Kenedugu",
+              "https://www.persee.fr/doc/outre_0300-9513_1981_num_68_250_2316?pageId=T1_437"
+            ],
+            [
+              "UNESCO tentative list, Le Tata de Sikasso",
+              "https://whc.unesco.org/fr/listesindicatives/5443"
+            ]
+          ],
+          "atlasEntry": "senufo-kenedougou-sikasso",
+          "atlasYear": 1870,
+          "atlasEra": "modern"
+        },
+        {
+          "id": "trade-sikasso-kong",
+          "date": "Late 19th century CE, selected market phase",
+          "label": "Sikasso and Kong market connections",
+          "place": "Sikasso, southern Mali, to Kong, northern Côte d’Ivoire",
+          "center": [
+            -5.66,
+            11.32
+          ],
+          "mapLabel": "Sikasso?Kong trade",
+          "summary": "Sikasso linked regional producers and merchants to several market corridors. The southern road led toward Kong. Other routes ran toward Ségou and Djenné, and east through Bobo-Dioulasso. Juula merchants took part in these exchanges in a region where many farming communities spoke Senufo languages.",
+          "note": "The line shows the southern market connection schematically. The endpoints were not continuously under a single authority.",
+          "sources": [
+            [
+              "Le développement de Sikasso, capitale du Kenedugu",
+              "https://www.persee.fr/doc/outre_0300-9513_1981_num_68_250_2316?pageId=T1_437"
+            ]
+          ],
+          "atlasEntry": "trade-sikasso-kong",
+          "atlasYear": 1880,
+          "atlasEra": "modern",
+          "tradeStops": [
+            {
+              "label": "Kong",
+              "center": [
+                -4.61,
+                9.15
+              ]
+            }
+          ]
+        },
+        {
           "id": "kong-destruction-1897",
           "label": "Samory’s forces destroy Kong",
           "date": "May 1897 CE - destruction of the imperial capital",
@@ -37448,7 +38535,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
             ]
           ],
           "retainPresence": "destination",
-          "migrationTentative": true
+          "migrationTentative": true,
+          "connectionDirection": "forward"
         },
         {
           "id": "independence",
@@ -38646,6 +39734,18 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     }
   ],
   "books": [
+    {
+      "title": "Ta:rikh Mandinka de Bijini (Guinée-Bissau)",
+      "author": "Cornelia Giesing and Valentin Vydrine",
+      "publisher": "Brill",
+      "year": "2007",
+      "eras": [
+        "kingdoms",
+        "modern"
+      ],
+      "topics": "Arabic and Mandinka manuscript tradition, Kaabu, and Muslim clerical communities. Publisher description and contents consulted.",
+      "url": "https://www.degruyterbrill.com/document/isbn/9789047420705/html"
+    },
     {
       "title": "West African Slavery and Atlantic Commerce: The Senegal River Valley, 1700-1860",
       "author": "James F. Searing",
@@ -40350,7 +41450,8 @@ function drawTradeRoute(markers, chapter, showLabels = true, open) {
     const point = mapPoint(...stop.center);
     if (previous && point) {
       action ??= mapRouteAction(markers,chapter.label || chapter.name,open);
-      appendRouteStroke(action,svg('line',{x1:previous[0],y1:previous[1],x2:point[0],y2:point[1],class:['trade-route',tradeRouteStyle(chapter),chapter.prehistoricEvidence==='provenance' && 'outlined-route'].filter(Boolean).join(' '),'aria-hidden':'true'}));
+      appendRouteStroke(action,svg('line',{x1:previous[0],y1:previous[1],x2:point[0],y2:point[1],
+        class:['trade-route','outlined-route',tradeRouteStyle(chapter)].filter(Boolean).join(' '),'aria-hidden':'true'}));
     }
     if (point) {
       const [x,y] = point;
@@ -40397,15 +41498,19 @@ function drawDemographicRoute(markers, entry) {
   }
 }
 
+function drawMigrationArrow(markers, from, to, label, tentative, open) {
+  const action = mapRouteAction(markers,label,open);
+  const style = 'migration-link outlined-route' + (tentative ? ' migration-tentative' : '');
+  appendRouteStroke(action,svg('line',{x1:from[0],y1:from[1],x2:to[0],y2:to[1],class:style,
+    'marker-end':'url(#migration-arrow)','aria-hidden':'true'}));
+}
+
 function drawTimelineMigration(markers, entry, showLabels = true) {
   const movement = entry.migration;
   const from = mapPoint(...movement.originCenter);
   const to = mapPoint(...movement.destinationCenter);
   if (from && to) {
-    const action = mapRouteAction(markers,entry.name,()=>selectEntry(entry.id));
-    const style = 'migration-link outlined-route' + (movement.tentative ? ' migration-tentative' : '');
-    appendRouteStroke(action,svg('line',{x1:from[0],y1:from[1],x2:to[0],y2:to[1],class:style,
-      'marker-end':'url(#timeline-migration-arrow)','aria-hidden':'true'}));
+    drawMigrationArrow(markers,from,to,entry.name,movement.tentative,()=>selectEntry(entry.id));
   }
   if (!showLabels) return;
   for (const [point,label] of [[from,movement.originMapLabel || movement.origin],[to,movement.destinationMapLabel || movement.destination]]) {
@@ -40545,8 +41650,7 @@ function renderMapEntries() {
   const destination=chapter.destinationCenter && mapPoint(...chapter.destinationCenter);
   if (point&&destination) {
     if (!connection) {
-      const action = mapRouteAction(markers,chapter.label);
-      appendRouteStroke(action,svg('line',{x1:point[0],y1:point[1],x2:destination[0],y2:destination[1],class:chapter.migrationTentative ? 'migration-link migration-tentative' : 'migration-link','aria-hidden':'true'}));
+      drawMigrationArrow(markers,point,destination,chapter.label,chapter.migrationTentative);
     }
     markers.append(svg('circle',{cx:destination[0],cy:destination[1],r:5,class:'story-dot'}));
     const label=svg('text',{class:'map-label',x:destination[0]+8,y:destination[1]+4});
@@ -40565,7 +41669,7 @@ function renderMapEntries() {
   label.textContent=chapter.mapLabel;
   group.append(label);
   markers.append(group);
-  if (connection) drawPeopleOverviewLayers(markers,[{kind:'connection',chapter}],true);
+  if (connection) drawPeopleOverviewLayers(markers,[{kind:'connection',chapter,person:profile}],true);
 }
 
 function peopleInRegion(region, person) {
@@ -40885,7 +41989,7 @@ function renderPeopleLayerList(legend, layers, showEvents) {
     legend.append(key);
   }
   if (layers.some(layer=>layer.kind==='connection')) {
-    legend.append(make('small','Lines show relationships. Rings show local integration.'));
+    legend.append(make('small','Arrows show directions in historical accounts or traditions. Rings mark local integration.'));
   }
   if (!showEvents) return;
   for (const {person,chapter,label} of layers) {
@@ -41030,28 +42134,34 @@ function renderPeoplePolity(polity) {
 
 function drawPeopleOverviewLayers(markers, layers, selectedConnection = false) {
   for (const {kind,chapter,person,label} of layers) {
-    const open = ()=>openProfile(person,person.chapters.indexOf(chapter));
+    const open = selectedConnection ? undefined : ()=>openProfile(person,person.chapters.indexOf(chapter));
+    const routeLabel = label || chapter.label;
     if (kind === 'trade') {
       drawTradeRoute(markers,chapter,false,open);
       continue;
     }
     const start = mapPoint(...chapter.center);
     if (!start) continue;
-    const routeClass = 'people-overview-route ' + (kind === 'migration' ? 'migration-link' : 'people-connection')
-      + (selectedConnection ? ' people-connection-selected' : '')
-      + (chapter.migrationTentative ? ' migration-tentative' : '');
+    const routeClass = 'people-overview-route people-connection outlined-route'
+      + (selectedConnection ? ' people-connection-selected' : '');
     if (!chapter.destinationCenter) {
-      markers.append(svg('circle',{class:routeClass,cx:start[0],cy:start[1],r:(selectedConnection ? 16 : 10)/(globeMode ? 1 : flat.zoom),'aria-hidden':'true'}));
+      if (kind==='connection') {
+        const ring = svg('circle',{class:routeClass,cx:start[0],cy:start[1],r:(selectedConnection ? 16 : 13)/(globeMode ? 1 : flat.zoom),'aria-hidden':'true'});
+        appendRouteStroke(mapRouteAction(markers,routeLabel,open),ring);
+      }
       continue;
     }
     const end = mapPoint(...chapter.destinationCenter);
     if (!end) continue;
-    const line = svg('line',{class:routeClass,
-      x1:start[0],y1:start[1],x2:end[0],y2:end[1],'aria-hidden':'true'});
     if (kind==='migration') {
-      line.setAttribute('marker-end','url(#migration-arrow)');
-      appendRouteStroke(mapRouteAction(markers,label,open),line);
-    } else markers.append(line);
+      drawMigrationArrow(markers,start,end,routeLabel,chapter.migrationTentative,open);
+    } else {
+      const direction = chapter.connectionDirection;
+      const [from,to] = direction==='reverse' ? [end,start] : [start,end];
+      const line = svg('line',{class:routeClass,x1:from[0],y1:from[1],x2:to[0],y2:to[1],'aria-hidden':'true'});
+      if (direction) line.setAttribute('marker-end','url(#connection-arrow)');
+      appendRouteStroke(mapRouteAction(markers,routeLabel,open),line);
+    }
   }
 }
 
@@ -41121,6 +42231,8 @@ function renderPeopleSearch() {
   const isSite = person=>['Archaeological site','Historical center'].includes(person.profileType);
   byId('people-site-key').hidden = !matches.some(isSite);
   const profileLabel = (person,umbrella)=>person.name===umbrella ? 'Group history' : isSite(person) ? person.name+' (H)' : person.name;
+  const compareGroupProfiles = (a,b,umbrella)=>Number(b.name===umbrella)-Number(a.name===umbrella)
+    || comparePeopleLabels(profileLabel(a,umbrella),profileLabel(b,umbrella));
   function appendPerson(person, container, umbrella) {
     const groupHistory = person.name===umbrella;
     const label = profileLabel(person,umbrella);
@@ -41200,7 +42312,7 @@ function renderPeopleSearch() {
       toggle.setAttribute('aria-description',preview);
       details.append(toggle);
       const list = make('div','','people-directory-members');
-      const displayed = [...members].sort((a,b)=>comparePeopleLabels(profileLabel(a,label),profileLabel(b,label)));
+      const displayed = [...members].sort((a,b)=>compareGroupProfiles(a,b,label));
       for (const member of displayed) appendPerson(member,list,label);
       details.append(list);
       row.append(overview,details);
@@ -41208,7 +42320,8 @@ function renderPeopleSearch() {
     }
   } else {
     const groupLabel = languageGroups[byId('people-group').value];
-    for (const person of matches) appendPerson(person,results,groupLabel);
+    const displayed = groupLabel ? [...matches].sort((a,b)=>compareGroupProfiles(a,b,groupLabel)) : matches;
+    for (const person of displayed) appendPerson(person,results,groupLabel);
   }
   const directory = byId('people-directory');
   directory.open = Boolean(prehistoric || peopleMultiSelect || ((profile || peopleExpandProfiles) && directory.open) || term || polity || (byId('people-browse').value === 'language'
