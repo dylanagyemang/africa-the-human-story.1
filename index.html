@@ -55,10 +55,11 @@ h2,h3{font:1.35rem/1.13 Georgia,serif;margin:0}
 .political-site{color:#ffd284}
 .political-site.independent{color:#7de5d1}
 .political-link{stroke:#ffd284;stroke-dasharray:4 6}
-.political-area{fill:#ffd284;fill-opacity:.32;stroke:#ffd284;stroke-opacity:.9;stroke-width:1.5;stroke-dasharray:5 4;vector-effect:non-scaling-stroke;pointer-events:none}
+.political-area{fill:#ffd284;fill-opacity:.32;stroke:#ffd284;stroke-opacity:.9;stroke-width:1.5;stroke-dasharray:5 4;vector-effect:non-scaling-stroke;pointer-events:visiblePainted}
 .political-area.kushite{fill:#7de5d1;stroke:#7de5d1}
 .political-area[data-zone]{fill:var(--political-color);stroke:var(--political-color)}
 .political-area.regional-influence{fill-opacity:.42;stroke-width:2;stroke-opacity:1}
+.political-area:hover,.political-area:focus-visible{fill-opacity:.56;stroke-opacity:1}
 .political-site .map-label{stroke-width:calc(4px * var(--map-label-scale, 1))}
 .map-date{position:absolute;top:.7rem;left:.7rem;z-index:1;color:var(--gold);background:#10191eea;border:1px solid #566064;border-radius:.5rem;padding:.38rem .64rem;font:1.05rem Georgia,serif}
 .legend{position:absolute;bottom:.55rem;left:.65rem;right:.65rem;margin:0;color:#e1e6df;background:#0b141bea;width:max-content;max-width:calc(100% - 1.3rem);padding:.3rem .55rem;border-radius:.35rem;font-size:.75rem}
@@ -455,6 +456,704 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     }
   ],
   "entries": [
+    {
+      "era": "kingdoms",
+      "kind": "event",
+      "id": "thera-cyrene-settlement",
+      "name": "Settlement from Thera to Cyrene",
+      "start": -640,
+      "end": -620,
+      "center": [
+        21.86,
+        32.82
+      ],
+      "mapLabel": "Cyrene",
+      "period": "c. 631 BCE · traditional founding",
+      "milestoneDate": "c. 631 BCE",
+      "region": "Thera in the Aegean and eastern Libya",
+      "summary": "Ancient traditions associate settlers from Thera with the foundation of Cyrene under Battus. The settlement developed alongside Indigenous Libyan communities.",
+      "researchCaution": "The arrow shows approximate endpoints. The timing and intermediate stages of the traditional journey are uncertain.",
+      "migration": {
+        "origin": "Thera",
+        "originCenter": [
+          25.43,
+          36.42
+        ],
+        "destination": "Cyrene",
+        "destinationCenter": [
+          21.86,
+          32.82
+        ],
+        "tentative": true
+      },
+      "relatedTimeline": [
+        {
+          "entry": "cyrene-classical",
+          "year": -400
+        }
+      ],
+      "peopleMilestone": {
+        "year": -631,
+        "kind": "Settlement and contact",
+        "profiles": [
+          "cyrene-greeks",
+          "amazigh"
+        ],
+        "impact": "The settlement brought Greek-speaking communities into an existing Libyan political and social landscape."
+      },
+      "sourceLabel": "UNESCO General History of Africa II, The Greeks in Libya",
+      "source": "https://unesdoc.unesco.org/in/rest/annotationSVC/DownloadWatermarkedAttachment/attach_import_dc425e5a-2726-476a-96cd-61d3a173bea6?_=134375engo.pdf#page=146",
+      "additionalSources": [
+        [
+          "Herodotus, Histories IV, settlement of Cyrene",
+          "https://sourcebooks.web.fordham.edu/ancient/630cyrene.asp"
+        ]
+      ]
+    },
+    {
+      "era": "kingdoms",
+      "kind": "event",
+      "id": "yeha-sabaean-craft-contacts",
+      "name": "Sabaean craftspeople and architecture at Yeha",
+      "start": -750,
+      "end": -650,
+      "center": [
+        39.0191,
+        14.2857
+      ],
+      "mapLabel": "Yeha",
+      "period": "8th–7th centuries BCE",
+      "milestoneDate": "c. 700 BCE",
+      "region": "Marib region and Yeha, Ethiopia",
+      "summary": "Architectural parallels and an inscription by a workman from Marib link Yeha to Sabaean craftspeople. Local practices and material culture persisted alongside these contacts.",
+      "researchCaution": "The arrow shows a documented craft connection between regions. The route, scale of settlement and political implications are uncertain.",
+      "demographicRoute": {
+        "kind": "contact",
+        "label": "Craft and architectural links from Marib to Yeha. The route is schematic.",
+        "points": [
+          [
+            45.33,
+            15.43
+          ],
+          [
+            39.0191,
+            14.2857
+          ]
+        ],
+        "source": "https://archaeopresspublishing.com/ojs/index.php/PSAS/article/view/1683"
+      },
+      "relatedTimeline": [
+        {
+          "entry": "dmt-yeha",
+          "year": -700
+        },
+        {
+          "entry": "saba-marib",
+          "year": -400
+        }
+      ],
+      "peopleMilestone": {
+        "year": -700,
+        "kind": "Craft and cultural contact",
+        "profiles": [
+          "dmt-yeha-communities"
+        ],
+        "impact": "Sabaean specialists contributed to architecture at Yeha within an established highland community."
+      },
+      "sourceLabel": "Japp, Gerlach, Hitgen and Schnelle, Yeha and Hawelti",
+      "source": "https://archaeopresspublishing.com/ojs/index.php/PSAS/article/view/1683",
+      "additionalSources": [
+        [
+          "Francis Anfray, Relations between Ethiopia and South Arabia",
+          "https://www.persee.fr/doc/ethio_0066-2127_2011_num_26_1_1431"
+        ]
+      ]
+    },
+    {
+      "era": "kingdoms",
+      "kind": "region",
+      "id": "diafunu-diara-settlement-tradition",
+      "name": "Settlement traditions linking Diafunu and Diara",
+      "start": 1150,
+      "end": 1250,
+      "center": [
+        -9.5,
+        15.3
+      ],
+      "mapLabel": "Diara · Kingui",
+      "period": "12th–13th centuries CE · oral tradition",
+      "region": "Diafunu and Kingui, western Mali",
+      "summary": "Traditions recorded by Levtzion describe some people leaving Sain Demba for Diara or Kusata during political upheaval. Traditions also associate Diara’s Niakhate rulers with Soninke and Diawambe support in Kingui.",
+      "researchCaution": "The arrow links broad regions. The sites, itineraries, chronology and scale of movement are uncertain. No family-level descent is inferred.",
+      "migration": {
+        "origin": "Diafunu region",
+        "originCenter": [
+          -10.48,
+          15.13
+        ],
+        "destination": "Diara and Kingui region",
+        "destinationCenter": [
+          -9.5,
+          15.3
+        ],
+        "tentative": true
+      },
+      "relatedTimeline": [
+        {
+          "entry": "diafunu-zafunu",
+          "year": 1200
+        },
+        {
+          "entry": "diara",
+          "year": 1200
+        },
+        {
+          "entry": "sosso-wagadu-expansion",
+          "year": 1200
+        }
+      ],
+      "peopleMilestone": {
+        "year": 1200,
+        "kind": "Settlement tradition",
+        "profiles": [
+          "soninke"
+        ],
+        "impact": "Oral accounts connect some settlement in Diara with movement out of Diafunu."
+      },
+      "sourceLabel": "Nehemia Levtzion, Ancient Ghana and Mali",
+      "source": "https://sahistory.org.za/sites/default/files/archive-files3/nehemia_levtzion_ancient_ghana_and_malibook4you.pdf#page=61",
+      "additionalSources": [
+        [
+          "Tadeusz Lewicki, Le royaume de Zafun(u)",
+          "https://doi.org/10.3406/cea.1971.2781"
+        ]
+      ]
+    },
+    {
+      "id": "diafunu-zafunu",
+      "name": "Diafunu (Zafunu) and Wagadu’s western neighbours",
+      "era": "kingdoms",
+      "kind": "region",
+      "start": 1150,
+      "end": 1225,
+      "center": [
+        -10.48,
+        15.13
+      ],
+      "mapLabel": "Diafunu",
+      "region": "Western Mali, west of Kingui · approximate reference",
+      "period": "12th to early 13th centuries CE",
+      "summary": "Arabic notices describe a kingdom known as Zafunu. Scholars associate it with Diafunu, a Soninke region west of Kingui. Regional traditions connect it to Wagadu and describe Diara rising at its expense. The sequence and the timing of these changes remain uncertain.",
+      "researchCaution": "The small shaded core is based on the historical region west of Kingui. Exact borders and independent status around 1200 are uncertain.",
+      "sourceLabel": "Tadeusz Lewicki, Le royaume de Zafun(u)",
+      "source": "https://doi.org/10.3406/cea.1971.2781",
+      "additionalSources": [
+        [
+          "Nehemia Levtzion, Ancient Ghana and Mali",
+          "https://sahistory.org.za/sites/default/files/archive-files3/nehemia_levtzion_ancient_ghana_and_malibook4you.pdf#page=61"
+        ]
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "diara",
+          "year": 1200
+        },
+        {
+          "entry": "ghana",
+          "year": 1200
+        },
+        {
+          "entry": "sosso-wagadu-expansion",
+          "year": 1200
+        },
+        {
+          "entry": "diafunu-diara-settlement-tradition",
+          "year": 1200
+        }
+      ],
+      "peopleMilestone": {
+        "year": 1200,
+        "kind": "Regional polity",
+        "profiles": [
+          "soninke"
+        ],
+        "impact": "Diafunu’s status around 1200 remains uncertain."
+      }
+    },
+    {
+      "id": "jenne-jeno-medieval-urban-cluster",
+      "name": "Jenné-jeno and the early Djenné urban cluster",
+      "era": "kingdoms",
+      "kind": "site",
+      "start": 1100,
+      "end": 1400,
+      "center": [
+        -4.6,
+        13.89
+      ],
+      "mapLabel": "Jenné-jeno",
+      "region": "Inland Niger Delta, Mali · Jenné-jeno near modern Djenné",
+      "period": "c. 1100–1400 CE · later archaeological phases",
+      "summary": "Excavation documents a major settlement cluster around Jenné-jeno. The old mound had reached its greatest size earlier and declined after about 1200. The nearby town of Djenné developed at a separate site. Archaeology and later chronicles provide different kinds of evidence for the transition.",
+      "researchCaution": "The marker identifies the excavated urban cluster. Regional political boundaries around 1200 and the chronology of the move to modern Djenné are uncertain.",
+      "sourceLabel": "Roderick and Susan Keech McIntosh, The Inland Niger Delta before the Empire of Mali",
+      "source": "https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/inland-niger-delta-before-the-empire-of-mali-evidence-from-jennejeno/111CBA0644CA0D9EE7B3210C7A8F50F6",
+      "additionalSources": [
+        [
+          "Chipps Stone and colleagues, Excavations at second-millennium Jenne",
+          "https://doi.org/10.1080/0067270X.2025.2479376"
+        ]
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "djenne-great-mosque",
+          "year": 1280
+        },
+        {
+          "entry": "koy-komboro-conversion",
+          "year": 1280
+        }
+      ]
+    },
+    {
+      "id": "upper-senegal-medieval-market-links",
+      "name": "Yaresna and Ghiyaru on Upper Senegal trade routes",
+      "era": "kingdoms",
+      "kind": "trade",
+      "start": 1068,
+      "end": 1154,
+      "center": [
+        -12.12,
+        14.57
+      ],
+      "mapLabel": "Upper Senegal · market region",
+      "region": "Upper Senegal River and Bambuk approaches",
+      "period": "11th–12th centuries CE · written accounts",
+      "summary": "Al-Bakri described Yaresna as a Muslim commercial centre and Ghiyaru as an outpost associated with the Bambuk gold trade. Levtzion identifies Yaresna with al-Idrisi’s Barisa. Muslim merchants carried goods and gold between these markets and the wider Sahel. Sama or Sama-Qanda appears in reconstructions of al-Bakri’s routes, with its identification and location unresolved.",
+      "researchCaution": "The line connects regional reference points along the Upper Senegal. The towns’ exact sites and their status around 1200 are uncertain. Sama has no pin.",
+      "tradeStops": [
+        {
+          "label": "Ghiyaru · Kayes region reference",
+          "center": [
+            -11.43,
+            14.45
+          ]
+        }
+      ],
+      "sourceLabel": "Nehemia Levtzion, Ancient Ghana and Mali, Towns and Traders",
+      "source": "https://sahistory.org.za/sites/default/files/archive-files3/nehemia_levtzion_ancient_ghana_and_malibook4you.pdf#page=177",
+      "additionalSources": [
+        [
+          "La geographie du Soudan d’apres al-Bakri. Trois lectures",
+          "https://www.persee.fr/doc/outre_0300-9513_1979_num_66_242_2182"
+        ],
+        [
+          "Kwasi Konadu, The Soninke in Ancient West African History",
+          "https://academic.oup.com/edited-volume/61663/chapter-abstract/553404872"
+        ]
+      ],
+      "relatedTrade": [
+        {
+          "entry": "gold-bambuk-western-sahara",
+          "year": 1154
+        }
+      ],
+      "peopleMilestone": {
+        "year": 1154,
+        "kind": "Gold and merchant networks",
+        "profiles": [
+          "soninke",
+          "mande"
+        ],
+        "impact": "Upper Senegal markets linked gold-producing areas with wider Sahelian merchant networks."
+      }
+    },
+    {
+      "era": "kingdoms",
+      "kind": "region",
+      "id": "egypt-amyrtaeus-independence",
+      "name": "Egyptian independence under Amyrtaeus",
+      "start": -404,
+      "end": -399,
+      "center": [
+        30.77,
+        30.96
+      ],
+      "mapLabel": "Sais · Amyrtaeus",
+      "region": "Sais and Egypt’s Nile valley",
+      "period": "404–399 BCE",
+      "summary": "Amyrtaeus of Sais restored Egyptian rule at the end of the first Achaemenid occupation. Around 400 BCE Egypt was under the Twenty-eighth Dynasty. Persian rule returned briefly in 343–332 BCE.",
+      "researchCaution": "The shaded Nile heartland is schematic. Control during the revolt and its immediate aftermath was consolidated over time.",
+      "relatedTimeline": [
+        {
+          "entry": "egypt-first-persian-period",
+          "year": -450
+        },
+        {
+          "entry": "cyrene-classical",
+          "year": -400
+        },
+        {
+          "entry": "garamantes-early-wadi-al-ajal",
+          "year": -400
+        },
+        {
+          "entry": "kush-napata-meroe-400",
+          "year": -400
+        },
+        {
+          "entry": "dmt-yeha",
+          "year": -400
+        },
+        {
+          "entry": "zilum-fortified-settlement",
+          "year": -400
+        },
+        {
+          "entry": "nok-taruga-iron",
+          "year": -400
+        },
+        {
+          "entry": "tichitt-complex",
+          "year": -400
+        },
+        {
+          "entry": "congo-early-pottery",
+          "year": -350
+        },
+        {
+          "entry": "saba-marib",
+          "year": -400
+        }
+      ],
+      "sourceLabel": "Metropolitan Museum of Art, Egypt in the Late Period",
+      "source": "https://www.metmuseum.org/essays/egypt-in-the-late-period-ca-712-332-b-c",
+      "additionalSources": [
+        [
+          "Cambridge Ancient History, Egypt, 404–332 B.C.",
+          "https://www.cambridge.org/core/books/abs/cambridge-ancient-history/egypt-404332-bc/7B70F72C3389EB2B29D646F7BAA6318D"
+        ]
+      ]
+    },
+    {
+      "era": "kingdoms",
+      "kind": "region",
+      "id": "egypt-first-persian-period",
+      "name": "Egypt under the Achaemenid Twenty-seventh Dynasty",
+      "start": -525,
+      "end": -405,
+      "center": [
+        31.25,
+        29.85
+      ],
+      "mapLabel": "Memphis · Persian administration",
+      "region": "Egyptian Nile valley",
+      "period": "525–404 BCE",
+      "summary": "Cambyses conquered Egypt in 525 BCE. Achaemenid kings governed Egypt through a satrap and local officials until the successful revolt associated with Amyrtaeus.",
+      "researchCaution": "Shading represents the Egyptian Nile heartland administered by the satrapy. The end of Persian authority was a transition around 404 BCE.",
+      "relatedTimeline": [
+        {
+          "entry": "egypt-amyrtaeus-independence",
+          "year": -400
+        }
+      ],
+      "sourceLabel": "Metropolitan Museum of Art, Egypt in the Late Period",
+      "source": "https://www.metmuseum.org/essays/egypt-in-the-late-period-ca-712-332-b-c",
+      "additionalSources": [
+        [
+          "Cambridge Ancient History, Egypt, 404–332 B.C.",
+          "https://www.cambridge.org/core/books/abs/cambridge-ancient-history/egypt-404332-bc/7B70F72C3389EB2B29D646F7BAA6318D"
+        ]
+      ]
+    },
+    {
+      "era": "kingdoms",
+      "kind": "region",
+      "id": "cyrene-classical",
+      "name": "Cyrene and the cities of classical Cyrenaica",
+      "start": -440,
+      "end": -323,
+      "center": [
+        21.86,
+        32.82
+      ],
+      "mapLabel": "Cyrene",
+      "region": "Jebel Akhdar and the coast of eastern Libya",
+      "period": "c. 440–323 BCE",
+      "summary": "Cyrene, founded by settlers from Thera, was a major Greek-speaking city in eastern Libya. The Battiad monarchy ended around 440 BCE. Cyrene and nearby cities interacted with Indigenous Libyan communities until Cyrenaica came under Ptolemaic power in the late fourth century BCE.",
+      "researchCaution": "The shaded core marks Cyrene and nearby coastal centres. It does not imply unified control of the wider Libyan hinterland.",
+      "sourceLabel": "UNESCO General History of Africa II, The Greeks in Libya",
+      "source": "https://unesdoc.unesco.org/in/rest/annotationSVC/DownloadWatermarkedAttachment/attach_import_dc425e5a-2726-476a-96cd-61d3a173bea6?_=134375engo.pdf#page=146",
+      "additionalSources": [
+        [
+          "UNESCO, Archaeological Site of Cyrene",
+          "https://whc.unesco.org/en/list/190/"
+        ]
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "thera-cyrene-settlement",
+          "year": -631
+        }
+      ],
+      "peopleMilestone": {
+        "year": -400,
+        "kind": "Classical city and regional contact",
+        "profiles": [
+          "cyrene-greeks",
+          "amazigh"
+        ],
+        "impact": "Cyrene interacted with Libyan communities during the classical period."
+      }
+    },
+    {
+      "era": "kingdoms",
+      "kind": "region",
+      "id": "garamantes-early-wadi-al-ajal",
+      "name": "Early Garamantian centres in the Fezzan",
+      "start": -500,
+      "end": -300,
+      "center": [
+        13.06,
+        26.54
+      ],
+      "mapLabel": "Wadi al-Ajal",
+      "region": "Wadi al-Ajal, Fezzan, Libya",
+      "period": "c. 500–300 BCE",
+      "summary": "Around 400 BCE, the Fezzan was in the early Garamantian transition from escarpment settlements such as Zinkekra toward more extensive oasis settlement. Garama, at Old Jarma, developed into a major centre. Later Garamantian towns and irrigation systems belong to subsequent stages.",
+      "researchCaution": "The shaded area is an oasis core. Evidence for the geographical extent of political control in this early period is limited.",
+      "relatedTimeline": [
+        {
+          "entry": "garama-fezzan",
+          "year": 200
+        }
+      ],
+      "sourceLabel": "Mattingly (ed.), The Archaeology of Fazzan, Volume 3",
+      "source": "https://www.jstor.org/content/oa_book_edited/j.ctv2m7c4xg",
+      "additionalSources": [
+        [
+          "Impacts Beyond Empire, early Garamantian chronology",
+          "https://brill.com/display/book/edcoll/9789004401624/B9789004401624_s016.pdf#page=9"
+        ],
+        [
+          "Mattingly et al., The First Towns in the Central Sahara",
+          "https://doi.org/10.1017/S0003598X00049097"
+        ]
+      ],
+      "relatedTrade": [
+        {
+          "entry": "garama-tripolitania-trade",
+          "year": 200
+        }
+      ],
+      "peopleMilestone": {
+        "year": -400,
+        "kind": "Oasis settlement",
+        "profiles": [
+          "garamantes"
+        ],
+        "impact": "Oasis settlement in the Fezzan preceded the better-documented later exchange with Tripolitania."
+      }
+    },
+    {
+      "era": "kingdoms",
+      "kind": "region",
+      "id": "kush-napata-meroe-400",
+      "name": "Kush at Napata, Nuri and Meroë",
+      "start": -500,
+      "end": -300,
+      "center": [
+        31.91,
+        18.56
+      ],
+      "mapLabel": "Napata and Nuri",
+      "region": "Middle Nile, present-day Sudan",
+      "period": "c. 500–300 BCE",
+      "summary": "Around 400 BCE, Kush had major centres at Napata and Meroë. Kings were still buried at Nuri in the Napatan region. The later move of royal burial to Meroë, several generations after this snapshot, anchors a commonly used division between Napatan and Meroitic phases.",
+      "researchCaution": "The map shades two documented core areas and leaves their political frontiers uncertain.",
+      "relatedTimeline": [
+        {
+          "entry": "meroe-iron-production",
+          "year": -400
+        },
+        {
+          "entry": "kush",
+          "year": -400
+        }
+      ],
+      "sourceLabel": "Dows Dunham, Meroe and Its Cemeteries",
+      "source": "https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/dunham_eg_dept1958.pdf#page=119",
+      "additionalSources": [
+        [
+          "UNESCO, Archaeological Sites of the Island of Meroe",
+          "https://whc.unesco.org/en/list/1336/"
+        ]
+      ],
+      "peopleMilestone": {
+        "year": -400,
+        "kind": "Political and funerary centres",
+        "profiles": [
+          "nubian"
+        ],
+        "impact": "Napata and Meroe were major centres of Kush, while kings were still buried in the Napatan region."
+      }
+    },
+    {
+      "era": "kingdoms",
+      "kind": "region",
+      "id": "saba-marib",
+      "name": "Kingdom of Saba at Marib",
+      "start": -550,
+      "end": -300,
+      "center": [
+        45.33,
+        15.43
+      ],
+      "mapLabel": "Marib · Saba",
+      "region": "Marib oasis, present-day Yemen · Red Sea context",
+      "period": "c. 550–300 BCE · selected phase",
+      "summary": "Saba was a South Arabian kingdom centred on Marib. Inscriptions, temples and waterworks document its administration and investment in oasis agriculture. Its location situates it within the Red Sea world alongside the northern Horn of Africa.",
+      "researchCaution": "The shading represents the Marib oasis core. Contact and similarities across the Red Sea do not demonstrate Sabaean political rule in the Horn.",
+      "relatedTimeline": [
+        {
+          "entry": "dmt-yeha",
+          "year": -400
+        },
+        {
+          "entry": "yeha-sabaean-craft-contacts",
+          "year": -700
+        }
+      ],
+      "sourceLabel": "UNESCO, Landmarks of the Ancient Kingdom of Saba",
+      "source": "https://whc.unesco.org/en/list/1700/",
+      "additionalSources": []
+    },
+    {
+      "era": "kingdoms",
+      "kind": "site",
+      "id": "congo-early-pottery",
+      "name": "Early ceramics in the Congo Basin and Gabon",
+      "start": -400,
+      "end": -1,
+      "center": [
+        18.18,
+        0.08
+      ],
+      "mapLabel": "Middle Congo reference",
+      "region": "Middle Congo Basin and Gabon · regional reference near Iyonda",
+      "period": "c. 400–1 BCE",
+      "summary": "Radiocarbon dates and pottery assemblages document early ceramic-using communities in parts of the middle and upper Congo Basin and Gabon. These findings help constrain models of settlement and language dispersal in Central Africa.",
+      "researchCaution": "Pottery cannot identify the language spoken at an individual site. Archaeology and language history have different chronologies; the pin marks a regional reference.",
+      "relatedTimeline": [
+        {
+          "entry": "urewe-great-lakes-iron",
+          "year": -400
+        }
+      ],
+      "sourceLabel": "Reconstructing the Historical Structure of the Bantu Language Family",
+      "source": "https://doi.org/10.1146/annurev-linguistics-031422-114801",
+      "additionalSources": [
+        [
+          "Moving Histories: Bantu Language Expansions, Eclectic Economies, and Mobilities",
+          "https://doi.org/10.1017/S0021853722000780"
+        ]
+      ]
+    },
+    {
+      "era": "kingdoms",
+      "kind": "site",
+      "id": "blemmyes-eastern-desert",
+      "name": "Early written evidence for the Blemmyes",
+      "start": -300,
+      "end": -201,
+      "center": [
+        33.51,
+        24.84
+      ],
+      "mapLabel": "Eastern Desert reference",
+      "region": "Egyptian Eastern Desert · regional reference",
+      "period": "Third century BCE",
+      "summary": "Records from the Ptolemaic station at Bi’r Samut mention Blemmyes in the Eastern Desert. Later sources describe Blemmyan political activity in Lower Nubia. The earliest firm written evidence belongs after 400 BCE.",
+      "researchCaution": "The pin locates the broader Eastern Desert. Early names, material culture and later identities cannot be treated as equivalent.",
+      "sourceLabel": "Blemmyes: New Documents and New Perspectives",
+      "source": "https://www.jstor.org/stable/jj.18654597",
+      "additionalSources": []
+    },
+    {
+      "era": "kingdoms",
+      "kind": "region",
+      "id": "damot-medieval",
+      "name": "Medieval kingdom of Damot",
+      "start": 1200,
+      "end": 1300,
+      "center": [
+        37.75,
+        9.35
+      ],
+      "mapLabel": "Damot · regional reference",
+      "region": "Ethiopian highlands south of the Blue Nile · approximate",
+      "period": "13th century CE",
+      "summary": "Medieval sources describe Damot as a major kingdom in the Ethiopian highlands under rulers styled Motalami. Its political and economic links extended to surrounding highland regions.",
+      "researchCaution": "The marker is a regional reference. Damot is documented in the medieval period, and its relationship to earlier regional societies is uncertain.",
+      "sourceLabel": "Marie-Laure Derat, The Kingdom of Damot",
+      "source": "https://www.persee.fr/doc/ethio_0066-2127_2014_num_29_1_1572?pageId=T13_262",
+      "additionalSources": [
+        [
+          "The Kingdom of Damot: Mythical Narratives versus Historical Realities",
+          "https://journals.bdu.edu.et/index.php/ejss/article/view/739"
+        ]
+      ]
+    },
+    {
+      "id": "dotawo-gebel-adda",
+      "name": "Late Nubian royal authority at Gebel Adda",
+      "era": "kingdoms",
+      "kind": "site",
+      "start": 1365,
+      "end": 1483,
+      "center": [
+        31.61,
+        22.14
+      ],
+      "mapLabel": "Gebel Adda area",
+      "period": "14th–15th centuries CE",
+      "region": "Lower Nubia · Gebel Adda and Qasr Ibrim",
+      "summary": "After the court left Old Dongola, Christian royal authority survived in northern Nubia. A king is attested in an Old Nubian inscription dated 1483. The relationship between the late northern polity and the earlier united kingdom is debated.",
+      "researchCaution": "The shading marks a northern reference area. The extent and continuity of authority are uncertain.",
+      "sourceLabel": "Medieval/Christian Nubia",
+      "source": "https://academic.oup.com/edited-volume/61663/chapter-abstract/553492790",
+      "relatedTimeline": [
+        {
+          "entry": "makuria",
+          "year": 1364
+        }
+      ]
+    },
+    {
+      "id": "fante-confederation",
+      "name": "Fante Confederation at Mankessim",
+      "era": "modern",
+      "kind": "region",
+      "start": 1868,
+      "end": 1873,
+      "center": [
+        -1.02,
+        5.27
+      ],
+      "mapLabel": "Mankessim",
+      "period": "c. 1868–1873 CE",
+      "region": "Central Gold Coast, present-day Ghana",
+      "summary": "Fante chiefs organised a confederation around Mankessim in the late 1860s. The constitutional organisation built on earlier coastal alliances and attempted to coordinate defence and political administration.",
+      "researchCaution": "The shaded area is the central coastal sphere. Participation and effective authority varied between towns.",
+      "sourceLabel": "Rebecca Shumway, From Atlantic Creoles to African Nationalists",
+      "source": "https://www.cambridge.org/core/journals/history-in-africa/article/abs/from-atlantic-creoles-to-african-nationalists-reflections-on-the-historiography-of-nineteenth-century-fanteland/01CC9CE165AD3F3E5E419A4C1BAFB4BB",
+      "relatedTimeline": [
+        {
+          "entry": "fante-coastal-communities",
+          "year": 1750
+        }
+      ]
+    },
     {
       "id": "antigua-court-plot",
       "name": "Court and the planned uprising in Antigua",
@@ -1505,7 +2204,13 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "dmt-yeha-communities"
         ],
         "impact": "Buildings and inscriptions document political and religious activity around Yeha. The extent and composition of the wider polity remain uncertain."
-      }
+      },
+      "relatedTimeline": [
+        {
+          "entry": "yeha-sabaean-craft-contacts",
+          "year": -700
+        }
+      ]
     },
     {
       "id": "limba-yagala-hill-defenses",
@@ -2350,7 +3055,15 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
             39.03
           ]
         }
-      ]
+      ],
+      "peopleMilestone": {
+        "year": -400,
+        "kind": "Maritime exchange",
+        "profiles": [
+          "punic"
+        ],
+        "impact": "Amphora fabrics document trade connections in the central Mediterranean."
+      }
     },
     {
       "id": "garama-tripolitania-trade",
@@ -2624,8 +3337,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "id": "nobadia-faras",
       "name": "Faras · political centre of Nobadia",
       "mapLabel": "Faras",
-      "start": 550,
-      "end": 625,
+      "start": 500,
+      "end": 649,
       "center": [
         31.46,
         22.2
@@ -2633,18 +3346,24 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "region": "Lower Nubia · Faras area",
       "era": "kingdoms",
       "kind": "anchor",
-      "period": "c. 550–625 CE",
-      "summary": "Faras was a major centre of Nobadia. The kingdom occupied part of the Nile valley between the First and Third Cataracts. Nobadia was incorporated into Makuria in the early medieval period. The timing remains uncertain, and the map dates focus on a late antique snapshot.",
+      "period": "c. 500–650 CE · independently mapped phase",
+      "summary": "Faras was a royal centre of Nobadia in Lower Nubia. The kingdom occupied part of the Nile valley between the First and Third Cataracts and was incorporated into Makuria, probably during the seventh century. The atlas uses c. 650 as a schematic transition.",
       "sourceLabel": "Włodzimierz Godlewski · Christian kingdoms and Nubian political geography",
       "source": "https://iris.uniroma1.it/retrieve/e3835327-3249-15e8-e053-a505fe0a3de9/Buzi_Places-Coptic-Literary-Manuscriptst_2020.pdf#page=184",
-      "researchCaution": "Schematic political geography. Preliminary under the atlas’s two-book cross-verification standard."
+      "researchCaution": "Schematic political geography. Preliminary under the atlas’s two-book cross-verification standard.",
+      "additionalSources": [
+        [
+          "The History of Medieval Nubia",
+          "https://academic.oup.com/edited-volume/35472/chapter-abstract/303803676"
+        ]
+      ]
     },
     {
       "id": "alodia-soba",
       "name": "Soba · political centre of Alodia",
       "mapLabel": "Soba",
       "start": 575,
-      "end": 625,
+      "end": 1500,
       "center": [
         32.61,
         15.51
@@ -2652,11 +3371,21 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "region": "Blue Nile near present-day Khartoum, Sudan",
       "era": "kingdoms",
       "kind": "anchor",
-      "period": "c. 575–625 CE",
-      "summary": "Alodia, also called Alwa, was the southernmost of the three early medieval Nubian kingdoms. Soba was its capital. The map dates focus on late antique political geography, and the kingdom continued after this snapshot.",
+      "period": "c. 575–1500 CE · Alodia and its capital",
+      "summary": "Alodia (Alwa) was centred at Soba on the Blue Nile. Archaeology and written sources document its prosperity around the tenth century and a later decline. Soba was reported in ruins by the early sixteenth century. The final chronology of Alodia remains debated.",
       "sourceLabel": "Włodzimierz Godlewski · Christian kingdoms and Nubian political geography",
       "source": "https://iris.uniroma1.it/retrieve/e3835327-3249-15e8-e053-a505fe0a3de9/Buzi_Places-Coptic-Literary-Manuscriptst_2020.pdf#page=184",
-      "researchCaution": "Schematic political geography. Preliminary under the atlas’s two-book cross-verification standard."
+      "researchCaution": "Schematic political geography. Preliminary under the atlas’s two-book cross-verification standard.",
+      "additionalSources": [
+        [
+          "The Spatial Organisation of Soba",
+          "https://doi.org/10.15184/aqy.2021.158"
+        ],
+        [
+          "Medieval/Christian Nubia",
+          "https://academic.oup.com/edited-volume/61663/chapter-abstract/553492790"
+        ]
+      ]
     },
     {
       "id": "old-kingdom-elephantine",
@@ -5849,8 +6578,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ],
       "region": "Tenkodogo, Burkina Faso",
       "start": 1400,
-      "end": 1550,
-      "period": "15th to early 16th centuries CE - broad founding context",
+      "end": 1895,
+      "period": "c. 1400–1895 CE · precolonial political phases",
       "milestoneDate": "15th to early 16th centuries CE - broad founding context",
       "summary": "Mossi traditions link Tenkodogo to Yennenga and her son Ouedraogo. Accounts associate Yennenga with the Gambaga or Mamprugu-Dagbon region. Some genealogies connect their dynasties to Naa Gbewaa. Royal lineages interacted with communities already living in the Volta basins.",
       "researchCaution": "Versions differ. These were royal founding traditions, and do not date a single migration or the origins of the whole Mossi population.",
@@ -5861,8 +6590,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "source": "https://www.aegis-eu.org/archive/ecas2007/papers/65-102-Breusers-Mark_Fulbe-in-Mossi-history-towards-a-translocal-perspective-for-understanding-a-West-African-society.pdf#page=3",
       "additionalSources": [
         [
-          "UNESCO General History of Africa V - Mossi and northern Ghana kingdoms",
-          "https://repository.out.ac.tz/407/1/Vol_5._Africa_from_the_Sixteenth_to_the_Eighteenth_Century_editor_B.A.OGOT%28FILEminimizer%29.pdf#page=366"
+          "Michel Izard, Four Centuries in the History of a Region of Moogo",
+          "https://www.persee.fr/doc/jafr_0399-0346_1988_num_58_2_2260"
         ]
       ],
       "peopleMilestone": {
@@ -5875,7 +6604,11 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "nanumba"
         ],
         "impact": "The Yennenga tradition links royal genealogies at Tenkodogo to the Gambaga and Mamprugu–Dagbon area. Ruling lineages interacted with communities already in the Volta basins."
-      }
+      },
+      "groups": [
+        "kingdoms",
+        "modern"
+      ]
     },
     {
       "id": "mossi-ouagadougou",
@@ -5886,8 +6619,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ],
       "region": "Ouagadougou, Burkina Faso",
       "start": 1450,
-      "end": 1600,
-      "period": "Late medieval period - approximate consolidation",
+      "end": 1895,
+      "period": "c. 1450–1895 CE · precolonial political phases",
       "milestoneDate": "Late medieval period - approximate consolidation",
       "summary": "Traditions associate Oubri with Oubritenga, which developed into the kingdom centered on Ouagadougou. The Mogho Naaba ruled there. Tenkodogo and Yatenga remained distinct kingdoms.",
       "researchCaution": "The interval is broad context rather than a precise foundation date.",
@@ -5898,9 +6631,13 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "source": "https://www.aegis-eu.org/archive/ecas2007/papers/65-102-Breusers-Mark_Fulbe-in-Mossi-history-towards-a-translocal-perspective-for-understanding-a-West-African-society.pdf#page=3",
       "additionalSources": [
         [
-          "UNESCO General History of Africa V - Mossi and northern Ghana kingdoms",
-          "https://repository.out.ac.tz/407/1/Vol_5._Africa_from_the_Sixteenth_to_the_Eighteenth_Century_editor_B.A.OGOT%28FILEminimizer%29.pdf#page=366"
+          "Michel Izard, Four Centuries in the History of a Region of Moogo",
+          "https://www.persee.fr/doc/jafr_0399-0346_1988_num_58_2_2260"
         ]
+      ],
+      "groups": [
+        "kingdoms",
+        "modern"
       ]
     },
     {
@@ -5912,8 +6649,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ],
       "region": "Yatenga region near Ouahigouya, Burkina Faso",
       "start": 1450,
-      "end": 1600,
-      "period": "Late medieval period - approximate consolidation",
+      "end": 1895,
+      "period": "c. 1450–1895 CE · precolonial political phases",
       "milestoneDate": "Late medieval period - approximate consolidation",
       "summary": "Traditions connect Yadega to the founding of Yatenga, a separate northern kingdom in the wider Mossi dynastic network.",
       "researchCaution": "Ouahigouya is a regional reference for Yatenga, rather than a location for the earliest capital.",
@@ -5924,9 +6661,13 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "source": "https://www.aegis-eu.org/archive/ecas2007/papers/65-102-Breusers-Mark_Fulbe-in-Mossi-history-towards-a-translocal-perspective-for-understanding-a-West-African-society.pdf#page=3",
       "additionalSources": [
         [
-          "UNESCO General History of Africa V - Mossi and northern Ghana kingdoms",
-          "https://repository.out.ac.tz/407/1/Vol_5._Africa_from_the_Sixteenth_to_the_Eighteenth_Century_editor_B.A.OGOT%28FILEminimizer%29.pdf#page=366"
+          "Michel Izard, Four Centuries in the History of a Region of Moogo",
+          "https://www.persee.fr/doc/jafr_0399-0346_1988_num_58_2_2260"
         ]
+      ],
+      "groups": [
+        "kingdoms",
+        "modern"
       ]
     },
     {
@@ -6280,23 +7021,23 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "kind": "site",
       "era": "kingdoms",
       "start": 900,
-      "end": 1300,
+      "end": 1463,
       "center": [
         -0.05,
         16.27
       ],
       "region": "Gao area, Mali",
-      "period": "c. 900-1300 CE - early Gao polity",
+      "period": "c. 900–1463 CE · Gao before Sunni Ali",
       "mapLabel": "Gao before the Songhay Empire",
       "milestoneDate": "c. 900-1300 CE - early Gao polity",
       "summary": "Early written accounts and archaeology document Gao as a political and commercial center centuries before the Songhay Empire. Accounts distinguish a royal town and a market town. Scholars often identify the latter with Gao-Saney and interpret monumental buildings at Gao Ancien as a possible royal complex.",
-      "researchCaution": "The range is a broad display window. The relationship of named royal lineages to particular sites and the date of any shift of the capital remain debated.",
+      "researchCaution": "The phases distinguish early Gao, Mali-era overlordship and the later Songhay polity centred at Gao. Dates and reach prior to the imperial campaigns remain uncertain.",
       "sourceLabel": "Takezawa and Cisse - Discovery of the earliest royal palace in Gao",
       "source": "https://journals.openedition.org/etudesafricaines/pdf/17167",
       "additionalSources": [
         [
-          "Cambridge History of Islam - Early Songhay",
-          "https://www.ashtoncentralmosque.com/app/uploads/2014/07/The-Cambridge-History-of-Islam-%E2%80%93-2a.pdf#page=368"
+          "New Cambridge History of Islam, West Africa and its Early Empires",
+          "https://ghayb.com/wp-content/uploads/2021/03/The_New_Cambridge_History_Of_Islam_Volum-2.pdf#page=201"
         ]
       ],
       "peopleMilestone": {
@@ -13227,7 +13968,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "era": "kingdoms",
       "kind": "region",
       "start": 1500,
-      "end": 1600,
+      "end": 1898,
       "center": [
         -0.85,
         9.5
@@ -13238,7 +13979,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         7
       ],
       "region": "Northern Ghana · broad Dagbon reference",
-      "period": "16th-century context · approximate regional chronology",
+      "period": "c. 1500–1898 CE · pre-partition political phases",
       "summary": "Excavations at Yendi Dabari and oral histories document a political center in the White Volta region. Dagbon’s later center at Yendi lay farther east.",
       "researchCaution": "The pin is a regional reference, and the timing of the earliest political developments is debated.",
       "sourceLabel": "Peter Shinnie · Archaeology in Gonja, Ghana",
@@ -13250,6 +13991,16 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "entry": "dagbon-muslim-court",
           "year": 1710
         }
+      ],
+      "groups": [
+        "kingdoms",
+        "modern"
+      ],
+      "additionalSources": [
+        [
+          "Martin Staniland, Dagomba Divided and United",
+          "https://www.cambridge.org/core/books/abs/lions-of-dagbon/dagomba-divided-and-united-18991930/947BE3186E275E9A9DD49F1B7D247080"
+        ]
       ]
     },
     {
@@ -13573,7 +14324,21 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "radius": [
         8,
         7
-      ]
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "diafunu-diara-settlement-tradition",
+          "year": 1200
+        }
+      ],
+      "peopleMilestone": {
+        "year": 1200,
+        "kind": "Regional polity",
+        "profiles": [
+          "soninke"
+        ],
+        "impact": "Diara’s Kingui core became a centre of power as Wagadu weakened."
+      }
     },
     {
       "id": "mema",
@@ -13599,7 +14364,23 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "radius": [
         8,
         7
-      ]
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "manden-chiefdoms",
+          "year": 1200
+        }
+      ],
+      "peopleMilestone": {
+        "year": 1200,
+        "kind": "Regional polity and alliance",
+        "profiles": [
+          "soninke",
+          "mande",
+          "maninka"
+        ],
+        "impact": "Traditions of Sunjata’s exile and alliances connect Mema with the formation of Mali."
+      }
     },
     {
       "id": "sosso",
@@ -14129,12 +14910,80 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ],
       "mapLabel": "Sosso · Kaniaga",
       "region": "Kaniaga, present-day Mali · approximate regional reference",
-      "summary": "As Wagadu weakened, Sosso rulers based in Kaniaga extended their authority over former Wagadu territories. Traditions associate this period of expansion with Sumanguru Kanté.",
-      "researchCaution": "The marker locates the approximate Sosso core. The sequence and extent of its expansion are reconstructed from oral traditions and later written evidence.",
+      "summary": "As Wagadu weakened, Sosso rulers based in Kaniaga extended their authority over former Wagadu territories. Traditions associate this period of expansion with Sumanguru Kanté. Around 1200, authority in the western Sahel was shared and contested among several centres. Takrur on the Senegal River and Gao on the Middle Niger had their own histories.",
+      "researchCaution": "The comparison map is a schematic view of regional cores. Manden chiefdoms predate imperial Mali. Jolof’s confederation and the Mossi kingdom of Wagadugu are mapped at their better-supported later dates.",
       "sourceLabel": "Nehemia Levtzion · Ancient Ghana and Mali, p. 51",
       "source": "https://sahistory.org.za/sites/default/files/archive-files3/nehemia_levtzion_ancient_ghana_and_malibook4you.pdf#page=64",
       "evidenceLabel": "David C. Conrad · Empires of Medieval West Africa",
-      "evidenceSource": "https://sahistory.org.za/sites/default/files/archive-files3/david_c._conrad_empires_of_medieval_west_africabook4me.org_.pdf#page=34"
+      "evidenceSource": "https://sahistory.org.za/sites/default/files/archive-files3/david_c._conrad_empires_of_medieval_west_africabook4me.org_.pdf#page=34",
+      "relatedTimeline": [
+        {
+          "entry": "ghana",
+          "year": 1200
+        },
+        {
+          "entry": "diara",
+          "year": 1200
+        },
+        {
+          "entry": "diafunu-zafunu",
+          "year": 1200
+        },
+        {
+          "entry": "mema",
+          "year": 1200
+        },
+        {
+          "entry": "takrur",
+          "year": 1200
+        },
+        {
+          "entry": "gao-early-songhay",
+          "year": 1200
+        },
+        {
+          "entry": "manden-chiefdoms",
+          "year": 1200
+        },
+        {
+          "entry": "do-manden-polity",
+          "year": 1200
+        },
+        {
+          "entry": "jenne-jeno-medieval-urban-cluster",
+          "year": 1200
+        },
+        {
+          "entry": "upper-senegal-medieval-market-links",
+          "year": 1154
+        },
+        {
+          "entry": "mali",
+          "year": 1240
+        },
+        {
+          "entry": "jolof",
+          "year": 1380
+        },
+        {
+          "entry": "mossi-ouagadougou",
+          "year": 1500
+        },
+        {
+          "entry": "diafunu-diara-settlement-tradition",
+          "year": 1200
+        }
+      ],
+      "peopleMilestone": {
+        "year": 1200,
+        "kind": "Political reorganisation",
+        "profiles": [
+          "soninke",
+          "mande",
+          "maninka"
+        ],
+        "impact": "Sosso rose during Wagadu’s decline. Manden chiefdoms later formed the political core of Mali."
+      }
     },
     {
       "id": "mali",
@@ -14462,8 +15311,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         8
       ],
       "start": 501,
-      "end": 1400,
-      "period": "c. 6th–14th centuries",
+      "end": 1364,
+      "period": "c. 501–1364 CE · Old Dongola phase",
       "era": "kingdoms",
       "groups": [
         "kingdoms",
@@ -14480,10 +15329,19 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "evidenceSource": "https://www.cambridge.org/core/journals/radiocarbon/article/question-of-burial-chronology-crypts-13-on-kom-h-at-old-dongola-sudan/766937F65B3635BCEA0B00DDD6837732",
       "additionalSources": [
         [
-          "Włodzimierz Godlewski · Christian kingdoms and Nubian political geography",
-          "https://iris.uniroma1.it/retrieve/e3835327-3249-15e8-e053-a505fe0a3de9/Buzi_Places-Coptic-Literary-Manuscriptst_2020.pdf#page=184"
+          "The History of Medieval Nubia",
+          "https://academic.oup.com/edited-volume/35472/chapter-abstract/303803676"
+        ],
+        [
+          "University of Warsaw, Old Dongola Fieldwork",
+          "https://repozytorium.uw.edu.pl/entities/publication/d80c9c6b-4b15-440d-a281-271d4c52103e"
+        ],
+        [
+          "Medieval/Christian Nubia",
+          "https://academic.oup.com/edited-volume/61663/chapter-abstract/553492790"
         ]
-      ]
+      ],
+      "summary": "Makuria was centred at Old Dongola. The union with Nobadia extended its authority into Lower Nubia, probably during the seventh century. The royal court left Old Dongola in 1364. Later Christian royal authority is documented farther north."
     },
     {
       "id": "kanem",
@@ -14901,7 +15759,21 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "James L. A. Webb Jr., horse and slave trade between the western Sahara and Senegambia",
           "https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/horse-and-slave-trade-between-the-western-sahara-and-senegambia/4C8DE5219BB25ED7567D2F8C514D2427"
         ]
-      ]
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "jolof-later-kingdom",
+          "year": 1850
+        }
+      ],
+      "peopleMilestone": {
+        "year": 1380,
+        "kind": "Confederation",
+        "profiles": [
+          "wolof"
+        ],
+        "impact": "Jolof brought several Wolof provinces into a changing confederation in northern Senegambia."
+      }
     },
     {
       "id": "oyo",
@@ -15376,8 +16248,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "id": "bono-manso",
       "name": "Bono Manso",
       "start": 1100,
-      "end": 1600,
-      "period": "Possibly from the 12th century CE · early excavated phase by the 13th century",
+      "end": 1723,
+      "period": "c. 1100–1723 CE · settlement and kingdom phases",
       "center": [
         -1.85,
         7.7
@@ -15398,12 +16270,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ],
       "additionalSources": [
         [
-          "Amanda Logan · Early Bono Manso and the archaeology of exchange",
-          "https://deepblue.lib.umich.edu/bitstream/handle/2027.42/96047/allogan_1.pdf?isAllowed=y&sequence=1#page=168"
-        ],
-        [
-          "Anne M. Compton · Bono Manso’s regional trading partners",
-          "https://deepblue.lib.umich.edu/bitstream/2027.42/107218/1/acomp_1.pdf#page=62"
+          "University of Michigan and Techiman Cultural Center, Manso",
+          "https://sites.lsa.umich.edu/techiman/experience-techiman/historical-sites/manso/"
         ]
       ],
       "tradePartners": "Historical accounts name Begho, Wenchi, Atebubu, Wiasse and neighboring Bono villages. The dates of individual links are uncertain.",
@@ -15425,7 +16293,12 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "bono"
         ],
         "impact": "Bono Manso was a major Bono settlement associated with craft production and regional exchange. The atlas date marks the start of its mapped phase."
-      }
+      },
+      "groups": [
+        "kingdoms",
+        "modern"
+      ],
+      "change": "Asante conquered Bono Manso in 1722–1723. Bono political institutions continued and the capital later moved to Techiman."
     },
     {
       "id": "begho",
@@ -18048,8 +18921,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "era": "kingdoms",
       "kind": "region",
       "start": 1500,
-      "end": 1600,
-      "period": "16th century CE · illustrative window",
+      "end": 1911,
+      "period": "c. 1500–1911 CE · selected phases of ritual authority",
       "center": [
         7.01,
         6.17
@@ -18061,11 +18934,15 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "region": "Agukwu-Nri, Anambra State, Nigeria",
       "mapLabel": "Nri · ritual kingship",
       "summary": "Nri was an Igbo center of ritual authority. The Eze Nri and ritual specialists influenced communities through purification rites and title-taking. Communities maintained their own institutions alongside Nri’s influence.",
-      "researchCaution": "Early reign dates are reconstructed from oral genealogies. The timeline window situates Nri’s influence and gives no founding or end date.",
+      "researchCaution": "The opening date is a conservative display anchor. Nri’s influence varied across autonomous communities. The shading indicates ritual reach and does not depict a territorial state.",
       "sourceLabel": "Axel Harneit-Sievers · Constructions of Belonging",
       "source": "https://ndl.ethernet.edu.et/bitstream/123456789/6929/1/38.pdf.pdf#page=65",
       "evidenceLabel": "John N. Oriji · Political Organization in Nigeria since the Late Stone Age",
-      "evidenceSource": "https://www.academia.edu/72687875/Political_Organization_in_Nigeria_since_the_Late_Stone_Age"
+      "evidenceSource": "https://www.academia.edu/72687875/Political_Organization_in_Nigeria_since_the_Late_Stone_Age",
+      "groups": [
+        "kingdoms",
+        "modern"
+      ]
     },
     {
       "id": "arochukwu-network",
@@ -18152,6 +19029,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
   ],
   "peopleMapConnections": {
     "migration": [
+      ["cyrene-greeks","thera-cyrene-settlement","Thera to Cyrene, founding tradition",["amazigh"]],
+      ["soninke","diafunu-diara-settlement-tradition","Diafunu to Diara, settlement tradition"],
       [
         "krio",
         "freetown-krio-formation",
@@ -18387,6 +19266,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
   },
   "peopleByPolity": {
     "north": {
+      "cyrene-classical": [["cyrene-greeks","cyrene-classical","Greek-speaking city in its Libyan regional context"]],
       "saadian-morocco": [["saadians","saadian-morocco","The ruling house based at Marrakesh","Ruling dynasty"]],
       "garama-fezzan": [["garamantes", "garama-fezzan-200"]],
       "egypt": [
@@ -20534,6 +21414,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ]
     ],
     "Architecture": [
+      ["kingdoms",-700,"yeha-sabaean-craft-contacts","Sabaean craftspeople and architecture at Yeha"],
       [
         "kingdoms",
         -700,
@@ -20740,6 +21621,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ]
     ],
     "Trade": [
+      ["kingdoms",1154,"upper-senegal-medieval-market-links","Yaresna and Ghiyaru on Upper Senegal trade routes"],
       ["kingdoms",1250,"kanem-kawar-fezzan-expansion","Kanem extends influence through Kawar and Fezzan"],
       [
         "modern",
@@ -21415,6 +22297,10 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ]
     ],
     "Demographic change": [
+      ["kingdoms",-631,"thera-cyrene-settlement","Settlement from Thera to Cyrene"],
+      ["kingdoms",1200,"diafunu-diara-settlement-tradition","Settlement traditions linking Diafunu and Diara"],
+      ["kingdoms",-400,"congo-early-pottery","Early ceramics in the Congo Basin and Gabon"],
+      ["kingdoms",-250,"blemmyes-eastern-desert","Early written evidence for the Blemmyes"],
       ["modern",1736,"antigua-court-plot","Court and the planned uprising in Antigua"],
       ["modern",1739,"cudjoe-maroon-treaty","Cudjoe and the Leeward Maroon treaty"],
       ["modern",1760,"tacky-revolt-jamaica","Tacky’s Revolt and the Coromantee War in Jamaica"],
@@ -22617,6 +23503,23 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       }
     ],
     "kingdoms": [
+      {"entry":"thera-cyrene-settlement","year":-631,"label":"Settlement from Thera to Cyrene"},
+      {"entry":"yeha-sabaean-craft-contacts","year":-700,"label":"Sabaean craftspeople and architecture at Yeha"},
+      {"entry":"diafunu-diara-settlement-tradition","year":1200,"label":"Settlement traditions linking Diafunu and Diara"},
+      {"entry":"sosso-wagadu-expansion","year":1200,"label":"Wagadu and neighbouring states, c. 1200"},
+      {"entry":"diafunu-zafunu","year":1200,"label":"Diafunu (Zafunu) and Wagadu’s western neighbours"},
+      {"entry":"jenne-jeno-medieval-urban-cluster","year":1200,"label":"Jenné-jeno and the early Djenné urban cluster"},
+      {"entry":"upper-senegal-medieval-market-links","year":1154,"label":"Yaresna and Ghiyaru on Upper Senegal trade routes"},
+      {"entry":"egypt-amyrtaeus-independence","year":-400,"label":"c. 400 BCE: Africa and the Red Sea · Egyptian independence"},
+      {"entry":"egypt-first-persian-period","year":-450,"label":"Egypt under the Achaemenid Twenty-seventh Dynasty"},
+      {"entry":"cyrene-classical","year":-400,"label":"Cyrene and the cities of classical Cyrenaica"},
+      {"entry":"garamantes-early-wadi-al-ajal","year":-400,"label":"Early Garamantian centres in the Fezzan"},
+      {"entry":"kush-napata-meroe-400","year":-400,"label":"Kush at Napata, Nuri and Meroë"},
+      {"entry":"saba-marib","year":-400,"label":"Kingdom of Saba at Marib"},
+      {"entry":"congo-early-pottery","year":-400,"label":"Early ceramics in the Congo Basin and Gabon"},
+      {"entry":"blemmyes-eastern-desert","year":-250,"label":"Early written evidence for the Blemmyes"},
+      {"entry":"damot-medieval","year":1250,"label":"Medieval kingdom of Damot"},
+      {"entry":"dotawo-gebel-adda","year":1483,"label":"Late Nubian royal authority at Gebel Adda"},
       {"entry":"yedina-lake-chad-communities","year":1500,"label":"Yedina island communities and Lake Chad powers"},
       {"entry":"bornu-sayfawa-succession","year":1430,"label":"Sayfawa succession wars and Bornu’s mobile court"},
       {"entry":"bornu","year":1472,"label":"Ali Gaji founds Birni Ngazargamu"},
@@ -24593,6 +25496,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       }
     ],
     "modern": [
+      {"entry":"fante-confederation","year":1868,"label":"Fante Confederation at Mankessim"},
       {"entry":"antigua-court-plot","label":"Court and the planned uprising in Antigua","year":1736},
       {"entry":"cudjoe-maroon-treaty","label":"Cudjoe and the Leeward Maroon treaty","year":1739},
       {"entry":"tacky-revolt-jamaica","label":"Tacky’s Revolt and the Coromantee War in Jamaica","year":1760},
@@ -25614,6 +26518,87 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
   },
   "people": [
     {
+      "id": "cyrene-greeks",
+      "name": "Greeks of Cyrene",
+      "profileType": "Historical community",
+      "intro": "Greek-speaking settlers established Cyrene in eastern Libya alongside Indigenous Libyan communities.",
+      "overviewCenter": [
+        21.86,
+        32.82
+      ],
+      "regions": [
+        "north"
+      ],
+      "languageFamily": "hellenic",
+      "languageGroup": "hellenic",
+      "aliases": [
+        "Cyrenaeans",
+        "Cyrenaica",
+        "Thera",
+        "Battus"
+      ],
+      "chapters": [
+        {
+          "id": "thera-cyrene-settlement",
+          "date": "c. 631 BCE · traditional founding",
+          "label": "Settlement from Thera to Cyrene",
+          "place": "Thera in the Aegean and eastern Libya",
+          "center": [
+            25.43,
+            36.42
+          ],
+          "mapLabel": "Thera",
+          "summary": "Ancient traditions associate settlers from Thera with the foundation of Cyrene under Battus. The settlement developed alongside Indigenous Libyan communities.",
+          "note": "The arrow shows approximate endpoints. The timing and intermediate stages of the traditional journey are uncertain.",
+          "sources": [
+            [
+              "UNESCO General History of Africa II, The Greeks in Libya",
+              "https://unesdoc.unesco.org/in/rest/annotationSVC/DownloadWatermarkedAttachment/attach_import_dc425e5a-2726-476a-96cd-61d3a173bea6?_=134375engo.pdf#page=146"
+            ],
+            [
+              "Herodotus, Histories IV, settlement of Cyrene",
+              "https://sourcebooks.web.fordham.edu/ancient/630cyrene.asp"
+            ]
+          ],
+          "atlasEntry": "thera-cyrene-settlement",
+          "atlasEra": "kingdoms",
+          "atlasYear": -631,
+          "destination": "Cyrene",
+          "destinationCenter": [
+            21.86,
+            32.82
+          ],
+          "migrationTentative": true
+        },
+        {
+          "id": "cyrene-classical",
+          "date": "c. 440–323 BCE",
+          "label": "Cyrene and the cities of classical Cyrenaica",
+          "place": "Jebel Akhdar and the coast of eastern Libya",
+          "center": [
+            21.86,
+            32.82
+          ],
+          "mapLabel": "Cyrene",
+          "summary": "Cyrene, founded by settlers from Thera, was a major Greek-speaking city in eastern Libya. The Battiad monarchy ended around 440 BCE. Cyrene and nearby cities interacted with Indigenous Libyan communities until Cyrenaica came under Ptolemaic power in the late fourth century BCE.",
+          "note": "The shaded core marks Cyrene and nearby coastal centres. It does not imply unified control of the wider Libyan hinterland.",
+          "sources": [
+            [
+              "UNESCO General History of Africa II, The Greeks in Libya",
+              "https://unesdoc.unesco.org/in/rest/annotationSVC/DownloadWatermarkedAttachment/attach_import_dc425e5a-2726-476a-96cd-61d3a173bea6?_=134375engo.pdf#page=146"
+            ],
+            [
+              "UNESCO, Archaeological Site of Cyrene",
+              "https://whc.unesco.org/en/list/190/"
+            ]
+          ],
+          "atlasEntry": "cyrene-classical",
+          "atlasEra": "kingdoms",
+          "atlasYear": -400
+        }
+      ]
+    },
+    {
       "id": "jamaican-maroons",
       "name": "Jamaican Maroons",
       "profileType": "Diaspora community",
@@ -26136,6 +27121,32 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "languageGroup": "unknown",
       "intro": "Monumental architecture and inscriptions link Yeha and neighboring northern highland sites with the early polity conventionally called Dʿmt. Evidence from Yeha illustrates religious and architectural connections across the Red Sea. The languages spoken by the wider population and its relationship to later communities remain uncertain.",
       "chapters": [
+        {
+          "id": "yeha-sabaean-craft-contacts",
+          "date": "8th–7th centuries BCE",
+          "label": "Sabaean craftspeople and architecture at Yeha",
+          "place": "Marib region and Yeha, Ethiopia",
+          "center": [
+            39.0191,
+            14.2857
+          ],
+          "mapLabel": "Yeha",
+          "summary": "Architectural parallels and an inscription by a workman from Marib link Yeha to Sabaean craftspeople. Local practices and material culture persisted alongside these contacts.",
+          "note": "The arrow shows a documented craft connection between regions. The route, scale of settlement and political implications are uncertain.",
+          "sources": [
+            [
+              "Japp, Gerlach, Hitgen and Schnelle, Yeha and Hawelti",
+              "https://archaeopresspublishing.com/ojs/index.php/PSAS/article/view/1683"
+            ],
+            [
+              "Francis Anfray, Relations between Ethiopia and South Arabia",
+              "https://www.persee.fr/doc/ethio_0066-2127_2011_num_26_1_1431"
+            ]
+          ],
+          "atlasEntry": "yeha-sabaean-craft-contacts",
+          "atlasEra": "kingdoms",
+          "atlasYear": -700
+        },
         {
           "id": "yeha-core",
           "date": "c. 700 BCE",
@@ -26891,6 +27902,32 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         26.54
       ],
       "chapters": [
+        {
+          "id": "garamantes-early-wadi-al-ajal",
+          "date": "c. 500–300 BCE",
+          "label": "Early Garamantian centres in the Fezzan",
+          "place": "Wadi al-Ajal, Fezzan, Libya",
+          "center": [
+            13.06,
+            26.54
+          ],
+          "mapLabel": "Wadi al-Ajal",
+          "summary": "Around 400 BCE, the Fezzan was in the early Garamantian transition from escarpment settlements such as Zinkekra toward more extensive oasis settlement. Garama, at Old Jarma, developed into a major centre. Later Garamantian towns and irrigation systems belong to subsequent stages.",
+          "note": "The shaded area is an oasis core. Evidence for the geographical extent of political control in this early period is limited.",
+          "sources": [
+            [
+              "Mattingly (ed.), The Archaeology of Fazzan, Volume 3",
+              "https://www.jstor.org/content/oa_book_edited/j.ctv2m7c4xg"
+            ],
+            [
+              "Impacts Beyond Empire, early Garamantian chronology",
+              "https://brill.com/display/book/edcoll/9789004401624/B9789004401624_s016.pdf#page=9"
+            ]
+          ],
+          "atlasEntry": "garamantes-early-wadi-al-ajal",
+          "atlasEra": "kingdoms",
+          "atlasYear": -400
+        },
         {
           "id": "garama-fezzan-200",
           "date": "c. 1–400 CE",
@@ -35824,6 +36861,32 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ],
       "chapters": [
         {
+          "id": "kush-napata-meroe-400",
+          "date": "c. 500–300 BCE",
+          "label": "Kush at Napata, Nuri and Meroë",
+          "place": "Middle Nile, present-day Sudan",
+          "center": [
+            31.91,
+            18.56
+          ],
+          "mapLabel": "Napata and Nuri",
+          "summary": "Around 400 BCE, Kush had major centres at Napata and Meroë. Kings were still buried at Nuri in the Napatan region. The later move of royal burial to Meroë, several generations after this snapshot, anchors a commonly used division between Napatan and Meroitic phases.",
+          "note": "The map shades two documented core areas and leaves their political frontiers uncertain.",
+          "sources": [
+            [
+              "Dows Dunham, Meroe and Its Cemeteries",
+              "https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/dunham_eg_dept1958.pdf#page=119"
+            ],
+            [
+              "UNESCO, Archaeological Sites of the Island of Meroe",
+              "https://whc.unesco.org/en/list/1336/"
+            ]
+          ],
+          "atlasEntry": "kush-napata-meroe-400",
+          "atlasEra": "kingdoms",
+          "atlasYear": -400
+        },
+        {
           "id": "wadi-howar-holocene",
           "date": "c. 6,000–4,000 BCE",
           "label": "Wadi Howar · settlement along a former river",
@@ -36115,6 +37178,32 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
               "https://www.cambridge.org/core/journals/antiquity/article/abs/ironworking-remains-in-the-royal-city-of-meroe-new-insights-on-the-nile-corridor-and-the-kingdom-of-kush/B44821E549BB735D365EBFFB974F7F58"
             ]
           ]
+        },
+        {
+          "id": "kush-napata-meroe-400",
+          "date": "c. 500–300 BCE",
+          "label": "Kush at Napata, Nuri and Meroë",
+          "place": "Middle Nile, present-day Sudan",
+          "center": [
+            31.91,
+            18.56
+          ],
+          "mapLabel": "Napata and Nuri",
+          "summary": "Around 400 BCE, Kush had major centres at Napata and Meroë. Kings were still buried at Nuri in the Napatan region. The later move of royal burial to Meroë, several generations after this snapshot, anchors a commonly used division between Napatan and Meroitic phases.",
+          "note": "The map shades two documented core areas and leaves their political frontiers uncertain.",
+          "sources": [
+            [
+              "Dows Dunham, Meroe and Its Cemeteries",
+              "https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/dunham_eg_dept1958.pdf#page=119"
+            ],
+            [
+              "UNESCO, Archaeological Sites of the Island of Meroe",
+              "https://whc.unesco.org/en/list/1336/"
+            ]
+          ],
+          "atlasEntry": "kush-napata-meroe-400",
+          "atlasEra": "kingdoms",
+          "atlasYear": -400
         },
         {
           "id": "nobadia-faras-600",
@@ -43041,6 +44130,32 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "polity": "ghana",
       "chapters": [
         {
+          "id": "diafunu-zafunu",
+          "date": "12th to early 13th centuries CE",
+          "label": "Diafunu (Zafunu) and Wagadu’s western neighbours",
+          "place": "Western Mali, west of Kingui · approximate reference",
+          "center": [
+            -10.48,
+            15.13
+          ],
+          "mapLabel": "Diafunu",
+          "summary": "Arabic notices describe a kingdom known as Zafunu. Scholars associate it with Diafunu, a Soninke region west of Kingui. Regional traditions connect it to Wagadu and describe Diara rising at its expense. The sequence and the timing of these changes remain uncertain.",
+          "note": "The small shaded core is based on the historical region west of Kingui. Exact borders and independent status around 1200 are uncertain.",
+          "sources": [
+            [
+              "Nehemia Levtzion, Ancient Ghana and Mali",
+              "https://sahistory.org.za/sites/default/files/archive-files3/nehemia_levtzion_ancient_ghana_and_malibook4you.pdf#page=61"
+            ],
+            [
+              "Tadeusz Lewicki, Le royaume de Zafun(u)",
+              "https://doi.org/10.3406/cea.1971.2781"
+            ]
+          ],
+          "atlasEntry": "diafunu-zafunu",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1200
+        },
+        {
           "id": "tichitt",
           "date": "c. 2500–400 BCE · approximate",
           "label": "Tichitt-Walata-Néma and the Proto-Soninke hypothesis",
@@ -43160,6 +44275,99 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
               "showInOverview": true
             }
           ]
+        },
+        {
+          "id": "upper-senegal-medieval-market-links",
+          "date": "11th–12th centuries CE · written accounts",
+          "label": "Yaresna and Ghiyaru on Upper Senegal trade routes",
+          "place": "Upper Senegal River and Bambuk approaches",
+          "center": [
+            -12.12,
+            14.57
+          ],
+          "mapLabel": "Upper Senegal · market region",
+          "summary": "Al-Bakri described Yaresna as a Muslim commercial centre and Ghiyaru as an outpost associated with the Bambuk gold trade. Levtzion identifies Yaresna with al-Idrisi’s Barisa. Muslim merchants carried goods and gold between these markets and the wider Sahel. Sama or Sama-Qanda appears in reconstructions of al-Bakri’s routes, with its identification and location unresolved.",
+          "note": "The line connects regional reference points along the Upper Senegal. The towns’ exact sites and their status around 1200 are uncertain. Sama has no pin.",
+          "sources": [
+            [
+              "Nehemia Levtzion, Ancient Ghana and Mali, Towns and Traders",
+              "https://sahistory.org.za/sites/default/files/archive-files3/nehemia_levtzion_ancient_ghana_and_malibook4you.pdf#page=177"
+            ],
+            [
+              "La geographie du Soudan d’apres al-Bakri. Trois lectures",
+              "https://www.persee.fr/doc/outre_0300-9513_1979_num_66_242_2182"
+            ],
+            [
+              "Kwasi Konadu, The Soninke in Ancient West African History",
+              "https://academic.oup.com/edited-volume/61663/chapter-abstract/553404872"
+            ]
+          ],
+          "atlasEntry": "upper-senegal-medieval-market-links",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1154,
+          "tradeStops": [
+            {
+              "label": "Ghiyaru · Kayes region reference",
+              "center": [
+                -11.43,
+                14.45
+              ]
+            }
+          ]
+        },
+        {
+          "id": "diafunu-diara-settlement-tradition",
+          "date": "12th–13th centuries CE · oral tradition",
+          "label": "Settlement traditions linking Diafunu and Diara",
+          "place": "Diafunu and Kingui, western Mali",
+          "center": [
+            -10.48,
+            15.13
+          ],
+          "mapLabel": "Diafunu region",
+          "summary": "Traditions recorded by Levtzion describe some people leaving Sain Demba for Diara or Kusata during political upheaval. Traditions also associate Diara’s Niakhate rulers with Soninke and Diawambe support in Kingui.",
+          "note": "The arrow links broad regions. The sites, itineraries, chronology and scale of movement are uncertain. No family-level descent is inferred.",
+          "sources": [
+            [
+              "Nehemia Levtzion, Ancient Ghana and Mali",
+              "https://sahistory.org.za/sites/default/files/archive-files3/nehemia_levtzion_ancient_ghana_and_malibook4you.pdf#page=61"
+            ],
+            [
+              "Tadeusz Lewicki, Le royaume de Zafun(u)",
+              "https://doi.org/10.3406/cea.1971.2781"
+            ]
+          ],
+          "atlasEntry": "diafunu-diara-settlement-tradition",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1200,
+          "destination": "Diara and Kingui region",
+          "destinationCenter": [
+            -9.5,
+            15.3
+          ],
+          "migrationTentative": true
+        },
+        {
+          "id": "diara",
+          "date": "c. 1100–1250 CE · Wagadu succession context",
+          "label": "Kingdom of Diara (Zara)",
+          "place": "Kingui, around present-day Nioro du Sahel, western Mali · approximate regional reference",
+          "center": [
+            -9.5,
+            15.3
+          ],
+          "mapLabel": "Diara",
+          "summary": "Diara was a Soninke kingdom associated with the breakup of Wagadu’s sphere. It competed for power in the western Sahel and came into conflict with the expanding Sosso kingdom.",
+          "note": "The timeline highlights the transition from Wagadu to Mali. The endpoints are approximate display dates for that context. Diara’s later history extends beyond this window.",
+          "sources": [
+            [
+              "Nehemia Levtzion · Ancient Ghana and Mali, Soninke successor states",
+              "https://sahistory.org.za/sites/default/files/archive-files3/nehemia_levtzion_ancient_ghana_and_malibook4you.pdf#page=64"
+            ]
+          ],
+          "atlasEntry": "diara",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1200
         },
         {
           "id": "soninke-indigo-resist",
@@ -47055,6 +48263,75 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
   ],
   "books": [
     {
+      "title": "Yeha and Hawelti: Cultural Contacts between Saba and D’mt",
+      "author": "S. Japp, I. Gerlach, H. Hitgen and M. Schnelle",
+      "year": "2011",
+      "publisher": "Proceedings of the Seminar for Arabian Studies",
+      "eras": [
+        "kingdoms"
+      ],
+      "topics": "Craft mobility, evidence from inscriptions, architecture and local material culture.",
+      "url": "https://archaeopresspublishing.com/ojs/index.php/PSAS/article/view/1683"
+    },
+    {
+      "title": "The Soninke in Ancient West African History",
+      "author": "Kwasi Konadu",
+      "publisher": "Oxford Research Encyclopedia of African History",
+      "eras": [
+        "kingdoms"
+      ],
+      "topics": "Soninke political history, Wagadu, and settlement and trade networks.",
+      "url": "https://academic.oup.com/edited-volume/61663/chapter-abstract/553404872"
+    },
+    {
+      "title": "Senegambia and the Atlantic Slave Trade",
+      "author": "Boubacar Barry",
+      "publisher": "Cambridge University Press",
+      "eras": [
+        "kingdoms",
+        "modern"
+      ],
+      "topics": "Formation of the Jolof Confederation and its relationship with Mali and the Wolof provinces.",
+      "url": "https://catdir.loc.gov/catdir/samples/cam034/97006026.pdf#page=7"
+    },
+    {
+      "title": "Un Etat soudanais medieval inconnu: le royaume de Zafun(u)",
+      "author": "Tadeusz Lewicki",
+      "year": "1971",
+      "publisher": "Cahiers d’Etudes africaines",
+      "eras": [
+        "kingdoms"
+      ],
+      "topics": "Arabic accounts and historical geography of Diafunu in the western Sahel.",
+      "url": "https://doi.org/10.3406/cea.1971.2781"
+    },
+    {
+      "title": "The Archaeology of Fazzan, Volume 3: Excavations of C. M. Daniels",
+      "author": "David J. Mattingly (ed.)",
+      "eras": [
+        "kingdoms"
+      ],
+      "topics": "Zinkekra and other early Garamantian settlements, archaeological chronology and the Wadi al-Ajal.",
+      "url": "https://www.jstor.org/content/oa_book_edited/j.ctv2m7c4xg"
+    },
+    {
+      "title": "The Cambridge Ancient History: Egypt, 404–332 B.C.",
+      "publisher": "Cambridge University Press",
+      "eras": [
+        "kingdoms"
+      ],
+      "topics": "Amyrtaeus, the end of the first Achaemenid occupation, and the independent Egyptian dynasties.",
+      "url": "https://www.cambridge.org/core/books/abs/cambridge-ancient-history/egypt-404332-bc/7B70F72C3389EB2B29D646F7BAA6318D"
+    },
+    {
+      "title": "Blemmyes: New Documents and New Perspectives",
+      "eras": [
+        "kingdoms"
+      ],
+      "topics": "Eastern Desert communities and the Ptolemaic documents from Bi’r Samut.",
+      "url": "https://www.jstor.org/stable/jj.18654597"
+    },
+    {
       "title": "The Akan Diaspora in the Americas",
       "author": "Kwasi Konadu",
       "year": "2010",
@@ -47765,6 +49042,7 @@ let peopleExpandProfiles = false;
 const selectedPeople = new Set();
 let timelinePane = 'timeline';
 const languageFamilies = {
+  "hellenic": ["Hellenic", "#c5b8ee"],
   "bikwin-jen": ["Bikwin–Jen", "#b3ca94"],
   "limba": ["Limba (Niger-Congo)", "#c5d5a0"],
   "ijoid": ["Ijoid", "#a2c0ad"],
@@ -47832,6 +49110,7 @@ const languageFamilies = {
   ]
 };
 const languageGroups = {
+  "hellenic": "Greek",
   "bikwin-jen": "Bikwin–Jen",
   "limba": "Limba",
   "barma": "Barma (Sara-Bagirmi)",
@@ -49391,7 +50670,7 @@ const politicalSnapshots = [
   {id:'aksum-red-sea',recordId:'aksum',year:350,start:330,end:380,label:'Aksum and Adulis · c. 350 CE',
     sites:[['aksum','Aksum'],['adulis-red-sea-port','Adulis']],frame:[39.1,14.7],
     zones:[['Aksum · highland core','#e8ba79',[[37.9,14.6],[38.7,15.05],[39.4,14.65],[39.3,13.6],[38.4,13.5],[37.85,14]]]]},
-  {id:'late-antique-nubia',recordId:'makuria',year:600,start:575,end:625,label:'Nobadia, Makuria and Alodia · c. 600 CE',
+  {id:'late-antique-nubia',overviewOnly:true,recordId:'makuria',year:600,start:575,end:625,label:'Nobadia, Makuria and Alodia · c. 600 CE',
     sites:[['nobadia-faras','Faras · Nobadia',true],['makuria','Old Dongola · Makuria',true],['alodia-soba','Soba · Alodia',true]],frame:[31.65,19.1],
     zones:[['Nobadia · Lower Nubian Nile','#e1b9ed',[[32.7,24],[33.25,24],[32,22.7],[31.45,21.3],[30.75,20.2],[30.2,20.2],[30.85,21.45],[31.45,22.8]]],
       ['Makuria · Middle Nile','#7de5d1',[[30.2,20.15],[30.8,20.15],[30.9,18.65],[31.4,18.15],[32.7,18.95],[32.75,18.45],[31.15,17.85],[30.35,18.25]]],
@@ -49433,10 +50712,144 @@ const politicalSnapshots = [
       ['Dʿmt · Yeha highland core','#c58247',[[38.74,14.24],[38.88,14.48],[39.15,14.52],[39.36,14.3],[39.22,14.06],[38.94,14.02]]]]},
   {id:'dmt-contraction',recordId:'dmt-yeha',year:-375,start:-450,end:-301,influence:'dmt',
     label:'Dʿmt · later contraction, c. 375 BCE',frame:[39,14.35],zoom:7},
-  {"id":"gao-takrur-wagadu","recordId":"gao-early-songhay","year":1050,"start":1030,"end":1080,"label":"Gao, Takrur and Wagadu · c. 1050 CE","frame":[-7.45,16.2],"zoom":3,"areaNote":"Gao has its own political core. The standalone Takrur and Wagadu snapshots supply their shading when these regions appear together. Takrur’s capital and the exact boundaries of all three remain uncertain.",
+  {"id":"gao-takrur-wagadu","overviewOnly":true,"recordId":"gao-early-songhay","year":1050,"start":1030,"end":1080,"label":"Gao, Takrur and Wagadu · c. 1050 CE","frame":[-7.45,16.2],"zoom":3,"areaNote":"Gao has its own political core. The standalone Takrur and Wagadu snapshots supply their shading when these regions appear together. Takrur’s capital and the exact boundaries of all three remain uncertain.",
     sites:[["takrur","Takrur · Middle Senegal"],["ghana","Wagadu"],["gao-early-songhay","Gao · Middle Niger"]],
     zones:[["Gao · Middle Niger core","#d9bced",[[-0.66,16.53],[-0.24,16.76],[0.53,16.61],[0.85,16.28],[0.4,15.93],[-0.36,15.9],[-0.72,16.24]]]]}
 ];
+
+const oyoExtent = ['Robin Law, Political Disintegration in the Kingdom of Oyo','https://www.persee.fr/doc/cea_0008-0055_1982_num_22_87_3384'];
+const mossiExtent = ['Michel Izard, Yatenga Foreign Relations','https://www.persee.fr/doc/cea_0008-0055_1982_num_22_87_3383'];
+const voltaOrigins = ['Cambridge History of Africa, The Hegemony of Songhay','https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=475'];
+const dagbonExtent = ['Martin Staniland, Dagomba Divided and United','https://www.cambridge.org/core/books/abs/lions-of-dagbon/dagomba-divided-and-united-18991930/947BE3186E275E9A9DD49F1B7D247080'];
+const songhayExtent = ['New Cambridge History of Islam, West Africa and its Early Empires','https://ghayb.com/wp-content/uploads/2021/03/The_New_Cambridge_History_Of_Islam_Volum-2.pdf#page=201'];
+const nubiaExtent = ['The History of Medieval Nubia','https://academic.oup.com/edited-volume/35472/chapter-abstract/303803676'];
+const lateNubia = ['Medieval/Christian Nubia','https://academic.oup.com/edited-volume/61663/chapter-abstract/553492790'];
+const fanteCoast = [[-2.1,5.11],[-1.86,5.38],[-1.44,5.56],[-.89,5.57],[-.34,5.55],[-.38,5.37],[-.92,5.16],[-1.45,5.02],[-1.98,4.94]];
+const nobadiaNile = [[32.58,24.05],[33.16,24.06],[32.27,22.93],[31.72,22.08],[30.73,20.32],[30.21,20.32],[31.07,22.02],[31.72,22.96]];
+const makuriaNile = [[30.2,20.25],[30.82,20.25],[30.95,18.73],[31.5,18.44],[32.6,19.15],[33.58,18.95],[34.06,17.73],[33.54,17.6],[33,18.4],[32.24,18.42],[31.28,17.9],[30.35,18.18]];
+const songhayNiger = [[-5.7,14.15],[-5.3,15.66],[-4.85,16.63],[-3.6,17.15],[-1.4,17.44],[.77,16.89],[1.84,15.91],[1.07,14.94],[-.14,15.22],[-2,15.86],[-3.08,15.81],[-4.28,13.76],[-5.17,13.64]];
+// Stages anchor schematic reach. A phase can shift its center as well as its size.
+const phasedInfluence = [
+  {recordId:'diafunu-zafunu',name:'Diafunu (Zafunu)',color:'#eec283',frame:[-10.48,15.13],zoom:10,
+    stages:[[1150,.73,'western regional core'],[1200,1,'Diafunu and Kingui'],[1225,.65,'late display phase']],
+    outline:[[-11.03,14.94],[-10.85,15.45],[-10.47,15.58],[-10.08,15.32],[-10.13,14.99],[-10.51,14.74]],
+    areaNote:'Possible core west of Kingui. The exact extent, ruling centre and status in any individual year remain uncertain.'},
+  {recordId:'diara',name:'Diara (Zara)',color:'#e7a3be',frame:[-9.5,15.3],zoom:9,
+    stages:[[1100,.5,'early Kingui core'],[1200,1,'regional kingdom'],[1250,.72,'Mali-era transition']],
+    outline:[[-10.04,15.07],[-9.95,15.6],[-9.53,15.93],[-8.96,15.6],[-8.81,15.14],[-9.25,14.83],[-9.71,14.83]],
+    areaNote:'Approximate political core in Kingui. The last stage shows the changing regional balance; Diara continued beyond this display window.'},
+  {recordId:'sosso',name:'Sosso (Kaniaga)',color:'#efa187',frame:[-7.7,14.55],zoom:7,
+    stages:[[1180,.48,'emerging core'],[1200,.78,'regional expansion'],[1225,1,'wider influence'],[1235,.44,'Kirina transition']],
+    outline:[[-8.87,14.29],[-8.57,14.91],[-7.88,15.24],[-7.15,15.25],[-6.5,14.89],[-6.64,14.16],[-7.16,13.65],[-7.98,13.55],[-8.64,13.88]],
+    areaNote:'Schematic Kaniaga core and surrounding political influence. Sosso and Wagadu appear as distinct areas. The oral chronology and reach of Sosso authority beyond the core are uncertain.'},
+  {recordId:'mema',name:'Mema',color:'#acd7a7',frame:[-5.6,15.27],zoom:8,
+    stages:[[1150,.65,'early mapped core'],[1200,.86,'Mema and the western delta margin'],[1275,1,'Mali-era relationships'],[1350,.67,'late display phase']],
+    outline:[[-6.29,15.15],[-6.05,15.64],[-5.67,15.85],[-5.12,15.62],[-4.91,15.26],[-5.24,14.97],[-5.77,14.87]],
+    areaNote:'Approximate polity and settlement core near the western margin of the Inland Niger Delta. Oral accounts and archaeological evidence differ in their geographic precision.'},
+  {recordId:'manden-chiefdoms',name:'Manden chiefdoms',color:'#d7a8eb',frame:[-8.43,12],zoom:7,
+    stages:[[1150,.55,'early upper Niger core'],[1200,.74,'pre-imperial chiefdoms'],[1235,1,'Sunjata coalition']],
+    outline:[[-9.51,11.99],[-9.05,12.56],[-8.25,12.76],[-7.62,12.34],[-7.61,11.7],[-8.3,11.15],[-9.02,11.33]],
+    areaNote:'Approximate upper Niger heartland before the Mali Empire. The outline shows a grouping of chiefdoms and leaves individual frontiers uncertain.'},
+  {recordId:'jolof',name:'Jolof Confederation',color:'#a8d8ba',frame:[-15.65,15.28],zoom:7,
+    stages:[[1350,.47,'early confederation'],[1450,1,'wider Wolof political sphere'],[1549,.53,'fragmentation']],
+    outline:[[-16.45,15.89],[-16.39,16.32],[-15.87,16.34],[-15.06,16.02],[-14.56,15.49],[-14.63,14.83],[-15.16,14.49],[-15.95,14.53],[-16.48,14.85]],
+    sources:[['Boubacar Barry, Senegambia and the Atlantic Slave Trade','https://catdir.loc.gov/catdir/samples/cam034/97006026.pdf#page=7']],areaNote:'Schematic sphere of a later confederation. Authority over neighbouring Wolof provinces was variable and the image’s c. 1200 date predates this phase.'},
+  {recordId:'oyo',name:'Oyo Empire',color:'#edaa81',frame:[3.75,8.25],zoom:6,
+    stages:[[1600,.33,'Old Oyo core'],[1700,.7,'regional expansion'],[1780,1,'imperial and tributary reach'],[1820,.45,'fragmentation and Ilorin break'],[1835,.15,'late Old Oyo core']],
+    outline:[[2.03,7.27],[2.53,8.62],[3.17,9.68],[4.35,9.98],[5.06,9.25],[5.11,8.26],[4.57,7.29],[3.57,6.77],[2.45,6.53],[1.76,6.69]],
+    sources:[oyoExtent],areaNote:'The wider phase includes provincial and tributary reach toward the southwest. Local autonomy varied. The outline contracts as the old imperial system fragments.'},
+  {recordId:'nri-ritual-center',name:'Nri ritual influence',color:'#dab0e9',frame:[7.04,6.16],zoom:11,
+    stages:[[1500,.45,'early mapped core'],[1650,1,'wider ritual network'],[1800,.59,'waning reach'],[1911,.16,'late local core']],
+    outline:[[6.72,6.17],[6.85,6.48],[7.17,6.55],[7.4,6.33],[7.32,6.01],[7.07,5.88],[6.83,5.98]],
+    sources:[['Axel Harneit-Sievers, Constructions of Belonging','https://ndl.ethernet.edu.et/bitstream/123456789/6929/1/38.pdf.pdf#page=65']],areaNote:'Schematic reach of ritual authority around Nri. Participation varied across largely autonomous communities, and the early chronology is uncertain.'},
+  {recordId:'bono-manso',name:'Bono (Bonoman)',color:'#e8b475',frame:[-1.8,7.63],zoom:8,
+    stages:[[1100,.22,'settlement reference'],[1450,.64,'emerging Bono sphere'],[1650,1,'Bono Manso at its height'],[1721,.87,'before Asante conquest'],[1723,.34,'Asante conquest of Bono Manso']],
+    outline:[[-2.6,7.4],[-2.45,8.02],[-1.91,8.23],[-1.29,8.08],[-.96,7.66],[-1.34,7.17],[-2.17,7.16]],
+    sources:[['University of Michigan and Techiman Cultural Center, Manso','https://sites.lsa.umich.edu/techiman/experience-techiman/historical-sites/manso/']],areaNote:'Approximate sphere around Bono Manso. The early stage locates settlement. Asante conquest ended the old capital phase, while Bono institutions and communities continued.'},
+  {recordId:'fante-early-states',name:'Fante coastal polities',color:'#e9c282',frame:[-1.12,5.29],zoom:10,
+    stages:[[1350,.32,'Mankessim tradition'],[1500,.55,'emerging coastal ties'],[1600,.7,'coastal polities']],
+    outline:fanteCoast,sources:[['Rebecca Shumway, Making Fante Culture','https://www.cambridge.org/core/books/abs/fante-and-the-transatlantic-slave-trade/making-fante-culture/F04B6F05F76DAE84225C6D1B8403FDBC']],areaNote:'Schematic coastal sphere associated with Mankessim and neighbouring polities. Oral chronologies and the extent of their authority are uncertain.'},
+  {recordId:'fante-coastal-communities',name:'Fante coastal coalition',color:'#e9c282',frame:[-1.12,5.29],zoom:10,
+    stages:[[1700,.7,'coastal alliances'],[1760,1,'wider eighteenth-century coalition'],[1799,.92,'late eighteenth-century sphere']],
+    outline:fanteCoast,areaNote:'Decentralised coalition of coastal polities. Shading represents a regional sphere of cooperation and exchange.'},
+  {recordId:'fante-confederation',name:'Fante Confederation',color:'#e9c282',frame:[-1.12,5.29],zoom:10,
+    stages:[[1868,.78,'constitutional confederation'],[1871,1,'coordination around Mankessim'],[1873,.44,'end of the confederation']],
+    outline:fanteCoast,areaNote:'Approximate zone of the constitutional confederation. Town participation and authority varied, and coastal communities persisted after its end.'},
+  {recordId:'mossi-tenkodogo',name:'Tenkodogo',color:'#eac181',frame:[-1.2,12.25],zoom:7,
+    stages:[[1400,.45,'early Mossi ruling core'],[1550,.8,'established kingdom'],[1750,1,'precolonial political core'],[1895,.9,'eve of French conquest']],
+    outline:[[-.92,11.62],[-.74,12.16],[-.31,12.39],[.27,12.22],[.46,11.76],[.08,11.42],[-.52,11.41]],sources:[voltaOrigins,mossiExtent],areaNote:'Tenkodogo is shown as its own Mossi kingdom. The breadth and chronology of early authority remain uncertain.'},
+  {recordId:'mossi-ouagadougou',name:'Ouagadougou',color:'#e7a4bb',frame:[-1.5,12.5],zoom:7,
+    stages:[[1450,.42,'early ruling core'],[1600,.76,'central Mossi kingdom'],[1750,1,'central and southern influence'],[1895,.9,'eve of French conquest']],
+    outline:[[-2.35,12.04],[-2.27,12.75],[-1.77,13.14],[-1.2,13.08],[-.8,12.69],[-.84,12.14],[-1.31,11.87],[-1.95,11.82]],sources:[voltaOrigins,mossiExtent],areaNote:'This zone marks Ouagadougou’s approximate core and sphere of influence among separate Mossi kingdoms.'},
+  {recordId:'mossi-yatenga',name:'Yatenga',color:'#abc8ed',frame:[-2.25,13.38],zoom:7,
+    stages:[[1450,.35,'early northwestern core'],[1600,.62,'consolidation'],[1780,1,'influence under Naaba Kango'],[1895,.82,'eve of French conquest']],
+    outline:[[-3.15,13.34],[-3.07,13.9],[-2.6,14.25],[-1.98,14.14],[-1.53,13.73],[-1.75,13.25],[-2.33,13.01],[-2.83,13.07]],sources:[voltaOrigins,mossiExtent],areaNote:'Yatenga’s approximate northwestern core. The later frame highlights its prominence and subsequent loss of sovereignty.'},
+  {recordId:'dagbon',name:'Dagbon (Dagomba)',color:'#a5d9b2',frame:[-.65,9.5],zoom:7,
+    stages:[[1500,.47,'White Volta core'],[1625,.88,'westward influence'],[1710,1,'later Yendi phase',[-.12,9.45]],[1850,.83,'nineteenth-century reach',[-.12,9.45]],[1898,.67,'on the eve of colonial partition',[-.12,9.45]]],
+    outline:[[-2.08,9.2],[-1.9,9.75],[-1.24,10.04],[-.38,10.03],[.38,9.77],[.43,9.26],[-.22,8.94],[-1.17,8.96]],sources:[voltaOrigins,dagbonExtent],areaNote:'Schematic influence between the White Volta and Yendi. Territorial change is uncertain, and the last stage precedes British–German partition.'},
+  {recordId:'gao-early-songhay',name:'Gao and early Songhay',color:'#c8adeb',frame:[-.4,16.28],zoom:8,
+    stages:[[900,.47,'early Gao core'],[1100,1,'Gao urban polity'],[1325,.57,'Gao under Mali’s wider authority'],[1450,.8,'Songhay recovery at Gao']],
+    outline:[[-1.62,16.37],[-1.36,16.78],[-.59,17.01],[.28,16.88],[.98,16.43],[.82,15.91],[.19,15.65],[-.72,15.83]],sources:[songhayExtent],
+    areaNote:'Gao’s core is mapped separately from Mali’s wider authority. The evidence for early royal and trading centres is stronger than evidence for their political frontiers.'},
+  {recordId:'songhai',name:'Songhay Empire',color:'#c8adeb',frame:[-2.75,16.1],zoom:5,end:1499,
+    stages:[[1464,.28,'Sunni Ali’s Gao base'],[1468,.59,'Timbuktu taken'],[1473,.9,'Djenné taken and Niger reach expands'],[1499,1,'early Askia consolidation']],
+    outline:songhayNiger,sources:[songhayExtent],areaNote:'Approximate expansion along the Middle Niger. Timbuktu in 1468 and Djenné in 1473 anchor the westward change. The requested phase ends in 1499.'},
+  {recordId:'nobadia-faras',name:'Nobadia',color:'#e1b9ed',frame:[31.7,22.25],zoom:7,
+    stages:[[500,.61,'Lower Nubian core'],[600,1,'Faras and Lower Nubia'],[649,.82,'before incorporation into Makuria']],
+    outline:nobadiaNile,sources:[nubiaExtent],areaNote:'Nobadia’s independent shading ends at a schematic seventh-century transition. The area subsequently appears as Makuria’s northern reach.'},
+  {recordId:'makuria',name:'Makuria',color:'#7de5d1',frame:[32.1,19.5],zoom:5,
+    stages:[[501,.48,'early Old Dongola core'],[600,.76,'Middle Nile kingdom'],[750,1,'united with Nobadia'],[1150,1,'medieval kingdom'],[1317,.76,'political instability'],[1364,.41,'court leaves Old Dongola']],
+    outline:makuriaNile,sources:[nubiaExtent,lateNubia],areaNote:'The separate northern shading represents incorporated Lower Nubia. The outlines contract schematically before the court’s departure from Old Dongola.',
+    extension:{name:'Makuria · incorporated Lower Nubia',center:[31.46,22.2],outline:nobadiaNile,stages:[[650,.8],[750,1],[1150,1],[1317,.86],[1364,.62]]}},
+  {recordId:'dotawo-gebel-adda',name:'Late Nubian royal authority',color:'#95cfcc',frame:[31.75,22.43],zoom:8,
+    stages:[[1365,1,'northern royal centres'],[1483,.48,'Gebel Adda inscription']],
+    outline:[[31.13,21.53],[31.48,22.07],[31.93,22.92],[32.46,23.17],[32.59,22.79],[32.01,22.56],[31.75,21.9],[31.44,21.42]],
+    sources:[lateNubia],areaNote:'Approximate area of late Christian royal authority around Gebel Adda and Qasr Ibrim. Its relationship to the earlier kingdom is debated.'},
+  {recordId:'alodia-soba',name:'Alodia (Alwa)',color:'#f2c178',frame:[32.8,15.42],zoom:7,
+    stages:[[575,.51,'early Soba core'],[950,1,'Soba’s documented prosperity'],[1200,.82,'later medieval phase'],[1400,.47,'contracting sphere'],[1500,.22,'Soba’s late phase']],
+    outline:[[31.8,14.89],[31.95,15.52],[32.25,16.58],[32.89,16.72],[33.69,15.9],[33.87,14.61],[33.04,14.15],[32.21,14.22]],
+    sources:[['Archaeological survey, The Spatial Organisation of Soba','https://doi.org/10.15184/aqy.2021.158'],lateNubia],areaNote:'Approximate Blue Nile and adjoining Nile sphere. Archaeology anchors the growth and decline of Soba, while the chronology and boundaries of the last kingdom remain uncertain.'}
+];
+
+for (const model of phasedInfluence) {
+  const entry = entries.find(item=>item.id===model.recordId);
+  const displayEnd = model.end ?? entry.end;
+  for (const [index,[date,,phase]] of model.stages.entries()) {
+    const previous = model.stages[index-1]?.[0];
+    const following = model.stages[index+1]?.[0];
+    const start = previous===undefined ? entry.start : Math.floor((previous+date)/2)+1;
+    const end = following===undefined ? displayEnd : Math.floor((date+following)/2);
+    for (const eraId of entry.groups ?? [entry.era]) {
+      const eraRange = eras.find(item=>item.id===eraId);
+      const first = Math.max(start,eraRange.start);
+      const last = Math.min(end,eraRange.end);
+      if (first>last) continue;
+      const year = Math.max(first,Math.min(last,date));
+      politicalSnapshots.push({
+        id:model.recordId+'-reach-'+date+'-'+eraId,recordId:entry.id,era:eraId,year,start:first,end:last,
+        label:model.name+' · '+phase+', c. '+year+' CE',sites:[[entry.id,entry.mapLabel]],model,
+        frame:model.frame,zoom:model.zoom,areaNote:model.areaNote,
+        sources:model.sources ?? [[entry.sourceLabel,entry.source]]
+      });
+    }
+  }
+}
+
+function phasedPoliticalZones(model,year) {
+  const entry = entries.find(item=>item.id===model.recordId);
+  const [lon,lat] = entry.center;
+  const x = influenceAtYear(model.stages.map(([date,,,center])=>[date,center?.[0] ?? lon]),year);
+  const y = influenceAtYear(model.stages.map(([date,,,center])=>[date,center?.[1] ?? lat]),year);
+  const scale = influenceAtYear(model.stages,year);
+  const zones = [[model.name,model.color,model.outline.map(([px,py])=>[x+(px-lon)*scale,y+(py-lat)*scale])]];
+  const extension = model.extension;
+  if (extension && year>=extension.stages[0][0]) {
+    const [cx,cy] = extension.center;
+    const reach = influenceAtYear(extension.stages,year);
+    zones.push([extension.name,model.color,extension.outline.map(([px,py])=>[cx+(px-cx)*reach,cy+(py-cy)*reach])]);
+  }
+  return zones;
+}
 
 for (const entry of entries.filter(item=>item.politicalSnapshot)) {
   const {year,core} = entry.politicalSnapshot;
@@ -49467,6 +50880,7 @@ const politicalInfluencePhases = {
 };
 
 function politicalSnapshotAtYear(snapshot,year) {
+  if (snapshot.model) return {...snapshot,zones:phasedPoliticalZones(snapshot.model,year)};
   if (!snapshot.influence) return snapshot;
   const {snapshot:baseId,center:[x,y],stages} = politicalInfluencePhases[snapshot.influence];
   const base = politicalSnapshots.find(item=>item.id===baseId);
@@ -49527,14 +50941,68 @@ function nileCorridor(path,start,end) {
   return [...bank(axis,1),...bank([...axis].reverse(),1)];
 }
 
+const classicalNorthAfrica = [
+  {id:'carthage-cape-bon',recordId:'carthage',year:-400,start:-500,end:-350,label:'Carthage and Cape Bon · c. 400 BCE',
+    frame:[10.45,36.65],zoom:9,sites:[['carthage','Carthage']],
+    areaNote:'Approximate Punic core around the Gulf of Tunis and Cape Bon. Overseas Punic settlements and maritime exchange had distinct political relationships.',
+    sources:[['UNESCO, Archaeological Site of Carthage','https://whc.unesco.org/en/list/37'],['UNESCO, Punic town of Kerkuane','https://whc.unesco.org/en/list/332']],
+    zones:[['Carthage and Cape Bon · Punic core','#efb987',[[9.72,36.84],[10.18,36.91],[10.38,36.77],[10.77,36.92],[11.1,37.04],[11.09,36.78],[10.82,36.55],[10.59,36.31],[10.04,36.25],[9.7,36.48]]]]},
+  {id:'cyrene-greek-core',recordId:'cyrene-classical',year:-400,start:-440,end:-323,label:'Cyrene and classical Cyrenaica · c. 400 BCE',
+    frame:[21.83,32.65],zoom:9,sites:[['cyrene-classical','Cyrene']],
+    areaNote:'Approximate city and coastal sphere. The evidence leaves the boundaries of authority in the wider Libyan hinterland uncertain.',
+    sources:[['UNESCO, Archaeological Site of Cyrene','https://whc.unesco.org/en/list/190/']],
+    zones:[['Cyrene and the Jebel Akhdar coast','#d8b8ed',[[20.48,32.2],[20.83,32.53],[21.37,32.79],[21.97,32.88],[22.3,32.86],[22.44,32.55],[22.03,32.23],[21.41,32.15],[20.77,32.04]]]]},
+  {id:'garamantes-fezzan-400',recordId:'garamantes-early-wadi-al-ajal',year:-400,start:-500,end:-300,label:'Garamantian oasis centres · c. 400 BCE',
+    frame:[13,26.55],zoom:11,sites:[['garamantes-early-wadi-al-ajal','Wadi al-Ajal']],
+    areaNote:'Approximate Wadi al-Ajal settlement belt. The later Garamantian phase has a separate snapshot.',
+    sources:[['Mattingly, The Archaeology of Fazzan, Volume 3','https://www.jstor.org/content/oa_book_edited/j.ctv2m7c4xg']],
+    zones:[['Garamantes · Wadi al-Ajal oasis core','#dec17d',[[12.36,26.37],[12.6,26.58],[13.14,26.7],[13.69,26.63],[13.78,26.43],[13.28,26.34],[12.76,26.26]]]]},
+  {id:'persian-egypt-first-satrapy',recordId:'egypt-first-persian-period',year:-450,start:-525,end:-405,label:'Achaemenid Egypt · c. 450 BCE',
+    frame:[31.3,27.4],zoom:5,sites:[['egypt-first-persian-period','Memphis']],
+    replacesFootprint:'egypt',areaNote:'Approximate Nile heartland of the Achaemenid satrapy before Amyrtaeus.',
+    zones:[['Achaemenid Egypt · Nile heartland','#d6a5e7',nileCorridor(nileReach,0,6)]]},
+  {id:'egypt-28th-dynasty',recordId:'egypt-amyrtaeus-independence',year:-403,start:-404,end:-399,label:'Egypt under Amyrtaeus · Twenty-eighth Dynasty',
+    frame:[31.3,27.4],zoom:5,sites:[['egypt-amyrtaeus-independence','Sais']],
+    replacesFootprint:'egypt',areaNote:'Approximate Egyptian Nile heartland after the end of the first Achaemenid occupation.',
+    zones:[['Egypt · Twenty-eighth Dynasty','#ffd284',nileCorridor(nileReach,0,6)]]},
+  {id:'kush-napatan-400',recordId:'kush-napata-meroe-400',year:-400,start:-500,end:-300,label:'Kush at Napata and Meroë · c. 400 BCE',
+    frame:[32.36,17.91],zoom:7,sites:[['kush-napata-meroe-400','Nuri · Napata'],['meroe-iron-production','Meroë']],
+    replacesFootprint:'napatan',areaNote:'Shading marks separate cores. Wider frontiers and the exact timing of changes in royal residence are uncertain.',
+    sources:[['UNESCO, Island of Meroe','https://whc.unesco.org/en/list/1336/']],
+    zones:[['Kush · Napata and Nuri','#7de5d1',[[30.96,18.92],[31.44,18.82],[31.94,18.72],[32.37,18.3],[32.1,18.06],[31.57,18.22],[31.2,18.47]]],
+      ['Kush · Meroë and the Nile–Atbara heartland','#7de5d1',[[33.19,17.52],[33.91,17.65],[34.12,17.12],[33.89,16.47],[33.4,16.35],[33.13,16.86]]]]},
+  {id:'saba-marib-400',recordId:'saba-marib',year:-400,start:-550,end:-300,label:'Saba at Marib · c. 400 BCE',
+    frame:[45.35,15.45],zoom:11,sites:[['saba-marib','Marib']],
+    areaNote:'Approximate Marib oasis core in South Arabia, across the Red Sea from the Horn.',
+    sources:[['UNESCO, Landmarks of the Ancient Kingdom of Saba','https://whc.unesco.org/en/list/1700/']],
+    zones:[['Saba · Marib oasis core','#d3ce8c',[[44.89,15.56],[45.11,15.84],[45.57,15.72],[45.82,15.39],[45.63,15.16],[45.17,15.17],[44.96,15.31]]]]}
+];
+const at400Bce = classicalNorthAfrica.filter(snapshot=>snapshot.start<=-400 && -400<=snapshot.end);
+const dmt400Bce = politicalSnapshotAtYear(politicalSnapshots.find(snapshot=>snapshot.id==='dmt-contraction'),-400);
+politicalSnapshots.unshift({id:'africa-400-bce',recordId:'egypt-amyrtaeus-independence',year:-400,start:-400,end:-400,
+  label:'Africa and the Red Sea · 400 BCE',frame:[17,10],zoom:1,overviewOnly:true,
+  sites:at400Bce.flatMap(snapshot=>snapshot.sites).concat(dmt400Bce.sites),
+  zones:at400Bce.flatMap(snapshot=>snapshot.zones).concat(dmt400Bce.zones),
+  replacesFootprint:['egypt','napatan'],
+  areaNote:'Shading marks documented political or settlement cores. Archaeological cultures and language groupings have separate records.'},...classicalNorthAfrica);
+
+const wagaduNeighbours = new Set(['ghana','takrur','gao-early-songhay','diafunu-zafunu','diara','sosso','mema','manden-chiefdoms']);
+const wagadu1200 = politicalSnapshots
+  .filter(snapshot=>wagaduNeighbours.has(snapshot.recordId) && !snapshot.overviewOnly && snapshot.start<=1200 && 1200<=snapshot.end)
+  .map(snapshot=>politicalSnapshotAtYear(snapshot,1200));
+politicalSnapshots.unshift({id:'wagadu-neighbours-1200',recordId:'sosso-wagadu-expansion',year:1200,start:1200,end:1200,
+  label:'Wagadu and neighbouring states · c. 1200 CE',frame:[-8.2,14.5],zoom:3.5,overviewOnly:true,
+  sites:wagadu1200.flatMap(snapshot=>snapshot.sites).concat([['jenne-jeno-medieval-urban-cluster','Jenné-jeno']]),
+  zones:wagadu1200.flatMap(snapshot=>snapshot.zones),
+  areaNote:'Shading identifies approximate cores during Wagadu’s decline. Diafunu’s status is uncertain. Manden predates imperial Mali. Jenné-jeno is an archaeological site. Jolof and Mossi Wagadugu appear at their later dates.'});
+
 function historicalFootprints(markers,politicalAreas) {
-  const enabled = byId('political-influence').checked;
-  if (peopleView || (byId('layer-markers-only').checked && !enabled)) return [];
+  if (peopleView || !byId('political-influence').checked) return [];
   const year = currentYear();
   const shows = (...ids)=>markers.some(entry=>ids.includes(entry.id) && (!eraOverview || entry.id===selected));
   const zones = [];
   const kushiteEgypt = year>=-750 && year<=-663;
-  const areas = new Set(politicalAreas.map(([snapshot])=>snapshot.area));
+  const areas = new Set(politicalAreas.flatMap(([snapshot])=>[snapshot.area].concat(snapshot.replacesFootprint ?? [])));
   if (!areas.has('egypt') && !areas.has('kush') && !kushiteEgypt && shows('egypt')) {
     const reach = influenceAtYear([[-1950,6],[-1860,9],[-1700,9],[-1600,6],[-1550,6],
       [-1450,14],[-1200,14],[-1070,6]],year);
@@ -49550,7 +51018,7 @@ function historicalFootprints(markers,politicalAreas) {
       ['Twenty-fifth Dynasty evidence','https://www.metmuseum.org/it/essays/egypt-in-the-third-intermediate-period-1070-712-b-c']
     ],['kush','egypt']]);
   }
-  if (year>=-760 && year<-250 && !kushiteEgypt && shows('kush')) {
+  if (year>=-760 && year<-250 && !kushiteEgypt && !areas.has('napatan') && shows('kush')) {
     const core = politicalSnapshots.find(snapshot=>snapshot.id==='napatan-kush').zones[0];
     zones.push([...core,[
       ['Napatan history','https://isac.uchicago.edu/sites/default/files/uploads/shared/docs/oimp24.pdf#page=10']
@@ -49575,7 +51043,7 @@ function politicalAreasAtYear() {
     return snapshot?.area || snapshot?.zones ? [[snapshot,1]] : [];
   }
   const year = currentYear();
-  const local = politicalSnapshotsForEra().filter(snapshot=>(snapshot.zones || snapshot.influence) && snapshot.id!=='napatan-kush' && snapshot.start<=year && year<=snapshot.end);
+  const local = politicalSnapshotsForEra().filter(snapshot=>(snapshot.zones || snapshot.influence || snapshot.model) && !snapshot.overviewOnly && snapshot.id!=='napatan-kush' && snapshot.start<=year && year<=snapshot.end);
   return local.map(snapshot=>[politicalSnapshotAtYear(snapshot,year),1]);
 }
 
@@ -49603,7 +51071,7 @@ function appendPoliticalLegend(legend) {
     item.append(link);
     legend.append(item);
   }
-  if (areas.some(([area])=>area.influence)) legend.append(make('small','Outlines expand or contract between historical reference dates. The intervening shapes are schematic.'));
+  if (areas.some(([area])=>area.influence || area.model)) legend.append(make('small','Outlines expand or contract between historical reference dates. The intervening shapes are schematic.'));
   if (!eraOverview && areas.some(([area])=>!area.zones)) {
     legend.append(make('small','Dashed outlines show approximate influence.'));
   }
@@ -49611,13 +51079,19 @@ function appendPoliticalLegend(legend) {
   if (snapshot?.siteLink) legend.append(make('small','Dashed link · documented sites, schematic connection'));
 }
 
+function politicalPolygon(points,className,opacity,label) {
+  return svg('polygon',{class:className,points:points.map(point=>point.join(',')).join(' '),
+    opacity,tabindex:0,role:'img','aria-label':label});
+}
+
 function drawPoliticalArea(markers,snapshot,opacity) {
   if (snapshot.zones) {
     for (const [label,color,coordinates] of snapshot.zones) {
       const points = coordinates.map(([lon,lat])=>mapPoint(lon,lat));
       if (points.some(point=>!point)) continue;
-      const polygon = svg('polygon',{class:snapshot.zoom ? 'political-area regional-influence' : 'political-area','data-zone':label,
-        points:points.map(point=>point.join(',')).join(' '),opacity,'aria-hidden':'true'});
+      const className = snapshot.zoom ? 'political-area regional-influence' : 'political-area';
+      const polygon = politicalPolygon(points,className,opacity,label + ' (schematic extent)');
+      polygon.setAttribute('data-zone',label);
       polygon.style.setProperty('--political-color',color);
       markers.append(polygon);
     }
@@ -49650,8 +51124,8 @@ function drawPoliticalArea(markers,snapshot,opacity) {
   });
   const points = [...edge(1,corridor),...edge(-1,[...corridor].reverse())];
   if (points.some(point=>!point)) return;
-  markers.append(svg('polygon',{class:snapshot.area==='egypt' ? 'political-area' : 'political-area kushite',
-    points:points.map(point=>point.join(',')).join(' '),opacity,'aria-hidden':'true'}));
+  const className = snapshot.area==='egypt' ? 'political-area' : 'political-area kushite';
+  markers.append(politicalPolygon(points,className,opacity,snapshot.label + ' (approximate Nile corridor)'));
 }
 
 function projectedPoliticalSites(snapshot) {
@@ -50733,15 +52207,20 @@ function hideMapMarkerTooltip() {
   markerTooltip.hidden = true;
 }
 
-function showMapMarkerTooltip(marker) {
+const mapTooltipTarget = '.marker[role="button"], .political-area';
+
+function showMapMarkerTooltip(marker,event) {
   hideMapMarkerTooltip();
-  const pin = marker.querySelector('.pin,.people-overview-pin');
-  if (!pin) return;
+  const area = marker.matches('.political-area');
+  const anchorElement = area ? marker : marker.querySelector('.pin,.people-overview-pin');
+  if (!anchorElement) return;
   tooltipMarker = marker;
-  marker.classList.add('has-marker-tooltip');
+  if (!area) marker.classList.add('has-marker-tooltip');
   markerTooltip.textContent = marker.querySelector('.map-label')?.textContent || marker.getAttribute('aria-label');
   markerTooltip.hidden = false;
-  const anchor = pin.getBoundingClientRect();
+  const anchor = area && event
+    ? {left:event.clientX,right:event.clientX,top:event.clientY,bottom:event.clientY}
+    : anchorElement.getBoundingClientRect();
   const bounds = map.getBoundingClientRect();
   const viewport = mapSvg.getBoundingClientRect();
   const {width,height} = markerTooltip.getBoundingClientRect();
@@ -50753,14 +52232,14 @@ function showMapMarkerTooltip(marker) {
 }
 
 mapSvg.addEventListener('pointerover',event=>{
-  const marker = event.target.closest('.marker[role="button"]');
-  if (event.pointerType!=='touch' && marker && !marker.contains(event.relatedTarget)) showMapMarkerTooltip(marker);
+  const marker = event.target.closest(mapTooltipTarget);
+  if (event.pointerType!=='touch' && marker && !marker.contains(event.relatedTarget)) showMapMarkerTooltip(marker,event);
 });
 mapSvg.addEventListener('pointerout',event=>{
   if (tooltipMarker?.contains(event.target) && !tooltipMarker.contains(event.relatedTarget)) hideMapMarkerTooltip();
 });
 mapSvg.addEventListener('focusin',event=>{
-  const marker = event.target.closest('.marker[role="button"]');
+  const marker = event.target.closest(mapTooltipTarget);
   if (marker?.matches(':focus-visible')) showMapMarkerTooltip(marker);
 });
 mapSvg.addEventListener('focusout',event=>{
