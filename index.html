@@ -258,6 +258,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 <label id="political-period-option" hidden>Political snapshots <select id="political-period">
   <option value="">Choose a snapshot</option>
 </select></label>
+<label id="people-political-polity-option" hidden>Linked polity <select id="people-political-polity"></select></label>
+<label id="people-political-year-option" hidden>Influence year <input id="people-political-year" type="range" step="1"> <output id="people-political-date" for="people-political-year"></output></label>
 <label>Basemap <select id="basemap" aria-label="Basemap"><option value="standard">Standard</option><option value="satellite">Satellite</option><option value="terrain" selected>Terrain</option></select></label>
 <label>View <select id="projection" aria-label="Map projection"><option value="flat">2D map</option><option value="globe">3D globe</option></select></label>
 <button id="zoom-in" type="button" aria-label="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out">−</button><button id="reset-map" type="button">Reset view</button>
@@ -23125,6 +23127,9 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         ]
       ],
       "mali": [
+        ["maninka","mali","Manden communities linked to the imperial political core","Political core"],
+        ["songhai-people","gao-early-songhay","Gao retained local Songhay rulers during a period of subordination to Mali.","Tributary ties","Late 13th to early 14th centuries"],
+        ["haalpulaar","takrur","Takrur remained a regional center during a period of subordination to Mali.","Regional context for tributary ties","Late 13th to early 14th centuries"],
         [
           "mande",
           "mali",
@@ -56999,8 +57004,12 @@ function setView(isPeople) {
   if (isPeople) {
     byId('early-holocene-guide').hidden = true;
     byId('prehistoric-routes-option').hidden = true;
-    byId('political-influence-option').hidden = true;
+    byId('political-influence-option').hidden = false;
     byId('political-period-option').hidden = true;
+  }
+  if (!isPeople) {
+    byId('people-political-polity-option').hidden = true;
+    byId('people-political-year-option').hidden = true;
   }
   byId('people-view').setAttribute('aria-pressed', isPeople);
   byId('atlas-view').setAttribute('aria-pressed', !isPeople);
@@ -57136,6 +57145,7 @@ function renderProfile() {
     }
   }
   appendPeopleLanguageKey(legend,[profile]);
+  appendPeoplePoliticalLegend(legend);
   if (earlierPeopleLocations(profile.chapters,index).length) legend.append(make('small','○ Earlier areas of continued presence'));
   appendLayerLegend(legend);
   const destination = byId('destination');
@@ -57988,7 +57998,11 @@ function historicalFootprints(markers,politicalAreas) {
 }
 
 function politicalAreasAtYear() {
-  if (peopleView || !byId('political-influence').checked) return [];
+  if (!byId('political-influence').checked) return [];
+  if (peopleView) {
+    const {snapshot,year} = peoplePoliticalLayers();
+    return snapshot ? [[politicalSnapshotAtYear(snapshot,year),1]] : [];
+  }
   if (eraOverview) {
     const snapshot = visiblePoliticalSnapshot();
     return snapshot?.area || snapshot?.zones ? [[snapshot,1]] : [];
@@ -58291,6 +58305,100 @@ function populateFilter(id, label, values, name) {
 }
 
 const allPeoplePolities = Object.assign({},...Object.values(peopleByPolity));
+
+// Some phases are indexed under a specific event rather than the polity.
+const peoplePoliticalPhaseRecords = {
+  egypt:['old-kingdom-elephantine','semna-middle-kingdom-forts','thutmose-iii-gebel-barkal','egypt-first-persian-period','egypt-amyrtaeus-independence'],
+  kush:['kush-napata-meroe-400','meroitic-frontier'],
+  kaabu:['kaabu-kansala-fall'],
+  bornu:['sayfawa-kanem-bornu-relocation','bornu-sayfawa-succession'],
+  'garama-fezzan':['garamantes-early-wadi-al-ajal']
+};
+let peoplePoliticalContext;
+
+function peoplePoliticalLayers() {
+  const menu = byId('people-political-polity');
+  const slider = byId('people-political-year');
+  const polity = peopleOverview ? selectedPeoplePolity() : null;
+  const chapter = profile?.chapters[Number(byId('timeline').value)];
+  const ids = profile ? new Set([profile.id])
+    : new Set(peopleMultiSelect ? peopleOnOverviewMap(byId('people-region').value,polity).filter(person=>selectedPeople.has(person.id)).map(person=>person.id) : []);
+  const options = [];
+  for (const [id,members] of Object.entries(allPeoplePolities)) {
+    const related = members.filter(([personId])=>ids.has(personId));
+    if (polity ? id!==polity.entry.id : !related.length) continue;
+    const records = new Set([id,...(peoplePoliticalPhaseRecords[id] || [])]);
+    const snapshots = politicalSnapshots.filter(snapshot=>!snapshot.overviewOnly &&
+      records.has(snapshot.recordId ?? snapshot.id) && (snapshot.zones || snapshot.area || snapshot.model || snapshot.influence));
+    if (snapshots.length) options.push({id,entry:entries.find(entry=>entry.id===id),related,
+      snapshots:snapshots.sort((a,b)=>a.year-b.year)});
+  }
+  const context = JSON.stringify([profile?.id,chapter?.id,polity?.entry.id,[...ids]]);
+  if (context!==peoplePoliticalContext) {
+    peoplePoliticalContext = context;
+    const preferred = options.find(option=>option.id===chapter?.atlasEntry ||
+      option.related.some(([,chapterId])=>chapterId===chapter?.id));
+    menu.replaceChildren(...options.map(({id,entry})=>new Option(entry.name,id)));
+    if (preferred) menu.value = preferred.id;
+    slider.dataset.polity = '';
+  }
+  const enabled = byId('political-influence').checked;
+  const option = options.find(item=>item.id===menu.value);
+  byId('people-political-polity-option').hidden = !enabled || !options.length;
+  byId('people-political-year-option').hidden = !enabled || !option;
+  if (!enabled || !option) return {options};
+  if (slider.dataset.polity!==option.id) {
+    slider.dataset.polity = option.id;
+    const position = year=>year<0 ? year+1 : year;
+    slider.min = position(Math.min(...option.snapshots.map(snapshot=>snapshot.start)));
+    slider.max = position(Math.max(...option.snapshots.map(snapshot=>snapshot.end)));
+    const anchor = chapter?.atlasYear;
+    slider.value = position(option.snapshots.some(snapshot=>snapshot.start<=anchor && anchor<=snapshot.end)
+      ? anchor : option.snapshots[0].year);
+  }
+  const position = Number(slider.value);
+  const year = position<=0 ? position-1 : position;
+  const date = formatYear(year,'BCE');
+  byId('people-political-date').textContent = date;
+  slider.setAttribute('aria-valuetext',date);
+  const snapshot = option.snapshots.find(item=>item.start<=year && year<=item.end);
+  return {option,snapshot,year,options};
+}
+
+function appendPeoplePoliticalLegend(legend) {
+  if (!byId('political-influence').checked) return;
+  const {option,snapshot,year} = peoplePoliticalLayers();
+  if (!option) {
+    const message = profile || selectedPeople.size || selectedPeoplePolity()
+      ? 'No mapped political influence for this selection.'
+      : 'Open a people profile, select peoples, or browse by polity to see linked political maps.';
+    legend.append(make('small',message));
+    return;
+  }
+  legend.append(make('small',snapshot?.label ?? 'No mapped phase for this year.'));
+  const mapped = snapshot && politicalSnapshotAtYear(snapshot,year);
+  for (const [label,color] of mapped?.zones || []) {
+    const key = make('small',label);
+    const dot = make('i','','legend-dot');
+    dot.style.background = color;
+    key.prepend(dot);
+    legend.append(key);
+  }
+  if (snapshot) legend.append(make('small',snapshot.model || snapshot.influence
+    ? 'Approximate influence interpolated between historical reference dates.'
+    : 'Approximate influence for the mapped phase.'));
+  for (const [id,,detail,role,period] of option.related) {
+    const name = people.find(person=>person.id===id).name;
+    legend.append(make('small',[name,role,detail,period].filter(Boolean).join(' · ')));
+  }
+  for (const [name,url] of snapshot?.sources || []) {
+    const link = make('a',name);
+    link.href = url;
+    const item = make('small','');
+    item.append(link);
+    legend.append(item);
+  }
+}
 
 function peoplePolitiesIn(region) {
   return region==='all' ? allPeoplePolities : peopleByPolity[region] || {};
@@ -58666,6 +58774,7 @@ function renderPeopleOverview() {
   legend.replaceChildren(make('small',prehistoric ? '● Approximate fossil, site or regional locations' : '● Approximate profile locations · colored by language grouping'));
   const layers = peopleOverviewLayers(region.value,polity);
   appendPeopleLanguageKey(legend,peopleLayerMarkers(peopleOnOverviewMap(region.value,polity),layers));
+  appendPeoplePoliticalLegend(legend);
   byId('active-heading').textContent = polity ? 'Communities and connections' : 'People profile';
   if (polity) renderPeoplePolity(polity);
   const showGroupEvents = byId('people-browse').value === 'language' && (group || family);
@@ -59269,6 +59378,8 @@ byId('paleogeography').addEventListener('change',render);
 byId('prehistoric-routes').addEventListener('change',render);
 byId('layer-markers-only').addEventListener('change',render);
 byId('political-influence').addEventListener('change',render);
+byId('people-political-polity').addEventListener('change',render);
+byId('people-political-year').addEventListener('input',render);
 byId('political-period').addEventListener('change',event=>{
   const snapshot = politicalSnapshots.find(item=>item.id===event.target.value);
   if (snapshot) {
