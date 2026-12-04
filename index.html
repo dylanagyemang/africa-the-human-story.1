@@ -55918,6 +55918,7 @@ let profile = null;
 let peopleView = false;
 let atlasPosition;
 let peopleOverview = false;
+let profileOverview = false;
 let peopleMultiSelect = false;
 let peopleExpandProfiles = false;
 const selectedPeople = new Set();
@@ -57019,6 +57020,7 @@ function appendLinkedPeople(container, entry) {
 }
 function nudge(direction) {
   if (peopleOverview) return;
+  if (profile) profileOverview = false;
   if (!profile) {
     eraOverview = false;
     timelineScrubbing = false;
@@ -57035,6 +57037,7 @@ for (const [index,item] of eras.entries()) {
   byId('eras').append(button);
 }
 slider.addEventListener('input',()=>{
+  if (profile) profileOverview = false;
   if (!peopleView) {
     eraOverview = false;
     timelineScrubbing = true;
@@ -57051,7 +57054,8 @@ slider.addEventListener('wheel',event => {
 byId('earlier').addEventListener('click',() => nudge(-1));
 byId('later').addEventListener('click',() => nudge(1));
 byId('era-overview').addEventListener('click',()=>{
-  eraOverview = true;
+  if (profile) profileOverview = !profileOverview;
+  else eraOverview = true;
   render();
 });
 function selectTimelineChapter(value) {
@@ -57094,7 +57098,7 @@ function setView(isPeople) {
   panel.setAttribute('role',isPeople?'region':'tabpanel');
   if (isPeople) panel.setAttribute('aria-labelledby','milestone-title');
   slider.disabled = peopleOverview;
-  byId('era-overview').hidden = isPeople;
+  byId('era-overview').hidden = isPeople && (!profile || profile.chapters.length<2);
   byId('milestone-title').textContent = isPeople ? profile?.name || 'People by region' : 'Timeline';
   byId('rail-help').textContent = isPeople ? profile?.intro || '' : 'Jump to a year or site.';
   byId('active-heading').textContent = isPeople ? 'People profile' : 'On the map';
@@ -57113,6 +57117,7 @@ function openProfile(person, chapterIndex = 0) {
   }
   peopleView = true;
   peopleOverview = false;
+  profileOverview = false;
   profile = person;
   setView(true);
   renderPeopleSearch();
@@ -57130,7 +57135,7 @@ function openProfile(person, chapterIndex = 0) {
     const button = make('button','');
     button.type = 'button';
     button.append(make('time',chapter.date),document.createTextNode(chapter.label));
-    button.addEventListener('click',() => { slider.value = index; render(); });
+    button.addEventListener('click',() => openPeopleChapter(index));
     li.append(button);
     milestones.append(li);
   }
@@ -57182,15 +57187,51 @@ function appendPeopleMilestones(container, peopleIds, currentEntry) {
   container.append(details);
 }
 
+function openPeopleChapter(index) {
+  profileOverview = false;
+  slider.value = index;
+  render();
+}
+
 function renderProfile() {
   const index = Number(slider.value);
   const chapter = profile.chapters[index];
+  byId('era-overview').textContent = profileOverview ? 'Return to current chapter' : 'Show profile overview';
+  byId('era-overview').disabled = false;
+  byId('trade-routes').disabled = !profileOverview;
+  byId('people-migration-option').hidden = !profileOverview;
+  byId('people-connection-option').hidden = !profileOverview;
+  byId('milestones').querySelectorAll('button').forEach((button,i) =>
+    button.setAttribute('aria-current',!profileOverview && i===index));
+  if (profileOverview) {
+    const title = profile.name + ' overview';
+    byId('year').value = title;
+    byId('map-date').textContent = title;
+    slider.setAttribute('aria-valuetext',chapter.date + ' · ' + chapter.label);
+    byId('earlier').disabled = index===0;
+    byId('later').disabled = index===profile.chapters.length-1;
+    byId('destination').hidden = true;
+    const active = byId('active');
+    active.replaceChildren();
+    appendPeopleProfileNavigation(active,profile);
+    const record = byId('record');
+    record.replaceChildren(make('h3',title),make('p',profile.intro));
+    appendPeopleMilestones(record,new Set([profile.id]));
+    renderMapEntries();
+    const legend = byId('legend');
+    legend.replaceChildren(make('small','● Approximate chapter locations'));
+    appendPeopleLanguageKey(legend,[profile]);
+    appendPeoplePoliticalLegend(legend);
+    for (const [layer,label] of [['trade-routes','Trade corridors'],['people-migration-layer','Migration routes'],['people-connection-layer','Descent & integration connections']]) {
+      if (byId(layer).checked) legend.append(make('small',label+' · schematic'));
+    }
+    return;
+  }
   byId('year').value = chapter.date;
   byId('map-date').textContent = chapter.date;
   slider.setAttribute('aria-valuetext',chapter.date + ' · ' + chapter.label);
   byId('earlier').disabled = index === 0;
   byId('later').disabled = index === profile.chapters.length - 1;
-  byId('milestones').querySelectorAll('button').forEach((button,i) => button.setAttribute('aria-current', i === index));
   renderMapEntries();
   const legend=byId('legend');
   const connection = isPeopleConnection(profile,chapter);
@@ -58236,6 +58277,10 @@ function renderMapEntries() {
     drawPeopleOverview(markers);
     return;
   }
+  if (profile && profileOverview) {
+    drawIndividualPeopleOverview(markers,profile);
+    return;
+  }
   if (!profile) {
     const year=currentYear();
     const active=timelineEntries(year);
@@ -58937,6 +58982,33 @@ function drawPeopleOverviewLayers(markers, layers, selectedConnection = false) {
       if (direction) line.setAttribute('marker-end','url(#connection-arrow)');
       appendRouteStroke(mapRouteAction(markers,routeLabel,open),line);
     }
+  }
+}
+
+function drawIndividualPeopleOverview(markers,person) {
+  const chapters = person.chapters.map((chapter,id)=>({id,chapter,center:chapter.center}));
+  const layers = [];
+  for (const {chapter} of chapters) {
+    const connection = isPeopleConnection(person,chapter);
+    if (byId('trade-routes').checked && chapter.tradeStops?.length) layers.push({kind:'trade',chapter,person});
+    if (connection && byId('people-connection-layer').checked) layers.push({kind:'connection',chapter,person});
+    if (!connection && chapter.destinationCenter && byId('people-migration-layer').checked) layers.push({kind:'migration',chapter,person});
+  }
+  drawPeopleOverviewLayers(markers,layers);
+  const positions = overviewMarkerPositions(chapters,true);
+  for (const {id,chapter,center} of chapters) {
+    const point = mapPoint(...center);
+    if (!point) continue;
+    const [x,y] = point;
+    const [cx,cy] = positions.get(id) ?? point;
+    const marker = mapRouteAction(markers,chapter.label,()=>openPeopleChapter(id));
+    marker.querySelector('title')?.remove();
+    marker.classList.add('marker','people-overview-marker');
+    if (cx!==x || cy!==y) marker.append(svg('line',{class:'people-overview-leader',x1:x,y1:y,x2:cx,y2:cy}));
+    marker.append(svg('circle',{class:'people-overview-pin',cx,cy,r:5*mapPinScale()}));
+    const label = svg('text',{class:'map-label',x:cx+8,y:cy+4});
+    label.textContent = chapter.mapLabel;
+    marker.append(label);
   }
 }
 
