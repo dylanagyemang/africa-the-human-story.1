@@ -60,8 +60,6 @@ h2,h3{font:1.35rem/1.13 Georgia,serif;margin:0}
 .political-area[data-zone]{fill:var(--political-color);stroke:var(--political-color)}
 .political-area.regional-influence{fill-opacity:.42;stroke-width:2;stroke-opacity:1}
 .political-site .map-label{stroke-width:calc(4px * var(--map-label-scale, 1))}
-.political-view .marker:not(.political-site):not([data-geography-study]) .region,
-.political-view .marker:not(.political-site):not([data-geography-study]) .map-label{display:none}
 .map-date{position:absolute;top:.7rem;left:.7rem;z-index:1;color:var(--gold);background:#10191eea;border:1px solid #566064;border-radius:.5rem;padding:.38rem .64rem;font:1.05rem Georgia,serif}
 .legend{position:absolute;bottom:.55rem;left:.65rem;right:.65rem;margin:0;color:#e1e6df;background:#0b141bea;width:max-content;max-width:calc(100% - 1.3rem);padding:.3rem .55rem;border-radius:.35rem;font-size:.75rem}
 .detail h2{color:var(--gold)}
@@ -454,6 +452,564 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     }
   ],
   "entries": [
+    {
+      "id": "daju-kingdom",
+      "name": "Daju kingdom",
+      "mapLabel": "Daju kingdom",
+      "era": "kingdoms",
+      "kind": "region",
+      "start": 1250,
+      "end": 1450,
+      "center": [
+        24.35,
+        12.9
+      ],
+      "region": "Jebel Marra and southern Darfur",
+      "period": "Medieval Darfur · approximate display window",
+      "summary": "Early Darfur dynastic traditions associate Daju rulers with the southern Jebel Marra area. The succession of rulers and the kingdom’s extent remain poorly documented.",
+      "sourceLabel": "Darfur · Historical background and dynastic traditions",
+      "source": "https://www.sarpn.org/documents/d0001277/PNADC475_Darfur_Febr2005_Chap2.pdf#page=2",
+      "researchCaution": "The marker locates an approximate study region. The chronology and territorial limits are uncertain.",
+      "politicalSnapshot": {
+        "year": 1350
+      }
+    },
+    {
+      "id": "tunjur-kingdom",
+      "name": "Tunjur kingdom",
+      "mapLabel": "Tunjur kingdom",
+      "era": "kingdoms",
+      "kind": "region",
+      "start": 1450,
+      "end": 1599,
+      "center": [
+        24.6,
+        14.05
+      ],
+      "region": "Northern Jebel Marra and northern Darfur",
+      "period": "15th–16th centuries CE · selected phase",
+      "summary": "Tunjur rulers preceded the Keira dynasty in Darfur. Historical traditions also associate Tunjur rule with Wadai, though the chronology and degree of authority differed across regions.",
+      "sourceLabel": "Darfur · Historical background and dynastic traditions",
+      "source": "https://www.sarpn.org/documents/d0001277/PNADC475_Darfur_Febr2005_Chap2.pdf#page=2",
+      "researchCaution": "The marker locates an approximate study region. The chronology and territorial limits are uncertain.",
+      "politicalSnapshot": {
+        "year": 1550
+      }
+    },
+    {
+      "id": "darfur-sultanate",
+      "name": "Darfur Sultanate",
+      "mapLabel": "Darfur Sultanate",
+      "era": "modern",
+      "kind": "region",
+      "start": 1650,
+      "end": 1874,
+      "center": [
+        25.35,
+        13.63
+      ],
+      "region": "Jebel Marra and the al-Fashir region, Sudan",
+      "period": "c. 1650–1874 CE · selected phase",
+      "summary": "The Keira sultanate grew from a core near Jebel Marra. Its reach shifted with dynastic expansion, caravan commerce and later conquest. Keira rule resumed in 1898 after the earlier sultanate fell in 1874.",
+      "sourceLabel": "R. S. O’Fahey · Historical traditions of the Darfur Sultanate",
+      "source": "https://www.jfmorton.co.uk/pdfs/A%20Darfur%20Compendium.pdf#page=32",
+      "researchCaution": "The shading locates an approximate political core. The recorded dates highlight the phase shown. Authority beyond the core varied.",
+      "politicalSnapshot": {
+        "year": 1785,
+        "core": [
+          1.65,
+          1.35
+        ]
+      }
+    },
+    {
+      "id": "mahdiyya-sudan",
+      "name": "Mahdiyya · Mahdist state in Sudan",
+      "mapLabel": "Mahdiyya",
+      "era": "modern",
+      "kind": "region",
+      "start": 1885,
+      "end": 1898,
+      "center": [
+        32.47,
+        15.65
+      ],
+      "region": "Omdurman and the central Nile region, Sudan",
+      "period": "c. 1885–1898 CE · selected phase",
+      "summary": "Muhammad Ahmad’s movement established a state after taking Khartoum in 1885. Khalifa Abdullahi governed from Omdurman until 1898. This snapshot locates the central seat of government.",
+      "sourceLabel": "Ordinary Sudan · Governing Men and their Souls",
+      "source": "https://horizon.documentation.ird.fr/exl-doc/pleins_textes/2025-04/010093194.pdf#page=549",
+      "researchCaution": "The shading locates an approximate political core. The recorded dates highlight the phase shown. Authority beyond the core varied.",
+      "politicalSnapshot": {
+        "year": 1890,
+        "core": [
+          1.5,
+          2
+        ]
+      }
+    },
+    {
+      "id": "sennar-funj-sultanate",
+      "name": "Funj Sultanate of Sennar",
+      "mapLabel": "Funj Sultanate of Sennar",
+      "era": "kingdoms",
+      "kind": "region",
+      "start": 1504,
+      "end": 1821,
+      "center": [
+        33.57,
+        13.55
+      ],
+      "region": "Sennar and the Blue Nile region, Sudan",
+      "period": "c. 1504–1821 CE · selected phase",
+      "summary": "The Funj sultans governed from Sennar. Their authority extended across the Gezira and parts of the Nile valley before the Egyptian conquest of 1821.",
+      "sourceLabel": "O’Fahey and Spaulding · Kingdoms of the Sudan",
+      "source": "https://www.routledge.com/Kingdoms-of-the-Sudan/OFahey-Spaulding/p/book/9781138211537",
+      "researchCaution": "The shading locates an approximate political core. The recorded dates highlight the phase shown. Authority beyond the core varied.",
+      "politicalSnapshot": {
+        "year": 1550,
+        "core": [
+          0.9,
+          1.45
+        ]
+      },
+      "groups": [
+        "kingdoms",
+        "modern"
+      ]
+    },
+    {
+      "id": "shilluk-kingdom",
+      "name": "Shilluk kingdom at Fashoda",
+      "mapLabel": "Shilluk kingdom at Fashoda",
+      "era": "modern",
+      "kind": "region",
+      "start": 1690,
+      "end": 1861,
+      "center": [
+        32.11,
+        9.89
+      ],
+      "region": "Fashoda (Kodok) and the White Nile, South Sudan",
+      "period": "c. 1690–1861 CE · selected phase",
+      "summary": "Shilluk oral tradition attributes the establishment of Fashoda as a royal center to Reth Tugo. The town became a center of royal investiture and the cult of Nyikang.",
+      "sourceLabel": "UNESCO · Shilluk kingship and the Fashoda tradition",
+      "source": "https://ich.unesco.org/doc/src/00153-EN.pdf?v=1268152631#page=3",
+      "researchCaution": "The shading locates an approximate political core. The recorded dates highlight the phase shown. Authority beyond the core varied.",
+      "politicalSnapshot": {
+        "year": 1700,
+        "core": [
+          0.45,
+          1
+        ]
+      }
+    },
+    {
+      "id": "wadai-sultanate",
+      "name": "Wadai Sultanate at Ouara",
+      "mapLabel": "Wadai Sultanate at Ouara",
+      "era": "modern",
+      "kind": "region",
+      "start": 1635,
+      "end": 1850,
+      "center": [
+        20.7,
+        14.1833
+      ],
+      "region": "Ouara and the eastern Chadian highlands",
+      "period": "c. 1635–1850 CE · selected phase",
+      "summary": "Abd al-Karim established a Muslim dynasty in Wadai in the early seventeenth century. Ouara was an early royal center. The court moved to Abéché in the nineteenth century.",
+      "sourceLabel": "H. J. Fisher · The Central Sahara and Sudan",
+      "source": "https://doi.org/10.1017/CHOL9780521204132.004",
+      "researchCaution": "The shading locates an approximate political core. The recorded dates highlight the phase shown. Authority beyond the core varied.",
+      "politicalSnapshot": {
+        "year": 1700,
+        "core": [
+          1.1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "damagaram-sultanate",
+      "name": "Sultanate of Damagaram",
+      "mapLabel": "Sultanate of Damagaram",
+      "era": "modern",
+      "kind": "region",
+      "start": 1800,
+      "end": 1899,
+      "center": [
+        8.99,
+        13.81
+      ],
+      "region": "Zinder region, southern Niger",
+      "period": "c. 1800–1899 CE · selected phase",
+      "summary": "Damagaram began as a tributary of Bornu. In the nineteenth century its rulers consolidated authority around Zinder and expanded commerce along Saharan routes.",
+      "sourceLabel": "Precolonial Agroforestry and its Implications · The Sultanate of Damagaram",
+      "source": "https://apps.worldagroforestry.org/Units/Library/Books/Book%2085/faidherbia%20albida/html/precolonial.htm?n=61",
+      "researchCaution": "The shading locates an approximate political core. The recorded dates highlight the phase shown. Authority beyond the core varied.",
+      "politicalSnapshot": {
+        "year": 1870,
+        "core": [
+          0.85,
+          0.75
+        ]
+      },
+      "peopleMilestone": {
+        "year": 1870,
+        "kind": "Regional political history",
+        "profiles": [
+          "hausa"
+        ],
+        "impact": "Damagaram began as a tributary of Bornu. In the nineteenth century its rulers consolidated authority around Zinder and expanded commerce along Saharan routes."
+      }
+    },
+    {
+      "id": "baol-kingdom",
+      "name": "Kingdom of Baol (Bawol)",
+      "mapLabel": "Kingdom of Baol (Bawol)",
+      "era": "kingdoms",
+      "kind": "region",
+      "start": 1550,
+      "end": 1599,
+      "center": [
+        -16.35,
+        14.73
+      ],
+      "region": "West-central Senegal",
+      "period": "c. 1550–1599 CE · selected phase",
+      "summary": "Baol emerged as an autonomous kingdom as Jolof’s authority fractured. Its relations with neighboring Cayor shifted over time.",
+      "sourceLabel": "Cambridge University Press · Bringing Old States Back In",
+      "source": "https://www.cambridge.org/core/books/precolonial-legacies-in-postcolonial-politics/bringing-old-states-back-in/3056CDAD4D50D55FC6DD5E16D0F575F1",
+      "researchCaution": "The shading locates an approximate political core. The recorded dates highlight the phase shown. Authority beyond the core varied.",
+      "politicalSnapshot": {
+        "year": 1580,
+        "core": [
+          0.65,
+          0.32
+        ]
+      },
+      "peopleMilestone": {
+        "year": 1580,
+        "kind": "Regional political history",
+        "profiles": [
+          "wolof"
+        ],
+        "impact": "Baol emerged as an autonomous kingdom as Jolof’s authority fractured. Its relations with neighboring Cayor shifted over time."
+      }
+    },
+    {
+      "id": "niumi-kingdom",
+      "name": "Kingdom of Niumi (Ñoomi)",
+      "mapLabel": "Kingdom of Niumi (Ñoomi)",
+      "era": "modern",
+      "kind": "region",
+      "start": 1750,
+      "end": 1860,
+      "center": [
+        -16.53,
+        13.53
+      ],
+      "region": "North bank of the Gambia River mouth",
+      "period": "c. 1750–1860 CE · selected phase",
+      "summary": "Niumi was a Mandinka-ruled river kingdom. Its position at the estuary shaped its access to Atlantic trade and brought together communities of several backgrounds.",
+      "sourceLabel": "Niumi: A Nineteenth-Century Mandingo Kingdom",
+      "source": "https://www.cambridge.org/core/journals/africa/article/abs/niumi-a-nineteenthcentury-mandingo-kingdom/92E56E073BD4C0C7CB213E1580688DDB",
+      "researchCaution": "The shading locates an approximate political core. The recorded dates highlight the phase shown. Authority beyond the core varied.",
+      "politicalSnapshot": {
+        "year": 1850,
+        "core": [
+          0.4,
+          0.18
+        ]
+      },
+      "peopleMilestone": {
+        "year": 1850,
+        "kind": "Regional political history",
+        "profiles": [
+          "mandinka"
+        ],
+        "impact": "Niumi was a Mandinka-ruled river kingdom. Its position at the estuary shaped its access to Atlantic trade and brought together communities of several backgrounds."
+      }
+    },
+    {
+      "id": "saloum-kingdom",
+      "name": "Kingdom of Saloum (Saalum)",
+      "mapLabel": "Kingdom of Saloum (Saalum)",
+      "era": "modern",
+      "kind": "region",
+      "start": 1650,
+      "end": 1850,
+      "center": [
+        -16.02,
+        14.18
+      ],
+      "region": "Saloum River and adjoining provinces, Senegal",
+      "period": "c. 1650–1850 CE · selected phase",
+      "summary": "Saloum was a Seereer kingdom with a Gelwaar royal tradition. Its provincial authorities retained substantial autonomy within the kingdom.",
+      "sourceLabel": "Cambridge University Press · Bringing Old States Back In",
+      "source": "https://www.cambridge.org/core/books/precolonial-legacies-in-postcolonial-politics/bringing-old-states-back-in/3056CDAD4D50D55FC6DD5E16D0F575F1",
+      "researchCaution": "The shading locates an approximate political core. The recorded dates highlight the phase shown. Authority beyond the core varied.",
+      "politicalSnapshot": {
+        "year": 1750,
+        "core": [
+          0.75,
+          0.45
+        ]
+      },
+      "peopleMilestone": {
+        "year": 1750,
+        "kind": "Regional political history",
+        "profiles": [
+          "sereer"
+        ],
+        "impact": "Saloum was a Seereer kingdom with a Gelwaar royal tradition. Its provincial authorities retained substantial autonomy within the kingdom."
+      }
+    },
+    {
+      "id": "gajaaga-kingdom",
+      "name": "Gajaaga (Galam)",
+      "mapLabel": "Gajaaga (Galam)",
+      "era": "modern",
+      "kind": "region",
+      "start": 1818,
+      "end": 1858,
+      "center": [
+        -12.1,
+        14.91
+      ],
+      "region": "Upper Senegal River near Bakel and the Falémé",
+      "period": "c. 1818–1858 CE · selected phase",
+      "summary": "Gajaaga was a Soninke trading state on the upper Senegal. The 1858 treaty transferred territory near Bakel to France and undermined the polity’s territorial integrity.",
+      "sourceLabel": "IRD · L’État soninké du Gajaaga de 1818 à 1858",
+      "source": "https://www.documentation.ird.fr/hor/fdi%3A34962",
+      "researchCaution": "The shading locates an approximate political core. The recorded dates highlight the phase shown. Authority beyond the core varied.",
+      "politicalSnapshot": {
+        "year": 1840,
+        "core": [
+          0.8,
+          0.32
+        ]
+      },
+      "peopleMilestone": {
+        "year": 1840,
+        "kind": "Regional political history",
+        "profiles": [
+          "soninke"
+        ],
+        "impact": "Gajaaga was a Soninke trading state on the upper Senegal. The 1858 treaty transferred territory near Bakel to France and undermined the polity’s territorial integrity."
+      }
+    },
+    {
+      "id": "wuli-kingdom",
+      "name": "Kingdom of Wuli (Ouli)",
+      "mapLabel": "Kingdom of Wuli (Ouli)",
+      "era": "modern",
+      "kind": "region",
+      "start": 1700,
+      "end": 1850,
+      "center": [
+        -13.98,
+        13.47
+      ],
+      "region": "Upper Gambia River, northern bank",
+      "period": "c. 1700–1850 CE · selected phase",
+      "summary": "Wuli was one of the Mandinka-ruled states along the Gambia River. It participated in the commercial networks linking the upper river to Atlantic markets.",
+      "sourceLabel": "Historical Dictionary of The Gambia · Mandinka river kingdoms",
+      "source": "https://gambia.actionaid.org/sites/gambia/files/publications/Historical%20Dictionary%20of%20the%20Gambia.pdf#page=37",
+      "researchCaution": "The shading locates an approximate political core. The recorded dates highlight the phase shown. Authority beyond the core varied.",
+      "politicalSnapshot": {
+        "year": 1770,
+        "core": [
+          0.48,
+          0.22
+        ]
+      },
+      "peopleMilestone": {
+        "year": 1770,
+        "kind": "Regional political history",
+        "profiles": [
+          "mandinka"
+        ],
+        "impact": "Wuli was one of the Mandinka-ruled states along the Gambia River. It participated in the commercial networks linking the upper river to Atlantic markets."
+      }
+    },
+    {
+      "id": "niani-gambia-kingdom",
+      "name": "Kingdom of Niani on the Gambia",
+      "mapLabel": "Kingdom of Niani on the Gambia",
+      "era": "modern",
+      "kind": "region",
+      "start": 1700,
+      "end": 1850,
+      "center": [
+        -14.91,
+        13.6
+      ],
+      "region": "Middle Gambia River, northern bank",
+      "period": "c. 1700–1850 CE · selected phase",
+      "summary": "Niani was a Mandinka polity of the Gambia River basin. Historical sources distinguish Upper and Lower Niani. This record concerns the river polities in Senegambia.",
+      "sourceLabel": "Historical Dictionary of The Gambia · Mandinka river kingdoms",
+      "source": "https://gambia.actionaid.org/sites/gambia/files/publications/Historical%20Dictionary%20of%20the%20Gambia.pdf#page=37",
+      "researchCaution": "The shading locates an approximate political core. The recorded dates highlight the phase shown. Authority beyond the core varied.",
+      "politicalSnapshot": {
+        "year": 1770,
+        "core": [
+          0.45,
+          0.22
+        ]
+      },
+      "peopleMilestone": {
+        "year": 1770,
+        "kind": "Regional political history",
+        "profiles": [
+          "mandinka"
+        ],
+        "impact": "Niani was a Mandinka polity of the Gambia River basin. Historical sources distinguish Upper and Lower Niani. This record concerns the river polities in Senegambia."
+      }
+    },
+    {
+      "id": "do-manden-polity",
+      "name": "Dô · polity of Mande traditions",
+      "mapLabel": "Dô",
+      "era": "kingdoms",
+      "kind": "region",
+      "start": 1150,
+      "end": 1250,
+      "center": [
+        -6.4,
+        13.4
+      ],
+      "region": "Middle Niger near Tamani, Mali · proposed location",
+      "period": "c. 1150–1250 CE · selected phase",
+      "summary": "Dô appears in the Sunjata epic in accounts concerning Sogolon and the early history of Mali. Archaeological work examines Dugubani near Tamani as a candidate center. The location and political extent remain debated.",
+      "sourceLabel": "MacDonald et al. · The Pays Dô and the Origins of the Empire of Mali",
+      "source": "https://discovery.ucl.ac.uk/id/eprint/10063394/8/MacDonald_etal_PaysDo_revised%26submitted.pdf#page=10",
+      "researchCaution": "The marker locates an approximate study region. The chronology and territorial limits are uncertain.",
+      "politicalSnapshot": {
+        "year": 1200
+      },
+      "peopleMilestone": {
+        "year": 1200,
+        "kind": "Regional political history",
+        "profiles": [
+          "maninka"
+        ],
+        "impact": "Dô appears in the Sunjata epic in accounts concerning Sogolon and the early history of Mali. Archaeological work examines Dugubani near Tamani as a candidate center. The location and political extent remain debated."
+      }
+    },
+    {
+      "id": "dendi-kingdom",
+      "name": "Dendi · Songhay successor polity",
+      "mapLabel": "Dendi",
+      "era": "kingdoms",
+      "kind": "region",
+      "start": 1592,
+      "end": 1599,
+      "center": [
+        3.5,
+        11.95
+      ],
+      "region": "Niger River downstream of Gao · regional reference",
+      "period": "c. 1592–1599 CE · selected phase",
+      "summary": "After the defeat of the Songhay imperial army in 1591, Askia Nuh established a base in Dendi and resisted Saadi power. The record covers his early successor phase.",
+      "sourceLabel": "Abitbol · The end of the Songhay empire, UNESCO General History of Africa V",
+      "source": "https://repository.out.ac.tz/407/1/Vol_5._Africa_from_the_Sixteenth_to_the_Eighteenth_Century_editor_B.A.OGOT%28FILEminimizer%29.pdf#page=337",
+      "researchCaution": "The shading locates an approximate political core. The recorded dates highlight the phase shown. Authority beyond the core varied.",
+      "politicalSnapshot": {
+        "year": 1595,
+        "core": [
+          0.7,
+          0.65
+        ]
+      },
+      "peopleMilestone": {
+        "year": 1595,
+        "kind": "Regional political history",
+        "profiles": [
+          "songhai-people"
+        ],
+        "impact": "After the defeat of the Songhay imperial army in 1591, Askia Nuh established a base in Dendi and resisted Saadi power. The record covers his early successor phase."
+      }
+    },
+    {
+      "id": "gobir-kingdom",
+      "name": "Gobir · Alkalawa phase",
+      "mapLabel": "Gobir",
+      "era": "modern",
+      "kind": "region",
+      "start": 1756,
+      "end": 1808,
+      "center": [
+        6.2,
+        13.2
+      ],
+      "region": "Alkalawa and the northern Hausa country · regional reference",
+      "period": "c. 1756–1808 CE · selected phase",
+      "summary": "Gobir was a Hausa kingdom whose rulers were based at Alkalawa in this phase. Alkalawa fell in 1808 during the Sokoto jihad. Gobir political institutions continued in other centers.",
+      "sourceLabel": "Djardaye · Historical study of Gobir",
+      "source": "https://dicames.online/jspui/bitstream/20.500.12177/2325/1/Th%C3%A8se%20%20version%20finale.%20Djardaye.pdf#page=9",
+      "researchCaution": "The shading locates an approximate political core. The recorded dates highlight the phase shown. Authority beyond the core varied.",
+      "politicalSnapshot": {
+        "year": 1780,
+        "core": [
+          0.72,
+          0.58
+        ]
+      },
+      "peopleMilestone": {
+        "year": 1780,
+        "kind": "Regional political history",
+        "profiles": [
+          "hausa"
+        ],
+        "impact": "Gobir was a Hausa kingdom whose rulers were based at Alkalawa in this phase. Alkalawa fell in 1808 during the Sokoto jihad. Gobir political institutions continued in other centers."
+      }
+    },
+    {
+      "id": "dmt-yeha",
+      "name": "Dʿmt and the political center at Yeha",
+      "mapLabel": "Yeha",
+      "kind": "region",
+      "era": "kingdoms",
+      "start": -800,
+      "end": -301,
+      "period": "8th?4th centuries BCE (approximate)",
+      "milestoneDate": "c. 700 BCE",
+      "center": [
+        39.0191,
+        14.2857
+      ],
+      "radius": [
+        8,
+        7
+      ],
+      "region": "Yeha and surrounding highlands, northern Ethiopia",
+      "summary": "Monumental buildings and inscriptions at Yeha and nearby sites document an early political and religious center associated with Dʿmt. The Great Temple was dedicated to Almaqah, and its architecture and inscriptions show connections with South Arabia. In one archaeological reconstruction, D?mt?s influence may later have reached Agame and Akele Guzay in the highlands of present-day Ethiopia and Eritrea.",
+      "researchCaution": "The Great Temple and early Yeha snapshot are anchored around 700 BCE. The broader range follows an approximate scholarly chronology. Shared ceramics and inscriptions provide evidence of regional interaction, while formal capital status, political control, and exact boundaries remain uncertain.",
+      "sourceLabel": "UNESCO · Aksum monitoring mission report, historical background on Dʿmt",
+      "source": "https://whc.unesco.org/document/123411#page=128",
+      "evidenceLabel": "Robin and de Maigret · Excavations at the Great Temple of Yeha",
+      "evidenceSource": "https://www.persee.fr/doc/crai_0065-0536_1998_num_142_3_15906",
+      "additionalSources": [
+        [
+          "Ethiopia’s UNESCO tentative-list submission · The Cultural Heritage of Yeha",
+          "https://whc.unesco.org/en/tentativelists/6477"
+        ],
+        [
+          "Rodolfo Fattovich ? The Architecture of Power in Tigray and Eritrea",
+          "https://www.sag-online.de/wp-content/uploads/2018/06/Fattovich2014_ArchitectureOfPowerInTigrayAndEritrea_FSWenig.pdf#page=7"
+        ]
+      ],
+      "peopleMilestone": {
+        "year": -700,
+        "kind": "Early political center",
+        "profiles": [
+          "dmt-yeha-communities"
+        ],
+        "impact": "Buildings and inscriptions document political and religious activity around Yeha. The extent and composition of the wider polity remain uncertain."
+      }
+    },
     {
       "id": "limba-yagala-hill-defenses",
       "name": "Yagala and Limba hill-town defenses",
@@ -5209,7 +5765,16 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "Cambridge History of Islam - Early Songhay",
           "https://www.ashtoncentralmosque.com/app/uploads/2014/07/The-Cambridge-History-of-Islam-%E2%80%93-2a.pdf#page=368"
         ]
-      ]
+      ],
+      "peopleMilestone": {
+        "year": 1050,
+        "kind": "Regional political centers",
+        "profiles": [
+          "gao-saney",
+          "songhai-people"
+        ],
+        "impact": "Gao was a political and commercial center on the Middle Niger. The role of individual sites in the Gao complex is still debated."
+      }
     },
     {
       "id": "trade-timbuktu-gao-takedda",
@@ -12263,7 +12828,22 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "entry": "takrur-islam",
           "year": 1040
         }
-      ]
+      ],
+      "additionalSources": [
+        [
+          "McIntosh, McIntosh and Bocoum (eds.) · The Search for Takrur",
+          "https://yalebooks.yale.edu/book/9780913516294/the-search-for-takrur/"
+        ]
+      ],
+      "peopleMilestone": {
+        "year": 1050,
+        "kind": "Regional political centers",
+        "profiles": [
+          "haalpulaar",
+          "fulbe"
+        ],
+        "impact": "Takrur was a political center of the Middle Senegal Valley during the period of Wagadu and early Gao."
+      }
     },
     {
       "id": "diara",
@@ -12797,7 +13377,16 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "Stephen Dueppen · Reconnecting the Forest, Savanna, and Sahel",
           "https://doi.org/10.1007/s10814-024-09201-w"
         ]
-      ]
+      ],
+      "peopleMilestone": {
+        "year": 1050,
+        "kind": "Regional political centers",
+        "profiles": [
+          "soninke",
+          "wangara-juula"
+        ],
+        "impact": "Wagadu participated in the western Saharan caravan economy. Its role can be compared with contemporary political centers at Takrur and Gao."
+      }
     },
     {
       "id": "almoravid-awdaghust-1054",
@@ -17126,6 +17715,20 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ]
     },
     "west": {
+      "gao-early-songhay": [
+        [
+          "gao-saney",
+          "gao-early-songhay",
+          "Settlements in the Gao urban complex",
+          "Archaeological context"
+        ],
+        [
+          "songhai-people",
+          "gao-early-songhay",
+          "Early Gao provides historical context for later Songhay political development",
+          "Regional context"
+        ]
+      ],
       "bonny-ibani-trading-state": [
         [
           "ibani",
@@ -17434,6 +18037,12 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "fulbe",
           "senegal-valley",
           "Historical homeland in the middle Senegal Valley"
+        ],
+        [
+          "haalpulaar",
+          "takrur",
+          "Middle Senegal communities associated with the history of Takrur",
+          "Regional context"
         ]
       ],
       "jolof": [
@@ -17882,6 +18491,14 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ]
     },
     "east": {
+      "dmt-yeha": [
+        [
+          "dmt-yeha-communities",
+          "yeha-core",
+          "Archaeological and inscriptional evidence from the Yeha area",
+          "Political and religious center"
+        ]
+      ],
       "kerma": [
         [
           "nubian",
@@ -19209,6 +19826,12 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     ],
     "Architecture": [
       [
+        "kingdoms",
+        -700,
+        "dmt-yeha",
+        "Dʿmt and the political center at Yeha"
+      ],
+      [
         "modern",
         1850,
         "limba-yagala-hill-defenses",
@@ -20082,6 +20705,132 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ]
     ],
     "Demographic change": [
+      [
+        "kingdoms",
+        1350,
+        "daju-kingdom",
+        "Daju kingdom"
+      ],
+      [
+        "kingdoms",
+        1550,
+        "tunjur-kingdom",
+        "Tunjur kingdom"
+      ],
+      [
+        "modern",
+        1785,
+        "darfur-sultanate",
+        "Darfur Sultanate"
+      ],
+      [
+        "modern",
+        1890,
+        "mahdiyya-sudan",
+        "Mahdiyya · Mahdist state in Sudan"
+      ],
+      [
+        "kingdoms",
+        1550,
+        "sennar-funj-sultanate",
+        "Funj Sultanate of Sennar"
+      ],
+      [
+        "modern",
+        1700,
+        "shilluk-kingdom",
+        "Shilluk kingdom at Fashoda"
+      ],
+      [
+        "modern",
+        1700,
+        "wadai-sultanate",
+        "Wadai Sultanate at Ouara"
+      ],
+      [
+        "modern",
+        1870,
+        "damagaram-sultanate",
+        "Sultanate of Damagaram"
+      ],
+      [
+        "kingdoms",
+        1580,
+        "baol-kingdom",
+        "Kingdom of Baol (Bawol)"
+      ],
+      [
+        "modern",
+        1850,
+        "niumi-kingdom",
+        "Kingdom of Niumi (Ñoomi)"
+      ],
+      [
+        "modern",
+        1750,
+        "saloum-kingdom",
+        "Kingdom of Saloum (Saalum)"
+      ],
+      [
+        "modern",
+        1840,
+        "gajaaga-kingdom",
+        "Gajaaga (Galam)"
+      ],
+      [
+        "modern",
+        1770,
+        "wuli-kingdom",
+        "Kingdom of Wuli (Ouli)"
+      ],
+      [
+        "modern",
+        1770,
+        "niani-gambia-kingdom",
+        "Kingdom of Niani on the Gambia"
+      ],
+      [
+        "kingdoms",
+        1200,
+        "do-manden-polity",
+        "Dô · polity of Mande traditions"
+      ],
+      [
+        "kingdoms",
+        1595,
+        "dendi-kingdom",
+        "Dendi · Songhay successor polity"
+      ],
+      [
+        "modern",
+        1780,
+        "gobir-kingdom",
+        "Gobir · Alkalawa phase"
+      ],
+      [
+        "kingdoms",
+        1050,
+        "gao-early-songhay",
+        "Gao · Middle Niger polity"
+      ],
+      [
+        "kingdoms",
+        1050,
+        "takrur",
+        "Takrur · Middle Senegal kingdom"
+      ],
+      [
+        "kingdoms",
+        1050,
+        "ghana",
+        "Wagadu · western Sahel power"
+      ],
+      [
+        "kingdoms",
+        -700,
+        "dmt-yeha",
+        "Dʿmt and the political center at Yeha"
+      ],
       [
         "modern",
         1860,
@@ -21231,6 +21980,41 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       }
     ],
     "kingdoms": [
+      {
+        "entry": "daju-kingdom",
+        "year": 1350,
+        "label": "Daju kingdom"
+      },
+      {
+        "entry": "tunjur-kingdom",
+        "year": 1550,
+        "label": "Tunjur kingdom"
+      },
+      {
+        "entry": "sennar-funj-sultanate",
+        "year": 1550,
+        "label": "Funj Sultanate of Sennar"
+      },
+      {
+        "entry": "baol-kingdom",
+        "year": 1580,
+        "label": "Kingdom of Baol (Bawol)"
+      },
+      {
+        "entry": "do-manden-polity",
+        "year": 1200,
+        "label": "Dô · polity of Mande traditions"
+      },
+      {
+        "entry": "dendi-kingdom",
+        "year": 1595,
+        "label": "Dendi · Songhay successor polity"
+      },
+      {
+        "entry": "dmt-yeha",
+        "year": -700,
+        "label": "Dʿmt and the political center at Yeha"
+      },
       {
         "entry": "limba-wara-wara",
         "year": 1550,
@@ -23167,6 +23951,61 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     ],
     "modern": [
       {
+        "entry": "darfur-sultanate",
+        "year": 1785,
+        "label": "Darfur Sultanate"
+      },
+      {
+        "entry": "mahdiyya-sudan",
+        "year": 1890,
+        "label": "Mahdiyya · Mahdist state in Sudan"
+      },
+      {
+        "entry": "shilluk-kingdom",
+        "year": 1700,
+        "label": "Shilluk kingdom at Fashoda"
+      },
+      {
+        "entry": "wadai-sultanate",
+        "year": 1700,
+        "label": "Wadai Sultanate at Ouara"
+      },
+      {
+        "entry": "damagaram-sultanate",
+        "year": 1870,
+        "label": "Sultanate of Damagaram"
+      },
+      {
+        "entry": "niumi-kingdom",
+        "year": 1850,
+        "label": "Kingdom of Niumi (Ñoomi)"
+      },
+      {
+        "entry": "saloum-kingdom",
+        "year": 1750,
+        "label": "Kingdom of Saloum (Saalum)"
+      },
+      {
+        "entry": "gajaaga-kingdom",
+        "year": 1840,
+        "label": "Gajaaga (Galam)"
+      },
+      {
+        "entry": "wuli-kingdom",
+        "year": 1770,
+        "label": "Kingdom of Wuli (Ouli)"
+      },
+      {
+        "entry": "niani-gambia-kingdom",
+        "year": 1770,
+        "label": "Kingdom of Niani on the Gambia"
+      },
+      {
+        "entry": "gobir-kingdom",
+        "year": 1780,
+        "label": "Gobir · Alkalawa phase"
+      },
+      {
         "entry": "limba-yagala-hill-defenses",
         "year": 1850,
         "label": "Yagala and Limba hill-town defenses"
@@ -24125,6 +24964,73 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     ]
   },
   "people": [
+    {
+      "id": "dmt-yeha-communities",
+      "name": "Dʿmt and Yeha communities",
+      "profileType": "Community",
+      "catalogLabel": "Pre-Aksumite highlands of Ethiopia and Eritrea",
+      "aliases": [
+        "Dʿmt",
+        "Dmt",
+        "Daamat",
+        "Yeha",
+        "Pre-Aksumite"
+      ],
+      "regions": [
+        "east"
+      ],
+      "languageFamily": "unknown",
+      "languageGroup": "unknown",
+      "intro": "Monumental architecture and inscriptions link Yeha and neighboring northern highland sites with the early polity conventionally called Dʿmt. Evidence from Yeha illustrates religious and architectural connections across the Red Sea. The languages spoken by the wider population and its relationship to later communities remain uncertain.",
+      "chapters": [
+        {
+          "id": "yeha-core",
+          "date": "c. 700 BCE",
+          "label": "Dʿmt and the political center at Yeha",
+          "place": "Yeha and surrounding highlands, northern Ethiopia",
+          "center": [
+            39.0191,
+            14.2857
+          ],
+          "mapLabel": "Yeha",
+          "summary": "Monumental buildings and inscriptions at Yeha and nearby sites document an early political and religious center associated with Dʿmt. The Great Temple was dedicated to Almaqah, and its architecture and inscriptions show connections with South Arabia. In one archaeological reconstruction, D?mt?s influence may later have reached Agame and Akele Guzay in the highlands of present-day Ethiopia and Eritrea.",
+          "note": "The Great Temple and early Yeha snapshot are anchored around 700 BCE. The broader range follows an approximate scholarly chronology. Shared ceramics and inscriptions provide evidence of regional interaction, while formal capital status, political control, and exact boundaries remain uncertain.",
+          "sources": [
+            [
+              "UNESCO · Aksum monitoring mission report, historical background on Dʿmt",
+              "https://whc.unesco.org/document/123411#page=128"
+            ],
+            [
+              "Robin and de Maigret · Excavations at the Great Temple of Yeha",
+              "https://www.persee.fr/doc/crai_0065-0536_1998_num_142_3_15906"
+            ],
+            [
+              "Ethiopia’s UNESCO tentative-list submission · The Cultural Heritage of Yeha",
+              "https://whc.unesco.org/en/tentativelists/6477"
+            ],
+            [
+              "Rodolfo Fattovich ? The Architecture of Power in Tigray and Eritrea",
+              "https://www.sag-online.de/wp-content/uploads/2018/06/Fattovich2014_ArchitectureOfPowerInTigrayAndEritrea_FSWenig.pdf#page=7"
+            ]
+          ],
+          "atlasEntry": "dmt-yeha",
+          "atlasEra": "kingdoms",
+          "atlasYear": -700
+        }
+      ],
+      "context": [
+        {
+          "profile": "aksumites",
+          "label": "Northern highland context before Aksum",
+          "text": "Yeha is a pre-Aksumite political and religious center in the same wider highland region. The earlier monuments provide regional context for Aksum’s emergence centuries later.",
+          "source": "https://whc.unesco.org/document/123411#page=128",
+          "sourceTitle": "UNESCO · Aksum monitoring mission report, historical background on Dʿmt",
+          "eras": [
+            "kingdoms"
+          ]
+        }
+      ]
+    },
     {
       "id": "limba",
       "name": "Limba",
@@ -35078,6 +35984,11 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "entry": "adulis-red-sea-port",
           "label": "Adulis · Aksum’s Red Sea port",
           "year": 350
+        },
+        {
+          "entry": "dmt-yeha",
+          "year": -700,
+          "label": "Yeha · pre-Aksumite regional context"
         }
       ],
       "context": [
@@ -45656,16 +46567,18 @@ function showsPrehistoricCorridor(entry) {
   return entry.schematicCorridor && (showPrehistoricRoutes() || entry.id===selected || byId('paleogeography').checked);
 }
 
-function timelineLayerMarkers(active) {
+function timelineLayerMarkers(active,footprints = []) {
   const trade = byId('trade-routes').checked;
   const migration = byId('people-migration-layer').checked;
   const geography = byId('paleogeography').checked;
   const prehistoric = showPrehistoricRoutes();
   const political = visiblePoliticalSnapshot();
-  if (!byId('layer-markers-only').checked || !(trade || migration || geography || prehistoric || political)) return active;
+  const footprintIds = new Set(footprints.flatMap(zone=>zone[4]));
+  if (!byId('layer-markers-only').checked || !(trade || migration || geography || prehistoric || political || footprintIds.size)) return active;
   return active.filter(entry=>(trade && entry.tradeStops) || (migration && entry.migration)
     || (geography && (isGeographyStudy(entry) || entry.schematicCorridor))
     || (prehistoric && (entry.prehistoricEvidence || entry.schematicCorridor))
+    || footprintIds.has(entry.id)
     || political?.sites.some(([id])=>id===entry.id)
     || (entry.id===selected && (entry.tradeStops || entry.migration || entry.demographicRoute || entry.schematicCorridor)));
 }
@@ -45674,7 +46587,20 @@ function drawLegend(active) {
   const legend=byId('legend');
   legend.replaceChildren();
   appendPoliticalLegend(legend);
-  const markers = timelineLayerMarkers(active);
+  const footprints = historicalFootprints(active,politicalAreasAtYear());
+  const markers = timelineLayerMarkers(active,footprints);
+  for (const [label,color,,sources] of footprints) {
+    const key = make('small',label + ' (schematic)');
+    const dot = make('i','','legend-dot');
+    dot.style.background = color;
+    key.prepend(dot);
+    for (const [name,url] of sources) {
+      const link = make('a',name);
+      link.href = url;
+      key.append(document.createTextNode(' · '),link);
+    }
+    legend.append(key);
+  }
   const topic = selectedMilestoneTopic();
   if (topic) legend.append(make('small',topic + ' · Other sites dimmed'));
   if (era.id==='origins') legend.append(make('small','● Documented fossil sites'));
@@ -45919,7 +46845,7 @@ function showEra(id) {
   era = eras.find(item => item.id === id);
   eraChapter = undefined;
   renderEraChapters();
-  byId('political-influence-option').hidden = era.id!=='kingdoms';
+  byId('political-influence-option').hidden = !['kingdoms','modern'].includes(era.id);
   byId('prehistoric-routes-option').hidden = era.id!=='farmers';
   for (const button of byId('eras').children) button.setAttribute('aria-pressed', button.dataset.era === id);
   slider.min = toPosition(era.start);
@@ -45967,12 +46893,10 @@ function drawMarker(entry, opacity = 1, legacy = false, overviewPoint) {
     group.style.pointerEvents = 'none';
   }
   if(entry.kind!=='fossil') group.style.color=regions[mapRegion(entry.center)];
-  const studyPin = entry.pinEra === era.id;
   const showGeography = byId('paleogeography').checked && isGeographyStudy(entry);
-  const showHalo = showGeography || ((!eraOverview || entry.id === selected) && !studyPin);
   const [rx, ry] = entry.radius || [12,12];
   if (showGeography) group.setAttribute('data-geography-study','');
-  if (showHalo) group.append(svg('ellipse',{class:'region',cx:point[0],cy:point[1],rx,ry}));
+  if (showGeography) group.append(svg('ellipse',{class:'region',cx:point[0],cy:point[1],rx,ry}));
   if (x!==point[0] || y!==point[1]) {
     group.append(svg('line',{class:'era-overview-leader',x1:point[0],y1:point[1],x2:x,y2:y,'aria-hidden':'true'}));
   }
@@ -45991,12 +46915,12 @@ function drawMarker(entry, opacity = 1, legacy = false, overviewPoint) {
   } else {
     group.append(svg('circle',{class:'pin',cx:x,cy:y,r:5*scale}));
   }
-  const labelOffset = (showHalo ? rx : 5*scale) + 6;
+  const labelOffset = (showGeography ? rx : 5*scale) + 6;
   const labelOnLeft = !globeMode && !map.classList.contains('zoomed') && x > 610;
   const text = svg('text',{class:'map-label',x:x+(labelOnLeft ? -labelOffset : labelOffset),
     y:y+(entry.labelDrop || 4),'text-anchor':labelOnLeft ? 'end' : 'start'});
   text.textContent = showGeography ? entry.geographyStudy || entry.mapLabel : entry.mapLabel;
-  if (eraOverview || studyPin || showGeography || map.classList.contains('zoomed') || entry.id === selected) group.append(text);
+  if (eraOverview || entry.pinEra === era.id || showGeography || map.classList.contains('zoomed') || entry.id === selected) group.append(text);
   if (legacy) {
     byId('markers').append(group);
     return;
@@ -46747,7 +47671,47 @@ function drawGeographicReferences(markers) {
   }
 }
 
+const maliExtentSource = ['OpenStax, The Roots of African Trade','https://openstax.org/books/world-history-volume-2/pages/3-1-the-roots-of-african-trade'];
+const takrurExtentSource = ['Cambridge History of Africa, the Senegal valley','https://assets.cambridge.org/97805211/02025/excerpt/9780521102025_excerpt.pdf#page=8'];
+const kaabuExtentSource = ['UNESCO General History of Africa, Volume V','https://repository.out.ac.tz/407/1/Vol_5._Africa_from_the_Sixteenth_to_the_Eighteenth_Century_editor_B.A.OGOT%28FILEminimizer%29.pdf#page=416'];
+const maliHeartland = [[-10.8,13.6],[-9.4,14.4],[-7.5,14.3],[-6.2,13.5],[-6.2,12.1],[-7.6,11.1],[-9.3,10.8],[-10.6,11.8]];
+const takrurValley = [[-16.16,16.35],[-15.55,16.76],[-14.9,17.02],[-14.21,16.9],[-13.32,16.32],[-12.97,15.78],[-13.55,15.85],[-14.38,16.35],[-15.18,16.41],[-15.87,16.12]];
+const kaabuCore = [[-15.25,12.88],[-14.61,13.04],[-13.83,12.94],[-13.44,12.53],[-13.76,12.12],[-14.46,12.04],[-15.06,12.3]];
+const kaabuReach = [[-15.8,13.13],[-15.08,13.43],[-14.11,13.47],[-13.34,13.29],[-13,12.73],[-13.36,12.14],[-14.12,11.87],[-14.97,11.99],[-15.53,12.36]];
+
 const politicalSnapshots = [
+  {id:'mali-manden-core',recordId:'mali',year:1240,start:1235,end:1274,label:'Mali Empire · early Manden core, c. 1240 CE',
+    frame:[-8.45,12.6],zoom:5,sites:[['mali','Mali · Upper Niger region',false,'manden-chiefdoms']],sources:[maliExtentSource],
+    areaNote:'The outline marks the Manden heartland in the upper Senegal and Niger basins. The pace and limits of early expansion are uncertain.',
+    zones:[['Mali · Manden heartland','#d7a8eb',maliHeartland]]},
+  {id:'mali-mansa-musa',recordId:'mali',year:1325,start:1275,end:1399,label:'Mali Empire · fourteenth-century reach, c. 1325 CE',
+    frame:[-7.7,15],zoom:3.3,sites:[['mali','Mali · Upper Niger region',false,'manden-chiefdoms']],sources:[maliExtentSource],
+    areaNote:'Approximate imperial reach from the Atlantic to the Middle Niger and adjoining Sahel. The empire included provinces and tributaries with varying degrees of autonomy. The outline represents this phase broadly.',
+    zones:[['Mali · imperial reach, including tributaries','#d7a8eb',[[-16.44,16.05],[-16.2,16.55],[-14.8,17.05],[-12.9,17.66],[-10.6,18.12],[-8.1,17.9],[-5.1,18.25],[-2.4,18.2],[.65,17.65],[1.35,16.06],[-.8,15.42],[-3.9,14.5],[-5.9,12.45],[-8.1,10.78],[-10.8,10.76],[-13,11.65],[-15.38,12.8],[-16.25,14.18]]]]},
+  {id:'mali-late-heartland',recordId:'mali',year:1525,start:1400,end:1600,label:'Mali Empire · later western heartland, c. 1525 CE',
+    frame:[-8.45,12.6],zoom:5,sites:[['mali','Mali · Upper Niger region',false,'manden-chiefdoms']],sources:[maliExtentSource],
+    areaNote:'The outline shows the surviving western heartland after provincial losses. This phase does not locate individual frontiers or date each loss.',
+    zones:[['Mali · later western heartland','#d7a8eb',maliHeartland]]},
+  {id:'takrur-senegal-valley',recordId:'takrur',year:1050,start:1000,end:1224,label:'Takrur · Senegal River kingdom, c. 1050 CE',
+    frame:[-14.55,16.45],zoom:7,sites:[['takrur','Takrur · near Podor']],sources:[takrurExtentSource],
+    areaNote:'The shaded corridor follows both banks of the lower and middle Senegal River. The exact capital site and outer frontiers remain uncertain.',
+    zones:[['Takrur · Senegal River corridor','#7de5d1',takrurValley]]},
+  {id:'takrur-mali-tributary',recordId:'takrur',year:1325,start:1225,end:1350,label:'Takrur · Mali-era tributary phase, c. 1325 CE',
+    frame:[-14.55,16.45],zoom:7,sites:[['takrur','Takrur · near Podor']],sources:[takrurExtentSource,maliExtentSource],
+    areaNote:'This corridor marks Takrur’s regional core during the Mali-era phase. The overlap with Mali is intentional. The timing and territorial terms of subordination are uncertain.',
+    zones:[['Takrur · regional core in the Mali era','#7de5d1',takrurValley]]},
+  {id:'kaabu-regional-core',recordId:'kaabu',year:1450,start:1350,end:1524,label:'Kaabu · regional core, c. 1450 CE',
+    frame:[-14.35,12.7],zoom:7,sites:[['kaabu','Kaabu · Kansala area']],sources:[kaabuExtentSource],
+    areaNote:'The outline uses the Kansala area to orient the emerging polity. The early capital, frontier and political chronology are uncertain.',
+    zones:[['Kaabu · interior core','#f1ae76',kaabuCore]]},
+  {id:'kaabu-confederation',recordId:'kaabu',year:1550,start:1525,end:1600,label:'Kaabu · wider federation, c. 1550 CE',
+    frame:[-14.35,12.7],zoom:7,sites:[['kaabu','Kaabu · Kansala area']],sources:[kaabuExtentSource],
+    areaNote:'Approximate Kaabu influence between the Gambia, Casamance and Geba valleys. The timing of independence from Mali and the reach of individual provinces are uncertain.',
+    zones:[['Kaabu · approximate federation','#f1ae76',kaabuReach]]},
+  {id:'kaabu-before-kansala',recordId:'kaabu-kansala-fall',era:'modern',year:1865,start:1600,end:1866,label:'Kaabu · before the fall of Kansala, c. 1865 CE',
+    frame:[-14.35,12.7],zoom:7,sites:[['kaabu-kansala-fall','Kansala']],sources:[kaabuExtentSource],
+    areaNote:'Shading marks Kaabu’s general interior sphere before the fall of Kansala. Provincial authority changed over time, and the outline does not track the siege or its aftermath.',
+    zones:[['Kaabu · approximate interior sphere','#f1ae76',kaabuReach]]},
   {id:'semna-middle-kingdom-forts',year:-1860,start:-1880,end:-1830,label:'Middle Kingdom · c. 1860 BCE',
     sites:[['semna-middle-kingdom-forts','Semna and Kumma'],['kerma','Kerma',true]],area:'egypt'},
   {id:'thutmose-iii-gebel-barkal',year:-1450,start:-1479,end:-1425,label:'New Kingdom · c. 1450 BCE',
@@ -46806,11 +47770,46 @@ const politicalSnapshots = [
   {id:'wagadu-contraction',recordId:'ghana',year:1200,start:1100,end:1240,influence:'ghana',label:'Wagadu · contraction and Sosso ascendancy, c. 1200 CE'},
   {id:'kanem-early-core',recordId:'kanem',year:900,start:850,end:1049,influence:'kanem',frame:[15.55,14.8],zoom:5.5,label:'Kanem · early Lake Chad core, c. 900 CE'},
   {id:'kanem-expansion',recordId:'kanem',year:1100,start:1050,end:1199,influence:'kanem',label:'Kanem · Sayfawa expansion, c. 1100 CE'},
-  {id:'kanem-contraction',recordId:'kanem',year:1375,start:1300,end:1379,influence:'kanem',frame:[15.55,16],zoom:4.5,label:'Kanem · narrowing Sayfawa influence, c. 1375 CE'}
+  {id:'kanem-contraction',recordId:'kanem',year:1375,start:1300,end:1379,influence:'kanem',frame:[15.55,16],zoom:4.5,label:'Kanem · narrowing Sayfawa influence, c. 1375 CE'},
+  {id:'dmt-yeha',year:-700,start:-800,end:-651,influence:'dmt',
+    label:'Dʿmt around Yeha · c. 700 BCE',frame:[39,14.3],zoom:7},
+  {id:'dmt-wider-highlands',recordId:'dmt-yeha',year:-550,start:-650,end:-451,influence:'dmt',
+    label:'Dʿmt · possible wider highland influence, c. 550 BCE',frame:[39.12,14.65],zoom:6,
+    sites:[['dmt-yeha','Yeha']],
+    areaNote:'Darker shading marks the Yeha core. The lighter area shows a proposed reach toward Agame and Akele Guzay. The extent of political control and the timing of growth and decline are uncertain.',
+    zones:[['Dʿmt · possible wider highland influence','#eed29a',[[38.57,14.19],[38.75,14.66],[38.86,15.01],[39.11,15.28],[39.38,15.14],[39.56,14.79],[39.6,14.45],[39.36,14.11],[38.97,13.96]]],
+      ['Dʿmt · Yeha highland core','#c58247',[[38.74,14.24],[38.88,14.48],[39.15,14.52],[39.36,14.3],[39.22,14.06],[38.94,14.02]]]]},
+  {id:'dmt-contraction',recordId:'dmt-yeha',year:-375,start:-450,end:-301,influence:'dmt',
+    label:'Dʿmt · later contraction, c. 375 BCE',frame:[39,14.35],zoom:7},
+  {"id":"gao-takrur-wagadu","recordId":"gao-early-songhay","year":1050,"start":1030,"end":1080,"label":"Gao, Takrur and Wagadu · c. 1050 CE","frame":[-7.45,16.2],"zoom":3,"areaNote":"Gao has its own political core. The standalone Takrur and Wagadu snapshots supply their shading when these regions appear together. Takrur’s capital and the exact boundaries of all three remain uncertain.",
+    sites:[["takrur","Takrur · Middle Senegal"],["ghana","Wagadu"],["gao-early-songhay","Gao · Middle Niger"]],
+    zones:[["Gao · Middle Niger core","#d9bced",[[-0.66,16.53],[-0.24,16.76],[0.53,16.61],[0.85,16.28],[0.4,15.93],[-0.36,15.9],[-0.72,16.24]]]]}
 ];
+
+for (const entry of entries.filter(item=>item.politicalSnapshot)) {
+  const {year,core} = entry.politicalSnapshot;
+  const [lon,lat] = entry.center;
+  const snapshot = {id:entry.id,era:entry.era,year,start:Math.max(entry.start,year-12),end:Math.min(entry.end,year+12),
+    label:entry.name+' · c. '+year+' CE',frame:entry.center,zoom:6,sites:[[entry.id,entry.mapLabel]]};
+  if (core) {
+    const points = Array.from({length:24},(_,i)=>{
+      const angle = Math.PI*i/12;
+      return [lon+core[0]*Math.cos(angle),lat+core[1]*Math.sin(angle)];
+    });
+    snapshot.zones = [[entry.mapLabel+' · approximate political core','#9bd5c4',points]];
+  } else {
+    snapshot.areaNote = 'The marker shows an approximate regional location. Political boundaries are uncertain.';
+  }
+  politicalSnapshots.push(snapshot);
+}
+
+function politicalSnapshotsForEra() {
+  return politicalSnapshots.filter(snapshot=>(snapshot.era ?? 'kingdoms')===era.id);
+}
 
 // Relative drawing scales illustrate broad historical change between dated reference points.
 const politicalInfluencePhases = {
+  dmt:{snapshot:'dmt-wider-highlands',center:[39.0191,14.2857],stages:[[-800,.24],[-700,.55],[-550,1],[-450,.71],[-375,.42],[-301,.15]]},
   ghana:{snapshot:'early-wagadu',center:[-7.9,15.8],stages:[[830,0.65],[1000,1.45],[1054,1.33],[1120,0.82],[1200,0.43],[1240,0.16]]},
   kanem:{snapshot:'kanem-lake-chad',center:[15.55,14.1],stages:[[850,0.12],[900,0.18],[1100,0.45],[1259,1],[1320,0.7],[1379,0.2]]}
 };
@@ -46819,14 +47818,7 @@ function politicalSnapshotAtYear(snapshot,year) {
   if (!snapshot.influence) return snapshot;
   const {snapshot:baseId,center:[x,y],stages} = politicalInfluencePhases[snapshot.influence];
   const base = politicalSnapshots.find(item=>item.id===baseId);
-  const next = stages.findIndex(([date])=>date>year);
-  let scale = stages.at(-1)[1];
-  if (next===0) scale = stages[0][1];
-  if (next>0) {
-    const [first,firstScale] = stages[next-1];
-    const [last,lastScale] = stages[next];
-    scale = firstScale+(lastScale-firstScale)*(year-first)/(last-first);
-  }
+  const scale = influenceAtYear(stages,year);
   const zones = base.zones.map(([label,color,points],index)=>[label,color,points.map(([lon,lat])=>{
     const factor = snapshot.influence==='kanem' && index===1 ? Math.max(.65,scale) : scale;
     return [x+(lon-x)*factor,y+(lat-y)*factor];
@@ -46836,39 +47828,107 @@ function politicalSnapshotAtYear(snapshot,year) {
 }
 
 function visiblePoliticalSnapshot() {
-  if (peopleView || era.id!=='kingdoms' || !byId('political-influence').checked) return;
+  if (peopleView || !byId('political-influence').checked) return;
   const [first,last] = eraOverview ? timelineRange(currentYear()) : [currentYear(),currentYear()];
   const year = currentYear();
-  const candidates = politicalSnapshots.filter(({start,end})=>start<=last && first<=end);
+  const candidates = politicalSnapshotsForEra().filter(({start,end})=>start<=last && first<=end);
   const snapshot = eraOverview ? candidates.sort((a,b)=>a.year-b.year)[0]
     : candidates.find(item=>(item.recordId ?? item.id)===selected)
       ?? candidates.sort((a,b)=>Math.abs(a.year-year)-Math.abs(b.year-year))[0];
   return snapshot && politicalSnapshotAtYear(snapshot,eraOverview ? snapshot.year : year);
 }
 
+// The dates anchor schematic changes in the Nile corridor. Its width is
+// exaggerated for legibility and does not represent a surveyed frontier.
+const nileReach = [
+  [31.24,30.95],[30.94,29.18],[30.84,28.04],[31.30,27.10],[32.02,26.18],
+  [32.52,25.61],[32.88,24.00],[32.69,23.05],[32.10,22.60],[31.09,21.61],
+  [30.34,20.79],[30.30,19.83],[30.43,19.19],[30.76,18.19],[31.77,18.54]
+];
+
+function influenceAtYear(stages,year) {
+  const next = stages.findIndex(([date])=>date>year);
+  if (next===0) return stages[0][1];
+  if (next===-1) return stages.at(-1)[1];
+  const [first,firstReach] = stages[next-1];
+  const [last,lastReach] = stages[next];
+  return firstReach+(lastReach-firstReach)*(year-first)/(last-first);
+}
+
+function nileCorridor(path,start,end) {
+  const pointAt = index=>{
+    const [lon,lat] = path[Math.floor(index)];
+    const [nextLon,nextLat] = path[Math.ceil(index)];
+    const fraction = index%1;
+    return [lon+(nextLon-lon)*fraction,lat+(nextLat-lat)*fraction];
+  };
+  const axis = [pointAt(start)];
+  for (let index=Math.floor(start)+1; index<end; index++) axis.push(path[index]);
+  axis.push(pointAt(end));
+  const bank = (points,side)=>points.map(([lon,lat],index)=>{
+    const before = points[Math.max(0,index-1)];
+    const after = points[Math.min(points.length-1,index+1)];
+    const dx = after[0]-before[0], dy = after[1]-before[1];
+    const width = (lat>29.5 ? 1.15 : .34)*side/Math.hypot(dx,dy);
+    return [lon+dy*width,lat-dx*width];
+  });
+  return [...bank(axis,1),...bank([...axis].reverse(),1)];
+}
+
+function historicalFootprints(markers,politicalAreas) {
+  const enabled = byId('political-influence').checked;
+  if (peopleView || (byId('layer-markers-only').checked && !enabled)) return [];
+  const year = currentYear();
+  const shows = (...ids)=>markers.some(entry=>ids.includes(entry.id) && (!eraOverview || entry.id===selected));
+  const zones = [];
+  const kushiteEgypt = year>=-750 && year<=-663;
+  const areas = new Set(politicalAreas.map(([snapshot])=>snapshot.area));
+  if (!areas.has('egypt') && !areas.has('kush') && !kushiteEgypt && shows('egypt')) {
+    const reach = influenceAtYear([[-1950,6],[-1860,9],[-1700,9],[-1600,6],[-1550,6],
+      [-1450,14],[-1200,14],[-1070,6]],year);
+    const label = reach>6 ? 'Egyptian reach along the Nile' : 'Egyptian Nile heartland';
+    zones.push([label,'#ffd284',nileCorridor(nileReach,0,reach),[
+      ['Middle Kingdom evidence','https://www.metmuseum.org/es/essays/nubia'],
+      ['New Kingdom evidence','https://egymonuments.gov.eg/en/historical-periods/new-kingdom/']
+    ],['egypt']]);
+  }
+  if (kushiteEgypt && !areas.has('kush') && (shows('kush') || shows('egypt'))) {
+    const reach = influenceAtYear([[-750,12],[-730,4],[-710,0],[-671,0],[-663,12]],year);
+    zones.push(['Napatan Kush and its changing reach into Egypt','#7de5d1',nileCorridor(nileReach,reach,14),[
+      ['Twenty-fifth Dynasty evidence','https://www.metmuseum.org/it/essays/egypt-in-the-third-intermediate-period-1070-712-b-c']
+    ],['kush','egypt']]);
+  }
+  if (year>=-760 && year<-250 && !kushiteEgypt && shows('kush')) {
+    const core = politicalSnapshots.find(snapshot=>snapshot.id==='napatan-kush').zones[0];
+    zones.push([...core,[
+      ['Napatan history','https://isac.uchicago.edu/sites/default/files/uploads/shared/docs/oimp24.pdf#page=10']
+    ],['kush']]);
+  }
+  if (year>=-250 && year<=350 && !areas.has('meroitic') && shows('kush','meroitic-frontier','meroe-iron-production')) {
+    const river = [[32.69,23.05],[32.10,22.60],[31.09,21.61],[30.34,20.79],[30.30,19.83],
+      [30.76,18.19],[31.77,18.54],[32.90,19.46],[33.38,19.42],[33.98,17.64],
+      [33.75,16.94],[32.55,16.18],[32.49,15.64]];
+    zones.push(['Meroitic Kush along the Nile','#7de5d1',nileCorridor(river,0,river.length-1),[
+      ['UNESCO Island of Meroe','https://whc.unesco.org/en/list/1336/'],
+      ['Archaeological study','https://www.cambridge.org/core/journals/antiquity/article/isotopic-evidence-of-an-environmental-shift-at-the-fall-of-the-kushite-kingdom-of-meroe-sudan/F1E99ABE788A8EE938A7A83FFEB73212']
+    ],['kush','meroitic-frontier','meroe-iron-production']]);
+  }
+  return zones;
+}
+
 function politicalAreasAtYear() {
-  if (peopleView || era.id!=='kingdoms' || !byId('political-influence').checked) return [];
+  if (peopleView || !byId('political-influence').checked) return [];
   if (eraOverview) {
     const snapshot = visiblePoliticalSnapshot();
     return snapshot?.area || snapshot?.zones ? [[snapshot,1]] : [];
   }
   const year = currentYear();
-  const local = politicalSnapshots.filter(snapshot=>(snapshot.zones || snapshot.influence) && snapshot.start<=year && year<=snapshot.end);
-  if (local.length) return local.map(snapshot=>[politicalSnapshotAtYear(snapshot,year),1]);
-  const [middleKingdom,newKingdom] = politicalSnapshots;
-  if (year>middleKingdom.end && year<newKingdom.start) {
-    const progress = (year-middleKingdom.end)/(newKingdom.start-middleKingdom.end);
-    return [[newKingdom,.45+.55*Math.abs(2*progress-1),progress]];
-  }
-  const fadeYears = 75;
-  return politicalSnapshots.filter(snapshot=>snapshot.area).flatMap(snapshot=>{
-    const distance = Math.max(snapshot.start-year,year-snapshot.end,0);
-    return distance<fadeYears ? [[snapshot,1-distance/fadeYears]] : [];
-  });
+  const local = politicalSnapshotsForEra().filter(snapshot=>(snapshot.zones || snapshot.influence) && snapshot.id!=='napatan-kush' && snapshot.start<=year && year<=snapshot.end);
+  return local.map(snapshot=>[politicalSnapshotAtYear(snapshot,year),1]);
 }
 
 function appendPoliticalLegend(legend) {
-  if (era.id!=='kingdoms' || !byId('political-influence').checked) return;
+  if (!politicalSnapshotsForEra().length || !byId('political-influence').checked) return;
   const snapshot = visiblePoliticalSnapshot();
   legend.append(make('small',snapshot?.label ?? 'Choose a dated political snapshot'));
   if (snapshot?.area==='egypt') legend.append(make('small','■ Egyptian sites · Gold shading shows approximate influence along the Nile'));
@@ -46882,18 +47942,24 @@ function appendPoliticalLegend(legend) {
     key.prepend(dot);
     legend.append(key);
   }
-  if (snapshot?.zones) legend.append(make('small',snapshot.areaNote || 'Shading marks approximate political cores. Frontiers and disputed areas are uncertain.'));
+  if (snapshot?.areaNote || snapshot?.zones) legend.append(make('small',snapshot.areaNote || 'Shading marks approximate political cores. Frontiers and disputed areas are uncertain.'));
+  const sourceLinks = new Map([...(snapshot?.sources ?? []),...areas.flatMap(([area])=>area.sources ?? [])]);
+  for (const [name,url] of sourceLinks) {
+    const link = make('a',name);
+    link.href = url;
+    const item = make('small','');
+    item.append(link);
+    legend.append(item);
+  }
   if (areas.some(([area])=>area.influence)) legend.append(make('small','Outlines expand or contract between historical reference dates. The intervening shapes are schematic.'));
-  if (areas.some(([, , progress])=>progress!==undefined)) {
-    legend.append(make('small','Gold shading interpolates between snapshots. The intervening frontier is uncertain.'));
-  } else if (!eraOverview && areas.some(([area])=>!area.zones)) {
-    legend.append(make('small','Dashed outlines show approximate influence. Fading indicates distance from the snapshot date range.'));
+  if (!eraOverview && areas.some(([area])=>!area.zones)) {
+    legend.append(make('small','Dashed outlines show approximate influence.'));
   }
   if (snapshot?.sites.some(([, , independent])=>independent)) legend.append(make('small','◆ Nubian political or settlement center'));
   if (snapshot?.siteLink) legend.append(make('small','Dashed link · documented sites, schematic connection'));
 }
 
-function drawPoliticalArea(markers,snapshot,opacity,progress) {
+function drawPoliticalArea(markers,snapshot,opacity) {
   if (snapshot.zones) {
     for (const [label,color,coordinates] of snapshot.zones) {
       const points = coordinates.map(([lon,lat])=>mapPoint(lon,lat));
@@ -46912,22 +47978,11 @@ function drawPoliticalArea(markers,snapshot,opacity,progress) {
     [32.52,25.61],[32.88,24.00],[32.1,22.6],[31.09,21.61],[30.34,20.79],
     [30.30,19.83],[30.76,18.19]].filter(([,lat])=>lat>southernEnd[1]+.2);
   river.push(southernEnd);
-  let corridor = snapshot.area==='meroitic'
+  const corridor = snapshot.area==='meroitic'
     ? [[32.69,23.05],[32.1,22.6],[31.09,21.61],[30.34,20.79],[30.30,19.83],
       [30.76,18.19],[31.77,18.54],[32.90,19.46],[33.38,19.42],[33.98,17.64],
       southernEnd,[32.55,16.18],[32.49,15.64]]
     : river;
-  if (progress!==undefined) {
-    const middleEnd = entries.find(entry=>entry.id===politicalSnapshots[0].id).center;
-    const transitionRiver = [...river.filter(([,lat])=>lat>middleEnd[1]),middleEnd,
-      ...river.filter(([,lat])=>lat<middleEnd[1])];
-    const frontierLat = middleEnd[1]+progress*(southernEnd[1]-middleEnd[1]);
-    const below = transitionRiver.findIndex(([,lat])=>lat<=frontierLat);
-    const [northLon,northLat] = transitionRiver[below-1];
-    const [southLon,southLat] = transitionRiver[below];
-    const fraction = (northLat-frontierLat)/(northLat-southLat);
-    corridor = [...transitionRiver.slice(0,below),[northLon+fraction*(southLon-northLon),frontierLat]];
-  }
   const edge = (bank,points)=>points.map(([lon,lat],index)=>{
     if (snapshot.area==='meroitic') {
       const [prevLon,prevLat] = points[Math.max(0,index-1)];
@@ -46947,20 +48002,29 @@ function drawPoliticalArea(markers,snapshot,opacity,progress) {
     points:points.map(point=>point.join(',')).join(' '),opacity,'aria-hidden':'true'}));
 }
 
-function drawPoliticalInfluence(markers) {
-  const snapshot = visiblePoliticalSnapshot();
-  const enabled = era.id==='kingdoms' && byId('political-influence').checked;
-  byId('political-period-option').hidden = !enabled;
-  byId('political-period').value = snapshot?.id || '';
-  if (!snapshot) return;
-  const movement = !eraOverview && timelineEntries().find(entry=>entry.id===selected)?.migration;
-  const labelledEndpoints = movement ? [movement.originCenter,movement.destinationCenter] : [];
-  const sites = snapshot.sites.map(([id,label,independent,locationId])=>{
+function projectedPoliticalSites(snapshot) {
+  return (snapshot?.sites ?? []).flatMap(([id,label,independent,locationId])=>{
     const entry = entries.find(item=>item.id===id);
     const location = locationId ? entries.find(item=>item.id===locationId) : entry;
-    const alreadyLabelled = labelledEndpoints.some(([lon,lat])=>lon===location.center[0] && lat===location.center[1]);
-    return alreadyLabelled ? null : {entry,label,independent,point:mapPoint(...location.center)};
-  }).filter(site=>site?.point);
+    const point = location && mapPoint(...location.center);
+    return entry && point ? [{entry,label,independent,locationId,point}] : [];
+  });
+}
+
+function drawPoliticalInfluence(markers,sites) {
+  const snapshot = visiblePoliticalSnapshot();
+  const options = politicalSnapshotsForEra();
+  const menu = byId('political-period');
+  const enabled = options.length && byId('political-influence').checked;
+  byId('political-period-option').hidden = !enabled;
+  if (enabled && menu.dataset.era !== era.id) {
+    options.sort((a,b)=>a.year-b.year);
+    const labels = new Map(options.map(item=>[item.id,item.label]));
+    populateFilter('political-period','Choose a snapshot',[...labels.keys()],id=>labels.get(id));
+    menu.dataset.era=era.id;
+  }
+  menu.value = snapshot?.id || '';
+  if (!snapshot) return;
   if (snapshot.siteLink && sites.length===2) {
     const [[x1,y1],[x2,y2]] = sites.map(site=>site.point);
     const action = mapRouteAction(markers,'New Kingdom sites in Upper Nubia',()=>selectEntry(snapshot.id));
@@ -46970,6 +48034,8 @@ function drawPoliticalInfluence(markers) {
     const marker = mapRouteAction(markers,label,()=>jumpToTimelineRecord(entry,snapshot.year));
     marker.querySelector('title')?.remove();
     marker.classList.add('marker','political-site');
+    marker.dataset.entry = entry.id;
+    marker.setAttribute('aria-pressed',entry.id===selected);
     if (independent) marker.classList.add('independent');
     const half = 6*mapPinScale();
     const pin = svg('rect',{class:'pin',x:x-half,y:y-half,width:2*half,height:2*half});
@@ -46987,11 +48053,11 @@ function renderMapEntries() {
   const markers=byId('markers');
   hideMapMarkerTooltip();
   const political = visiblePoliticalSnapshot();
-  markers.classList.toggle('political-view',Boolean(political));
   markers.style.removeProperty('--people-color');
   if (profile) markers.style.setProperty('--people-color',peopleColor(profile));
   markers.replaceChildren();
-  for (const [snapshot,opacity,progress] of politicalAreasAtYear()) drawPoliticalArea(markers,snapshot,opacity,progress);
+  const politicalAreas = politicalAreasAtYear();
+  for (const [snapshot,opacity] of politicalAreas) drawPoliticalArea(markers,snapshot,opacity);
   if (byId('waterways').checked) drawMajorWaterways(markers);
   if (peopleOverview) {
     drawPeopleOverview(markers);
@@ -47000,8 +48066,11 @@ function renderMapEntries() {
   if (!profile) {
     const year=currentYear();
     const active=timelineEntries(year);
-    const politicalIds = new Set(political?.sites.map(([id])=>id));
-    const mapEntries=timelineLayerMarkers(active).filter(entry=>!politicalIds.has(entry.id));
+    const sites = projectedPoliticalSites(political);
+    const politicalIds = new Set(sites.filter(site=>!site.locationId).map(site=>site.entry.id));
+    const zones = historicalFootprints(active,politicalAreas);
+    const mapEntries=timelineLayerMarkers(active,zones).filter(entry=>!politicalIds.has(entry.id));
+    if (zones.length) drawPoliticalArea(markers,{zones},1);
     const topicOpacity = milestoneMarkerOpacity(selectedMilestoneTopic());
     for (const entry of active) {
       if (!showsPrehistoricCorridor(entry)) continue;
@@ -47023,7 +48092,7 @@ function renderMapEntries() {
       for (const entry of otherEntries) drawMarker(entry,0.88*topicOpacity(entry),false,positions.get(entry.id));
       if (byId('paleogeography').checked) drawGeographicReferences(markers);
       if (featured) drawMarker(featured,topicOpacity(featured),false,positions.get(featured.id));
-      drawPoliticalInfluence(markers);
+      drawPoliticalInfluence(markers,sites);
       return;
     }
     for (const route of visibleTradeRoutes(active)) drawTradeRoute(markers,route,true,()=>selectEntry(route.id));
@@ -47041,7 +48110,7 @@ function renderMapEntries() {
       drawMarker(entry,markerOpacity(entry,markerYear)*topicOpacity(entry),false,positions.get(entry.id));
     }
     if (byId('paleogeography').checked) drawGeographicReferences(markers);
-    drawPoliticalInfluence(markers);
+    drawPoliticalInfluence(markers,sites);
     return;
   }
   const index = Number(slider.value);
@@ -47988,11 +49057,6 @@ byId('political-influence').addEventListener('change',()=>{
   if (snapshot) framePoliticalPilot(snapshot);
   render();
 });
-for (const snapshot of [...politicalSnapshots].sort((a,b)=>a.year-b.year)) {
-  const option = make('option',snapshot.label);
-  option.value = snapshot.id;
-  byId('political-period').append(option);
-}
 byId('political-period').addEventListener('change',event=>{
   const snapshot = politicalSnapshots.find(item=>item.id===event.target.value);
   if (snapshot) {
