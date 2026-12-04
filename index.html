@@ -58861,6 +58861,90 @@ function renderPeopleGroupEvents(members) {
   byId('rail-help').textContent = events.length ? 'Select an event to open its profile chapter or timeline entry.' : 'No events in the selected group.';
 }
 
+function sharedPeopleEvents(ids) {
+  const matches = new Map();
+  function add(key, participants, event, priority) {
+    const selected = participants.filter(id=>ids.has(id));
+    if (!selected.length) return;
+    const previous = matches.get(key);
+    const people = new Set([...(previous?.people || []),...selected]);
+    matches.set(key,{...(previous?.priority>priority ? previous : {...event,priority}),people});
+  }
+  for (const entry of entries) {
+    const contact = entry.polityContact;
+    const milestone = entry.peopleMilestone;
+    const year = contact?.year ?? milestone?.year ?? landmarks[entry.era]?.find(item=>item.entry===entry.id)?.year ?? entry.start;
+    const event = {entry,year,label:entry.name};
+    add(entry.id,entry.peopleContext || [],{...event,kind:'Shared event context'},0);
+    const milestoneProfiles = milestone?.profiles || [];
+    const contactProfiles = contact?.profiles || [];
+    add(entry.id,milestoneProfiles,{...event,kind:'Shared event context'},0);
+    add(entry.id,contactProfiles,{...event,kind:'Shared event context'},0);
+    if (milestoneProfiles.filter(id=>ids.has(id)).length>=2) add(entry.id,milestoneProfiles,{...event,kind:milestone.kind},1);
+    if (contactProfiles.filter(id=>ids.has(id)).length>=2) add(entry.id,contactProfiles,{...event,kind:contact.kind,summary:contact.summary},3);
+  }
+  for (const person of people.filter(item=>ids.has(item.id))) {
+    for (const chapter of person.chapters) {
+      if (!chapter.atlasEntry) continue;
+      const entry = entries.find(item=>item.id===chapter.atlasEntry);
+      if (entry) add(entry.id,[person.id],{entry,year:chapter.atlasYear ?? entry.start,label:entry.name,kind:'Shared profile event'},0);
+    }
+  }
+  for (const [kind,links] of Object.entries(peopleMapConnections)) {
+    for (const [id,chapterId,label,related=[]] of links) {
+      const participants = [id,...related].filter(personId=>ids.has(personId));
+      if (new Set(participants).size<2) continue;
+      const person = people.find(item=>item.id===id);
+      const index = person?.chapters.findIndex(chapter=>chapter.id===chapterId);
+      const chapter = person?.chapters[index];
+      if (!chapter) continue;
+      const entry = entries.find(item=>item.id===chapter.atlasEntry);
+      add(entry?.id ?? [kind,id,chapterId].join(':'),participants,{
+        entry,person,index,chapter,year:chapter.atlasYear ?? entry?.start,label:entry?.name || label || chapter.label,
+        kind:kind==='migration' ? 'Migration' : 'Descent & integration'
+      },2);
+    }
+  }
+  return [...matches.values()].filter(event=>event.people.size>=2)
+    .sort((a,b)=>(a.year ?? Infinity)-(b.year ?? Infinity) || a.label.localeCompare(b.label));
+}
+
+function renderSharedPeopleEvents(events) {
+  byId('active-heading').textContent = 'Shared events and contacts';
+  const record = byId('record');
+  if (!events.length) {
+    record.append(make('p','No shared events or contacts are recorded in the atlas for this selection.'));
+    return;
+  }
+  const list = byId('milestones');
+  for (const event of events) {
+    const names = people.filter(person=>event.people.has(person.id)).map(person=>person.name).join(', ');
+    const date = event.entry?.milestoneDate || event.entry?.period || event.chapter?.date ||
+      (event.year === undefined ? '' : formatYear(event.year,'BCE'));
+    const details = make('details','');
+    details.append(make('summary',event.label),make('p',[date,event.kind].filter(Boolean).join(' · '),'muted'),
+      make('p',names),make('p',event.summary || event.entry?.summary || event.chapter?.summary));
+    if (event.entry) appendTimelineLink(details,event.entry,event.year);
+    if (event.chapter) {
+      const button = make('button','Open profile chapter','profile-link');
+      button.type = 'button';
+      button.addEventListener('click',()=>openProfile(event.person,event.index));
+      details.append(button);
+    }
+    record.append(details);
+    const row = make('li','');
+    const button = make('button','');
+    button.type = 'button';
+    button.append(make('time',date),make('span',event.label));
+    button.addEventListener('click',()=>{
+      details.open = true;
+      details.querySelector('summary').focus();
+    });
+    row.append(button);
+    list.append(row);
+  }
+}
+
 function renderPeopleOverview() {
   const region = byId('people-region');
   const branch = people.find(person=>person.id===byId('people-branch').value);
@@ -58885,6 +58969,16 @@ function renderPeopleOverview() {
   const layers = peopleOverviewLayers(region.value,polity);
   appendPeopleLanguageKey(legend,peopleLayerMarkers(peopleOnOverviewMap(region.value,polity),layers));
   appendPeoplePoliticalLegend(legend);
+  if (peopleMultiSelect && selectedPeople.size>=2) {
+    const events = sharedPeopleEvents(selectedPeople);
+    renderSharedPeopleEvents(events);
+    renderPeopleLayerList(legend,layers,false);
+    byId('rail-help').textContent = events.length
+      ? 'Select an event to see how the selected peoples are linked.'
+      : 'Change the selection to check for other shared events.';
+    renderMapEntries();
+    return;
+  }
   byId('active-heading').textContent = polity ? 'Communities and connections' : 'People profile';
   if (polity) renderPeoplePolity(polity);
   const showGroupEvents = byId('people-browse').value === 'language' && (group || family);
