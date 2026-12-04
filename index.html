@@ -191,8 +191,15 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 .people-directory-group details[open]>summary{width:max-content;max-width:100%}
 .people-directory-members{display:flex;align-items:flex-start;gap:.4rem;flex-wrap:wrap}
 #people-results button[aria-pressed=true]{color:var(--gold);border-color:#9c8250}
-#books{max-width:min(92vw,42rem);max-height:85vh;width:100%;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:.75rem;padding:1.15rem}
-#books::backdrop{background:#000a}
+#books,#atlas-search{max-width:min(92vw,42rem);max-height:85vh;width:100%;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:.75rem;padding:1.15rem}
+#books::backdrop,#atlas-search::backdrop{background:#000a}
+.atlas-search-close{float:right}
+#atlas-search-form{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.5rem;margin-top:1rem}
+#atlas-search :is(input,select,button){font:inherit;color:var(--ink);background:#18252b;border:1px solid #566465;border-radius:.35rem;padding:.45rem .55rem}
+#atlas-search input,#atlas-search select{width:100%;min-width:0}
+#atlas-search-results{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
+#atlas-search-results button{width:100%;text-align:left}
+#atlas-search-results small{display:block;margin-top:.2rem}
 #books form{float:right}
 #books label{display:block;margin-top:.8rem}
 #books input{width:100%}
@@ -205,7 +212,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 </head>
 <body>
 <div class="shell">
-<header class="mast"><h1 class="brand">AFRICA<span>THE HUMAN STORY</span></h1><div class="view-controls" aria-label="Atlas views"><button id="atlas-view" type="button" aria-pressed="true">Timeline</button><button id="people-view" type="button" aria-pressed="false">Peoples</button><button id="books-open" type="button">Books &amp; references</button></div></header>
+<header class="mast"><h1 class="brand">AFRICA<span>THE HUMAN STORY</span></h1><div class="view-controls" aria-label="Atlas views"><button id="atlas-view" type="button" aria-pressed="true">Timeline</button><button id="people-view" type="button" aria-pressed="false">Peoples</button><button id="atlas-search-open" type="button" aria-haspopup="dialog">Search</button><button id="books-open" type="button">Books &amp; references</button></div></header>
 <section id="people-search" hidden><label for="people-region">Region</label><select id="people-region"><option value="west">West Africa</option><option value="north">North Africa</option><option value="central">Central Africa</option><option value="east">East Africa</option><option value="southern">Southern Africa</option><option value="all">All regions</option></select><label for="people-browse">Browse by</label><select id="people-browse"><option value="language">Language family</option><option value="polity">Kingdoms &amp; empires</option><option value="prehistoric">Prehistoric peoples &amp; hominins</option></select><label for="people-family" id="people-family-label">Language family</label><select id="people-family"></select><label for="people-group" id="people-group-label">Group</label><select id="people-group"></select><label for="people-polity" id="people-polity-label" hidden>Kingdom or state</label><select id="people-polity" hidden></select><label for="people-branch" id="people-branch-label" hidden>Within group</label><select id="people-branch" hidden></select><button id="people-region-map" type="button">Show overview map</button><button id="people-multi-select" type="button" aria-pressed="false">Select multiple peoples</button><small id="people-selection-count" role="status"></small><label for="people-query">Find a people</label><input id="people-query" type="search" placeholder="Search names, places, or kingdoms"><details id="people-directory"><summary id="people-directory-label">Browse profiles</summary><small id="people-site-key" class="muted" hidden>(H) Historical center or archaeological site</small><div id="people-results"></div></details></section>
 <nav class="eras" id="eras" aria-label="Historical eras"></nav>
 <main class="atlas">
@@ -375,6 +382,22 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 <section class="detail" aria-labelledby="active-heading"><h2 id="active-heading">On the map</h2><div class="active" id="active"></div><div class="record" id="record" aria-live="polite"></div></section>
 </main>
 <footer>Dates and core regions are approximate. Present-day borders provide context. Map data and terrain by <a href="https://www.naturalearthdata.com/">Natural Earth</a>. Satellite imagery by <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/">NASA Earth Observatory</a>.</footer>
+<dialog id="atlas-search" aria-labelledby="atlas-search-title">
+  <form method="dialog" class="atlas-search-close"><button type="submit" aria-label="Close search">Close</button></form>
+  <h2 id="atlas-search-title">Search the atlas</h2>
+  <form id="atlas-search-form" role="search">
+    <label for="atlas-search-query">Event, item or people</label>
+    <input id="atlas-search-query" type="search" placeholder="Try cowries, Kirikongo or Fante" autocomplete="off">
+    <label for="atlas-search-scope">Search in</label>
+    <select id="atlas-search-scope">
+      <option value="all">Timeline and Peoples</option>
+      <option value="timeline">Timeline</option>
+      <option value="people">Peoples</option>
+    </select>
+  </form>
+  <p id="atlas-search-status" class="muted" role="status"></p>
+  <ul id="atlas-search-results"></ul>
+</dialog>
 <dialog id="books" aria-labelledby="bibliography-title">
   <form method="dialog"><button>Close</button></form>
   <h2 id="bibliography-title">Books &amp; references</h2>
@@ -58034,8 +58057,12 @@ const bibliography = [
   ['Research references from Timeline & Peoples',references]
 ];
 
-function openCitationTarget({entry,person,index,feature},preferredEra) {
+function openCitationTarget(target, preferredEra) {
   byId('books').close();
+  openAtlasRecord(target,preferredEra);
+}
+
+function openAtlasRecord({entry,person,index,feature},preferredEra) {
   if (feature) {
     showEra(preferredEra || era.id);
     byId('paleogeography').checked = true;
@@ -58059,6 +58086,100 @@ function openCitationTarget({entry,person,index,feature},preferredEra) {
   jumpToTimelineRecord(entry,year);
   byId('active').querySelector('[aria-pressed=true]')?.focus();
 }
+
+function normalizeAtlasSearch(value) {
+  return value.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'')
+    .replace(/ɓ/g,'b').replace(/(\d),(?=\d{3}\b)/g,'$1')
+    .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+}
+
+function buildAtlasSearchIndex() {
+  const milestoneLabels = new Map();
+  for (const [topic,rows] of Object.entries(thematicMilestones)) {
+    for (const [,,id,label] of rows) {
+      if (!milestoneLabels.has(id)) milestoneLabels.set(id,new Set());
+      milestoneLabels.get(id).add(topic).add(label);
+    }
+  }
+  const records = [];
+  function add(scope,title,detail,names,context,target) {
+    records.push({scope,title,detail,primary:normalizeAtlasSearch(title),
+      names:normalizeAtlasSearch(names.filter(Boolean).join(' ')),
+      searchable:normalizeAtlasSearch([...names,...context].filter(Boolean).join(' ')),target});
+  }
+  for (const entry of entries) {
+    const start = Math.abs(entry.start) + (entry.start<0 ? ' BCE' : ' CE');
+    const end = Math.abs(entry.end) + (entry.end<0 ? ' BCE' : ' CE');
+    const dates = entry.period || entry.milestoneDate || (entry.start===entry.end ? start : start + ' – ' + end);
+    add('timeline',entry.name,['Timeline',dates,entry.region].filter(Boolean).join(' · '),
+      [entry.name,entry.mapLabel], [entry.id,dates,start,end,entry.region,entry.summary,
+      ...Array.from(milestoneLabels.get(entry.id) || [])],{entry});
+  }
+  for (const person of people) {
+    const names=[person.name,person.catalogLabel,...(person.aliases || [])];
+    add('people',person.name,['Peoples',person.profileType].filter(Boolean).join(' · '),names,
+      [person.id,person.intro,person.languageBranch,languageGroups[person.languageGroup]],{person,index:0});
+    for (const [index,chapter] of person.chapters.entries()) {
+      add('people',chapter.label,['Peoples',person.name,chapter.date].filter(Boolean).join(' · '),
+        [chapter.label,chapter.mapLabel], [...names,chapter.place,chapter.date,chapter.summary],{person,index});
+    }
+  }
+  return records;
+}
+
+function findAtlasRecords(records, query, scope) {
+  const term = normalizeAtlasSearch(query);
+  if (!term) return [];
+  const tokens = term.split(' ');
+  return records.filter(record=>(scope==='all' || scope===record.scope) &&
+      tokens.every(token=>record.searchable.includes(token)))
+    .map(record=>({record,rank:record.primary===term ? 0 : record.primary.startsWith(term) ? 1
+      : record.names.includes(term) ? 2 : tokens.every(token=>record.names.includes(token)) ? 3 : 4}))
+    .sort((a,b)=>a.rank-b.rank || a.record.title.localeCompare(b.record.title))
+    .map(({record})=>record);
+}
+
+let atlasSearchIndex;
+function renderAtlasSearch() {
+  const query=byId('atlas-search-query').value;
+  const list=byId('atlas-search-results');
+  const status=byId('atlas-search-status');
+  list.replaceChildren();
+  if (!normalizeAtlasSearch(query)) {
+    status.textContent='Enter a name, place, date or topic.';
+    return;
+  }
+  atlasSearchIndex ??= buildAtlasSearchIndex();
+  const matches=findAtlasRecords(atlasSearchIndex,query,byId('atlas-search-scope').value);
+  const limit=30;
+  for (const {title,detail,target} of matches.slice(0,limit)) {
+    const item=make('li','');
+    const button=make('button',title);
+    button.type='button';
+    button.append(make('small',detail,'muted'));
+    button.addEventListener('click',()=>{
+      byId('atlas-search').close();
+      openAtlasRecord(target);
+    });
+    item.append(button);
+    list.append(item);
+  }
+  status.textContent=!matches.length ? 'No matching records.'
+    : matches.length>limit ? 'Showing '+limit+' of '+matches.length+' results. Refine the search for more.'
+    : matches.length+' '+(matches.length===1 ? 'result' : 'results');
+}
+
+byId('atlas-search-open').addEventListener('click',()=>{
+  renderAtlasSearch();
+  byId('atlas-search').showModal();
+  byId('atlas-search-query').focus();
+});
+byId('atlas-search-query').addEventListener('input',renderAtlasSearch);
+byId('atlas-search-scope').addEventListener('change',renderAtlasSearch);
+byId('atlas-search-form').addEventListener('submit',event=>{
+  event.preventDefault();
+  byId('atlas-search-results').querySelector('button')?.click();
+});
 
 function renderBooks() {
   const selectedEra=byId('book-era').value;
