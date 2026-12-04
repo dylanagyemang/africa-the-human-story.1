@@ -58,6 +58,7 @@ h2,h3{font:1.35rem/1.13 Georgia,serif;margin:0}
 .political-area{fill:#ffd284;fill-opacity:.32;stroke:#ffd284;stroke-opacity:.9;stroke-width:1.5;stroke-dasharray:5 4;vector-effect:non-scaling-stroke;pointer-events:none}
 .political-area.kushite{fill:#7de5d1;stroke:#7de5d1}
 .political-area[data-zone]{fill:var(--political-color);stroke:var(--political-color)}
+.political-area.regional-influence{fill-opacity:.42;stroke-width:2;stroke-opacity:1}
 .political-site .map-label{stroke-width:calc(4px * var(--map-label-scale, 1))}
 .political-view .marker:not(.political-site):not([data-geography-study]) .region,
 .political-view .marker:not(.political-site):not([data-geography-study]) .map-label{display:none}
@@ -246,19 +247,6 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 <label id="political-influence-option" hidden><input id="political-influence" type="checkbox"> Political influence</label>
 <label id="political-period-option" hidden>Political snapshots <select id="political-period">
   <option value="">Choose a snapshot</option>
-  <option value="old-kingdom-elephantine">Old Kingdom · c. 2300 BCE</option>
-  <option value="kerma-upper-nubia">Kerma in Upper Nubia · c. 2000 BCE</option>
-  <option value="semna-middle-kingdom-forts">Middle Kingdom · c. 1860 BCE</option>
-  <option value="thutmose-iii-gebel-barkal">New Kingdom · c. 1450 BCE</option>
-  <option value="napatan-kush">Napatan Kush · c. 750 BCE</option>
-  <option value="kushite-dynasty">Kushite Twenty-fifth Dynasty · c. 690 BCE</option>
-  <option value="carthage-numidia">Carthage and Numidia · c. 150 BCE</option>
-  <option value="meroitic-kush">Meroitic Kush · c. 100 CE</option>
-  <option value="garamantian-fezzan">Garamantes in the Fezzan · c. 200 CE</option>
-  <option value="late-roman-nile-frontier">Roman Egypt · First Cataract, c. 300 CE</option>
-  <option value="aksum-red-sea">Aksum and Adulis · c. 350 CE</option>
-  <option value="late-antique-nubia">Nobadia, Makuria and Alodia · c. 600 CE</option>
-  <option value="early-wagadu">Wagadu · early written references, c. 830 CE</option>
 </select></label>
 <label>Basemap <select id="basemap" aria-label="Basemap"><option value="standard">Standard</option><option value="satellite">Satellite</option><option value="terrain" selected>Terrain</option></select></label>
 <label>View <select id="projection" aria-label="Map projection"><option value="flat">2D map</option><option value="globe">3D globe</option></select></label>
@@ -466,6 +454,263 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     }
   ],
   "entries": [
+    {
+      "id": "limba-yagala-hill-defenses",
+      "name": "Yagala and Limba hill-town defenses",
+      "mapLabel": "Yagala area",
+      "era": "modern",
+      "kind": "site",
+      "start": 1800,
+      "end": 1899,
+      "period": "19th century CE (historical context)",
+      "milestoneDate": "19th century CE (historical context)",
+      "center": [
+        -11.5893,
+        9.5706
+      ],
+      "region": "Wara Wara Yagala, Koinadugu area, northern Sierra Leone",
+      "summary": "Limba settlements combined steep hilltop approaches with constructed defenses. At old Yagala, oral histories describe thorn barriers and stone walls at vulnerable approaches. DeCorse also records cotton-tree stockades at Limba towns such as Kaponpon.",
+      "researchCaution": "The marker locates the Yagala area. The range situates the defenses in their historical context. The building dates and phases of individual barriers are uncertain.",
+      "sourceLabel": "Christopher R. DeCorse · Fortified Towns of the Koinadugu Plateau",
+      "source": "https://www.cambridge.org/core/books/abs/power-and-landscape-in-atlantic-west-africa/fortified-towns-of-the-koinadugu-plateau-northern-sierra-leone-in-the-preatlantic-and-atlantic-worlds/2F796CE4972716328AA0C7DE9782A85A",
+      "additionalSources": [
+        [
+          "University of Ghana · DeCorse archaeological study of Limba, Yalunka and Kuranko settlements",
+          "https://ugspace.ug.edu.gh/items/5d58f074-b13a-47c1-8c17-5935c3071108"
+        ]
+      ]
+    },
+    {
+      "id": "limba-bafodia-fulbe-contacts",
+      "name": "Bafodia · Fulɓe incursions, alliances, and settlement",
+      "mapLabel": "Bafodia",
+      "era": "modern",
+      "kind": "site",
+      "start": 1840,
+      "end": 1899,
+      "period": "Mid- to late 19th century CE",
+      "milestoneDate": "Mid- to late 19th century CE",
+      "center": [
+        -11.734,
+        9.724
+      ],
+      "region": "Wara Wara Bafodia, northern Sierra Leone",
+      "summary": "Ottenberg describes raids affecting the northern part of present-day Wara Wara Bafodia as Fulɓe groups moved south from Fuuta Jaloo. Bafodia also allied with some Fulɓe groups, and herding families settled in the area. Military pressure, settlement, and religious contact took different forms.",
+      "researchCaution": "The date range marks an approximate period of better-documented contacts. The source does not establish a single retreat into the hills or a single date for all Limba–Fulɓe encounters.",
+      "sourceLabel": "Simon Ottenberg · Two New Religions, One Analytic Frame, p. 438",
+      "source": "https://www.persee.fr/doc/cea_0008-0055_1984_num_24_96_2195?pageId=T1_438",
+      "additionalSources": [
+        [
+          "UNESCO · General History of Africa, Volume V, Guinea-Conakry and Sierra Leone",
+          "https://repository.out.ac.tz/407/1/Vol_5._Africa_from_the_Sixteenth_to_the_Eighteenth_Century_editor_B.A.OGOT%28FILEminimizer%29.pdf#page=400"
+        ]
+      ]
+    },
+    {
+      "id": "trade-falaba-road-bafodia",
+      "name": "Falaba road · the Bafodia branch",
+      "mapLabel": "Freetown",
+      "era": "modern",
+      "kind": "trade",
+      "start": 1850,
+      "end": 1899,
+      "period": "Second half of the 19th century CE",
+      "milestoneDate": "Second half of the 19th century CE",
+      "center": [
+        -13.23,
+        8.49
+      ],
+      "region": "Freetown to Falaba via the Bafodia branch, Sierra Leone",
+      "summary": "One branch of the Freetown–Falaba road ran through Bafodia and connected with routes into Guinea. Ottenberg links contact with Mandingo and Dyula traders and warriors to the adoption of Islam by some Bafodia leaders. Falaba was a center of the Yalunka polity of Solima.",
+      "researchCaution": "The line links documented places schematically. Mandingo is the source’s term for the actors described. The scope and timing of conversion varied between communities.",
+      "sourceLabel": "Simon Ottenberg · Two New Religions, One Analytic Frame, p. 438",
+      "source": "https://www.persee.fr/doc/cea_0008-0055_1984_num_24_96_2195?pageId=T1_438",
+      "additionalSources": [],
+      "tradeStops": [
+        {
+          "label": "Bafodia branch",
+          "center": [
+            -11.734,
+            9.724
+          ]
+        },
+        {
+          "label": "Falaba · Solima",
+          "center": [
+            -11.3215,
+            9.8553
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limba-wara-wara",
+      "name": "Limba communities in the Wara Wara hills",
+      "mapLabel": "Limba · Wara Wara",
+      "era": "kingdoms",
+      "kind": "site",
+      "start": 1500,
+      "end": 1599,
+      "period": "16th century CE",
+      "milestoneDate": "16th century CE",
+      "center": [
+        -12.08,
+        9.45
+      ],
+      "region": "Wara Wara and the northern Sierra Leone uplands · approximate",
+      "summary": "Limba communities have longstanding ties to the northern uplands. Finnegan’s research, summarized by Conteh, identifies a sixteenth-century map as early written evidence of their presence in the region. Hulimba includes varieties such as Wara Wara and Tonko.",
+      "researchCaution": "The date reflects early documentary evidence. Oral traditions describe older ties to the hills, while the timing of earlier settlement remains uncertain.",
+      "sourceLabel": "Prince Sorie Conteh · The Place of African Traditional Religion, section 2.2.3",
+      "source": "https://ir.unisa.ac.za/bitstream/handle/10500/2316/thesis.pdf?isAllowed=y&sequence=1#page=44",
+      "additionalSources": [
+        [
+          "Rolle, Hyman, Mansaray and Kamara · A report on Limba",
+          "https://glottolog.org/resource/reference/id/702811"
+        ],
+        [
+          "Simon Ottenberg · Two New Religions, One Analytic Frame, p. 438",
+          "https://www.persee.fr/doc/cea_0008-0055_1984_num_24_96_2195?pageId=T1_438"
+        ],
+        [
+          "UNESCO · General History of Africa, Volume V, Guinea-Conakry and Sierra Leone",
+          "https://repository.out.ac.tz/407/1/Vol_5._Africa_from_the_Sixteenth_to_the_Eighteenth_Century_editor_B.A.OGOT%28FILEminimizer%29.pdf#page=400"
+        ]
+      ],
+      "peopleMilestone": {
+        "year": 1550,
+        "kind": "Community history",
+        "profiles": [
+          "limba"
+        ],
+        "impact": "Limba communities have longstanding ties to the northern uplands. Finnegan’s research, summarized by Conteh, identifies a sixteenth-century map as early written evidence of their presence in the region. Hulimba includes varieties such as Wara Wara and Tonko."
+      }
+    },
+    {
+      "id": "limba-oral-traditions",
+      "name": "Limba storytellers record stories and songs",
+      "mapLabel": "Limba oral traditions",
+      "era": "modern",
+      "kind": "site",
+      "start": 1961,
+      "end": 1964,
+      "period": "1961–1964 CE",
+      "milestoneDate": "1961–1964 CE",
+      "center": [
+        -12.19,
+        9.31
+      ],
+      "region": "Kakarima and Kamabai, northern Sierra Leone · regional reference",
+      "summary": "Limba performers in Kakarima and Kamabai shared stories about origins, animals and human adventures, alongside work songs and songs for rituals. Finnegan recorded the performances. Her ethnography describes rice farming in the northern hills and the role of audience participation in storytelling.",
+      "researchCaution": "The dates mark the recorded performances. The traditions are older, and their origins are uncertain.",
+      "sourceLabel": "World Oral Literature Project · Limba Stories and Songs",
+      "source": "https://www.oralliterature.org/collections/rfinnegan001.html",
+      "additionalSources": [
+        [
+          "Ruth Finnegan · Limba Stories and Story-Telling",
+          "https://api.pageplace.de/preview/DT0400.9781725239616_A40372250/preview-9781725239616_A40372250.pdf"
+        ],
+        [
+          "Prince Sorie Conteh · Fundamental Concepts of Limba Traditional Religion",
+          "https://uir.unisa.ac.za/bitstream/10500/1418/1/thesis.pdf#page=52"
+        ]
+      ],
+      "peopleMilestone": {
+        "year": 1961,
+        "kind": "Community history",
+        "profiles": [
+          "limba"
+        ],
+        "impact": "Limba performers in Kakarima and Kamabai shared stories about origins, animals and human adventures, alongside work songs and songs for rituals. Finnegan recorded the performances. Her ethnography describes rice farming in the northern hills and the role of audience participation in storytelling."
+      }
+    },
+    {
+      "id": "freetown-maroons-1800",
+      "name": "Jamaican Maroons arrive in Freetown",
+      "mapLabel": "Freetown · Maroon settlement",
+      "era": "modern",
+      "kind": "site",
+      "start": 1800,
+      "end": 1800,
+      "period": "1800 CE",
+      "milestoneDate": "1800 CE",
+      "center": [
+        -13.23,
+        8.49
+      ],
+      "region": "Halifax, Nova Scotia, to Freetown, Sierra Leone",
+      "summary": "Trelawny Town Maroons from Jamaica were deported to Nova Scotia in 1796. In 1800, most of that community sailed from Halifax to Freetown, where they became one of the groups that contributed to Krio society.",
+      "researchCaution": "The migration line connects documented ports schematically. The group represents one Maroon community.",
+      "sourceLabel": "Parks Canada · Jamaican Maroons in Nova Scotia",
+      "source": "https://parks.canada.ca/culture/designation/evenement-event/marrons-maroons",
+      "additionalSources": [
+        [
+          "Krijn Peters · War and the Crisis of Youth in Sierra Leone",
+          "https://sahistory.org.za/sites/default/files/archive-files/krijn_peters_war_and_the_crisis_of_youth_in_sierbook4you.pdf#page=54"
+        ]
+      ],
+      "migration": {
+        "origin": "Halifax",
+        "originCenter": [
+          -63.57,
+          44.65
+        ],
+        "destination": "Freetown",
+        "destinationCenter": [
+          -13.23,
+          8.49
+        ]
+      },
+      "peopleMilestone": {
+        "year": 1800,
+        "kind": "Resettlement and community formation",
+        "profiles": [
+          "krio"
+        ],
+        "impact": "Trelawny Town Maroons from Jamaica were deported to Nova Scotia in 1796. In 1800, most of that community sailed from Halifax to Freetown, where they became one of the groups that contributed to Krio society."
+      }
+    },
+    {
+      "id": "freetown-liberated-africans",
+      "name": "Liberated Africans settle in Sierra Leone",
+      "mapLabel": "Freetown · Liberated Africans",
+      "era": "modern",
+      "kind": "site",
+      "start": 1808,
+      "end": 1863,
+      "period": "1808–1863 CE",
+      "milestoneDate": "1808–1863 CE",
+      "center": [
+        -13.23,
+        8.49
+      ],
+      "region": "Freetown and peninsula settlements, Sierra Leone",
+      "summary": "People freed from intercepted slave ships were landed and resettled in Sierra Leone from 1808. They came from many African communities and spoke a range of languages. Their families and networks contributed to nineteenth-century Krio society.",
+      "researchCaution": "The marker represents Freetown and nearby settlements. Individuals arrived from many places aboard different ships.",
+      "sourceLabel": "Krijn Peters · War and the Crisis of Youth in Sierra Leone",
+      "source": "https://sahistory.org.za/sites/default/files/archive-files/krijn_peters_war_and_the_crisis_of_youth_in_sierbook4you.pdf#page=54",
+      "additionalSources": [
+        [
+          "Malcolm Awadajin Finney · APiCS Krio survey",
+          "https://apics-online.info/surveys/15"
+        ],
+        [
+          "Sierra Leone Public Archives · Registers of Liberated Africans",
+          "https://sierraleonepublicarchives.gov.sl/Public/digital_collections.php?sid=19"
+        ],
+        [
+          "History in Africa · Recorded disembarkations at Freetown, 1808–1863",
+          "https://escholarship.org/content/qt36c5d487/qt36c5d487_noSplash_7e349394db7ab1fa3afe7eeed76b56f8.pdf#page=7"
+        ]
+      ],
+      "peopleMilestone": {
+        "year": 1808,
+        "kind": "Resettlement and community formation",
+        "profiles": [
+          "krio"
+        ],
+        "impact": "People freed from intercepted slave ships were landed and resettled in Sierra Leone from 1808. They came from many African communities and spoke a range of languages. Their families and networks contributed to nineteenth-century Krio society."
+      }
+    },
     {
       "id": "baguirmi-wadai-learning",
       "name": "Bidderi and early Wadai · scholarly ties",
@@ -3326,6 +3571,10 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         [
           "APiCS - Krio language structure",
           "https://apics-online.info/contributions/15"
+        ],
+        [
+          "Krijn Peters · War and the Crisis of Youth in Sierra Leone",
+          "https://sahistory.org.za/sites/default/files/archive-files/krijn_peters_war_and_the_crisis_of_youth_in_sierbook4you.pdf#page=54"
         ]
       ],
       "peopleMilestone": {
@@ -3335,6 +3584,18 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "krio"
         ],
         "impact": "Black Loyalists, Jamaican Maroons and later Liberated Africans were among the communities that contributed to Krio society and language. Their arrivals took place in separate phases."
+      },
+      "migration": {
+        "origin": "Halifax",
+        "originCenter": [
+          -63.57,
+          44.65
+        ],
+        "destination": "Freetown",
+        "destinationCenter": [
+          -13.23,
+          8.49
+        ]
       }
     },
     {
@@ -12531,6 +12792,10 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         [
           "Nehemia Levtzion · Ancient Ghana and Mali, p. 51",
           "https://sahistory.org.za/sites/default/files/archive-files3/nehemia_levtzion_ancient_ghana_and_malibook4you.pdf#page=64"
+        ],
+        [
+          "Stephen Dueppen · Reconnecting the Forest, Savanna, and Sahel",
+          "https://doi.org/10.1007/s10814-024-09201-w"
         ]
       ]
     },
@@ -12967,7 +13232,18 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "entry": "kanem-muslim-court",
           "year": 1090
         }
-      ]
+      ],
+      "additionalSources": [
+        [
+          "Magnavita, Dangbet and Bouimon · The Lake Chad region as a crossroads",
+          "https://doi.org/10.4000/aaa.2654"
+        ],
+        [
+          "UNESCO · General History of Africa, vol. IV, Kanem and the Fezzan",
+          "https://pronacampo.mec.gov.br/images/pdf/hga_IV_africa_do_seculo_XII_ao_XVI.pdf#page=303"
+        ]
+      ],
+      "researchCaution": "The 13th-century snapshot distinguishes the Lake Chad political core from wider reported influence. The influence area is schematic, and the eastern limit is uncertain."
     },
     {
       "id": "almoravid",
@@ -16583,6 +16859,16 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
   "peopleMapConnections": {
     "migration": [
       [
+        "krio",
+        "freetown-krio-formation",
+        "Halifax to Freetown · Black Loyalists, 1792"
+      ],
+      [
+        "krio",
+        "freetown-maroons-1800",
+        "Halifax to Freetown · Trelawny Town Maroons, 1800"
+      ],
+      [
         "kanembu",
         "sayfawa-relocation",
         "Sayfawa court relocation · regional endpoints",
@@ -18621,6 +18907,12 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     ],
     "Crafts & art": [
       [
+        "modern",
+        1961,
+        "limba-oral-traditions",
+        "Limba storytellers record stories and songs"
+      ],
+      [
         "kingdoms",
         1200,
         "sao-terracotta-metals",
@@ -18917,6 +19209,12 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     ],
     "Architecture": [
       [
+        "modern",
+        1850,
+        "limba-yagala-hill-defenses",
+        "Yagala and Limba hill-town defenses"
+      ],
+      [
         "kingdoms",
         -500,
         "zilum-fortified-settlement",
@@ -19110,6 +19408,12 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ]
     ],
     "Trade": [
+      [
+        "modern",
+        1875,
+        "trade-falaba-road-bafodia",
+        "Falaba road · the Bafodia branch"
+      ],
       [
         "modern",
         1904,
@@ -19778,6 +20082,30 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ]
     ],
     "Demographic change": [
+      [
+        "modern",
+        1860,
+        "limba-bafodia-fulbe-contacts",
+        "Bafodia · Fulɓe incursions, alliances, and settlement"
+      ],
+      [
+        "kingdoms",
+        1550,
+        "limba-wara-wara",
+        "Limba communities in the Wara Wara hills"
+      ],
+      [
+        "modern",
+        1800,
+        "freetown-maroons-1800",
+        "Jamaican Maroons arrive in Freetown"
+      ],
+      [
+        "modern",
+        1808,
+        "freetown-liberated-africans",
+        "Liberated Africans settle in Sierra Leone"
+      ],
       [
         "modern",
         1625,
@@ -20903,6 +21231,11 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       }
     ],
     "kingdoms": [
+      {
+        "entry": "limba-wara-wara",
+        "year": 1550,
+        "label": "Limba communities in the Wara Wara hills"
+      },
       {
         "entry": "baguirmi",
         "year": 1525,
@@ -22834,6 +23167,36 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     ],
     "modern": [
       {
+        "entry": "limba-yagala-hill-defenses",
+        "year": 1850,
+        "label": "Yagala and Limba hill-town defenses"
+      },
+      {
+        "entry": "limba-bafodia-fulbe-contacts",
+        "year": 1860,
+        "label": "Bafodia · Fulɓe incursions, alliances, and settlement"
+      },
+      {
+        "entry": "trade-falaba-road-bafodia",
+        "year": 1875,
+        "label": "Falaba road · the Bafodia branch"
+      },
+      {
+        "entry": "limba-oral-traditions",
+        "year": 1961,
+        "label": "Limba storytellers record stories and songs"
+      },
+      {
+        "entry": "freetown-maroons-1800",
+        "year": 1800,
+        "label": "Jamaican Maroons arrive in Freetown"
+      },
+      {
+        "entry": "freetown-liberated-africans",
+        "year": 1808,
+        "label": "Liberated Africans settle in Sierra Leone"
+      },
+      {
         "entry": "baguirmi-wadai-learning",
         "year": 1625,
         "label": "Bidderi and early Wadai · scholarly ties"
@@ -23762,6 +24125,244 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     ]
   },
   "people": [
+    {
+      "id": "limba",
+      "name": "Limba",
+      "profileType": "Community",
+      "catalogLabel": "Northern Sierra Leone and neighboring Guinea",
+      "intro": "Limba communities have longstanding ties to the Wara Wara hills and northern Sierra Leone, with Hulimba speakers also documented in Guinea. Their history includes hill-town defenses, trade along the Falaba road, rice farming, palm-wine tapping, and oral performance. Hulimba is a distinct branch of Niger-Congo whose closest relatives remain debated.",
+      "aliases": [
+        "Hulimba",
+        "Wara Wara",
+        "Bafodia",
+        "Kamabai",
+        "Tonko"
+      ],
+      "regions": [
+        "west"
+      ],
+      "languageFamily": "limba",
+      "languageGroup": "limba",
+      "overviewCenter": [
+        -12.08,
+        9.45
+      ],
+      "chapters": [
+        {
+          "id": "limba-wara-wara",
+          "date": "16th century CE",
+          "label": "Limba communities in the Wara Wara hills",
+          "place": "Wara Wara and the northern Sierra Leone uplands · approximate",
+          "center": [
+            -12.08,
+            9.45
+          ],
+          "mapLabel": "Limba · Wara Wara",
+          "summary": "Limba communities have longstanding ties to the northern uplands. Finnegan’s research, summarized by Conteh, identifies a sixteenth-century map as early written evidence of their presence in the region. Hulimba includes varieties such as Wara Wara and Tonko.",
+          "note": "The date reflects early documentary evidence. Oral traditions describe older ties to the hills, while the timing of earlier settlement remains uncertain.",
+          "sources": [
+            [
+              "Prince Sorie Conteh · The Place of African Traditional Religion, section 2.2.3",
+              "https://ir.unisa.ac.za/bitstream/handle/10500/2316/thesis.pdf?isAllowed=y&sequence=1#page=44"
+            ],
+            [
+              "Rolle, Hyman, Mansaray and Kamara · A report on Limba",
+              "https://glottolog.org/resource/reference/id/702811"
+            ]
+          ],
+          "atlasEntry": "limba-wara-wara",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1550
+        },
+        {
+          "id": "limba-yagala-hill-defenses",
+          "date": "19th century CE (historical context)",
+          "label": "Yagala and Limba hill-town defenses",
+          "place": "Wara Wara Yagala, Koinadugu area, northern Sierra Leone",
+          "center": [
+            -11.5893,
+            9.5706
+          ],
+          "mapLabel": "Yagala area",
+          "summary": "Limba settlements combined steep hilltop approaches with constructed defenses. At old Yagala, oral histories describe thorn barriers and stone walls at vulnerable approaches. DeCorse also records cotton-tree stockades at Limba towns such as Kaponpon.",
+          "note": "The marker locates the Yagala area. The range situates the defenses in their historical context. The building dates and phases of individual barriers are uncertain.",
+          "sources": [
+            [
+              "Christopher R. DeCorse · Fortified Towns of the Koinadugu Plateau",
+              "https://www.cambridge.org/core/books/abs/power-and-landscape-in-atlantic-west-africa/fortified-towns-of-the-koinadugu-plateau-northern-sierra-leone-in-the-preatlantic-and-atlantic-worlds/2F796CE4972716328AA0C7DE9782A85A"
+            ],
+            [
+              "University of Ghana · DeCorse archaeological study of Limba, Yalunka and Kuranko settlements",
+              "https://ugspace.ug.edu.gh/items/5d58f074-b13a-47c1-8c17-5935c3071108"
+            ]
+          ],
+          "atlasEntry": "limba-yagala-hill-defenses",
+          "atlasEra": "modern",
+          "atlasYear": 1850
+        },
+        {
+          "id": "limba-bafodia-fulbe-contacts",
+          "date": "Mid- to late 19th century CE",
+          "label": "Bafodia · Fulɓe incursions, alliances, and settlement",
+          "place": "Wara Wara Bafodia, northern Sierra Leone",
+          "center": [
+            -11.734,
+            9.724
+          ],
+          "mapLabel": "Bafodia",
+          "summary": "Ottenberg describes raids affecting the northern part of present-day Wara Wara Bafodia as Fulɓe groups moved south from Fuuta Jaloo. Bafodia also allied with some Fulɓe groups, and herding families settled in the area. Military pressure, settlement, and religious contact took different forms.",
+          "note": "The date range marks an approximate period of better-documented contacts. The source does not establish a single retreat into the hills or a single date for all Limba–Fulɓe encounters.",
+          "sources": [
+            [
+              "Simon Ottenberg · Two New Religions, One Analytic Frame, p. 438",
+              "https://www.persee.fr/doc/cea_0008-0055_1984_num_24_96_2195?pageId=T1_438"
+            ],
+            [
+              "UNESCO · General History of Africa, Volume V, Guinea-Conakry and Sierra Leone",
+              "https://repository.out.ac.tz/407/1/Vol_5._Africa_from_the_Sixteenth_to_the_Eighteenth_Century_editor_B.A.OGOT%28FILEminimizer%29.pdf#page=400"
+            ]
+          ],
+          "atlasEntry": "limba-bafodia-fulbe-contacts",
+          "atlasEra": "modern",
+          "atlasYear": 1860
+        },
+        {
+          "id": "trade-falaba-road-bafodia",
+          "date": "Second half of the 19th century CE",
+          "label": "Falaba road · the Bafodia branch",
+          "place": "Freetown to Falaba via the Bafodia branch, Sierra Leone",
+          "center": [
+            -13.23,
+            8.49
+          ],
+          "mapLabel": "Freetown",
+          "summary": "One branch of the Freetown–Falaba road ran through Bafodia and connected with routes into Guinea. Ottenberg links contact with Mandingo and Dyula traders and warriors to the adoption of Islam by some Bafodia leaders. Falaba was a center of the Yalunka polity of Solima.",
+          "note": "The line links documented places schematically. Mandingo is the source’s term for the actors described. The scope and timing of conversion varied between communities.",
+          "sources": [
+            [
+              "Simon Ottenberg · Two New Religions, One Analytic Frame, p. 438",
+              "https://www.persee.fr/doc/cea_0008-0055_1984_num_24_96_2195?pageId=T1_438"
+            ]
+          ],
+          "atlasEntry": "trade-falaba-road-bafodia",
+          "atlasEra": "modern",
+          "atlasYear": 1875,
+          "tradeStops": [
+            {
+              "label": "Bafodia branch",
+              "center": [
+                -11.734,
+                9.724
+              ]
+            },
+            {
+              "label": "Falaba · Solima",
+              "center": [
+                -11.3215,
+                9.8553
+              ]
+            }
+          ]
+        },
+        {
+          "id": "limba-oral-traditions",
+          "date": "1961–1964 CE",
+          "label": "Limba storytellers record stories and songs",
+          "place": "Kakarima and Kamabai, northern Sierra Leone · regional reference",
+          "center": [
+            -12.19,
+            9.31
+          ],
+          "mapLabel": "Limba oral traditions",
+          "summary": "Limba performers in Kakarima and Kamabai shared stories about origins, animals and human adventures, alongside work songs and songs for rituals. Finnegan recorded the performances. Her ethnography describes rice farming in the northern hills and the role of audience participation in storytelling.",
+          "note": "The dates mark the recorded performances. The traditions are older, and their origins are uncertain.",
+          "sources": [
+            [
+              "World Oral Literature Project · Limba Stories and Songs",
+              "https://www.oralliterature.org/collections/rfinnegan001.html"
+            ],
+            [
+              "Ruth Finnegan · Limba Stories and Story-Telling",
+              "https://api.pageplace.de/preview/DT0400.9781725239616_A40372250/preview-9781725239616_A40372250.pdf"
+            ],
+            [
+              "Prince Sorie Conteh · Fundamental Concepts of Limba Traditional Religion",
+              "https://uir.unisa.ac.za/bitstream/10500/1418/1/thesis.pdf#page=52"
+            ]
+          ],
+          "atlasEntry": "limba-oral-traditions",
+          "atlasEra": "modern",
+          "atlasYear": 1961
+        }
+      ],
+      "context": [
+        {
+          "label": "2015 census",
+          "text": "Statistics Sierra Leone recorded 592,190 Limba people, or 8.4% of the household population. The census describes identification at the time of enumeration.",
+          "source": "https://www.statistics.sl/images/StatisticsSL/Documents/Census/2015/2015_census_national_analytical_report.pdf#page=133",
+          "sourceTitle": "Statistics Sierra Leone · 2015 Census, table 3.21",
+          "eras": [
+            "modern"
+          ]
+        },
+        {
+          "profile": "krio",
+          "label": "Krio as a regional lingua franca in Limba country",
+          "text": "The Limba recordings document occasional Krio words and the growing use of Krio as a local lingua franca in the early 1960s.",
+          "source": "https://www.oralliterature.org/collections/rfinnegan001.html",
+          "sourceTitle": "World Oral Literature Project · Limba Stories and Songs",
+          "eras": [
+            "modern"
+          ]
+        },
+        {
+          "profile": "krio",
+          "label": "Limba connections to Liberated African settlement",
+          "text": "Akintola Wyse, as cited by Finney, identifies Limba-speaking areas among the Sierra Leone hinterland origins of some Liberated Africans. Family histories and specific routes require individual evidence.",
+          "source": "https://apics-online.info/surveys/15",
+          "sourceTitle": "Malcolm Awadajin Finney · APiCS Krio survey",
+          "eras": [
+            "modern"
+          ]
+        },
+        {
+          "label": "Mountain identity and regional movements",
+          "text": "Ottenberg interpreted Limba settlement patterns as evidence that pressures from Susu, Mandingo and Fulɓe groups to the north, and from other neighbors, helped concentrate or contain Limba settlements in the hills. This fits a broader history of movements across Upper Guinea. The evidence supports several episodes of contact over time, with no secure date for a single Limba retreat.",
+          "source": "https://www.persee.fr/doc/cea_0008-0055_1984_num_24_96_2195?pageId=T1_438",
+          "sourceTitle": "Simon Ottenberg · Two New Religions, One Analytic Frame, p. 438",
+          "eras": [
+            "modern"
+          ],
+          "profile": "fulbe"
+        },
+        {
+          "label": "Mande and Fulɓe histories in Upper Guinea",
+          "text": "Susu, Yalunka and Mandinka languages belong to Mande. Fulɓe speak a separate language. Mande movements in Upper Guinea and the later expansion of the Fuuta Jaloo imamate provide related regional context. The dates of individual pressures on Limba settlements remain unevenly documented.",
+          "source": "https://repository.out.ac.tz/407/1/Vol_5._Africa_from_the_Sixteenth_to_the_Eighteenth_Century_editor_B.A.OGOT%28FILEminimizer%29.pdf#page=400",
+          "sourceTitle": "UNESCO · General History of Africa, Volume V, Guinea-Conakry and Sierra Leone",
+          "eras": [
+            "kingdoms",
+            "modern"
+          ]
+        },
+        {
+          "label": "Rice farming, palm wine, and verbal arts",
+          "text": "Rice farming and palm-wine tapping are documented in Limba communities. Finnegan’s recordings show the care storytellers took with delivery and audience participation, and also record occasional use of Krio alongside Hulimba.",
+          "source": "https://uir.unisa.ac.za/bitstream/10500/1418/1/thesis.pdf#page=52",
+          "sourceTitle": "Prince Sorie Conteh · Fundamental Concepts of Limba Traditional Religion",
+          "eras": [
+            "modern"
+          ]
+        }
+      ],
+      "eraHighlights": [
+        {
+          "entry": "fuuta-jaloo-imamate",
+          "year": 1725,
+          "label": "Fuuta Jaloo · earlier regional context"
+        }
+      ]
+    },
     {
       "id": "barma",
       "name": "Barma (Baguirmi)",
@@ -25496,7 +26097,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         -13.23,
         8.49
       ],
-      "intro": "English-based creole-speaking communities formed through interaction among migrants, recaptives and other communities in Sierra Leone.",
+      "intro": "Krio communities developed in and around Freetown through interaction among Black settlers from Britain, Nova Scotia and Jamaica, Liberated Africans, and other residents. The English-lexified Krio language became a lingua franca across Sierra Leone.",
       "chapters": [
         {
           "id": "freetown-krio-formation",
@@ -25504,10 +26105,10 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "label": "Freetown and the formation of Krio communities",
           "place": "Freetown peninsula, Sierra Leone",
           "center": [
-            -13.23,
-            8.49
+            -63.57,
+            44.65
           ],
-          "mapLabel": "Freetown and the formation of Krio communities",
+          "mapLabel": "Halifax",
           "summary": "Black Loyalists arriving from Nova Scotia helped found Freetown in 1792, followed by Jamaican Maroons in 1800. During the nineteenth century, people liberated from intercepted slave ships also settled in Sierra Leone. These and other communities contributed to the emergence of Krio society and language.",
           "note": "The date range covers selected settlement and early community formation. It neither dates the origin of all Krio linguistic features nor marks the first habitation of the peninsula.",
           "sources": [
@@ -25522,17 +26123,103 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
             [
               "APiCS - Krio language structure",
               "https://apics-online.info/contributions/15"
+            ],
+            [
+              "Krijn Peters · War and the Crisis of Youth in Sierra Leone",
+              "https://sahistory.org.za/sites/default/files/archive-files/krijn_peters_war_and_the_crisis_of_youth_in_sierbook4you.pdf#page=54"
             ]
           ],
           "atlasEntry": "freetown-krio-formation",
           "atlasYear": 1792,
-          "atlasEra": "modern"
+          "atlasEra": "modern",
+          "destination": "Freetown",
+          "destinationCenter": [
+            -13.23,
+            8.49
+          ]
+        },
+        {
+          "id": "freetown-maroons-1800",
+          "date": "1800 CE",
+          "label": "Jamaican Maroons arrive in Freetown",
+          "place": "Halifax, Nova Scotia, to Freetown, Sierra Leone",
+          "center": [
+            -63.57,
+            44.65
+          ],
+          "mapLabel": "Halifax",
+          "summary": "Trelawny Town Maroons from Jamaica were deported to Nova Scotia in 1796. In 1800, most of that community sailed from Halifax to Freetown, where they became one of the groups that contributed to Krio society.",
+          "note": "The migration line connects documented ports schematically. The group represents one Maroon community.",
+          "sources": [
+            [
+              "Parks Canada · Jamaican Maroons in Nova Scotia",
+              "https://parks.canada.ca/culture/designation/evenement-event/marrons-maroons"
+            ],
+            [
+              "Krijn Peters · War and the Crisis of Youth in Sierra Leone",
+              "https://sahistory.org.za/sites/default/files/archive-files/krijn_peters_war_and_the_crisis_of_youth_in_sierbook4you.pdf#page=54"
+            ]
+          ],
+          "atlasEntry": "freetown-maroons-1800",
+          "atlasEra": "modern",
+          "atlasYear": 1800,
+          "destination": "Freetown",
+          "destinationCenter": [
+            -13.23,
+            8.49
+          ]
+        },
+        {
+          "id": "freetown-liberated-africans",
+          "date": "1808–1863 CE",
+          "label": "Liberated Africans settle in Sierra Leone",
+          "place": "Freetown and peninsula settlements, Sierra Leone",
+          "center": [
+            -13.23,
+            8.49
+          ],
+          "mapLabel": "Freetown · Liberated Africans",
+          "summary": "People freed from intercepted slave ships were landed and resettled in Sierra Leone from 1808. They came from many African communities and spoke a range of languages. Their families and networks contributed to nineteenth-century Krio society.",
+          "note": "The marker represents Freetown and nearby settlements. Individuals arrived from many places aboard different ships.",
+          "sources": [
+            [
+              "Krijn Peters · War and the Crisis of Youth in Sierra Leone",
+              "https://sahistory.org.za/sites/default/files/archive-files/krijn_peters_war_and_the_crisis_of_youth_in_sierbook4you.pdf#page=54"
+            ],
+            [
+              "Malcolm Awadajin Finney · APiCS Krio survey",
+              "https://apics-online.info/surveys/15"
+            ],
+            [
+              "Sierra Leone Public Archives · Registers of Liberated Africans",
+              "https://sierraleonepublicarchives.gov.sl/Public/digital_collections.php?sid=19"
+            ],
+            [
+              "History in Africa · Recorded disembarkations at Freetown, 1808–1863",
+              "https://escholarship.org/content/qt36c5d487/qt36c5d487_noSplash_7e349394db7ab1fa3afe7eeed76b56f8.pdf#page=7"
+            ]
+          ],
+          "atlasEntry": "freetown-liberated-africans",
+          "atlasEra": "modern",
+          "atlasYear": 1808
         }
       ],
       "aliases": [
         "Creole",
         "Freetown",
         "Sierra Leone"
+      ],
+      "context": [
+        {
+          "profile": "limba",
+          "label": "Krio as a lingua franca in Limba country",
+          "text": "Recordings from northern Sierra Leone document occasional Krio alongside Hulimba, and describe Krio’s growing use as a local lingua franca in the early 1960s.",
+          "source": "https://www.oralliterature.org/collections/rfinnegan001.html",
+          "sourceTitle": "World Oral Literature Project · Limba Stories and Songs",
+          "eras": [
+            "modern"
+          ]
+        }
       ]
     },
     {
@@ -39295,6 +39982,16 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "label": "Fula and Seereer",
           "text": "Comparative linguists reconstruct a common ancestor for Fula and Seereer within the Atlantic language family. Pulaar, Pular and Fulfulde are names used for regional varieties of Fula. Seereer is a distinct language spoken in Senegal and The Gambia. Shared language ancestry supports a regional connection. The linguistic evidence leaves the date and location of the split uncertain.",
           "source": "https://zenodo.org/records/5820515"
+        },
+        {
+          "profile": "limba",
+          "label": "Fulɓe and Limba contacts at Bafodia",
+          "text": "Ottenberg describes raids affecting the northern part of present-day Wara Wara Bafodia as Fulɓe groups moved south from Fuuta Jaloo. Bafodia also allied with some Fulɓe groups, and herding families settled in the area. Military pressure, settlement, and religious contact took different forms.",
+          "source": "https://www.persee.fr/doc/cea_0008-0055_1984_num_24_96_2195?pageId=T1_438",
+          "sourceTitle": "Simon Ottenberg · Two New Religions, One Analytic Frame, p. 438",
+          "eras": [
+            "modern"
+          ]
         }
       ],
       "eraHighlights": [
@@ -39330,6 +40027,11 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         {
           "entry": "kaabu-kansala-fall",
           "year": 1867
+        },
+        {
+          "entry": "limba-bafodia-fulbe-contacts",
+          "year": 1860,
+          "label": "Bafodia · Fulɓe incursions, alliances, and settlement"
         }
       ],
       "regions": [
@@ -43916,6 +44618,51 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         "kingdoms",
         "modern"
       ],
+      "title": "Survey of the Limba People of Northern Sierra Leone",
+      "author": "Ruth H. Finnegan",
+      "year": "1965",
+      "publisher": "H.M. Stationery Office",
+      "topics": "Research lead for Limba settlement history, chiefdoms and livelihoods. Bibliographic details verified. Historical claims in the atlas cite the consulted sources.",
+      "url": "https://ci.nii.ac.jp/ncid/BA11705781"
+    },
+    {
+      "eras": [
+        "modern"
+      ],
+      "title": "Power and Landscape in Atlantic West Africa: Archaeological Perspectives",
+      "author": "J. Cameron Monroe and Akinwumi Ogundiran (editors)",
+      "year": "2012",
+      "publisher": "Cambridge University Press",
+      "topics": "DeCorse’s chapter combines archaeological evidence and oral histories to discuss Limba, Yalunka and Kuranko fortified settlements.",
+      "url": "https://www.cambridge.org/core/books/abs/power-and-landscape-in-atlantic-west-africa/fortified-towns-of-the-koinadugu-plateau-northern-sierra-leone-in-the-preatlantic-and-atlantic-worlds/2F796CE4972716328AA0C7DE9782A85A"
+    },
+    {
+      "eras": [
+        "modern"
+      ],
+      "title": "Limba Stories and Story-Telling",
+      "author": "Ruth Finnegan",
+      "year": "1967",
+      "publisher": "Clarendon Press",
+      "topics": "Limba rice farming, oral narratives, and performance traditions.",
+      "url": "https://api.pageplace.de/preview/DT0400.9781725239616_A40372250/preview-9781725239616_A40372250.pdf"
+    },
+    {
+      "eras": [
+        "modern"
+      ],
+      "title": "The Krio of Sierra Leone: An Interpretive History",
+      "author": "Akintola Wyse",
+      "year": "1989",
+      "publisher": "Hurst and the International African Institute",
+      "topics": "Research lead on Krio community formation and history. Bibliographic record and descriptive summary consulted.",
+      "url": "https://www.si.edu/object/krio-sierra-leone-interpretive-history-akintola-wyse%3Asiris_sil_370517"
+    },
+    {
+      "eras": [
+        "kingdoms",
+        "modern"
+      ],
       "title": "The Cambridge History of Africa, Volume 4",
       "author": "Richard Gray (editor)",
       "year": "1975",
@@ -44490,6 +45237,7 @@ let peopleExpandProfiles = false;
 const selectedPeople = new Set();
 let timelinePane = 'timeline';
 const languageFamilies = {
+  "limba": ["Limba (Niger-Congo)", "#c5d5a0"],
   "ijoid": ["Ijoid", "#a2c0ad"],
   "lower-cross": ["Lower Cross River", "#accdc7"],
   "creole": ["Creole languages", "#c5c4a2"],
@@ -44555,6 +45303,7 @@ const languageFamilies = {
   ]
 };
 const languageGroups = {
+  "limba": "Limba",
   "barma": "Barma (Sara-Bagirmi)",
   "tyefo": "Tyefo",
   "ijoid": "Ijoid",
@@ -45933,10 +46682,14 @@ function drawTimelineMigration(markers, entry, showLabels = true) {
     drawMigrationArrow(markers,from,to,entry.name,movement.tentative,()=>selectEntry(entry.id),movement.waypoints);
   }
   if (!showLabels) return;
-  for (const [point,label] of [[from,movement.originMapLabel || movement.origin],[to,movement.destinationMapLabel || movement.destination]]) {
+  const separateLabels = Boolean(visiblePoliticalSnapshot()) && from && to;
+  for (const [point,label,other] of [[from,movement.originMapLabel || movement.origin,to],
+    [to,movement.destinationMapLabel || movement.destination,from]]) {
     if (!point) continue;
     const [x,y] = point;
-    const text = svg('text',{class:'map-label',x:x+9,y:y-8});
+    const onLeft = separateLabels && x < other[0];
+    const text = svg('text',{class:'map-label',x:x+(onLeft ? -9 : 9),y:y-8,
+      'text-anchor':onLeft ? 'end' : 'start'});
     text.textContent = label;
     markers.append(svg('circle',{class:'story-dot',cx:x,cy:y,r:4}),text);
   }
@@ -46000,7 +46753,8 @@ const politicalSnapshots = [
   {id:'thutmose-iii-gebel-barkal',year:-1450,start:-1479,end:-1425,label:'New Kingdom · c. 1450 BCE',
     sites:[['sai-new-kingdom-town','Sai'],['thutmose-iii-gebel-barkal','Gebel Barkal']],area:'egypt',siteLink:true},
   {id:'napatan-kush',recordId:'kush',year:-750,start:-760,end:-747,label:'Napatan Kush · c. 750 BCE',
-    sites:[['kush','Napata · Gebel Barkal',true,'thutmose-iii-gebel-barkal']]},
+    frame:[31.55,18.75],sites:[['kush','Napata · Gebel Barkal',true,'thutmose-iii-gebel-barkal']],
+    zones:[['Napatan Kush · approximate Upper Nubian core','#7de5d1',[[30.75,19.37],[31.13,19.37],[31.64,18.68],[32.16,18.45],[32,18.08],[31.44,18.22],[31.05,18.72]]]]},
   {id:'kushite-dynasty',recordId:'kush',year:-690,start:-700,end:-670,label:'Kushite Twenty-fifth Dynasty · c. 690 BCE',
     area:'kush',sites:[['kush','Napata · Gebel Barkal',true,'thutmose-iii-gebel-barkal']]},
   {id:'meroitic-kush',recordId:'meroitic-frontier',year:100,start:75,end:125,label:'Meroitic Kush · c. 100 CE',
@@ -46009,8 +46763,10 @@ const politicalSnapshots = [
     sites:[['old-kingdom-elephantine','Elephantine · First Cataract']],area:'egypt'},
   {id:'late-roman-nile-frontier',year:300,start:298,end:325,label:'Roman Egypt · First Cataract, c. 300 CE',
     sites:[['late-roman-nile-frontier','Philae · First Cataract']]},
-  {id:'early-wagadu',recordId:'ghana',year:830,start:825,end:850,label:'Wagadu · early written references, c. 830 CE',
-    sites:[['ghana','Wagadu · approximate location']],frame:[-7.9,15.8]},
+  {id:'early-wagadu',recordId:'ghana',year:830,start:830,end:949,influence:'ghana',label:'Wagadu · early written references, c. 830 CE',
+    sites:[['ghana','Wagadu · regional reference']],frame:[-7.9,15.8],zoom:5.5,
+    areaNote:'Wagadu’s royal center and political limits are uncertain. Shading shows approximate influence in the western Sahel.',
+    zones:[['Wagadu · approximate western Sahel region','#f2c178',[[-9.25,16.52],[-8.3,16.85],[-7.27,16.52],[-6.55,15.95],[-6.57,15.25],[-7.53,14.97],[-8.53,15.14],[-9.15,15.66]]]]},
   {id:'kerma-upper-nubia',recordId:'kerma',year:-2000,start:-2040,end:-1960,label:'Kerma in Upper Nubia · c. 2000 BCE',
     sites:[['kerma','Kerma',true]],frame:[30.4,19.6],
     zones:[['Kerma · Upper Nubian core','#7de5d1',[[30,20.6],[30.8,20.6],[31,18.6],[30.3,18.2],[29.9,19.6]]]]},
@@ -46029,15 +46785,65 @@ const politicalSnapshots = [
     zones:[['Nobadia · Lower Nubian Nile','#e1b9ed',[[32.7,24],[33.25,24],[32,22.7],[31.45,21.3],[30.75,20.2],[30.2,20.2],[30.85,21.45],[31.45,22.8]]],
       ['Makuria · Middle Nile','#7de5d1',[[30.2,20.15],[30.8,20.15],[30.9,18.65],[31.4,18.15],[32.7,18.95],[32.75,18.45],[31.15,17.85],[30.35,18.25]]],
       ['Alodia · Soba and adjoining Nile reaches','#f2c178',[[32.25,16.7],[32.85,16.7],[33.15,15.2],[32.6,14.95],[32.1,15.65]]]]},
-  {id:"baguirmi-massenya",recordId:"baguirmi",year:1550,start:1525,end:1599,label:"Baguirmi · 16th-century political core",
-    frame:[16.667,11.55],sites:[["baguirmi","Boum Massénia"]],
-    zones:[["Baguirmi · approximate core around Massenya","#e8ba79",[[16.16,11.75],[16.49,11.91],[16.99,11.83],[17.13,11.57],[16.95,11.22],[16.5,11.21],[16.18,11.39]]]]}
+  {id:'kanem-lake-chad',recordId:'kanem',year:1259,start:1200,end:1299,influence:'kanem',label:'Kanem · 13th-century core and wider influence',
+    frame:[17.4,20.2],zoom:3,sites:[['kanem','Kanem region'],['garama-fezzan','Fezzan region']],
+    areaNote:'Lighter shading shows schematic reach toward Bornu, Kawar and Fezzan. The eastern limit is uncertain, and authority varied across the region.',
+    zones:[['Kanem · wider regional influence','#acdab1',[[10.5,12.35],[11.2,15.4],[12.3,18.5],[13.1,21.3],[12.45,23.65],[12.45,26.1],[14.6,26.8],[16.15,25.3],[16.7,22.6],[17.8,19.6],[21.05,16.6],[22.2,14.3],[21,12.75],[18.1,11.85],[14.6,11.5],[12.15,11.3]]],
+      ['Kanem · political core near Lake Chad','#3fa878',[[14.7,14.8],[15.3,15.35],[16.35,15.05],[16.95,14.45],[16.7,13.6],[15.8,13.1],[14.85,13.45]]]]},
+  {id:'lake-chad-dynastic-shift',recordId:'sayfawa-kanem-bornu-relocation',year:1390,start:1380,end:1400,label:'Sayfawa move and Bulala ascendancy · c. 1390 CE',
+    frame:[14.85,13.35],zoom:7,sites:[['sayfawa-kanem-bornu-relocation','Kanem'],['bornu','Bornu'],['bulala-kanem','Lake Fitri · Bulala']],
+    areaNote:'Shading shows the approximate western Bornu and Lake Fitri political regions. Authority in Kanem was shifting.',
+    zones:[['Bornu · western Sayfawa region','#7de5d1',[[11.25,13.34],[11.88,13.83],[12.72,13.68],[13.27,13.3],[13.22,12.68],[12.53,12.31],[11.74,12.45],[11.27,12.83]]],
+      ['Bulala · Lake Fitri and adjoining areas','#d9bced',[[16.35,13.43],[17.12,13.63],[17.85,13.57],[18.3,13.12],[18.25,12.51],[17.64,12.2],[17,12.32],[16.55,12.7]]]]},
+  {id:'bornu-birni-ngazargamu',recordId:'bornu',year:1500,start:1475,end:1524,label:'Bornu at Birni Ngazargamu · c. 1500 CE',
+    frame:[13.6,12.65],zoom:6,sites:[['bornu','Birni Ngazargamu'],['kotoko-logone-birni','Logone-Birni · Kotoko']],
+    zones:[['Bornu · approximate Birni Ngazargamu core','#7de5d1',[[11.25,13.38],[11.9,13.78],[12.73,13.64],[13.28,13.25],[13.23,12.63],[12.53,12.32],[11.76,12.44],[11.28,12.82]]]]},
+  {id:"baguirmi-massenya",recordId:"baguirmi",year:1550,start:1525,end:1599,label:"Bornu and Baguirmi · c. 1550 CE",
+    frame:[14.55,12.4],zoom:6,sites:[["bornu","Birni Ngazargamu"],["kotoko-logone-birni","Logone-Birni · Kotoko"],["baguirmi","Boum Massénia"]],
+    zones:[["Bornu · approximate Birni Ngazargamu core","#7de5d1",[[11.25,13.38],[11.9,13.78],[12.73,13.64],[13.28,13.25],[13.23,12.63],[12.53,12.32],[11.76,12.44],[11.28,12.82]]],
+      ["Baguirmi · approximate core around Massenya","#e8ba79",[[15.88,11.84],[16.34,12.05],[16.99,12],[17.39,11.65],[17.18,11.12],[16.6,10.92],[16.07,11.12],[15.83,11.46]]]]},
+  {id:'wagadu-expansion',recordId:'ghana',year:1000,start:950,end:1099,influence:'ghana',label:'Wagadu · wider influence, c. 1000 CE'},
+  {id:'wagadu-contraction',recordId:'ghana',year:1200,start:1100,end:1240,influence:'ghana',label:'Wagadu · contraction and Sosso ascendancy, c. 1200 CE'},
+  {id:'kanem-early-core',recordId:'kanem',year:900,start:850,end:1049,influence:'kanem',frame:[15.55,14.8],zoom:5.5,label:'Kanem · early Lake Chad core, c. 900 CE'},
+  {id:'kanem-expansion',recordId:'kanem',year:1100,start:1050,end:1199,influence:'kanem',label:'Kanem · Sayfawa expansion, c. 1100 CE'},
+  {id:'kanem-contraction',recordId:'kanem',year:1375,start:1300,end:1379,influence:'kanem',frame:[15.55,16],zoom:4.5,label:'Kanem · narrowing Sayfawa influence, c. 1375 CE'}
 ];
+
+// Relative drawing scales illustrate broad historical change between dated reference points.
+const politicalInfluencePhases = {
+  ghana:{snapshot:'early-wagadu',center:[-7.9,15.8],stages:[[830,0.65],[1000,1.45],[1054,1.33],[1120,0.82],[1200,0.43],[1240,0.16]]},
+  kanem:{snapshot:'kanem-lake-chad',center:[15.55,14.1],stages:[[850,0.12],[900,0.18],[1100,0.45],[1259,1],[1320,0.7],[1379,0.2]]}
+};
+
+function politicalSnapshotAtYear(snapshot,year) {
+  if (!snapshot.influence) return snapshot;
+  const {snapshot:baseId,center:[x,y],stages} = politicalInfluencePhases[snapshot.influence];
+  const base = politicalSnapshots.find(item=>item.id===baseId);
+  const next = stages.findIndex(([date])=>date>year);
+  let scale = stages.at(-1)[1];
+  if (next===0) scale = stages[0][1];
+  if (next>0) {
+    const [first,firstScale] = stages[next-1];
+    const [last,lastScale] = stages[next];
+    scale = firstScale+(lastScale-firstScale)*(year-first)/(last-first);
+  }
+  const zones = base.zones.map(([label,color,points],index)=>[label,color,points.map(([lon,lat])=>{
+    const factor = snapshot.influence==='kanem' && index===1 ? Math.max(.65,scale) : scale;
+    return [x+(lon-x)*factor,y+(lat-y)*factor];
+  })]);
+  const sites = snapshot.influence==='kanem' && snapshot.id!==baseId ? base.sites.slice(0,1) : base.sites;
+  return {...base,...snapshot,sites,zones};
+}
 
 function visiblePoliticalSnapshot() {
   if (peopleView || era.id!=='kingdoms' || !byId('political-influence').checked) return;
   const [first,last] = eraOverview ? timelineRange(currentYear()) : [currentYear(),currentYear()];
-  return politicalSnapshots.filter(({start,end})=>start<=last && first<=end).sort((a,b)=>a.year-b.year)[0];
+  const year = currentYear();
+  const candidates = politicalSnapshots.filter(({start,end})=>start<=last && first<=end);
+  const snapshot = eraOverview ? candidates.sort((a,b)=>a.year-b.year)[0]
+    : candidates.find(item=>(item.recordId ?? item.id)===selected)
+      ?? candidates.sort((a,b)=>Math.abs(a.year-year)-Math.abs(b.year-year))[0];
+  return snapshot && politicalSnapshotAtYear(snapshot,eraOverview ? snapshot.year : year);
 }
 
 function politicalAreasAtYear() {
@@ -46047,8 +46853,8 @@ function politicalAreasAtYear() {
     return snapshot?.area || snapshot?.zones ? [[snapshot,1]] : [];
   }
   const year = currentYear();
-  const local = politicalSnapshots.find(snapshot=>snapshot.zones && snapshot.start<=year && year<=snapshot.end);
-  if (local) return [[local,1]];
+  const local = politicalSnapshots.filter(snapshot=>(snapshot.zones || snapshot.influence) && snapshot.start<=year && year<=snapshot.end);
+  if (local.length) return local.map(snapshot=>[politicalSnapshotAtYear(snapshot,year),1]);
   const [middleKingdom,newKingdom] = politicalSnapshots;
   if (year>middleKingdom.end && year<newKingdom.start) {
     const progress = (year-middleKingdom.end)/(newKingdom.start-middleKingdom.end);
@@ -46065,7 +46871,6 @@ function appendPoliticalLegend(legend) {
   if (era.id!=='kingdoms' || !byId('political-influence').checked) return;
   const snapshot = visiblePoliticalSnapshot();
   legend.append(make('small',snapshot?.label ?? 'Choose a dated political snapshot'));
-  if (snapshot?.id==='early-wagadu') legend.append(make('small','Marker shows the approximate region of Wagadu'));
   if (snapshot?.area==='egypt') legend.append(make('small','■ Egyptian sites · Gold shading shows approximate influence along the Nile'));
   if (snapshot?.area==='kush') legend.append(make('small','Turquoise shading · Schematic axis of Kushite rule in Nubia and Egypt'));
   if (snapshot?.area==='meroitic') legend.append(make('small','Turquoise shading · Meroitic Nile corridor, from the Maharraqa frontier toward Khartoum. Outer limits uncertain.'));
@@ -46077,10 +46882,11 @@ function appendPoliticalLegend(legend) {
     key.prepend(dot);
     legend.append(key);
   }
-  if (snapshot?.zones) legend.append(make('small','Shading marks approximate political cores. Frontiers and disputed areas are uncertain.'));
+  if (snapshot?.zones) legend.append(make('small',snapshot.areaNote || 'Shading marks approximate political cores. Frontiers and disputed areas are uncertain.'));
+  if (areas.some(([area])=>area.influence)) legend.append(make('small','Outlines expand or contract between historical reference dates. The intervening shapes are schematic.'));
   if (areas.some(([, , progress])=>progress!==undefined)) {
     legend.append(make('small','Gold shading interpolates between snapshots. The intervening frontier is uncertain.'));
-  } else if (!eraOverview && areas.length) {
+  } else if (!eraOverview && areas.some(([area])=>!area.zones)) {
     legend.append(make('small','Dashed outlines show approximate influence. Fading indicates distance from the snapshot date range.'));
   }
   if (snapshot?.sites.some(([, , independent])=>independent)) legend.append(make('small','◆ Nubian political or settlement center'));
@@ -46092,7 +46898,7 @@ function drawPoliticalArea(markers,snapshot,opacity,progress) {
     for (const [label,color,coordinates] of snapshot.zones) {
       const points = coordinates.map(([lon,lat])=>mapPoint(lon,lat));
       if (points.some(point=>!point)) continue;
-      const polygon = svg('polygon',{class:'political-area','data-zone':label,
+      const polygon = svg('polygon',{class:snapshot.zoom ? 'political-area regional-influence' : 'political-area','data-zone':label,
         points:points.map(point=>point.join(',')).join(' '),opacity,'aria-hidden':'true'});
       polygon.style.setProperty('--political-color',color);
       markers.append(polygon);
@@ -46147,11 +46953,14 @@ function drawPoliticalInfluence(markers) {
   byId('political-period-option').hidden = !enabled;
   byId('political-period').value = snapshot?.id || '';
   if (!snapshot) return;
+  const movement = !eraOverview && timelineEntries().find(entry=>entry.id===selected)?.migration;
+  const labelledEndpoints = movement ? [movement.originCenter,movement.destinationCenter] : [];
   const sites = snapshot.sites.map(([id,label,independent,locationId])=>{
     const entry = entries.find(item=>item.id===id);
     const location = locationId ? entries.find(item=>item.id===locationId) : entry;
-    return {entry,label,independent,point:mapPoint(...location.center)};
-  }).filter(site=>site.point);
+    const alreadyLabelled = labelledEndpoints.some(([lon,lat])=>lon===location.center[0] && lat===location.center[1]);
+    return alreadyLabelled ? null : {entry,label,independent,point:mapPoint(...location.center)};
+  }).filter(site=>site?.point);
   if (snapshot.siteLink && sites.length===2) {
     const [[x1,y1],[x2,y2]] = sites.map(site=>site.point);
     const action = mapRouteAction(markers,'New Kingdom sites in Upper Nubia',()=>selectEntry(snapshot.id));
@@ -46166,8 +46975,9 @@ function drawPoliticalInfluence(markers) {
     const pin = svg('rect',{class:'pin',x:x-half,y:y-half,width:2*half,height:2*half});
     if (independent) pin.setAttribute('transform',`rotate(45 ${x} ${y})`);
     const onLeft = index===0 && sites.length>1;
-    const text = svg('text',{class:'map-label',x:x+(onLeft ? -1 : 1)*(half+6),y:y+4,
-      'text-anchor':onLeft ? 'end' : 'start'});
+    const above = Boolean(snapshot.zoom) && sites.length > 2 && index > 0 && index < sites.length - 1;
+    const text = svg('text',{class:'map-label',x:above ? x : x+(onLeft ? -1 : 1)*(half+6),
+      y:above ? y-half-7 : y+4,'text-anchor':above ? 'middle' : onLeft ? 'end' : 'start'});
     text.textContent = label;
     marker.append(pin,text);
   }
@@ -47178,10 +47988,15 @@ byId('political-influence').addEventListener('change',()=>{
   if (snapshot) framePoliticalPilot(snapshot);
   render();
 });
+for (const snapshot of [...politicalSnapshots].sort((a,b)=>a.year-b.year)) {
+  const option = make('option',snapshot.label);
+  option.value = snapshot.id;
+  byId('political-period').append(option);
+}
 byId('political-period').addEventListener('change',event=>{
   const snapshot = politicalSnapshots.find(item=>item.id===event.target.value);
   if (snapshot) {
-    framePoliticalPilot(snapshot);
+    framePoliticalPilot(politicalSnapshotAtYear(snapshot,snapshot.year));
     jumpToTimelineRecord(entries.find(entry=>entry.id===(snapshot.recordId ?? snapshot.id)),snapshot.year);
   }
 });
@@ -47352,9 +48167,9 @@ function framePoliticalPilot(snapshot) {
   // Keep the Nile snapshots at a common scale and center for comparison.
   const [lon,lat] = snapshot.frame ?? [31,24.5];
   if (globeMode) {
-    Object.assign(sphere,{zoom:3.5,lon,lat});
+    Object.assign(sphere,{zoom:snapshot.zoom ? Math.min(6,snapshot.zoom) : 3.5,lon,lat});
   } else {
-    flat.zoom = 4;
+    flat.zoom = snapshot.zoom ?? 4;
     clampFlatCenter(...mapPoint(lon,lat));
   }
   scheduleMap();
