@@ -105,6 +105,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 .people-result-person{border-inline-start:4px solid var(--people-color)!important}
 #people-results .people-result-person[aria-pressed=true],#people-multi-select[aria-pressed=true]{background:#34434a;box-shadow:inset 0 0 0 1px var(--gold)}
 .people-overview-marker[aria-pressed=true] .people-overview-pin{stroke:var(--ink)}
+.people-overview-marker.people-unrelated{opacity:.3}
+.people-overview-marker.people-unrelated:hover,.people-overview-marker.people-unrelated:focus-visible{opacity:1}
 .people-overview-leader{stroke:var(--gold);stroke-width:1;pointer-events:none}
 .people-overview-marker .map-label,.era-overview-marker[aria-pressed=false] .map-label{display:none}
 .people-overview-marker[aria-pressed=true]:not(.has-marker-tooltip) .map-label{display:block}
@@ -254,6 +256,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 <div class="map-toolbar">
 <label id="prehistoric-routes-option" hidden><input id="prehistoric-routes" type="checkbox" checked> Prehistoric connections</label>
 <label id="layer-markers-option"><input id="layer-markers-only" type="checkbox"> Layer markers only</label>
+<label id="hide-unrelated-peoples-option" hidden><input id="hide-unrelated-peoples" type="checkbox"> Hide unrelated peoples</label>
 <label id="political-influence-option" hidden><input id="political-influence" type="checkbox"> Political influence</label>
 <label id="political-period-option" hidden>Political snapshots <select id="political-period">
   <option value="">Choose a snapshot</option>
@@ -57069,6 +57072,7 @@ function selectTimelineChapter(value) {
 }
 byId('entire-era').addEventListener('click',()=>selectTimelineChapter(''));
 function setView(isPeople) {
+  byId('hide-unrelated-peoples-option').hidden = !isPeople || !peopleOverview || !peopleMultiSelect || !selectedPeople.size;
   byId('layer-markers-option').hidden = isPeople && !peopleOverview;
   if (isPeople) {
     byId('early-holocene-guide').hidden = true;
@@ -58737,6 +58741,32 @@ function peopleOnOverviewMap(region, polity) {
     && (!peopleMultiSelect || !selectedPeople.size || selectedPeople.has(person.id)));
 }
 
+let relatedSelectionKey;
+let relatedSelectionIds = new Set();
+
+function peopleRelatedToSelection() {
+  const key = [...selectedPeople].sort().join(',');
+  if (key===relatedSelectionKey) return relatedSelectionIds;
+  relatedSelectionKey = key;
+  relatedSelectionIds = new Set(sharedPeopleEvents(new Set(people.map(person=>person.id)),selectedPeople)
+    .flatMap(event=>[...event.people]));
+  for (const person of people) for (const topic of person.context || []) {
+    if (selectedPeople.has(person.id)) relatedSelectionIds.add(topic.profile);
+    if (selectedPeople.has(topic.profile)) relatedSelectionIds.add(person.id);
+  }
+  return relatedSelectionIds;
+}
+
+function peopleOverviewMarkers(region,polity,layers) {
+  if (!peopleMultiSelect || !selectedPeople.size) {
+    return peopleLayerMarkers(peopleOnOverviewMap(region,polity),layers);
+  }
+  const related = peopleRelatedToSelection();
+  const hideUnrelated = byId('hide-unrelated-peoples').checked;
+  return people.filter(person=>selectedPeople.has(person.id) || related.has(person.id) ||
+    (!hideUnrelated && peopleInOverview(person,region,polity)));
+}
+
 function peopleOverviewLayers(region, polity) {
   const visible = peopleOnOverviewMap(region,polity);
   const visibleIds = new Set(visible.map(person=>person.id));
@@ -58861,7 +58891,7 @@ function renderPeopleGroupEvents(members) {
   byId('rail-help').textContent = events.length ? 'Select an event to open its profile chapter or timeline entry.' : 'No events in the selected group.';
 }
 
-function sharedPeopleEvents(ids) {
+function sharedPeopleEvents(ids, focalIds = ids) {
   const matches = new Map();
   function add(key, participants, event, priority) {
     const selected = participants.filter(id=>ids.has(id));
@@ -58905,7 +58935,7 @@ function sharedPeopleEvents(ids) {
       },2);
     }
   }
-  return [...matches.values()].filter(event=>event.people.size>=2)
+  return [...matches.values()].filter(event=>event.people.size>=2 && [...event.people].some(id=>focalIds.has(id)))
     .sort((a,b)=>(a.year ?? Infinity)-(b.year ?? Infinity) || a.label.localeCompare(b.label));
 }
 
@@ -58946,6 +58976,7 @@ function renderSharedPeopleEvents(events) {
 }
 
 function renderPeopleOverview() {
+  byId('hide-unrelated-peoples-option').hidden = !peopleMultiSelect || !selectedPeople.size;
   const region = byId('people-region');
   const branch = people.find(person=>person.id===byId('people-branch').value);
   const group = byId('people-group').value;
@@ -58967,7 +58998,10 @@ function renderPeopleOverview() {
   const legend = byId('legend');
   legend.replaceChildren(make('small',prehistoric ? '● Approximate fossil, site or regional locations' : '● Approximate profile locations · colored by language grouping'));
   const layers = peopleOverviewLayers(region.value,polity);
-  appendPeopleLanguageKey(legend,peopleLayerMarkers(peopleOnOverviewMap(region.value,polity),layers));
+  appendPeopleLanguageKey(legend,peopleOverviewMarkers(region.value,polity,layers));
+  if (peopleMultiSelect && selectedPeople.size && !byId('hide-unrelated-peoples').checked) {
+    legend.append(make('small','Dimmed markers · no recorded link to the selection'));
+  }
   appendPeoplePoliticalLegend(legend);
   if (peopleMultiSelect && selectedPeople.size>=2) {
     const events = sharedPeopleEvents(selectedPeople);
@@ -59117,20 +59151,25 @@ function drawPeopleOverview(markers) {
   const polity = selectedPeoplePolity();
   const layers = peopleOverviewLayers(region,polity);
   drawPeopleOverviewLayers(markers,layers);
-  const entries = peopleLayerMarkers(peopleOnOverviewMap(region,polity),layers).map(person=>({
+  const related = peopleMultiSelect && selectedPeople.size ? peopleRelatedToSelection() : null;
+  const entries = peopleOverviewMarkers(region,polity,layers).map(person=>({
     id:person.id,
     person,
+    dimmed:related && !selectedPeople.has(person.id) && !related.has(person.id),
     center:polityProfileChapter(person,polity)?.center || person.regionCenters?.[region] || person.overviewCenter || person.chapters[0].center
   }));
   const positions = overviewMarkerPositions(entries,true);
   const radius = 5*mapPinScale();
-  for (const {person,center} of entries) {
+  entries.sort((a,b)=>Number(Boolean(b.dimmed))-Number(Boolean(a.dimmed)) ||
+    Number(selectedPeople.has(a.id))-Number(selectedPeople.has(b.id)));
+  for (const {person,center,dimmed} of entries) {
     const point = mapPoint(...center);
     if (!point) continue;
     const [x,y] = point;
     const [markerX,markerY] = positions.get(person.id) || point;
     const item = svg('g',{class:'marker people-overview-marker',role:'button',tabindex:0,'aria-label':person.name});
     item.dataset.profileId = person.id;
+    if (dimmed) item.classList.add('people-unrelated');
     if (peopleMultiSelect) item.setAttribute('aria-pressed',selectedPeople.has(person.id));
     if (markerX !== x || markerY !== y) item.append(svg('line',{class:'people-overview-leader',x1:x,y1:y,x2:markerX,y2:markerY}));
     item.append(svg('circle',{class:'people-overview-pin',cx:markerX,cy:markerY,r:radius,style:'--people-color:'+peopleColor(person)}));
@@ -59608,6 +59647,7 @@ byId('trade-routes').addEventListener('change',render);
 byId('paleogeography').addEventListener('change',render);
 byId('prehistoric-routes').addEventListener('change',render);
 byId('layer-markers-only').addEventListener('change',render);
+byId('hide-unrelated-peoples').addEventListener('change',render);
 byId('political-influence').addEventListener('change',render);
 byId('people-political-polity').addEventListener('change',render);
 byId('people-political-year').addEventListener('input',render);
