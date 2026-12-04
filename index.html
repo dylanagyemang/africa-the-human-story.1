@@ -11,6 +11,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.48 system-ui,san
 .mast{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0 .85rem}
 .brand{font:clamp(1.55rem,3vw,2.45rem)/.9 Georgia,serif;letter-spacing:.045em;color:var(--gold);margin:0}
 .brand span{display:block;font:.42em/1.6 Georgia,serif;letter-spacing:.13em}
+.brand a{color:inherit;text-decoration:none}
 .mast p{margin:0;color:var(--muted)}
 .eras{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:.7rem;overflow:hidden}
 button,input{font:inherit}
@@ -212,7 +213,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 </head>
 <body>
 <div class="shell">
-<header class="mast"><h1 class="brand">AFRICA<span>THE HUMAN STORY</span></h1><div class="view-controls" aria-label="Atlas views"><button id="atlas-view" type="button" aria-pressed="true">Timeline</button><button id="people-view" type="button" aria-pressed="false">Peoples</button><button id="atlas-search-open" type="button" aria-haspopup="dialog">Search</button><button id="books-open" type="button">Books &amp; references</button></div></header>
+<header class="mast"><h1 class="brand"><a id="atlas-home" href="index.html" aria-label="Africa: The Human Story home">AFRICA<span>THE HUMAN STORY</span></a></h1><div class="view-controls" aria-label="Atlas views"><button id="atlas-view" type="button" aria-pressed="true">Timeline</button><button id="people-view" type="button" aria-pressed="false">Peoples</button><button id="atlas-search-open" type="button" aria-haspopup="dialog">Search</button><button id="books-open" type="button">Books &amp; references</button></div></header>
 <section id="people-search" hidden><label for="people-region">Region</label><select id="people-region"><option value="west">West Africa</option><option value="north">North Africa</option><option value="central">Central Africa</option><option value="east">East Africa</option><option value="southern">Southern Africa</option><option value="all">All regions</option></select><label for="people-browse">Browse by</label><select id="people-browse"><option value="language">Language family</option><option value="polity">Kingdoms &amp; empires</option><option value="prehistoric">Prehistoric peoples &amp; hominins</option></select><label for="people-family" id="people-family-label">Language family</label><select id="people-family"></select><label for="people-group" id="people-group-label">Group</label><select id="people-group"></select><label for="people-polity" id="people-polity-label" hidden>Kingdom or state</label><select id="people-polity" hidden></select><label for="people-branch" id="people-branch-label" hidden>Within group</label><select id="people-branch" hidden></select><button id="people-region-map" type="button">Show overview map</button><button id="people-multi-select" type="button" aria-pressed="false">Select multiple peoples</button><small id="people-selection-count" role="status"></small><label for="people-query">Find a people</label><input id="people-query" type="search" placeholder="Search names, places, or kingdoms"><details id="people-directory"><summary id="people-directory-label">Browse profiles</summary><small id="people-site-key" class="muted" hidden>(H) Historical center or archaeological site</small><div id="people-results"></div></details></section>
 <nav class="eras" id="eras" aria-label="Historical eras"></nav>
 <main class="atlas">
@@ -59249,7 +59250,16 @@ for (const era of eras) {
 byId('book-query').addEventListener('input',renderBooks);
 byId('book-era').addEventListener('change',renderBooks);
 byId('people-view').addEventListener('click',() => { if (!peopleView) openPeopleOverview(); });
-byId('atlas-view').addEventListener('click',restoreAtlas);
+byId('atlas-view').addEventListener('click',() => {
+  if (peopleView) restoreAtlas();
+  else showRandomDate();
+});
+byId('atlas-home').addEventListener('click',event => {
+  if (event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  history.replaceState(history.state,'',event.currentTarget.href);
+  showRandomDate();
+});
 byId('borders').addEventListener('change', event => {
   document.querySelector('.map').classList.toggle('show-borders',event.target.checked);
 });
@@ -59258,11 +59268,7 @@ byId('trade-routes').addEventListener('change',render);
 byId('paleogeography').addEventListener('change',render);
 byId('prehistoric-routes').addEventListener('change',render);
 byId('layer-markers-only').addEventListener('change',render);
-byId('political-influence').addEventListener('change',()=>{
-  const snapshot = visiblePoliticalSnapshot();
-  if (snapshot) framePoliticalPilot(snapshot);
-  render();
-});
+byId('political-influence').addEventListener('change',render);
 byId('political-period').addEventListener('change',event=>{
   const snapshot = politicalSnapshots.find(item=>item.id===event.target.value);
   if (snapshot) {
@@ -59513,7 +59519,46 @@ mapSvg.addEventListener('keydown',event=>{
   moveMap(...offsets[event.key]);
 });
 
-showEra('kingdoms');
+function showRandomDate() {
+  const target = eras[Math.floor(Math.random()*eras.length)];
+  const dates = landmarks[target.id].filter(({year,entry}) =>
+    year>=target.start && year<=target.end && entries.some(record =>
+      record.id===entry && record.start<=year && year<=record.end));
+  const stop = dates[Math.floor(Math.random()*dates.length)];
+  showEra(target.id);
+  jumpToTimelineRecord(entries.find(entry=>entry.id===stop?.entry),stop?.year ?? target.initial);
+}
+
+function openAtlasFromLocation() {
+  const url = new URL(location.href);
+  const params = url.searchParams;
+  const entry = entries.find(record=>record.id===params.get('entry'));
+  const requestedEra = eras.find(item=>item.id===params.get('era'));
+  const date = params.get('year');
+  const year = date && /^-?\d+$/.test(date) ? Number(date) : undefined;
+  const matchingEra = eras.find(item=>item.start<=year && year<=item.end);
+  const target = requestedEra || (entry && eras.find(item=>item.id===entry.era)) || matchingEra;
+  if (target) {
+    showEra(target.id);
+    if (entry && entry.start<=target.end && entry.end>=target.start) {
+      const first = Math.max(entry.start,target.start);
+      const last = Math.min(entry.end,target.end);
+      const stop = landmarks[target.id].find(item=>item.entry===entry.id && first<=item.year && item.year<=last);
+      jumpToTimelineRecord(entry,first<=year && year<=last ? year : stop?.year ?? first);
+    } else if (target.start<=year && year<=target.end) {
+      setYear(year===0 ? 1 : year);
+    }
+    return;
+  }
+  const navigation = performance.getEntriesByType('navigation')[0];
+  if (url.hash || (navigation?.type!=='reload' && document.referrer)) {
+    showEra('kingdoms');
+    return;
+  }
+  showRandomDate();
+}
+
+openAtlasFromLocation();
 </script>
 </body>
 </html>
