@@ -20901,6 +20901,11 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
   ],
   "peopleMapConnections": {
     "migration": [
+      [
+        "prehistoric-north-africa",
+        "kaf-taht-el-ghar-dna",
+        "Early Neolithic movement from southern Iberia to northern Morocco"
+      ],
       ["mozabite","wargla-mzab-ibadi-settlement","Wargla to M’Zab, Ibadi settlement"],
       ["abron","akwamu-abron-gyaman-migration","Akwamu-linked movement toward Gyaman",["akwamu"]],
       ["arma","saadian-garrison-settlement","Morocco to the Middle Niger, garrison settlement",["saadians","songhai-people"]],
@@ -21045,6 +21050,67 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ]
     ],
     "connection": [
+      [
+        "prehistoric-southern-africa",
+        "oakhurst-ancient-dna",
+        "Oakhurst shared ancestry and regional continuity",
+        [
+          "khomani-san",
+          "karretjiemense"
+        ]
+      ],
+      [
+        "prehistoric-central-africa",
+        "shum-laka-early-dna",
+        "Shum Laka and West-Central African forest forager affinity",
+        [
+          "baka",
+          "aka-biaka"
+        ]
+      ],
+      [
+        "prehistoric-east-africa",
+        "kisese-ii-forager-ancient-dna-ancestry",
+        "Kisese II and eastern African forager affinity",
+        [
+          "hadza",
+          "sandawe"
+        ]
+      ],
+      [
+        "prehistoric-east-africa",
+        "luxmanda-pastoralist-ancient-dna-ancestry",
+        "Luxmanda and Pastoral Neolithic ancestry",
+        [
+          "maasai"
+        ]
+      ],
+      [
+        "prehistoric-north-africa",
+        "ifri-n-amr-moussa-dna",
+        "Local Maghrebi ancestry at Ifri n’Amr Moussa",
+        [
+          "amazigh"
+        ]
+      ],
+      [
+        "prehistoric-north-africa",
+        "takarkori-ancient-dna",
+        "Takarkori and deep North African ancestry"
+      ],
+      [
+        "cape-khoekhoe",
+        "kasteelberg-burial-ancestry",
+        "Eastern African pastoralist-related ancestry in the Cape",
+        [
+          "kasteelberg-pastoralists"
+        ]
+      ],
+      [
+        "swahili-coastal-communities",
+        "mtwapa-swahili-ancient-dna-ancestry",
+        "African and Southwest Asian ancestry on the Swahili coast"
+      ],
       ["arma","arma-middle-niger-integration","Arma family ties and integration in the Middle Niger",["songhai-people","saadians"]],
       [
         "wangara-juula",
@@ -37142,10 +37208,10 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "label": "Kaf Taht el-Ghar · early farming and ancestry",
           "place": "Tétouan area, Morocco · regional reference point",
           "center": [
-            -5.38,
-            35.58
+            -4.7,
+            38.3
           ],
-          "mapLabel": "Kaf Taht el-Ghar",
+          "mapLabel": "Southern Iberia (regional reference)",
           "summary": "Sampled people associated with early farming had substantial ancestry related to European Neolithic farmers, alongside local Maghrebi ancestry. The study links this component to movement through Iberia.",
           "note": "Approximate dates and map locations. Preliminary under the atlas’s two-book cross-verification standard.",
           "sources": [
@@ -37156,7 +37222,14 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           ],
           "atlasEntry": "kaf-taht-el-ghar-dna",
           "atlasEra": "farmers",
-          "atlasYear": -5500
+          "atlasYear": -5500,
+          "destination": "Kaf Taht el-Ghar, northern Morocco",
+          "destinationCenter": [
+            -5.38,
+            35.58
+          ],
+          "destinationLabel": "Approximate destination",
+          "migrationTentative": true
         },
         {
           "id": "takarkori-ancient-dna",
@@ -53901,7 +53974,12 @@ function restoreAtlas() {
 }
 
 function isPeopleConnection(person, chapter) {
-  return peopleMapConnections.connection.some(([id,chapterId])=>id===person.id && chapterId===chapter.id);
+  return peopleMapConnections.connection.some(([id,chapterId,,related=[]])=>{
+    if (id===person.id && chapterId===chapter.id) return true;
+    if (!chapter.atlasEntry || chapter.destinationCenter || !related.includes(person.id)) return false;
+    const source = people.find(candidate=>candidate.id===id)?.chapters.find(item=>item.id===chapterId);
+    return Boolean(source && source.atlasEntry===chapter.atlasEntry && !source.destinationCenter);
+  });
 }
 
 function appendMilestoneImpact(container, milestone) {
@@ -53941,7 +54019,7 @@ function renderProfile() {
   legend.replaceChildren(make('small',chapter.destinationCenter && !connection ? '● Approximate locations · dashed connection is schematic' : '● Approximate chapter location'));
   if (chapter.migrationTentative && !connection) legend.append(make('small','Dotted line: proposed movement'));
   if (connection) {
-    const key = make('small',chapter.destinationCenter ? 'Schematic relationship' : 'Local integration near ' + chapter.mapLabel);
+    const key = make('small',chapter.destinationCenter ? 'Schematic relationship' : 'Ancestry or integration evidence near ' + chapter.mapLabel);
     key.prepend(make('i','','trade-legend people-route-key connection'));
     legend.append(key);
   }
@@ -55395,7 +55473,7 @@ function renderPeopleLayerList(legend, layers, showEvents) {
     legend.append(key);
   }
   if (layers.some(layer=>layer.kind==='connection')) {
-    legend.append(make('small','Arrows show directions in historical accounts or traditions. Rings mark local integration.'));
+    legend.append(make('small','Arrows show documented or proposed directions. Rings mark local ancestry or integration evidence.'));
   }
   if (!showEvents) return;
   for (const {person,chapter,label} of layers) {
