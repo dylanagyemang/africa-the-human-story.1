@@ -57,6 +57,7 @@ h2,h3{font:1.35rem/1.13 Georgia,serif;margin:0}
 .political-link{stroke:#ffd284;stroke-dasharray:4 6}
 .political-area{fill:#ffd284;fill-opacity:.32;stroke:#ffd284;stroke-opacity:.9;stroke-width:1.5;stroke-dasharray:5 4;vector-effect:non-scaling-stroke;pointer-events:none}
 .political-area.kushite{fill:#7de5d1;stroke:#7de5d1}
+.political-area[data-zone]{fill:var(--political-color);stroke:var(--political-color)}
 .political-site .map-label{stroke-width:calc(4px * var(--map-label-scale, 1))}
 .political-view .marker:not(.political-site):not([data-geography-study]) .region,
 .political-view .marker:not(.political-site):not([data-geography-study]) .map-label{display:none}
@@ -246,12 +247,17 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 <label id="political-period-option" hidden>Political snapshots <select id="political-period">
   <option value="">Choose a snapshot</option>
   <option value="old-kingdom-elephantine">Old Kingdom · c. 2300 BCE</option>
+  <option value="kerma-upper-nubia">Kerma in Upper Nubia · c. 2000 BCE</option>
   <option value="semna-middle-kingdom-forts">Middle Kingdom · c. 1860 BCE</option>
   <option value="thutmose-iii-gebel-barkal">New Kingdom · c. 1450 BCE</option>
   <option value="napatan-kush">Napatan Kush · c. 750 BCE</option>
   <option value="kushite-dynasty">Kushite Twenty-fifth Dynasty · c. 690 BCE</option>
+  <option value="carthage-numidia">Carthage and Numidia · c. 150 BCE</option>
   <option value="meroitic-kush">Meroitic Kush · c. 100 CE</option>
+  <option value="garamantian-fezzan">Garamantes in the Fezzan · c. 200 CE</option>
   <option value="late-roman-nile-frontier">Roman Egypt · First Cataract, c. 300 CE</option>
+  <option value="aksum-red-sea">Aksum and Adulis · c. 350 CE</option>
+  <option value="late-antique-nubia">Nobadia, Makuria and Alodia · c. 600 CE</option>
   <option value="early-wagadu">Wagadu · early written references, c. 830 CE</option>
 </select></label>
 <label>Basemap <select id="basemap" aria-label="Basemap"><option value="standard">Standard</option><option value="satellite">Satellite</option><option value="terrain" selected>Terrain</option></select></label>
@@ -460,6 +466,381 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     }
   ],
   "entries": [
+    {
+      "id": "kerma-egypt-exchange",
+      "name": "Kerma–Egypt · Nile exchange",
+      "kind": "trade",
+      "era": "kingdoms",
+      "start": -2000,
+      "end": -1500,
+      "period": "c. 2,000–1,500 BCE",
+      "mapLabel": "Kerma–Egypt",
+      "center": [
+        30.4,
+        19.6
+      ],
+      "region": "Kerma and the Nile frontier in Upper Egypt",
+      "summary": "Egyptian objects reached Kerma through several channels, including exchange. Kerma and Egypt were also political rivals. The line follows representative Nile waypoints between the Kerma region and the First Cataract.",
+      "researchCaution": "Schematic connection between representative locations. Preliminary under the atlas’s two-book cross-verification standard.",
+      "sourceLabel": "Metropolitan Museum of Art · Sudan, 2000–1000 BCE",
+      "source": "https://artistproject.metmuseum.org/toah/ht/03/afs.html",
+      "tradeStops": [
+        {
+          "label": "Sai area",
+          "center": [
+            30.34,
+            20.72
+          ]
+        },
+        {
+          "label": "Lower Nubia",
+          "center": [
+            32.1,
+            22.6
+          ]
+        },
+        {
+          "label": "Elephantine",
+          "center": [
+            32.89,
+            24.08
+          ]
+        }
+      ]
+    },
+    {
+      "id": "carthage-sardinia-exchange",
+      "name": "Carthage–Sardinia · Punic maritime exchange",
+      "kind": "trade",
+      "era": "kingdoms",
+      "start": -500,
+      "end": -300,
+      "period": "c. 500–300 BCE",
+      "mapLabel": "Carthage–Sardinia",
+      "center": [
+        10.33,
+        36.86
+      ],
+      "region": "Gulf of Tunis and southern Sardinia",
+      "summary": "Punic-period amphorae from Carthage include imported fabrics attributed to Sardinia. The archaeological distributions support exchange between the regions. The endpoint represents southern Sardinia and the line gives the broad maritime connection.",
+      "researchCaution": "Schematic connection between representative locations. Preliminary under the atlas’s two-book cross-verification standard.",
+      "sourceLabel": "Amphora fabrics from Middle Punic Carthage",
+      "source": "https://www.academia.edu/4313678/Observations_on_the_amphora_repertoire_of_Middle_Punic_Carthage",
+      "tradeStops": [
+        {
+          "label": "Southern Sardinia · representative coast",
+          "center": [
+            8.68,
+            39.03
+          ]
+        }
+      ]
+    },
+    {
+      "id": "garama-tripolitania-trade",
+      "name": "Garama–Tripolitania · Mediterranean goods in the Fezzan",
+      "kind": "trade",
+      "era": "kingdoms",
+      "start": 75,
+      "end": 400,
+      "period": "c. 75–400 CE",
+      "mapLabel": "Garama–Tripolitania",
+      "center": [
+        13.06,
+        26.54
+      ],
+      "region": "Fezzan oasis belt and Tripolitanian coast, Libya",
+      "summary": "Excavated glass from Garamantian contexts includes imported Mediterranean material. Historical and archaeological studies identify exchange between the Fezzan and the Tripolitanian coast under Roman rule. The line connects a representative coastal node and the Garamantian capital.",
+      "researchCaution": "Schematic connection between representative locations. Preliminary under the atlas’s two-book cross-verification standard.",
+      "sourceLabel": "Chemical analyses of Garamantian glass",
+      "source": "https://ora.ox.ac.uk/objects/uuid%3Abb9f876b-6f68-43be-8e5d-970d18fe8103/files/m6c46dfc9b86bec3528a05a6aa5e56572",
+      "additionalSources": [
+        [
+          "Garamantian exchange and routes across the Fezzan",
+          "https://www.cambridge.org/core/journals/journal-of-african-history/article/garamantes-and-transsaharan-enterprise-in-classical-times/29DD85464FCA6778C39823DAEF028385"
+        ]
+      ],
+      "tradeStops": [
+        {
+          "label": "Tripolitanian coast · Lepcis Magna area",
+          "center": [
+            14.29,
+            32.64
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aksum-adulis-berenike-trade",
+      "name": "Aksum–Adulis–Berenike · Red Sea exchange",
+      "kind": "trade",
+      "era": "kingdoms",
+      "start": 300,
+      "end": 600,
+      "period": "c. 300–600 CE",
+      "mapLabel": "Aksum–Adulis–Berenike",
+      "center": [
+        38.72,
+        14.13
+      ],
+      "region": "Northern Horn of Africa and Egyptian Red Sea coast",
+      "summary": "Adulis gave traders in the Aksumite highlands access to the Red Sea. Aksumite ceramics and a coin recovered at Berenike attest to connections with the Egyptian port. The line joins the highland and port nodes and summarizes exchange along the Red Sea.",
+      "researchCaution": "Schematic connection between representative locations. Preliminary under the atlas’s two-book cross-verification standard.",
+      "sourceLabel": "The Archaeological Record of Indian Ocean Engagements in the Red Sea",
+      "source": "https://academic.oup.com/edited-volume/43506/chapter/364132532",
+      "additionalSources": [
+        [
+          "Sernicola and Zazzaro · Adulis and Aksum",
+          "https://unora.unior.it/retrieve/74c25f03-71b3-442c-96ca-f2dba056ca19/redsea_30_Sernicola_Zazzaro.pdf"
+        ]
+      ],
+      "tradeStops": [
+        {
+          "label": "Adulis",
+          "center": [
+            39.66,
+            15.26
+          ]
+        },
+        {
+          "label": "Berenike",
+          "center": [
+            35.48,
+            23.91
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tyre-carthage-settlement",
+      "name": "Phoenician settlement at Carthage",
+      "kind": "event",
+      "era": "kingdoms",
+      "start": -825,
+      "end": -750,
+      "period": "c. 825–750 BCE",
+      "mapLabel": "Phoenician settlement at Carthage",
+      "center": [
+        10.33,
+        36.86
+      ],
+      "region": "Tyre and the Gulf of Tunis",
+      "summary": "Carthage was founded in the ninth century BCE and is historically linked to Phoenician Tyre. The arrow summarizes the settlement connection. The exact itinerary and composition of the founding group remain uncertain, and later Punic communities had diverse origins.",
+      "researchCaution": "Schematic connection between representative locations. Preliminary under the atlas’s two-book cross-verification standard.",
+      "sourceLabel": "UNESCO · Archaeological Site of Carthage",
+      "source": "https://whc.unesco.org/en/list/37",
+      "additionalSources": [
+        [
+          "Ringbauer et al. · Genomic diversity of Punic communities",
+          "https://doi.org/10.1038/s41586-025-08913-3"
+        ]
+      ],
+      "migration": {
+        "origin": "Tyre",
+        "originCenter": [
+          35.2,
+          33.27
+        ],
+        "destination": "Carthage",
+        "destinationCenter": [
+          10.33,
+          36.86
+        ],
+        "tentative": true
+      }
+    },
+    {
+      "id": "vandal-crossing-north-africa",
+      "name": "Vandal-led movement into North Africa",
+      "kind": "event",
+      "era": "kingdoms",
+      "start": 429,
+      "end": 439,
+      "period": "429–439 CE",
+      "mapLabel": "Vandal-led movement into North Africa",
+      "center": [
+        -5.8,
+        35.78
+      ],
+      "region": "Strait of Gibraltar and western North Africa · regional reference points",
+      "summary": "In 429 a Vandal-led coalition crossed from Iberia into North Africa. It moved east and captured Carthage in 439. The crossing and capture are distinct events. The mapped arrow uses representative points near the strait because the exact route is uncertain.",
+      "researchCaution": "Schematic connection between representative locations. Preliminary under the atlas’s two-book cross-verification standard.",
+      "sourceLabel": "Cambridge history excerpt · Vandal movement and kingdom",
+      "source": "https://assets.cambridge.org/97805211/96970/excerpt/9780521196970_excerpt.pdf#page=2",
+      "additionalSources": [
+        [
+          "Merrills and Miles · The Vandal Kingdom and the Wider World",
+          "https://doi.org/10.1002/9781444318074.ch5"
+        ]
+      ],
+      "migration": {
+        "origin": "Southern Iberia",
+        "originCenter": [
+          -5.6,
+          36.12
+        ],
+        "destination": "Western North Africa",
+        "destinationCenter": [
+          -5.8,
+          35.78
+        ],
+        "tentative": false
+      }
+    },
+    {
+      "id": "carthage-numidia-conflict",
+      "name": "Carthage and Numidia · frontier conflict",
+      "mapLabel": "Carthage",
+      "start": -150,
+      "end": -150,
+      "era": "kingdoms",
+      "kind": "event",
+      "period": "c. 150 BCE",
+      "milestoneDate": "c. 150 BCE",
+      "center": [
+        10.33,
+        36.86
+      ],
+      "region": "Carthage, Tunisia · political reference point",
+      "summary": "Open war broke out between Carthage and the Numidian king Masinissa after a series of territorial disputes. Rome treated the Carthaginian campaign as a breach of the treaty of 201 BCE and went to war in 149 BCE. The marker represents Carthage; the fighting occurred in contested territory.",
+      "researchCaution": "Approximate historical chronology and map location. Preliminary under the atlas’s two-book cross-verification standard.",
+      "sourceLabel": "Carthage and Numidia, 201–149 BC",
+      "source": "https://doi.org/10.1002/9781444393712.ch22",
+      "evidenceLabel": "Cambridge History of Africa · The Fall of Carthage",
+      "evidenceSource": "https://sahistory.org.za/sites/default/files/archive-files3/j._d._fage_the_cambridge_history_of_africa_volubook4you.pdf#page=193"
+    },
+    {
+      "id": "ezana-christian-inscriptions",
+      "name": "Aksum · Ezana’s inscriptions and Christian kingship",
+      "mapLabel": "Aksum",
+      "start": 330,
+      "end": 380,
+      "era": "kingdoms",
+      "kind": "event",
+      "period": "4th century CE · Ezana’s royal inscriptions",
+      "milestoneDate": "4th century CE · Ezana’s royal inscriptions",
+      "center": [
+        38.72,
+        14.13
+      ],
+      "region": "Aksum, northern Ethiopia",
+      "summary": "King Ezana’s inscriptions and coins document a change in how royal authority invoked the divine. One Greek inscription explicitly names Christ. These sources establish a change in royal religious practice. Christianity spread across the population over a longer period.",
+      "researchCaution": "Approximate historical chronology and map location. Preliminary under the atlas’s two-book cross-verification standard.",
+      "sourceLabel": "Ezana’s fourth-century inscriptions and Christian kingship",
+      "source": "https://www.cambridge.org/core/journals/bulletin-of-the-school-of-oriental-and-african-studies/article/abs/in-the-power-of-god-christ-greek-inscriptional-evidence-for-the-antiarian-theology-of-ethiopias-first-christian-king/29319CC137115F61A10DC65C7136421D",
+      "evidenceLabel": "UNESCO · Aksum and the inscriptions of Ezana",
+      "evidenceSource": "https://whc.unesco.org/en/list/15"
+    },
+    {
+      "id": "makuria-baqt",
+      "name": "Makuria and Egypt · the Baqt",
+      "mapLabel": "Old Dongola",
+      "start": 652,
+      "end": 652,
+      "era": "kingdoms",
+      "kind": "event",
+      "period": "c. 652 CE",
+      "milestoneDate": "c. 652 CE",
+      "center": [
+        30.743889,
+        18.223056
+      ],
+      "region": "Old Dongola, Sudan · diplomatic reference point",
+      "summary": "After fighting involving Egyptian forces and Makuria, the two sides established a long-running diplomatic and exchange relationship known as the Baqt. Later written accounts describe exchange obligations, including enslaved people. The terms of the first agreement and how they changed remain debated.",
+      "researchCaution": "Approximate historical chronology and map location. Preliminary under the atlas’s two-book cross-verification standard.",
+      "sourceLabel": "The History of the Peoples of the Eastern Desert · Christian Nubia and the Baqt",
+      "source": "https://escholarship.org/content/qt9xj820qg/qt9xj820qg_noSplash_674e912ed4ef836a5a4e440f76e7dda9.pdf?t=qb19dg#page=192",
+      "evidenceLabel": "Claremont Coptic Encyclopedia · Baqt Treaty",
+      "evidenceSource": "https://ccdl.claremont.edu/digital/collection/cce/id/317/"
+    },
+    {
+      "id": "garama-fezzan",
+      "name": "Garama · Garamantian political centre",
+      "mapLabel": "Garama",
+      "start": 1,
+      "end": 400,
+      "center": [
+        13.06,
+        26.54
+      ],
+      "region": "Wadi al-Ajal, Fezzan, Libya",
+      "era": "kingdoms",
+      "kind": "anchor",
+      "period": "c. 1–400 CE",
+      "summary": "Garama, near modern Jarma, was the capital of the Garamantes. Archaeological surveys document towns, settlements and irrigated farming along the oasis belt. The classic Garamantian period saw intensive settlement and wider exchange. The map highlights the oasis core, and the extent of authority beyond it is uncertain.",
+      "sourceLabel": "David Mattingly (ed.) · The Archaeology of Fazzān: Synthesis",
+      "source": "https://www.jstor.org/content/oa_book_edited/j.ctv2m7c4vf",
+      "researchCaution": "Schematic political geography. Preliminary under the atlas’s two-book cross-verification standard.",
+      "relatedTrade": [
+        {
+          "entry": "garama-tripolitania-trade",
+          "year": 200
+        }
+      ]
+    },
+    {
+      "id": "adulis-red-sea-port",
+      "name": "Adulis · Aksum’s Red Sea port",
+      "mapLabel": "Adulis",
+      "start": 300,
+      "end": 600,
+      "center": [
+        39.66,
+        15.26
+      ],
+      "region": "Gulf of Zula, Eritrea",
+      "era": "kingdoms",
+      "kind": "site",
+      "period": "c. 300–600 CE",
+      "summary": "Adulis connected the Aksumite highlands with Red Sea trade. Archaeological work documents the port settlement and its long-distance exchange. The map link between the two centres represents their commercial relationship.",
+      "sourceLabel": "Sernicola and Zazzaro · Roads and connections between Adulis and Aksum",
+      "source": "https://unora.unior.it/bitstream/11574/207697/1/redsea_30_Sernicola_Zazzaro.pdf",
+      "researchCaution": "Schematic political geography. Preliminary under the atlas’s two-book cross-verification standard.",
+      "relatedTrade": [
+        {
+          "entry": "aksum-adulis-berenike-trade",
+          "year": 350
+        }
+      ]
+    },
+    {
+      "id": "nobadia-faras",
+      "name": "Faras · political centre of Nobadia",
+      "mapLabel": "Faras",
+      "start": 550,
+      "end": 625,
+      "center": [
+        31.46,
+        22.2
+      ],
+      "region": "Lower Nubia · Faras area",
+      "era": "kingdoms",
+      "kind": "anchor",
+      "period": "c. 550–625 CE",
+      "summary": "Faras was a major centre of Nobadia. The kingdom occupied part of the Nile valley between the First and Third Cataracts. Nobadia was incorporated into Makuria in the early medieval period. The timing remains uncertain, and the map dates focus on a late antique snapshot.",
+      "sourceLabel": "Włodzimierz Godlewski · Christian kingdoms and Nubian political geography",
+      "source": "https://iris.uniroma1.it/retrieve/e3835327-3249-15e8-e053-a505fe0a3de9/Buzi_Places-Coptic-Literary-Manuscriptst_2020.pdf#page=184",
+      "researchCaution": "Schematic political geography. Preliminary under the atlas’s two-book cross-verification standard."
+    },
+    {
+      "id": "alodia-soba",
+      "name": "Soba · political centre of Alodia",
+      "mapLabel": "Soba",
+      "start": 575,
+      "end": 625,
+      "center": [
+        32.61,
+        15.51
+      ],
+      "region": "Blue Nile near present-day Khartoum, Sudan",
+      "era": "kingdoms",
+      "kind": "anchor",
+      "period": "c. 575–625 CE",
+      "summary": "Alodia, also called Alwa, was the southernmost of the three early medieval Nubian kingdoms. Soba was its capital. The map dates focus on late antique political geography, and the kingdom continued after this snapshot.",
+      "sourceLabel": "Włodzimierz Godlewski · Christian kingdoms and Nubian political geography",
+      "source": "https://iris.uniroma1.it/retrieve/e3835327-3249-15e8-e053-a505fe0a3de9/Buzi_Places-Coptic-Literary-Manuscriptst_2020.pdf#page=184",
+      "researchCaution": "Schematic political geography. Preliminary under the atlas’s two-book cross-verification standard."
+    },
     {
       "id": "old-kingdom-elephantine",
       "name": "Elephantine · Old Kingdom frontier",
@@ -11502,7 +11883,19 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "nile-valley"
         ],
         "impact": "Kerma was a major Nubian kingdom with its own institutions before New Kingdom Egypt conquered it around 1500 BCE."
-      }
+      },
+      "additionalSources": [
+        [
+          "Swiss Archaeological Mission · Kerma and Upper Nubia",
+          "https://kerma.ch/en/history/"
+        ]
+      ],
+      "relatedTrade": [
+        {
+          "entry": "kerma-egypt-exchange",
+          "year": -1850
+        }
+      ]
     },
     {
       "id": "kush",
@@ -11829,7 +12222,19 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "change": "Destroyed by Rome during the Third Punic War",
       "workbookReference": "UNESCO Vol. II",
       "sourceLabel": "UNESCO · General History of Africa (series index)",
-      "source": "https://www.unesco.org/en/general-history-africa"
+      "source": "https://www.unesco.org/en/general-history-africa",
+      "additionalSources": [
+        [
+          "Carthage and Numidia, 201–149 BCE",
+          "https://doi.org/10.1002/9781444393712.ch22"
+        ]
+      ],
+      "relatedTrade": [
+        {
+          "entry": "carthage-sardinia-exchange",
+          "year": -400
+        }
+      ]
     },
     {
       "id": "numidia",
@@ -11858,7 +12263,13 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "change": "Roman conquest and annexation",
       "workbookReference": "UNESCO Vol. II",
       "sourceLabel": "UNESCO · General History of Africa (series index)",
-      "source": "https://www.unesco.org/en/general-history-africa"
+      "source": "https://www.unesco.org/en/general-history-africa",
+      "additionalSources": [
+        [
+          "Carthage and Numidia, 201–149 BCE",
+          "https://doi.org/10.1002/9781444393712.ch22"
+        ]
+      ]
     },
     {
       "id": "aksum",
@@ -11887,7 +12298,19 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "change": "Trade changes and political fragmentation",
       "workbookReference": "UNESCO Vol. II–III",
       "sourceLabel": "UNESCO · General History of Africa (series index)",
-      "source": "https://www.unesco.org/en/general-history-africa"
+      "source": "https://www.unesco.org/en/general-history-africa",
+      "additionalSources": [
+        [
+          "UNESCO · Aksum, Ezana’s inscriptions and Red Sea trade",
+          "https://whc.unesco.org/en/list/15"
+        ]
+      ],
+      "relatedTrade": [
+        {
+          "entry": "aksum-adulis-berenike-trade",
+          "year": 350
+        }
+      ]
     },
     {
       "id": "makuria",
@@ -11919,7 +12342,13 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "source": "https://www.unesco.org/en/general-history-africa",
       "politicalCenter": "Old Dongola (Tungul)",
       "evidenceLabel": "Old Dongola excavation study · site location",
-      "evidenceSource": "https://www.cambridge.org/core/journals/radiocarbon/article/question-of-burial-chronology-crypts-13-on-kom-h-at-old-dongola-sudan/766937F65B3635BCEA0B00DDD6837732"
+      "evidenceSource": "https://www.cambridge.org/core/journals/radiocarbon/article/question-of-burial-chronology-crypts-13-on-kom-h-at-old-dongola-sudan/766937F65B3635BCEA0B00DDD6837732",
+      "additionalSources": [
+        [
+          "Włodzimierz Godlewski · Christian kingdoms and Nubian political geography",
+          "https://iris.uniroma1.it/retrieve/e3835327-3249-15e8-e053-a505fe0a3de9/Buzi_Places-Coptic-Literary-Manuscriptst_2020.pdf#page=184"
+        ]
+      ]
     },
     {
       "id": "kanem",
@@ -15577,6 +16006,16 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
   "peopleMapConnections": {
     "migration": [
       [
+        "punic",
+        "tyre-carthage-settlement",
+        "Phoenician settlement connection from Tyre to Carthage"
+      ],
+      [
+        "vandals",
+        "vandal-crossing-north-africa",
+        "Vandal-led crossing from Iberia in 429"
+      ],
+      [
         "mane",
         "mane-upper-guinea-campaigns",
         "Mane coastal advance (Sherbro reconstruction)"
@@ -15783,6 +16222,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
   },
   "peopleByPolity": {
     "north": {
+      "garama-fezzan": [["garamantes", "garama-fezzan-200"]],
       "egypt": [
         [
           "nile-valley",
@@ -18007,6 +18447,48 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     ],
     "Trade": [
       [
+        "kingdoms",
+        -1850,
+        "kerma-egypt-exchange",
+        "Kerma–Egypt · Nile exchange"
+      ],
+      [
+        "kingdoms",
+        -400,
+        "carthage-sardinia-exchange",
+        "Carthage–Sardinia · Punic maritime exchange"
+      ],
+      [
+        "kingdoms",
+        200,
+        "garama-tripolitania-trade",
+        "Garama–Tripolitania · Mediterranean goods in the Fezzan"
+      ],
+      [
+        "kingdoms",
+        350,
+        "aksum-adulis-berenike-trade",
+        "Aksum–Adulis–Berenike · Red Sea exchange"
+      ],
+      [
+        "kingdoms",
+        -2300,
+        "old-kingdom-elephantine",
+        "Elephantine · Old Kingdom frontier"
+      ],
+      [
+        "kingdoms",
+        652,
+        "makuria-baqt",
+        "Makuria and Egypt · the Baqt"
+      ],
+      [
+        "kingdoms",
+        350,
+        "adulis-red-sea-port",
+        "Adulis · Aksum’s Red Sea port"
+      ],
+      [
         "modern",
         1913,
         "minyanka-colonial-cotton-mpesoba",
@@ -18620,6 +19102,96 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ]
     ],
     "Demographic change": [
+      [
+        "kingdoms",
+        -800,
+        "tyre-carthage-settlement",
+        "Phoenician settlement at Carthage"
+      ],
+      [
+        "kingdoms",
+        429,
+        "vandal-crossing-north-africa",
+        "Vandal-led movement into North Africa"
+      ],
+      [
+        "kingdoms",
+        -2300,
+        "old-kingdom-elephantine",
+        "Elephantine · Old Kingdom frontier"
+      ],
+      [
+        "kingdoms",
+        -2000,
+        "kerma",
+        "Kerma’s political core in Upper Nubia"
+      ],
+      [
+        "kingdoms",
+        -150,
+        "numidia",
+        "Masinissa’s Numidia · Cirta"
+      ],
+      [
+        "kingdoms",
+        -150,
+        "carthage",
+        "Carthage during the Numidian frontier dispute"
+      ],
+      [
+        "kingdoms",
+        300,
+        "late-roman-nile-frontier",
+        "Roman Egypt · frontier at Philae"
+      ],
+      [
+        "kingdoms",
+        350,
+        "aksum",
+        "Aksum’s highland political centre"
+      ],
+      [
+        "kingdoms",
+        600,
+        "makuria",
+        "Early Makuria · Old Dongola"
+      ],
+      [
+        "kingdoms",
+        -150,
+        "carthage-numidia-conflict",
+        "Carthage and Numidia · frontier conflict"
+      ],
+      [
+        "kingdoms",
+        350,
+        "ezana-christian-inscriptions",
+        "Aksum · Ezana’s inscriptions and Christian kingship"
+      ],
+      [
+        "kingdoms",
+        652,
+        "makuria-baqt",
+        "Makuria and Egypt · the Baqt"
+      ],
+      [
+        "kingdoms",
+        200,
+        "garama-fezzan",
+        "Garama · Garamantian political centre"
+      ],
+      [
+        "kingdoms",
+        600,
+        "nobadia-faras",
+        "Faras · political centre of Nobadia"
+      ],
+      [
+        "kingdoms",
+        600,
+        "alodia-soba",
+        "Soba · political centre of Alodia"
+      ],
       [
         "modern",
         1958,
@@ -19577,6 +20149,106 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       }
     ],
     "kingdoms": [
+      {
+        "entry": "kerma-egypt-exchange",
+        "label": "Kerma–Egypt · Nile exchange",
+        "year": -1850
+      },
+      {
+        "entry": "carthage-sardinia-exchange",
+        "label": "Carthage–Sardinia · Punic maritime exchange",
+        "year": -400
+      },
+      {
+        "entry": "garama-tripolitania-trade",
+        "label": "Garama–Tripolitania · Mediterranean goods in the Fezzan",
+        "year": 200
+      },
+      {
+        "entry": "aksum-adulis-berenike-trade",
+        "label": "Aksum–Adulis–Berenike · Red Sea exchange",
+        "year": 350
+      },
+      {
+        "entry": "tyre-carthage-settlement",
+        "label": "Phoenician settlement at Carthage",
+        "year": -800
+      },
+      {
+        "entry": "vandal-crossing-north-africa",
+        "label": "Vandal-led movement into North Africa",
+        "year": 429
+      },
+      {
+        "entry": "old-kingdom-elephantine",
+        "year": -2300,
+        "label": "Elephantine · Old Kingdom frontier"
+      },
+      {
+        "entry": "kerma",
+        "year": -2000,
+        "label": "Kerma’s political core in Upper Nubia"
+      },
+      {
+        "entry": "numidia",
+        "year": -150,
+        "label": "Masinissa’s Numidia · Cirta"
+      },
+      {
+        "entry": "carthage",
+        "year": -150,
+        "label": "Carthage during the Numidian frontier dispute"
+      },
+      {
+        "entry": "late-roman-nile-frontier",
+        "year": 300,
+        "label": "Roman Egypt · frontier at Philae"
+      },
+      {
+        "entry": "aksum",
+        "year": 350,
+        "label": "Aksum’s highland political centre"
+      },
+      {
+        "entry": "makuria",
+        "year": 600,
+        "label": "Early Makuria · Old Dongola"
+      },
+      {
+        "entry": "carthage-numidia-conflict",
+        "year": -150,
+        "label": "Carthage and Numidia · frontier conflict"
+      },
+      {
+        "entry": "ezana-christian-inscriptions",
+        "year": 350,
+        "label": "Aksum · Ezana’s inscriptions and Christian kingship"
+      },
+      {
+        "entry": "makuria-baqt",
+        "year": 652,
+        "label": "Makuria and Egypt · the Baqt"
+      },
+      {
+        "entry": "garama-fezzan",
+        "label": "Garama · Garamantian political centre",
+        "year": 200
+      },
+      {
+        "entry": "adulis-red-sea-port",
+        "label": "Adulis · Aksum’s Red Sea port",
+        "year": 350
+      },
+      {
+        "entry": "nobadia-faras",
+        "label": "Faras · political centre of Nobadia",
+        "year": 600
+      },
+      {
+        "entry": "alodia-soba",
+        "label": "Soba · political centre of Alodia",
+        "year": 600
+      },
       {
         "year": -1450,
         "entry": "sai-new-kingdom-town",
@@ -22281,6 +22953,146 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     ]
   },
   "people": [
+    {
+      "id": "vandals",
+      "name": "Vandal-led communities in North Africa",
+      "profileType": "Community",
+      "intro": "A Vandal-led coalition crossed from Iberia into North Africa in 429 and made Carthage its capital in 439. Its kingdom governed communities of varied origins.",
+      "aliases": [
+        "Vandals",
+        "Alans",
+        "Geiseric",
+        "Gaiseric",
+        "Vandal kingdom"
+      ],
+      "regions": [
+        "north"
+      ],
+      "languageFamily": "unknown",
+      "languageGroup": "unknown",
+      "overviewCenter": [
+        10.33,
+        36.86
+      ],
+      "chapters": [
+        {
+          "id": "vandal-crossing-north-africa",
+          "date": "429–439 CE",
+          "label": "Vandal-led movement into North Africa",
+          "place": "Strait of Gibraltar and western North Africa · regional reference points",
+          "center": [
+            -5.6,
+            36.12
+          ],
+          "mapLabel": "Southern Iberia",
+          "summary": "In 429 a Vandal-led coalition crossed from Iberia into North Africa. It moved east and captured Carthage in 439. The crossing and capture are distinct events. The mapped arrow uses representative points near the strait because the exact route is uncertain.",
+          "note": "Schematic connection between representative locations. Preliminary under the atlas’s two-book cross-verification standard.",
+          "sources": [
+            [
+              "Cambridge history excerpt · Vandal movement and kingdom",
+              "https://assets.cambridge.org/97805211/96970/excerpt/9780521196970_excerpt.pdf#page=2"
+            ],
+            [
+              "Merrills and Miles · The Vandal Kingdom and the Wider World",
+              "https://doi.org/10.1002/9781444318074.ch5"
+            ]
+          ],
+          "atlasEntry": "vandal-crossing-north-africa",
+          "atlasEra": "kingdoms",
+          "atlasYear": 429,
+          "destination": "Western North Africa",
+          "destinationCenter": [
+            -5.8,
+            35.78
+          ],
+          "migrationTentative": false,
+          "retainPresence": "destination"
+        }
+      ]
+    },
+    {
+      "id": "garamantes",
+      "name": "Garamantes",
+      "profileType": "Community",
+      "catalogLabel": "Garamantes · Garama and the Fezzan oases",
+      "intro": "Communities centred on Garama sustained towns and farms in the Fezzan through irrigated oasis agriculture and regional exchange.",
+      "aliases": [
+        "Garama",
+        "Jarma",
+        "Germa",
+        "Fezzan",
+        "Fazzān",
+        "Wadi al-Ajal"
+      ],
+      "regions": [
+        "north"
+      ],
+      "languageFamily": "unknown",
+      "languageGroup": "unknown",
+      "overviewCenter": [
+        13.06,
+        26.54
+      ],
+      "chapters": [
+        {
+          "id": "garama-fezzan-200",
+          "date": "c. 1–400 CE",
+          "label": "Garama · Garamantian political centre",
+          "place": "Wadi al-Ajal, Fezzan, Libya",
+          "center": [
+            13.06,
+            26.54
+          ],
+          "mapLabel": "Garama",
+          "summary": "Garama, near modern Jarma, was the capital of the Garamantes. Archaeological surveys document towns, settlements and irrigated farming along the oasis belt. The classic Garamantian period saw intensive settlement and wider exchange. The map highlights the oasis core, and the extent of authority beyond it is uncertain.",
+          "note": "Schematic political geography. Preliminary under the atlas’s two-book cross-verification standard.",
+          "sources": [
+            [
+              "David Mattingly (ed.) · The Archaeology of Fazzān: Synthesis",
+              "https://www.jstor.org/content/oa_book_edited/j.ctv2m7c4vf"
+            ]
+          ],
+          "atlasEntry": "garama-fezzan",
+          "atlasEra": "kingdoms",
+          "atlasYear": 200
+        },
+        {
+          "id": "garama-tripolitania-trade",
+          "date": "c. 75–400 CE",
+          "label": "Garama–Tripolitania · Mediterranean goods in the Fezzan",
+          "place": "Fezzan oasis belt and Tripolitanian coast, Libya",
+          "center": [
+            13.06,
+            26.54
+          ],
+          "mapLabel": "Garama–Tripolitania",
+          "summary": "Excavated glass from Garamantian contexts includes imported Mediterranean material. Historical and archaeological studies identify exchange between the Fezzan and the Tripolitanian coast under Roman rule. The line connects a representative coastal node and the Garamantian capital.",
+          "note": "Schematic connection between representative locations. Preliminary under the atlas’s two-book cross-verification standard.",
+          "sources": [
+            [
+              "Chemical analyses of Garamantian glass",
+              "https://ora.ox.ac.uk/objects/uuid%3Abb9f876b-6f68-43be-8e5d-970d18fe8103/files/m6c46dfc9b86bec3528a05a6aa5e56572"
+            ],
+            [
+              "Garamantian exchange and routes across the Fezzan",
+              "https://www.cambridge.org/core/journals/journal-of-african-history/article/garamantes-and-transsaharan-enterprise-in-classical-times/29DD85464FCA6778C39823DAEF028385"
+            ]
+          ],
+          "atlasEntry": "garama-tripolitania-trade",
+          "atlasEra": "kingdoms",
+          "atlasYear": 200,
+          "tradeStops": [
+            {
+              "label": "Tripolitanian coast · Lepcis Magna area",
+              "center": [
+                14.29,
+                32.64
+              ]
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "mane",
       "name": "Mane",
@@ -30525,6 +31337,28 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "atlasEntry": "egypt"
         },
         {
+          "id": "old-kingdom-elephantine-2300",
+          "date": "Late Old Kingdom · c. 2350–2200 BCE",
+          "label": "Elephantine · Old Kingdom frontier",
+          "place": "Aswan, First Cataract of the Nile",
+          "center": [
+            32.89,
+            24.08
+          ],
+          "mapLabel": "Elephantine · Old Kingdom frontier",
+          "summary": "Elephantine was an Egyptian frontier settlement at the First Cataract and a gateway to Nubia. Excavations have uncovered occupation from the Sixth Dynasty. The snapshot uses Elephantine to anchor Egypt’s southern Nile frontier.",
+          "note": "The shaded corridor is schematic. Egyptian activity beyond Elephantine does not establish a continuous territorial boundary.",
+          "sources": [
+            [
+              "German Archaeological Institute · Excavations at Elephantine",
+              "https://www.dainst.org/en/research/projects/noslug/5340"
+            ]
+          ],
+          "atlasEntry": "old-kingdom-elephantine",
+          "atlasEra": "kingdoms",
+          "atlasYear": -2300
+        },
+        {
           "id": "abu-ballas-donkey-trail",
           "date": "c. 2,250–2,000 BCE",
           "label": "Dakhla–Abu Ballas · donkey caravans in the Western Desert",
@@ -30589,6 +31423,51 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "atlasEra": "kingdoms"
         },
         {
+          "id": "kerma-egypt-exchange",
+          "date": "c. 2,000–1,500 BCE",
+          "label": "Kerma–Egypt · Nile exchange",
+          "place": "Kerma and the Nile frontier in Upper Egypt",
+          "center": [
+            30.4,
+            19.6
+          ],
+          "mapLabel": "Kerma–Egypt",
+          "summary": "Egyptian objects reached Kerma through several channels, including exchange. Kerma and Egypt were also political rivals. The line follows representative Nile waypoints between the Kerma region and the First Cataract.",
+          "note": "Schematic connection between representative locations. Preliminary under the atlas’s two-book cross-verification standard.",
+          "sources": [
+            [
+              "Metropolitan Museum of Art · Sudan, 2000–1000 BCE",
+              "https://artistproject.metmuseum.org/toah/ht/03/afs.html"
+            ]
+          ],
+          "atlasEntry": "kerma-egypt-exchange",
+          "atlasEra": "kingdoms",
+          "atlasYear": -1850,
+          "tradeStops": [
+            {
+              "label": "Sai area",
+              "center": [
+                30.34,
+                20.72
+              ]
+            },
+            {
+              "label": "Lower Nubia",
+              "center": [
+                32.1,
+                22.6
+              ]
+            },
+            {
+              "label": "Elephantine",
+              "center": [
+                32.89,
+                24.08
+              ]
+            }
+          ]
+        },
+        {
           "id": "thutmose-iii-gebel-barkal",
           "date": "c. 1479-1425 BCE, Thutmose III",
           "label": "Thutmose III and the New Kingdom at Gebel Barkal",
@@ -30640,6 +31519,70 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "atlasYear": 100,
           "atlasEra": "kingdoms",
           "tradeStops": [
+            {
+              "label": "Berenike",
+              "center": [
+                35.48,
+                23.91
+              ]
+            }
+          ]
+        },
+        {
+          "id": "late-roman-nile-frontier-300",
+          "date": "Around 300 CE · late Roman frontier reorganization",
+          "label": "Roman Egypt · frontier at Philae",
+          "place": "Philae and Aswan, First Cataract of the Nile",
+          "center": [
+            32.88,
+            24.02
+          ],
+          "mapLabel": "Roman Egypt · frontier at Philae",
+          "summary": "In the late third century, Roman forces withdrew from the Lower Nubian frontier district as part of Diocletian’s reorganization. The First Cataract area around Philae and Syene, modern Aswan, became the main southern frontier of Roman Egypt.",
+          "note": "The frontier was a zone of military and commercial contact. Philae marks its approximate position on the Nile.",
+          "sources": [
+            [
+              "Jitse H. F. Dijkstra · Between Egypt and Meroitic Nubia",
+              "https://academic.oup.com/edited-volume/28112/chapter-abstract/212265272"
+            ]
+          ],
+          "atlasEntry": "late-roman-nile-frontier",
+          "atlasEra": "kingdoms",
+          "atlasYear": 300
+        },
+        {
+          "id": "aksum-adulis-berenike-trade",
+          "date": "c. 300–600 CE",
+          "label": "Aksum–Adulis–Berenike · Red Sea exchange",
+          "place": "Northern Horn of Africa and Egyptian Red Sea coast",
+          "center": [
+            38.72,
+            14.13
+          ],
+          "mapLabel": "Aksum–Adulis–Berenike",
+          "summary": "Adulis gave traders in the Aksumite highlands access to the Red Sea. Aksumite ceramics and a coin recovered at Berenike attest to connections with the Egyptian port. The line joins the highland and port nodes and summarizes exchange along the Red Sea.",
+          "note": "Schematic connection between representative locations. Preliminary under the atlas’s two-book cross-verification standard.",
+          "sources": [
+            [
+              "The Archaeological Record of Indian Ocean Engagements in the Red Sea",
+              "https://academic.oup.com/edited-volume/43506/chapter/364132532"
+            ],
+            [
+              "Sernicola and Zazzaro · Adulis and Aksum",
+              "https://unora.unior.it/retrieve/74c25f03-71b3-442c-96ca-f2dba056ca19/redsea_30_Sernicola_Zazzaro.pdf"
+            ]
+          ],
+          "atlasEntry": "aksum-adulis-berenike-trade",
+          "atlasEra": "kingdoms",
+          "atlasYear": 350,
+          "tradeStops": [
+            {
+              "label": "Adulis",
+              "center": [
+                39.66,
+                15.26
+              ]
+            },
             {
               "label": "Berenike",
               "center": [
@@ -30918,6 +31861,51 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "atlasEra": "kingdoms"
         },
         {
+          "id": "kerma-egypt-exchange",
+          "date": "c. 2,000–1,500 BCE",
+          "label": "Kerma–Egypt · Nile exchange",
+          "place": "Kerma and the Nile frontier in Upper Egypt",
+          "center": [
+            30.4,
+            19.6
+          ],
+          "mapLabel": "Kerma–Egypt",
+          "summary": "Egyptian objects reached Kerma through several channels, including exchange. Kerma and Egypt were also political rivals. The line follows representative Nile waypoints between the Kerma region and the First Cataract.",
+          "note": "Schematic connection between representative locations. Preliminary under the atlas’s two-book cross-verification standard.",
+          "sources": [
+            [
+              "Metropolitan Museum of Art · Sudan, 2000–1000 BCE",
+              "https://artistproject.metmuseum.org/toah/ht/03/afs.html"
+            ]
+          ],
+          "atlasEntry": "kerma-egypt-exchange",
+          "atlasEra": "kingdoms",
+          "atlasYear": -1850,
+          "tradeStops": [
+            {
+              "label": "Sai area",
+              "center": [
+                30.34,
+                20.72
+              ]
+            },
+            {
+              "label": "Lower Nubia",
+              "center": [
+                32.1,
+                22.6
+              ]
+            },
+            {
+              "label": "Elephantine",
+              "center": [
+                32.89,
+                24.08
+              ]
+            }
+          ]
+        },
+        {
           "id": "thutmose-iii-gebel-barkal",
           "date": "c. 1479-1425 BCE, Thutmose III",
           "label": "Thutmose III and the New Kingdom at Gebel Barkal",
@@ -31021,6 +32009,76 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           ]
         },
         {
+          "id": "nobadia-faras-600",
+          "date": "c. 550–625 CE",
+          "label": "Faras · political centre of Nobadia",
+          "place": "Lower Nubia · Faras area",
+          "center": [
+            31.46,
+            22.2
+          ],
+          "mapLabel": "Faras",
+          "summary": "Faras was a major centre of Nobadia. The kingdom occupied part of the Nile valley between the First and Third Cataracts. Nobadia was incorporated into Makuria in the early medieval period. The timing remains uncertain, and the map dates focus on a late antique snapshot.",
+          "note": "Schematic political geography. Preliminary under the atlas’s two-book cross-verification standard.",
+          "sources": [
+            [
+              "Włodzimierz Godlewski · Christian kingdoms and Nubian political geography",
+              "https://iris.uniroma1.it/retrieve/e3835327-3249-15e8-e053-a505fe0a3de9/Buzi_Places-Coptic-Literary-Manuscriptst_2020.pdf#page=184"
+            ]
+          ],
+          "atlasEntry": "nobadia-faras",
+          "atlasEra": "kingdoms",
+          "atlasYear": 600
+        },
+        {
+          "id": "alodia-soba-600",
+          "date": "c. 575–625 CE",
+          "label": "Soba · political centre of Alodia",
+          "place": "Blue Nile near present-day Khartoum, Sudan",
+          "center": [
+            32.61,
+            15.51
+          ],
+          "mapLabel": "Soba",
+          "summary": "Alodia, also called Alwa, was the southernmost of the three early medieval Nubian kingdoms. Soba was its capital. The map dates focus on late antique political geography, and the kingdom continued after this snapshot.",
+          "note": "Schematic political geography. Preliminary under the atlas’s two-book cross-verification standard.",
+          "sources": [
+            [
+              "Włodzimierz Godlewski · Christian kingdoms and Nubian political geography",
+              "https://iris.uniroma1.it/retrieve/e3835327-3249-15e8-e053-a505fe0a3de9/Buzi_Places-Coptic-Literary-Manuscriptst_2020.pdf#page=184"
+            ]
+          ],
+          "atlasEntry": "alodia-soba",
+          "atlasEra": "kingdoms",
+          "atlasYear": 600
+        },
+        {
+          "id": "makuria-baqt-652",
+          "date": "c. 652 CE",
+          "label": "Makuria and Egypt · the Baqt",
+          "place": "Old Dongola, Sudan · diplomatic reference point",
+          "center": [
+            30.743889,
+            18.223056
+          ],
+          "mapLabel": "Old Dongola",
+          "summary": "After fighting involving Egyptian forces and Makuria, the two sides established a long-running diplomatic and exchange relationship known as the Baqt. Later written accounts describe exchange obligations, including enslaved people. The terms of the first agreement and how they changed remain debated.",
+          "note": "Approximate historical chronology and map location. Preliminary under the atlas’s two-book cross-verification standard.",
+          "sources": [
+            [
+              "The History of the Peoples of the Eastern Desert · Christian Nubia and the Baqt",
+              "https://escholarship.org/content/qt9xj820qg/qt9xj820qg_noSplash_674e912ed4ef836a5a4e440f76e7dda9.pdf?t=qb19dg#page=192"
+            ],
+            [
+              "Claremont Coptic Encyclopedia · Baqt Treaty",
+              "https://ccdl.claremont.edu/digital/collection/cce/id/317/"
+            ]
+          ],
+          "atlasEntry": "makuria-baqt",
+          "atlasEra": "kingdoms",
+          "atlasYear": 652
+        },
+        {
           "id": "makuria",
           "date": "c. 6th–14th centuries",
           "label": "Kingdom of Makuria",
@@ -31069,6 +32127,38 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         {
           "entry": "sai-new-kingdom-town",
           "year": -1450
+        },
+        {
+          "entry": "nobadia-faras",
+          "label": "Faras · political centre of Nobadia",
+          "year": 600
+        },
+        {
+          "entry": "alodia-soba",
+          "label": "Soba · political centre of Alodia",
+          "year": 600
+        }
+      ],
+      "context": [
+        {
+          "label": "Old Nubian and present-day Nobiin",
+          "text": "Old Nubian survives in medieval texts and is closely related to Nobiin, spoken in the Nile Valley today. Some linguists treat the written language as ancestral to Nobiin, while others distinguish a related literary variety. This continuity is linguistic. The texts cannot establish individual descent from Kerma, Meroë or any medieval royal house.",
+          "sourceTitle": "Dimmendaal · The linguistic prehistory of Nubia",
+          "source": "https://escholarship.org/uc/item/65b1x38j",
+          "eras": [
+            "kingdoms",
+            "modern"
+          ]
+        },
+        {
+          "label": "The written language and its relationship to Nobiin",
+          "text": "Comparative work examines whether Old Nubian is directly ancestral to Nobiin and how it relates to other Nubian languages.",
+          "sourceTitle": "Remarks toward a Revised Grammar of Old Nubian",
+          "source": "https://escholarship.org/content/qt2699d31r/qt2699d31r_noSplash_b1c7f6586a10dc6a021230fa512818cd.pdf?t=pr4u3y",
+          "eras": [
+            "kingdoms",
+            "modern"
+          ]
         }
       ]
     },
@@ -31084,6 +32174,39 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         "Tunisia"
       ],
       "chapters": [
+        {
+          "id": "tyre-carthage-settlement",
+          "date": "c. 825–750 BCE",
+          "label": "Phoenician settlement at Carthage",
+          "place": "Tyre and the Gulf of Tunis",
+          "center": [
+            35.2,
+            33.27
+          ],
+          "mapLabel": "Tyre",
+          "summary": "Carthage was founded in the ninth century BCE and is historically linked to Phoenician Tyre. The arrow summarizes the settlement connection. The exact itinerary and composition of the founding group remain uncertain, and later Punic communities had diverse origins.",
+          "note": "Schematic connection between representative locations. Preliminary under the atlas’s two-book cross-verification standard.",
+          "sources": [
+            [
+              "UNESCO · Archaeological Site of Carthage",
+              "https://whc.unesco.org/en/list/37"
+            ],
+            [
+              "Ringbauer et al. · Genomic diversity of Punic communities",
+              "https://doi.org/10.1038/s41586-025-08913-3"
+            ]
+          ],
+          "atlasEntry": "tyre-carthage-settlement",
+          "atlasEra": "kingdoms",
+          "atlasYear": -800,
+          "destination": "Carthage",
+          "destinationCenter": [
+            10.33,
+            36.86
+          ],
+          "migrationTentative": true,
+          "retainPresence": "destination"
+        },
         {
           "id": "carthage",
           "date": "c. 650–146 BCE",
@@ -31108,13 +32231,81 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           ],
           "atlasYear": -600,
           "atlasEntry": "carthage"
+        },
+        {
+          "id": "carthage-sardinia-exchange",
+          "date": "c. 500–300 BCE",
+          "label": "Carthage–Sardinia · Punic maritime exchange",
+          "place": "Gulf of Tunis and southern Sardinia",
+          "center": [
+            10.33,
+            36.86
+          ],
+          "mapLabel": "Carthage–Sardinia",
+          "summary": "Punic-period amphorae from Carthage include imported fabrics attributed to Sardinia. The archaeological distributions support exchange between the regions. The endpoint represents southern Sardinia and the line gives the broad maritime connection.",
+          "note": "Schematic connection between representative locations. Preliminary under the atlas’s two-book cross-verification standard.",
+          "sources": [
+            [
+              "Amphora fabrics from Middle Punic Carthage",
+              "https://www.academia.edu/4313678/Observations_on_the_amphora_repertoire_of_Middle_Punic_Carthage"
+            ]
+          ],
+          "atlasEntry": "carthage-sardinia-exchange",
+          "atlasEra": "kingdoms",
+          "atlasYear": -400,
+          "tradeStops": [
+            {
+              "label": "Southern Sardinia · representative coast",
+              "center": [
+                8.68,
+                39.03
+              ]
+            }
+          ]
+        },
+        {
+          "id": "carthage-numidia-conflict-150",
+          "date": "c. 150 BCE",
+          "label": "Carthage and Numidia · frontier conflict",
+          "place": "Carthage, Tunisia · political reference point",
+          "center": [
+            10.33,
+            36.86
+          ],
+          "mapLabel": "Carthage",
+          "summary": "Open war broke out between Carthage and the Numidian king Masinissa after a series of territorial disputes. Rome treated the Carthaginian campaign as a breach of the treaty of 201 BCE and went to war in 149 BCE. The marker represents Carthage; the fighting occurred in contested territory.",
+          "note": "Approximate historical chronology and map location. Preliminary under the atlas’s two-book cross-verification standard.",
+          "sources": [
+            [
+              "Carthage and Numidia, 201–149 BC",
+              "https://doi.org/10.1002/9781444393712.ch22"
+            ],
+            [
+              "Cambridge History of Africa · The Fall of Carthage",
+              "https://sahistory.org.za/sites/default/files/archive-files3/j._d._fage_the_cambridge_history_of_africa_volubook4you.pdf#page=193"
+            ]
+          ],
+          "atlasEntry": "carthage-numidia-conflict",
+          "atlasEra": "kingdoms",
+          "atlasYear": -150
         }
       ],
       "regions": [
         "north"
       ],
       "languageFamily": "afroasiatic",
-      "languageGroup": "punic"
+      "languageGroup": "punic",
+      "context": [
+        {
+          "label": "Phoenician foundations and diverse Punic ancestry",
+          "text": "A connection to Tyre is documented in the history of Carthage’s foundation and culture. Ancient DNA from later Punic cemeteries, including Carthage, shows varied ancestry with both North African and Mediterranean contributions and little detectable Levantine ancestry in most samples. The samples do not resolve the ancestries of the original founders or establish direct descent to a modern community.",
+          "sourceTitle": "Ringbauer et al. · Ancestry diversity in Punic communities",
+          "source": "https://doi.org/10.1038/s41586-025-08913-3",
+          "eras": [
+            "kingdoms"
+          ]
+        }
+      ]
     },
     {
       "id": "amazigh",
@@ -31153,6 +32344,32 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           ],
           "atlasYear": -202,
           "atlasEntry": "numidia"
+        },
+        {
+          "id": "carthage-numidia-conflict-150",
+          "date": "c. 150 BCE",
+          "label": "Carthage and Numidia · frontier conflict",
+          "place": "Carthage, Tunisia · political reference point",
+          "center": [
+            10.33,
+            36.86
+          ],
+          "mapLabel": "Carthage",
+          "summary": "Open war broke out between Carthage and the Numidian king Masinissa after a series of territorial disputes. Rome treated the Carthaginian campaign as a breach of the treaty of 201 BCE and went to war in 149 BCE. The marker represents Carthage; the fighting occurred in contested territory.",
+          "note": "Approximate historical chronology and map location. Preliminary under the atlas’s two-book cross-verification standard.",
+          "sources": [
+            [
+              "Carthage and Numidia, 201–149 BC",
+              "https://doi.org/10.1002/9781444393712.ch22"
+            ],
+            [
+              "Cambridge History of Africa · The Fall of Carthage",
+              "https://sahistory.org.za/sites/default/files/archive-files3/j._d._fage_the_cambridge_history_of_africa_volubook4you.pdf#page=193"
+            ]
+          ],
+          "atlasEntry": "carthage-numidia-conflict",
+          "atlasEra": "kingdoms",
+          "atlasYear": -150
         },
         {
           "id": "sanhaja-camel-caravans",
@@ -31426,6 +32643,96 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "intro": "Aksumite communities in the northern Horn built an urban kingdom and participated in Red Sea trade. Their inscriptions preserve Ge’ez alongside other languages.",
       "chapters": [
         {
+          "id": "adulis-red-sea-port-350",
+          "date": "c. 300–600 CE",
+          "label": "Adulis · Aksum’s Red Sea port",
+          "place": "Gulf of Zula, Eritrea",
+          "center": [
+            39.66,
+            15.26
+          ],
+          "mapLabel": "Adulis",
+          "summary": "Adulis connected the Aksumite highlands with Red Sea trade. Archaeological work documents the port settlement and its long-distance exchange. The map link between the two centres represents their commercial relationship.",
+          "note": "Schematic political geography. Preliminary under the atlas’s two-book cross-verification standard.",
+          "sources": [
+            [
+              "Sernicola and Zazzaro · Roads and connections between Adulis and Aksum",
+              "https://unora.unior.it/bitstream/11574/207697/1/redsea_30_Sernicola_Zazzaro.pdf"
+            ]
+          ],
+          "atlasEntry": "adulis-red-sea-port",
+          "atlasEra": "kingdoms",
+          "atlasYear": 350
+        },
+        {
+          "id": "ezana-christian-inscriptions-350",
+          "date": "4th century CE · Ezana’s royal inscriptions",
+          "label": "Aksum · Ezana’s inscriptions and Christian kingship",
+          "place": "Aksum, northern Ethiopia",
+          "center": [
+            38.72,
+            14.13
+          ],
+          "mapLabel": "Aksum",
+          "summary": "King Ezana’s inscriptions and coins document a change in how royal authority invoked the divine. One Greek inscription explicitly names Christ. These sources establish a change in royal religious practice. Christianity spread across the population over a longer period.",
+          "note": "Approximate historical chronology and map location. Preliminary under the atlas’s two-book cross-verification standard.",
+          "sources": [
+            [
+              "Ezana’s fourth-century inscriptions and Christian kingship",
+              "https://www.cambridge.org/core/journals/bulletin-of-the-school-of-oriental-and-african-studies/article/abs/in-the-power-of-god-christ-greek-inscriptional-evidence-for-the-antiarian-theology-of-ethiopias-first-christian-king/29319CC137115F61A10DC65C7136421D"
+            ],
+            [
+              "UNESCO · Aksum and the inscriptions of Ezana",
+              "https://whc.unesco.org/en/list/15"
+            ]
+          ],
+          "atlasEntry": "ezana-christian-inscriptions",
+          "atlasEra": "kingdoms",
+          "atlasYear": 350
+        },
+        {
+          "id": "aksum-adulis-berenike-trade",
+          "date": "c. 300–600 CE",
+          "label": "Aksum–Adulis–Berenike · Red Sea exchange",
+          "place": "Northern Horn of Africa and Egyptian Red Sea coast",
+          "center": [
+            38.72,
+            14.13
+          ],
+          "mapLabel": "Aksum–Adulis–Berenike",
+          "summary": "Adulis gave traders in the Aksumite highlands access to the Red Sea. Aksumite ceramics and a coin recovered at Berenike attest to connections with the Egyptian port. The line joins the highland and port nodes and summarizes exchange along the Red Sea.",
+          "note": "Schematic connection between representative locations. Preliminary under the atlas’s two-book cross-verification standard.",
+          "sources": [
+            [
+              "The Archaeological Record of Indian Ocean Engagements in the Red Sea",
+              "https://academic.oup.com/edited-volume/43506/chapter/364132532"
+            ],
+            [
+              "Sernicola and Zazzaro · Adulis and Aksum",
+              "https://unora.unior.it/retrieve/74c25f03-71b3-442c-96ca-f2dba056ca19/redsea_30_Sernicola_Zazzaro.pdf"
+            ]
+          ],
+          "atlasEntry": "aksum-adulis-berenike-trade",
+          "atlasEra": "kingdoms",
+          "atlasYear": 350,
+          "tradeStops": [
+            {
+              "label": "Adulis",
+              "center": [
+                39.66,
+                15.26
+              ]
+            },
+            {
+              "label": "Berenike",
+              "center": [
+                35.48,
+                23.91
+              ]
+            }
+          ]
+        },
+        {
           "id": "aksum",
           "date": "c. 50–900 CE",
           "label": "Kingdom of Aksum",
@@ -31452,7 +32759,26 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         }
       ],
       "languageFamily": "afroasiatic",
-      "languageGroup": "ethiosemitic"
+      "languageGroup": "ethiosemitic",
+      "eraHighlights": [
+        {
+          "entry": "adulis-red-sea-port",
+          "label": "Adulis · Aksum’s Red Sea port",
+          "year": 350
+        }
+      ],
+      "context": [
+        {
+          "label": "Geʽez and the Aksumite religious tradition",
+          "text": "Geʽez appears in Aksumite inscriptions and survives as a liturgical language in the Ethiopian and Eritrean Orthodox traditions. The language and script provide evidence for cultural continuity across periods. Aksum’s political community included people with different backgrounds.",
+          "sourceTitle": "Geʽez from Aksumite writing to the present",
+          "source": "https://doi.org/10.1007/s44282-026-00436-0",
+          "eras": [
+            "kingdoms",
+            "modern"
+          ]
+        }
+      ]
     },
     {
       "id": "amhara",
@@ -40917,6 +42243,28 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
   ],
   "books": [
     {
+      "title": "The Vandals",
+      "author": "Andy Merrills and Richard Miles",
+      "year": "2010",
+      "publisher": "Wiley-Blackwell",
+      "eras": [
+        "kingdoms"
+      ],
+      "topics": "The movement into North Africa, the Vandal kingdom, and its Mediterranean connections. Book lead.",
+      "url": "https://www.wiley.com/en-us/the-vandals-p-9781444318074"
+    },
+    {
+      "eras": [
+        "kingdoms"
+      ],
+      "title": "The Archaeology of Fazzān: Synthesis",
+      "author": "David J. Mattingly (editor)",
+      "year": "2003",
+      "publisher": "Society for Libyan Studies and Department of Antiquities, Tripoli",
+      "topics": "Garama, oasis settlement and evidence for the Garamantian polity in the Fezzan.",
+      "url": "https://www.jstor.org/content/oa_book_edited/j.ctv2m7c4vf"
+    },
+    {
       "title": "A History of the Upper Guinea Coast, 1545-1800",
       "author": "Walter Rodney",
       "year": "1970",
@@ -42903,23 +44251,47 @@ const politicalSnapshots = [
     area:'kush',sites:[['kush','Napata · Gebel Barkal',true,'thutmose-iii-gebel-barkal']]},
   {id:'meroitic-kush',recordId:'meroitic-frontier',year:100,start:75,end:125,label:'Meroitic Kush · c. 100 CE',
     area:'meroitic',sites:[['kush','Napata · Gebel Barkal',true,'thutmose-iii-gebel-barkal'],['meroitic-frontier','Meroë',true]]},
+  {id:'old-kingdom-elephantine',year:-2300,start:-2350,end:-2200,label:'Old Kingdom · c. 2300 BCE',
+    sites:[['old-kingdom-elephantine','Elephantine · First Cataract']],area:'egypt'},
+  {id:'late-roman-nile-frontier',year:300,start:298,end:325,label:'Roman Egypt · First Cataract, c. 300 CE',
+    sites:[['late-roman-nile-frontier','Philae · First Cataract']]},
   {id:'early-wagadu',recordId:'ghana',year:830,start:825,end:850,label:'Wagadu · early written references, c. 830 CE',
-    sites:[['ghana','Wagadu · approximate location']],frame:[-7.9,15.8]}
+    sites:[['ghana','Wagadu · approximate location']],frame:[-7.9,15.8]},
+  {id:'kerma-upper-nubia',recordId:'kerma',year:-2000,start:-2040,end:-1960,label:'Kerma in Upper Nubia · c. 2000 BCE',
+    sites:[['kerma','Kerma',true]],frame:[30.4,19.6],
+    zones:[['Kerma · Upper Nubian core','#7de5d1',[[30,20.6],[30.8,20.6],[31,18.6],[30.3,18.2],[29.9,19.6]]]]},
+  {id:'carthage-numidia',recordId:'carthage',year:-150,start:-155,end:-146,label:'Carthage and Numidia · c. 150 BCE',
+    sites:[['carthage','Carthage'],['numidia','Cirta']],frame:[8.5,35.9],
+    zones:[['Carthage · coastal core','#ef9e87',[[9.7,36.9],[10.5,37.05],[11.05,36.6],[10.8,35.75],[10.15,35.9]]],
+      ['Numidia · Cirta region','#ace098',[[4.8,36.6],[6.6,36.85],[8.8,36.55],[9,35.5],[6,35.25],[4.8,35.7]]]]},
+  {id:'garamantian-fezzan',recordId:'garama-fezzan',year:200,start:170,end:230,label:'Garamantes in the Fezzan · c. 200 CE',
+    sites:[['garama-fezzan','Garama']],frame:[13.2,26.5],
+    zones:[['Garamantes · Wadi al-Ajal oasis belt','#d9bced',[[11.8,26.3],[12.8,26.75],[14.1,27.0],[14.35,26.65],[12.7,26.25],[11.8,25.95]]]]},
+  {id:'aksum-red-sea',recordId:'aksum',year:350,start:330,end:380,label:'Aksum and Adulis · c. 350 CE',
+    sites:[['aksum','Aksum'],['adulis-red-sea-port','Adulis']],frame:[39.1,14.7],
+    zones:[['Aksum · highland core','#e8ba79',[[37.9,14.6],[38.7,15.05],[39.4,14.65],[39.3,13.6],[38.4,13.5],[37.85,14]]]]},
+  {id:'late-antique-nubia',recordId:'makuria',year:600,start:575,end:625,label:'Nobadia, Makuria and Alodia · c. 600 CE',
+    sites:[['nobadia-faras','Faras · Nobadia',true],['makuria','Old Dongola · Makuria',true],['alodia-soba','Soba · Alodia',true]],frame:[31.65,19.1],
+    zones:[['Nobadia · Lower Nubian Nile','#e1b9ed',[[32.7,24],[33.25,24],[32,22.7],[31.45,21.3],[30.75,20.2],[30.2,20.2],[30.85,21.45],[31.45,22.8]]],
+      ['Makuria · Middle Nile','#7de5d1',[[30.2,20.15],[30.8,20.15],[30.9,18.65],[31.4,18.15],[32.7,18.95],[32.75,18.45],[31.15,17.85],[30.35,18.25]]],
+      ['Alodia · Soba and adjoining Nile reaches','#f2c178',[[32.25,16.7],[32.85,16.7],[33.15,15.2],[32.6,14.95],[32.1,15.65]]]]}
 ];
 
 function visiblePoliticalSnapshot() {
   if (peopleView || era.id!=='kingdoms' || !byId('political-influence').checked) return;
   const [first,last] = eraOverview ? timelineRange(currentYear()) : [currentYear(),currentYear()];
-  return politicalSnapshots.find(({start,end})=>start<=last && first<=end);
+  return politicalSnapshots.filter(({start,end})=>start<=last && first<=end).sort((a,b)=>a.year-b.year)[0];
 }
 
 function politicalAreasAtYear() {
   if (peopleView || era.id!=='kingdoms' || !byId('political-influence').checked) return [];
   if (eraOverview) {
     const snapshot = visiblePoliticalSnapshot();
-    return snapshot?.area ? [[snapshot,1]] : [];
+    return snapshot?.area || snapshot?.zones ? [[snapshot,1]] : [];
   }
   const year = currentYear();
+  const local = politicalSnapshots.find(snapshot=>snapshot.zones && snapshot.start<=year && year<=snapshot.end);
+  if (local) return [[local,1]];
   const [middleKingdom,newKingdom] = politicalSnapshots;
   if (year>middleKingdom.end && year<newKingdom.start) {
     const progress = (year-middleKingdom.end)/(newKingdom.start-middleKingdom.end);
@@ -42941,6 +44313,14 @@ function appendPoliticalLegend(legend) {
   if (snapshot?.area==='kush') legend.append(make('small','Turquoise shading · Schematic axis of Kushite rule in Nubia and Egypt'));
   if (snapshot?.area==='meroitic') legend.append(make('small','Turquoise shading · Meroitic Nile corridor, from the Maharraqa frontier toward Khartoum. Outer limits uncertain.'));
   const areas = politicalAreasAtYear();
+  for (const [area] of areas) for (const [label,color] of area.zones || []) {
+    const key = make('small',label);
+    const dot = make('i','','legend-dot');
+    dot.style.background = color;
+    key.prepend(dot);
+    legend.append(key);
+  }
+  if (snapshot?.zones) legend.append(make('small','Shading marks approximate political cores. Frontiers and disputed areas are uncertain.'));
   if (areas.some(([, , progress])=>progress!==undefined)) {
     legend.append(make('small','Gold shading interpolates between snapshots. The intervening frontier is uncertain.'));
   } else if (!eraOverview && areas.length) {
@@ -42951,6 +44331,17 @@ function appendPoliticalLegend(legend) {
 }
 
 function drawPoliticalArea(markers,snapshot,opacity,progress) {
+  if (snapshot.zones) {
+    for (const [label,color,coordinates] of snapshot.zones) {
+      const points = coordinates.map(([lon,lat])=>mapPoint(lon,lat));
+      if (points.some(point=>!point)) continue;
+      const polygon = svg('polygon',{class:'political-area','data-zone':label,
+        points:points.map(point=>point.join(',')).join(' '),opacity,'aria-hidden':'true'});
+      polygon.style.setProperty('--political-color',color);
+      markers.append(polygon);
+    }
+    return;
+  }
   // Widen the river corridor for legibility. The edge represents no surveyed boundary.
   const [siteId,,,locationId] = snapshot.sites.filter(([, , independent])=>snapshot.area!=='egypt' || !independent).at(-1);
   const southernEnd = entries.find(entry=>entry.id===(locationId ?? siteId)).center;
