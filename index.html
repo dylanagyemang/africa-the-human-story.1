@@ -126,6 +126,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 .map-date{top:auto;margin:.55rem 0 0}
 #destination{font-size:.75rem;color:var(--gold)}
 .map svg{touch-action:none;cursor:grab}
+@media(pointer:coarse){.map-toolbar button,.map-toolbar select{min-height:44px}.map-toolbar button{min-width:44px}}
 .map svg:active{cursor:grabbing}
 .globe-layer,.satellite-layer{display:none}
 .map[data-base=standard] .flat-layer,.map[data-base=satellite] .terrain-layer{display:none}
@@ -76558,33 +76559,73 @@ byId('reset-map').addEventListener('click',()=>{
   else Object.assign(flat,{zoom:1,x:325,y:320});
   scheduleMap();
 });
-mapSvg.addEventListener('wheel',event=>{
-  if (event.ctrlKey || !event.deltaY) return;
-  event.preventDefault();
-  let anchor;
+function mapZoomAnchor(clientX,clientY) {
   const matrix = !globeMode && mapSvg.getScreenCTM();
   if (matrix) {
-    const point = new DOMPoint(event.clientX,event.clientY).matrixTransform(matrix.inverse());
+    const point = new DOMPoint(clientX,clientY).matrixTransform(matrix.inverse());
     const box = mapSvg.viewBox.baseVal;
-    anchor = [
+    return [
       ((point.x-box.x)/box.width-.5)*650,
       ((point.y-box.y)/box.height-.5)*640
     ];
   }
-  zoomMap(event.deltaY<0?1.14:1/1.14,anchor);
+}
+mapSvg.addEventListener('wheel',event=>{
+  if (event.ctrlKey || !event.deltaY) return;
+  event.preventDefault();
+  zoomMap(event.deltaY<0?1.14:1/1.14,mapZoomAnchor(event.clientX,event.clientY));
 },{passive:false});
+const mapTouches = new Map();
+let pinchingMap = false;
+function mapPinchGeometry() {
+  const [first,second] = mapTouches.values();
+  return {
+    x:(first.x+second.x)/2,
+    y:(first.y+second.y)/2,
+    distance:Math.hypot(first.x-second.x,first.y-second.y)
+  };
+}
 let drag;
 mapSvg.addEventListener('pointerdown',event=>{
+  if (event.pointerType==='touch') {
+    if (!mapTouches.size) pinchingMap = false;
+    mapTouches.set(event.pointerId,{x:event.clientX,y:event.clientY});
+    if (mapTouches.size>=2) {
+      pinchingMap = true;
+      drag = null;
+      mapSvg.setPointerCapture(event.pointerId);
+      return;
+    }
+  }
   if (event.button!==0 || event.target.closest('.marker,.map-route-action')) return;
   drag={x:event.clientX,y:event.clientY,id:event.pointerId};
   mapSvg.setPointerCapture(event.pointerId);
 });
 mapSvg.addEventListener('pointermove',event=>{
+  if (mapTouches.has(event.pointerId)) {
+    const previous = mapTouches.size>=2 ? mapPinchGeometry() : null;
+    mapTouches.set(event.pointerId,{x:event.clientX,y:event.clientY});
+    if (previous) {
+      const next = mapPinchGeometry();
+      moveMap(next.x-previous.x,next.y-previous.y);
+      if (previous.distance>0 && next.distance>0) {
+        zoomMap(next.distance/previous.distance,mapZoomAnchor(next.x,next.y));
+      }
+      return;
+    }
+  }
   if (drag?.id!==event.pointerId) return;
   moveMap(event.clientX-drag.x,event.clientY-drag.y);
   drag.x=event.clientX; drag.y=event.clientY;
 });
-for (const type of ['pointerup','pointercancel','lostpointercapture']) mapSvg.addEventListener(type,()=>{drag=null;});
+for (const type of ['pointerup','pointercancel','lostpointercapture']) mapSvg.addEventListener(type,event=>{
+  if (event.type!=='lostpointercapture' || event.target===mapSvg) mapTouches.delete(event.pointerId);
+  if (drag?.id===event.pointerId) drag=null;
+});
+mapSvg.addEventListener('click',event=>{
+  if (!pinchingMap || (event.pointerType && event.pointerType!=='touch') || event.detail===0) return;
+  event.stopImmediatePropagation();
+},true);
 mapSvg.addEventListener('keydown',event=>{
   if (event.target!==mapSvg) return;
   const offsets={ArrowLeft:[32,0],ArrowRight:[-32,0],ArrowUp:[0,32],ArrowDown:[0,-32]};
