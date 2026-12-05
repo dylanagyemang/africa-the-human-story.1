@@ -266,6 +266,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 <label>Basemap <select id="basemap" aria-label="Basemap"><option value="standard">Standard</option><option value="satellite">Satellite</option><option value="terrain" selected>Terrain</option></select></label>
 <label>View <select id="projection" aria-label="Map projection"><option value="flat">2D map</option><option value="globe">3D globe</option></select></label>
 <button id="zoom-in" type="button" aria-label="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out">−</button><button id="reset-map" type="button">Reset view</button>
+<button id="show-liberian-atlantic-route" type="button" hidden>Show full Atlantic route</button>
 <label><input type="checkbox" id="borders"> Modern borders</label><label><input type="checkbox" id="waterways"> Major African rivers (modern reference)</label><label><input type="checkbox" id="trade-routes"> Trade routes</label><label id="people-migration-option" hidden><input id="people-migration-layer" type="checkbox"> Migration routes</label><label id="people-connection-option" hidden><input id="people-connection-layer" type="checkbox"> Descent &amp; integration</label><label><input type="checkbox" id="paleogeography"> Historical geography</label><span id="destination" hidden></span></div>
 <div class="map-date" id="map-date" aria-hidden="true"></div>
 <span id="map-status" role="status"></span>
@@ -485,6 +486,207 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     }
   ],
   "entries": [
+    {
+      "id": "americo-liberian-atlantic-migration",
+      "name": "Early Americo-Liberian migration across the Atlantic",
+      "era": "modern",
+      "kind": "event",
+      "start": 1820,
+      "end": 1822,
+      "center": [
+        -10.8,
+        6.31
+      ],
+      "region": "New York, Sherbro Island and Cape Mesurado",
+      "mapLabel": "Cape Mesurado · Monrovia",
+      "period": "1820–1822 CE",
+      "milestoneDate": "1820–1822 CE",
+      "summary": "In 1820 the American Colonization Society’s first expedition sailed from New York and attempted a settlement at Sherbro Island in Sierra Leone. In 1822 settlers established a colony at Cape Mesurado, the site of Monrovia. These were early stages of the settlements associated with the Americo-Liberian community.",
+      "researchCaution": "The arrow shows the documented departure and settlement points in sequence. It combines events over two years and does not reconstruct a single ship’s itinerary. Preliminary under the atlas’s two-book cross-verification standard.",
+      "sourceLabel": "Library of Congress · History of Liberia: A Time Line",
+      "source": "https://www.loc.gov/collections/maps-of-liberia-1830-to-1870/articles-and-essays/history-of-liberia/",
+      "additionalSources": [
+        [
+          "Daniel Coker’s letter from Campelar, Sherbro Island, March 1820",
+          "https://msa.maryland.gov/megafile/msa/speccol/sc4800/sc4872/001288/pdf/m1288-0781.pdf#page=1"
+        ],
+        [
+          "Library of Congress · early account of departure from New York and settlement at Cape Mesurado",
+          "https://tile.loc.gov/storage-services/service/rbc/rbaapc/01300/01300.pdf#page=2"
+        ]
+      ],
+      "peopleContext": [
+        "americo-liberians"
+      ],
+      "migration": {
+        "origin": "New York · departure of the Elizabeth",
+        "originCenter": [
+          -74.01,
+          40.7
+        ],
+        "originMapLabel": "New York · 1820",
+        "destination": "Cape Mesurado (Monrovia) · 1822",
+        "destinationCenter": [
+          -10.8,
+          6.31
+        ],
+        "waypoints": [
+          [
+            -12.61,
+            7.51
+          ]
+        ],
+        "waypointLabels": [
+          "Sherbro Island · 1820"
+        ],
+        "tentative": true
+      },
+      "relatedTimeline": [
+        {
+          "entry": "monrovia-liberian-independence",
+          "year": 1847
+        }
+      ]
+    },
+    {
+      "id": "nuwayrat-old-kingdom-genome",
+      "name": "Nuwayrat · early Egyptian genome",
+      "era": "kingdoms",
+      "kind": "site",
+      "start": -2855,
+      "end": -2570,
+      "center": [
+        30.99,
+        28
+      ],
+      "region": "Nuwayrat, Middle Egypt · approximate regional reference",
+      "mapLabel": "Nuwayrat · early Egyptian genome",
+      "period": "2855–2570 BCE · calibrated burial date",
+      "milestoneDate": "2855–2570 BCE · calibrated burial date",
+      "summary": "A genome sequenced from one adult buried at Nuwayrat falls across the Early Dynastic–Old Kingdom transition. The study modeled most ancestry using available North African reference genomes, with a smaller contribution related to ancient eastern Fertile Crescent samples.",
+      "researchCaution": "This is one individual. The reference groups are proxies and do not identify a birthplace, specific migration route, or the ancestry proportions of all early Egyptians. Preliminary under the atlas’s two-book cross-verification standard.",
+      "sourceLabel": "Adeline Morez Jacobs et al. · Whole-genome ancestry of an Old Kingdom Egyptian",
+      "source": "https://www.nature.com/articles/s41586-025-09195-5",
+      "additionalSources": [
+        [
+          "De Meyer et al. · The Early Old Kingdom at Nuwayrat",
+          "https://www.academia.edu/600195/M_De_Meyer_S_Vereecken_B_Vanthuyne_S_Hendrickx_L_Op_de_Beck_and_H_Willems_The_Early_Old_Kingdom_at_Nuwayrat_in_the_16th_Upper_Egyptian_Nome_in_D_Aston_B_Bader_et_al_Eds_Under_the_Potters_Tree_Studies_on_Ancient_Egypt_Presented_to_Janine_Bourriau_OLA_204_2011_679_702"
+        ]
+      ],
+      "peopleContext": [
+        "nile-valley"
+      ],
+      "prehistoricEvidence": "dna"
+    },
+    {
+      "id": "mali-marinid-diplomacy",
+      "name": "Mali and Marinid Morocco exchange embassies",
+      "era": "kingdoms",
+      "kind": "event",
+      "start": 1347,
+      "end": 1360,
+      "center": [
+        -5,
+        34.04
+      ],
+      "region": "Fez and the court of Mali",
+      "mapLabel": "Mali and Marinid Morocco exchange embassies",
+      "period": "Mid-14th century CE",
+      "milestoneDate": "Mid-14th century CE",
+      "summary": "Ibn Khaldun records diplomatic missions and gifts between Mali and the Marinid court. Ibn Battuta also reports attending a memorial for the Marinid sultan Abu al-Hasan at Mansa Sulayman’s court in 1352. A Malian deputation to Fez is recorded in 1360.",
+      "researchCaution": "The marker locates Fez. The sources attest diplomatic exchange and do not trace a single itinerary or population movement. Preliminary under the atlas’s two-book cross-verification standard.",
+      "sourceLabel": "Cambridge History of Africa · Mali and the western Maghreb",
+      "source": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=410",
+      "additionalSources": [
+        [
+          "Michael A. Gomez · African Dominion",
+          "https://ebooks.umu.ac.ug/librarian/books-file/African%20Dominion%20A%20New%20History%20-%20Gomez%2C%20Michael%20A_.pdf#page=158"
+        ]
+      ],
+      "peopleContext": [
+        "mande",
+        "maninka",
+        "zanata",
+        "amazigh"
+      ],
+      "polityContact": {
+        "year": 1352,
+        "kind": "Diplomacy and gift exchange",
+        "polities": [
+          "mali",
+          "marinid-sultanate"
+        ],
+        "profiles": [
+          "mande",
+          "maninka",
+          "zanata",
+          "amazigh"
+        ],
+        "summary": "Ibn Khaldun records diplomatic missions and gifts between Mali and the Marinid court. Ibn Battuta also reports attending a memorial for the Marinid sultan Abu al-Hasan at Mansa Sulayman’s court in 1352. A Malian deputation to Fez is recorded in 1360."
+      },
+      "relatedTimeline": [
+        {
+          "entry": "mali",
+          "year": 1352
+        },
+        {
+          "entry": "marinid-sultanate",
+          "year": 1352
+        },
+        {
+          "entry": "trade-walata-caravans",
+          "year": 1352
+        }
+      ]
+    },
+    {
+      "id": "waalo-trarza-marriage-1833",
+      "name": "Waalo–Trarza marriage alliance",
+      "era": "modern",
+      "kind": "event",
+      "start": 1833,
+      "end": 1833,
+      "center": [
+        -16.42,
+        16.49
+      ],
+      "region": "Lower Senegal River, Waalo and Trarza · regional reference",
+      "mapLabel": "Waalo–Trarza marriage alliance",
+      "period": "1833 CE",
+      "milestoneDate": "1833 CE",
+      "summary": "Njeumbeut Mbodj of Waalo married Muhammad al-Habib, emir of Trarza. The marriage changed the political balance across the lower Senegal River and prompted French military intervention.",
+      "researchCaution": "The map marks the lower Senegal political region. The documented kinship concerns the ruling families. Preliminary under the atlas’s two-book cross-verification standard.",
+      "sourceLabel": "James F. Searing · West African Slavery and Atlantic Commerce",
+      "source": "https://ndl.ethernet.edu.et/bitstream/123456789/45979/1/29.JAMES%20F.%20SEARING.pdf#page=187",
+      "additionalSources": [
+        [
+          "Senegal River historical geography · Waalo, Trarza and the two banks",
+          "https://horizon.documentation.ird.fr/exl-doc/pleins_textes/pleins_textes_4/sci_hum/37916.pdf#page=3"
+        ]
+      ],
+      "peopleContext": [
+        "wolof",
+        "trarza"
+      ],
+      "polityContact": {
+        "year": 1833,
+        "kind": "Marriage alliance",
+        "polities": [
+          "waalo-lower-senegal-exchange"
+        ],
+        "profiles": [
+          "wolof",
+          "trarza"
+        ],
+        "summary": "Njeumbeut Mbodj of Waalo married Muhammad al-Habib, emir of Trarza. The marriage changed the political balance across the lower Senegal River and prompted French military intervention."
+      },
+      "relatedTimeline": [
+        {
+          "entry": "waalo-lower-senegal-exchange",
+          "year": 1833
+        }
+      ]
+    },
     {
       "id": "gen-glidji-little-popo",
       "name": "Gen polity at Glidji and Aného",
@@ -23968,6 +24170,11 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
   "peopleMapConnections": {
     "migration": [
       [
+        "americo-liberians",
+        "americo-liberian-atlantic-migration",
+        "Early Americo-Liberian migration across the Atlantic"
+      ],
+      [
         "ga",
         "ga-refugees-glidji",
         "Ga refugee settlement at Glidji",
@@ -25299,6 +25506,18 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
   },
   "thematicMilestones": {
     "Political contacts": [
+      [
+        "kingdoms",
+        1352,
+        "mali-marinid-diplomacy",
+        "Mali and Marinid Morocco exchange embassies"
+      ],
+      [
+        "modern",
+        1833,
+        "waalo-trarza-marriage-1833",
+        "Waalo–Trarza marriage alliance"
+      ],
       [
         "modern",
         1687,
@@ -27909,6 +28128,18 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     "Demographic change": [
       [
         "modern",
+        1820,
+        "americo-liberian-atlantic-migration",
+        "Early Americo-Liberian migration across the Atlantic"
+      ],
+      [
+        "kingdoms",
+        -2700,
+        "nuwayrat-old-kingdom-genome",
+        "Nuwayrat · early Egyptian genome"
+      ],
+      [
+        "modern",
         1685,
         "ga-refugees-glidji",
         "Ga refugees settle at Glidji"
@@ -29315,6 +29546,16 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       }
     ],
     "kingdoms": [
+      {
+        "entry": "nuwayrat-old-kingdom-genome",
+        "year": -2700,
+        "label": "Nuwayrat · early Egyptian genome"
+      },
+      {
+        "entry": "mali-marinid-diplomacy",
+        "year": 1352,
+        "label": "Mali and Marinid Morocco exchange embassies"
+      },
       {
         "entry": "ga-ayawaso-great-accra",
         "year": 1575,
@@ -31546,6 +31787,16 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     ],
     "modern": [
       {
+        "entry": "americo-liberian-atlantic-migration",
+        "year": 1820,
+        "label": "Early Americo-Liberian migration across the Atlantic"
+      },
+      {
+        "entry": "waalo-trarza-marriage-1833",
+        "year": 1833,
+        "label": "Waalo–Trarza marriage alliance"
+      },
+      {
         "entry": "gen-glidji-little-popo",
         "year": 1687,
         "label": "Gen polity at Glidji and Aného"
@@ -32731,6 +32982,59 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
   },
   "people": [
     {
+      "id": "trarza",
+      "name": "Trarza",
+      "profileType": "Historical community",
+      "regions": [
+        "north",
+        "west"
+      ],
+      "languageFamily": "afroasiatic",
+      "languageGroup": "unknown",
+      "aliases": [
+        "Trārza",
+        "Trarza Emirate",
+        "Hassaniya"
+      ],
+      "intro": "Trarza is associated with Hassaniya-speaking communities and the historic emirate north of the lower Senegal River. Its rulers negotiated with Waalo and participated in river commerce and regional politics.",
+      "chapters": [
+        {
+          "id": "waalo-trarza-marriage-1833",
+          "date": "1833 CE",
+          "label": "Waalo–Trarza marriage alliance",
+          "place": "Lower Senegal River, Waalo and Trarza · regional reference",
+          "center": [
+            -16.42,
+            16.49
+          ],
+          "mapLabel": "Waalo–Trarza marriage alliance",
+          "summary": "Njeumbeut Mbodj of Waalo married Muhammad al-Habib, emir of Trarza. The marriage changed the political balance across the lower Senegal River and prompted French military intervention.",
+          "note": "The map marks the lower Senegal political region. The documented kinship concerns the ruling families. Preliminary under the atlas’s two-book cross-verification standard.",
+          "sources": [
+            [
+              "James F. Searing · West African Slavery and Atlantic Commerce",
+              "https://ndl.ethernet.edu.et/bitstream/123456789/45979/1/29.JAMES%20F.%20SEARING.pdf#page=187"
+            ],
+            [
+              "Senegal River historical geography · Waalo, Trarza and the two banks",
+              "https://horizon.documentation.ird.fr/exl-doc/pleins_textes/pleins_textes_4/sci_hum/37916.pdf#page=3"
+            ]
+          ],
+          "atlasEntry": "waalo-trarza-marriage-1833",
+          "atlasEra": "modern",
+          "atlasYear": 1833
+        }
+      ],
+      "context": [
+        {
+          "profile": "wolof",
+          "label": "Waalo–Trarza marriage alliance across the lower Senegal",
+          "text": "Njeumbeut Mbodj of Waalo married Muhammad al-Habib, emir of Trarza. The marriage changed the political balance across the lower Senegal River and prompted French military intervention.",
+          "source": "https://ndl.ethernet.edu.et/bitstream/123456789/45979/1/29.JAMES%20F.%20SEARING.pdf#page=187"
+        }
+      ]
+    },
+    {
       "id": "gen",
       "name": "Gen (Guin)",
       "profileType": "Community",
@@ -32925,6 +33229,11 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     {
       "id": "ga-dangme",
       "context": [
+        {
+          "label": "The African Genome Variation Project shapes medical genetics in Africa",
+          "source": "https://doi.org/10.1038/nature13997",
+          "text": "The African Genome Variation Project includes Ga-Adangbe in a wider comparative genomic dataset. The regional data provide context for population structure without establishing a Ga-Dangme migration route or a ranking of neighboring relatives."
+        },
         {
           "label": "Genetic structure in four West African population groups",
           "source": "https://link.springer.com/article/10.1186/1471-2156-6-38",
@@ -38769,6 +39078,32 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "atlasEntry": "maninka-nko-literary-movement",
           "atlasEra": "modern",
           "atlasYear": 1949
+        },
+        {
+          "id": "mali-marinid-diplomacy",
+          "date": "Mid-14th century CE",
+          "label": "Mali and Marinid Morocco exchange embassies",
+          "place": "Fez and the court of Mali",
+          "center": [
+            -5,
+            34.04
+          ],
+          "mapLabel": "Mali and Marinid Morocco exchange embassies",
+          "summary": "Ibn Khaldun records diplomatic missions and gifts between Mali and the Marinid court. Ibn Battuta also reports attending a memorial for the Marinid sultan Abu al-Hasan at Mansa Sulayman’s court in 1352. A Malian deputation to Fez is recorded in 1360.",
+          "note": "The marker locates Fez. The sources attest diplomatic exchange and do not trace a single itinerary or population movement. Preliminary under the atlas’s two-book cross-verification standard.",
+          "sources": [
+            [
+              "Cambridge History of Africa · Mali and the western Maghreb",
+              "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=410"
+            ],
+            [
+              "Michael A. Gomez · African Dominion",
+              "https://ebooks.umu.ac.ug/librarian/books-file/African%20Dominion%20A%20New%20History%20-%20Gomez%2C%20Michael%20A_.pdf#page=158"
+            ]
+          ],
+          "atlasEntry": "mali-marinid-diplomacy",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1352
         }
       ],
       "context": [
@@ -39413,6 +39748,51 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ],
       "intro": "Settler communities and descendants associated with the founding of Monrovia and the Liberian republic.",
       "chapters": [
+        {
+          "id": "americo-liberian-atlantic-migration",
+          "date": "1820–1822 CE",
+          "label": "Early Americo-Liberian migration across the Atlantic",
+          "place": "New York, Sherbro Island and Cape Mesurado",
+          "center": [
+            -74.01,
+            40.7
+          ],
+          "mapLabel": "New York · 1820",
+          "destination": "Cape Mesurado (Monrovia) · 1822",
+          "destinationCenter": [
+            -10.8,
+            6.31
+          ],
+          "migrationWaypoints": [
+            [
+              -12.61,
+              7.51
+            ]
+          ],
+          "migrationWaypointLabels": [
+            "Sherbro Island · 1820"
+          ],
+          "migrationTentative": true,
+          "summary": "In 1820 the American Colonization Society’s first expedition sailed from New York and attempted a settlement at Sherbro Island in Sierra Leone. In 1822 settlers established a colony at Cape Mesurado, the site of Monrovia. These were early stages of the settlements associated with the Americo-Liberian community.",
+          "note": "The arrow shows the documented departure and settlement points in sequence. It combines events over two years and does not reconstruct a single ship’s itinerary. Preliminary under the atlas’s two-book cross-verification standard.",
+          "sources": [
+            [
+              "Library of Congress · History of Liberia: A Time Line",
+              "https://www.loc.gov/collections/maps-of-liberia-1830-to-1870/articles-and-essays/history-of-liberia/"
+            ],
+            [
+              "Daniel Coker’s letter from Campelar, Sherbro Island, March 1820",
+              "https://msa.maryland.gov/megafile/msa/speccol/sc4800/sc4872/001288/pdf/m1288-0781.pdf#page=1"
+            ],
+            [
+              "Library of Congress · early account of departure from New York and settlement at Cape Mesurado",
+              "https://tile.loc.gov/storage-services/service/rbc/rbaapc/01300/01300.pdf#page=2"
+            ]
+          ],
+          "atlasEntry": "americo-liberian-atlantic-migration",
+          "atlasEra": "modern",
+          "atlasYear": 1820
+        },
         {
           "id": "monrovia-liberian-independence",
           "date": "1822-1847 CE",
@@ -47586,6 +47966,32 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
               "showInOverview": true
             }
           ]
+        },
+        {
+          "id": "nuwayrat-old-kingdom-genome",
+          "date": "2855–2570 BCE · calibrated burial date",
+          "label": "Nuwayrat · early Egyptian genome",
+          "place": "Nuwayrat, Middle Egypt · approximate regional reference",
+          "center": [
+            30.99,
+            28
+          ],
+          "mapLabel": "Nuwayrat · early Egyptian genome",
+          "summary": "A genome sequenced from one adult buried at Nuwayrat falls across the Early Dynastic–Old Kingdom transition. The study modeled most ancestry using available North African reference genomes, with a smaller contribution related to ancient eastern Fertile Crescent samples.",
+          "note": "This is one individual. The reference groups are proxies and do not identify a birthplace, specific migration route, or the ancestry proportions of all early Egyptians. Preliminary under the atlas’s two-book cross-verification standard.",
+          "sources": [
+            [
+              "Adeline Morez Jacobs et al. · Whole-genome ancestry of an Old Kingdom Egyptian",
+              "https://www.nature.com/articles/s41586-025-09195-5"
+            ],
+            [
+              "De Meyer et al. · The Early Old Kingdom at Nuwayrat",
+              "https://www.academia.edu/600195/M_De_Meyer_S_Vereecken_B_Vanthuyne_S_Hendrickx_L_Op_de_Beck_and_H_Willems_The_Early_Old_Kingdom_at_Nuwayrat_in_the_16th_Upper_Egyptian_Nome_in_D_Aston_B_Bader_et_al_Eds_Under_the_Potters_Tree_Studies_on_Ancient_Egypt_Presented_to_Janine_Bourriau_OLA_204_2011_679_702"
+            ]
+          ],
+          "atlasEntry": "nuwayrat-old-kingdom-genome",
+          "atlasEra": "kingdoms",
+          "atlasYear": -2700
         }
       ],
       "eraHighlights": [
@@ -48760,6 +49166,32 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "atlasEntry": "hafsid-tunis",
           "atlasEra": "kingdoms",
           "atlasYear": 1350
+        },
+        {
+          "id": "mali-marinid-diplomacy",
+          "date": "Mid-14th century CE",
+          "label": "Mali and Marinid Morocco exchange embassies",
+          "place": "Fez and the court of Mali",
+          "center": [
+            -5,
+            34.04
+          ],
+          "mapLabel": "Mali and Marinid Morocco exchange embassies",
+          "summary": "Ibn Khaldun records diplomatic missions and gifts between Mali and the Marinid court. Ibn Battuta also reports attending a memorial for the Marinid sultan Abu al-Hasan at Mansa Sulayman’s court in 1352. A Malian deputation to Fez is recorded in 1360.",
+          "note": "The marker locates Fez. The sources attest diplomatic exchange and do not trace a single itinerary or population movement. Preliminary under the atlas’s two-book cross-verification standard.",
+          "sources": [
+            [
+              "Cambridge History of Africa · Mali and the western Maghreb",
+              "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=410"
+            ],
+            [
+              "Michael A. Gomez · African Dominion",
+              "https://ebooks.umu.ac.ug/librarian/books-file/African%20Dominion%20A%20New%20History%20-%20Gomez%2C%20Michael%20A_.pdf#page=158"
+            ]
+          ],
+          "atlasEntry": "mali-marinid-diplomacy",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1352
         }
       ],
       "regions": [
@@ -48821,6 +49253,21 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         }
       ],
       "context": [
+        {
+          "label": "The genomic analysis of current-day North African populations reveals the existence of trans-Saharan migrations with different origins and dates",
+          "source": "https://doi.org/10.1007/s00439-022-02503-3",
+          "text": "One model for samples from Morocco and Tunisia estimated a 13th–14th-century contribution related to sampled Senegambian populations. The present-day reference populations provide proxies. The result does not identify the ancestral community or a caravan itinerary."
+        },
+        {
+          "label": "Genomic Ancestry of North Africans Supports Back-to-Africa Migrations",
+          "source": "https://doi.org/10.1371/journal.pgen.1002397",
+          "text": "An earlier genome-wide study estimated West African-related gene flow into sampled southern Moroccans around 1,200 years before the study. Date differences reflect different samples and modeling approaches."
+        },
+        {
+          "label": "Pleistocene North African genomes link Near Eastern and sub-Saharan African human populations",
+          "source": "https://doi.org/10.1126/science.aar8380",
+          "text": "The first Taforalt genome study used present-day African proxies for part of the ancestry. Later comparison with Takarkori supported a deeply divergent ancient North African lineage as a better match."
+        },
         {
           "label": "Amazigh languages and regional communities",
           "text": "Imazighen is a broad identity spanning communities across North Africa and the Sahara. Amazigh languages include Tarifit in the Rif, Central Atlas Tamazight, Tashelhit in southern Morocco, Kabyle in northern Algeria, and several Saharan varieties including Tuareg languages. Communities have distinct histories and many are multilingual.",
@@ -49070,6 +49517,32 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "atlasEntry": "wattasid-fez",
           "atlasEra": "kingdoms",
           "atlasYear": 1490
+        },
+        {
+          "id": "mali-marinid-diplomacy",
+          "date": "Mid-14th century CE",
+          "label": "Mali and Marinid Morocco exchange embassies",
+          "place": "Fez and the court of Mali",
+          "center": [
+            -5,
+            34.04
+          ],
+          "mapLabel": "Mali and Marinid Morocco exchange embassies",
+          "summary": "Ibn Khaldun records diplomatic missions and gifts between Mali and the Marinid court. Ibn Battuta also reports attending a memorial for the Marinid sultan Abu al-Hasan at Mansa Sulayman’s court in 1352. A Malian deputation to Fez is recorded in 1360.",
+          "note": "The marker locates Fez. The sources attest diplomatic exchange and do not trace a single itinerary or population movement. Preliminary under the atlas’s two-book cross-verification standard.",
+          "sources": [
+            [
+              "Cambridge History of Africa · Mali and the western Maghreb",
+              "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=410"
+            ],
+            [
+              "Michael A. Gomez · African Dominion",
+              "https://ebooks.umu.ac.ug/librarian/books-file/African%20Dominion%20A%20New%20History%20-%20Gomez%2C%20Michael%20A_.pdf#page=158"
+            ]
+          ],
+          "atlasEntry": "mali-marinid-diplomacy",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1352
         }
       ]
     },
@@ -49921,6 +50394,32 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
               "https://www.unesco.org/en/general-history-africa"
             ]
           ]
+        },
+        {
+          "id": "mali-marinid-diplomacy",
+          "date": "Mid-14th century CE",
+          "label": "Mali and Marinid Morocco exchange embassies",
+          "place": "Fez and the court of Mali",
+          "center": [
+            -5,
+            34.04
+          ],
+          "mapLabel": "Mali and Marinid Morocco exchange embassies",
+          "summary": "Ibn Khaldun records diplomatic missions and gifts between Mali and the Marinid court. Ibn Battuta also reports attending a memorial for the Marinid sultan Abu al-Hasan at Mansa Sulayman’s court in 1352. A Malian deputation to Fez is recorded in 1360.",
+          "note": "The marker locates Fez. The sources attest diplomatic exchange and do not trace a single itinerary or population movement. Preliminary under the atlas’s two-book cross-verification standard.",
+          "sources": [
+            [
+              "Cambridge History of Africa · Mali and the western Maghreb",
+              "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=410"
+            ],
+            [
+              "Michael A. Gomez · African Dominion",
+              "https://ebooks.umu.ac.ug/librarian/books-file/African%20Dominion%20A%20New%20History%20-%20Gomez%2C%20Michael%20A_.pdf#page=158"
+            ]
+          ],
+          "atlasEntry": "mali-marinid-diplomacy",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1352
         }
       ],
       "eraHighlights": [
@@ -50376,6 +50875,32 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "atlasEntry": "baol-kingdom",
           "atlasEra": "kingdoms",
           "atlasYear": 1575
+        },
+        {
+          "id": "waalo-trarza-marriage-1833",
+          "date": "1833 CE",
+          "label": "Waalo–Trarza marriage alliance",
+          "place": "Lower Senegal River, Waalo and Trarza · regional reference",
+          "center": [
+            -16.42,
+            16.49
+          ],
+          "mapLabel": "Waalo–Trarza marriage alliance",
+          "summary": "Njeumbeut Mbodj of Waalo married Muhammad al-Habib, emir of Trarza. The marriage changed the political balance across the lower Senegal River and prompted French military intervention.",
+          "note": "The map marks the lower Senegal political region. The documented kinship concerns the ruling families. Preliminary under the atlas’s two-book cross-verification standard.",
+          "sources": [
+            [
+              "James F. Searing · West African Slavery and Atlantic Commerce",
+              "https://ndl.ethernet.edu.et/bitstream/123456789/45979/1/29.JAMES%20F.%20SEARING.pdf#page=187"
+            ],
+            [
+              "Senegal River historical geography · Waalo, Trarza and the two banks",
+              "https://horizon.documentation.ird.fr/exl-doc/pleins_textes/pleins_textes_4/sci_hum/37916.pdf#page=3"
+            ]
+          ],
+          "atlasEntry": "waalo-trarza-marriage-1833",
+          "atlasEra": "modern",
+          "atlasYear": 1833
         }
       ],
       "regions": [
@@ -54951,6 +55476,16 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         }
       ],
       "context": [
+        {
+          "label": "Population history and admixture of the Fulani people from the Sahel",
+          "source": "https://doi.org/10.1016/j.ajhg.2024.12.015",
+          "text": "A genome-wide comparison of 18 Fulɓe communities found substantial variation across the Sahel and evidence consistent with west-to-east expansion. Affinity to ancient North African reference genomes is model-based and does not identify a single ancestral people or migration itinerary."
+        },
+        {
+          "label": "Population history and genetic adaptation of the Fulani nomads",
+          "source": "https://doi.org/10.1186/s12864-019-6296-7",
+          "text": "Genome-wide data from Fulani sampled in Burkina Faso support admixture involving West African ancestry and a source with North African and European-related ancestry. The study provides a comparison for one sampled community rather than a single origin for all Fulɓe."
+        },
         {
           "label": "Fula and Seereer",
           "text": "Comparative linguists reconstruct a common ancestor for Fula and Seereer within the Atlantic language family. Pulaar, Pular and Fulfulde are names used for regional varieties of Fula. Seereer is a distinct language spoken in Senegal and The Gambia. Shared language ancestry supports a regional connection. The linguistic evidence leaves the date and location of the split uncertain.",
@@ -60458,6 +60993,90 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
   "books": [
     {
       "eras": [
+        "kingdoms",
+        "modern"
+      ],
+      "title": "Population history and admixture of the Fulani people from the Sahel",
+      "author": "Cesar A. Fortes-Lima et al.",
+      "year": "2025",
+      "publisher": "American Journal of Human Genetics",
+      "url": "https://doi.org/10.1016/j.ajhg.2024.12.015",
+      "topics": "Genome-wide comparison of 460 people from 18 Fulani communities"
+    },
+    {
+      "eras": [
+        "kingdoms",
+        "modern"
+      ],
+      "title": "Population history and genetic adaptation of the Fulani nomads",
+      "author": "Mário Vicente et al.",
+      "year": "2019",
+      "publisher": "BMC Genomics",
+      "url": "https://doi.org/10.1186/s12864-019-6296-7",
+      "topics": "Genome-wide Fulani comparison in Burkina Faso and modeled North African-related admixture"
+    },
+    {
+      "eras": [
+        "kingdoms",
+        "modern"
+      ],
+      "title": "Genomic Ancestry of North Africans Supports Back-to-Africa Migrations",
+      "author": "Brenna M. Henn et al.",
+      "year": "2012",
+      "publisher": "PLOS Genetics",
+      "url": "https://doi.org/10.1371/journal.pgen.1002397",
+      "topics": "Genome-wide comparisons from Morocco to Egypt"
+    },
+    {
+      "eras": [
+        "kingdoms",
+        "modern"
+      ],
+      "title": "The genomic analysis of current-day North African populations reveals the existence of trans-Saharan migrations with different origins and dates",
+      "author": "Marcel Lucas-Sánchez et al.",
+      "year": "2023",
+      "publisher": "Human Genetics",
+      "url": "https://doi.org/10.1007/s00439-022-02503-3",
+      "topics": "Modeled trans-Saharan admixture in Moroccan and Tunisian samples"
+    },
+    {
+      "eras": [
+        "kingdoms",
+        "modern"
+      ],
+      "title": "The African Genome Variation Project shapes medical genetics in Africa",
+      "author": "Deepti Gurdasani et al.",
+      "year": "2015",
+      "publisher": "Nature",
+      "url": "https://doi.org/10.1038/nature13997",
+      "topics": "Genome-wide West African and other African population comparisons"
+    },
+    {
+      "eras": [
+        "kingdoms",
+        "modern"
+      ],
+      "title": "Whole-genome ancestry of an Old Kingdom Egyptian",
+      "author": "Adeline Morez Jacobs et al.",
+      "year": "2025",
+      "publisher": "Nature",
+      "url": "https://www.nature.com/articles/s41586-025-09195-5",
+      "topics": "Directly dated genome from an early Egyptian burial"
+    },
+    {
+      "eras": [
+        "kingdoms",
+        "modern"
+      ],
+      "title": "Pleistocene North African genomes link Near Eastern and sub-Saharan African human populations",
+      "author": "Marieke van de Loosdrecht et al.",
+      "year": "2018",
+      "publisher": "Science",
+      "url": "https://doi.org/10.1126/science.aar8380",
+      "topics": "Taforalt genomes, with later interpretations updated by the Takarkori comparison"
+    },
+    {
+      "eras": [
         "modern"
       ],
       "title": "Gender, Ethnicity and Social Change on the Upper Slave Coast: A History of the Anlo-Ewe",
@@ -63514,7 +64133,7 @@ function drawDemographicRoute(markers, entry, open) {
   }
 }
 
-function drawMigrationArrow(markers, from, to, label, tentative, open, waypoints = []) {
+function drawMigrationArrow(markers, from, to, label, tentative, open, waypoints = [], waypointLabels = []) {
   const points = [from,...waypoints.map(center=>mapPoint(...center)),to];
   if (points.some(point=>!point)) return;
   const action = mapRouteAction(markers,label,open);
@@ -63524,6 +64143,14 @@ function drawMigrationArrow(markers, from, to, label, tentative, open, waypoints
     ? svg('polyline',{...attributes,points:points.map(point=>point.join(',')).join(' '),fill:'none'})
     : svg('line',{...attributes,x1:from[0],y1:from[1],x2:to[0],y2:to[1]});
   appendRouteStroke(action,stroke);
+  for (const [index,name] of waypointLabels.entries()) {
+    const point = points[index+1];
+    if (!name || !point) continue;
+    const [x,y] = point;
+    const caption = svg('text',{class:'map-label',x:x-8,y:y-8,'text-anchor':'end'});
+    caption.textContent = name;
+    markers.append(svg('circle',{class:'story-dot',cx:x,cy:y,r:3}),caption);
+  }
 }
 
 function drawTimelineMigration(markers, entry, showLabels = true) {
@@ -63531,7 +64158,7 @@ function drawTimelineMigration(markers, entry, showLabels = true) {
   const from = mapPoint(...movement.originCenter);
   const to = mapPoint(...movement.destinationCenter);
   if (from && to) {
-    drawMigrationArrow(markers,from,to,entry.name,movement.tentative,()=>selectEntry(entry.id),movement.waypoints);
+    drawMigrationArrow(markers,from,to,entry.name,movement.tentative,()=>selectEntry(entry.id),movement.waypoints,showLabels ? movement.waypointLabels : undefined);
   }
   if (!showLabels) return;
   const separateLabels = Boolean(visiblePoliticalSnapshot()) && from && to;
@@ -64254,6 +64881,9 @@ function drawPoliticalInfluence(markers,sites,snapshot) {
 }
 
 function renderMapEntries() {
+  byId('show-liberian-atlantic-route').hidden = profile
+    ? profile.id!=='americo-liberians' || (!profileOverview && profile.chapters[Number(slider.value)]?.id!=='americo-liberian-atlantic-migration')
+    : peopleView || selected!=='americo-liberian-atlantic-migration';
   const markers=byId('markers');
   hideMapMarkerTooltip();
   const political = visiblePoliticalSnapshot();
@@ -64345,7 +64975,7 @@ function renderMapEntries() {
   const destination=chapter.destinationCenter && mapPoint(...chapter.destinationCenter);
   if (point&&destination) {
     if (!connection) {
-      drawMigrationArrow(markers,point,destination,chapter.label,chapter.migrationTentative,undefined,chapter.migrationWaypoints);
+      drawMigrationArrow(markers,point,destination,chapter.label,chapter.migrationTentative,undefined,chapter.migrationWaypoints,chapter.migrationWaypointLabels);
     }
     markers.append(svg('circle',{cx:destination[0],cy:destination[1],r:5,class:'story-dot'}));
     const label=svg('text',{class:'map-label',x:destination[0]+8,y:destination[1]+4});
@@ -65097,7 +65727,7 @@ function drawPeopleOverviewLayers(markers, layers, selectedConnection = false) {
     const end = mapPoint(...chapter.destinationCenter);
     if (!end) continue;
     if (kind==='migration') {
-      drawMigrationArrow(markers,start,end,routeLabel,chapter.migrationTentative,open,chapter.migrationWaypoints);
+      drawMigrationArrow(markers,start,end,routeLabel,chapter.migrationTentative,open,chapter.migrationWaypoints,chapter.migrationWaypointLabels);
     } else {
       const direction = chapter.connectionDirection;
       const [from,to] = direction==='reverse' ? [end,start] : [start,end];
@@ -65853,6 +66483,13 @@ function moveMap(dx,dy) {
 }
 baseSelect.addEventListener('change',scheduleMap);
 dimensionSelect.addEventListener('change',scheduleMap);
+byId('show-liberian-atlantic-route').addEventListener('click',()=>{
+  dimensionSelect.value = 'globe';
+  Object.assign(sphere,{lon:-42,lat:23,zoom:1.65});
+  if (profileOverview) byId('people-migration-layer').checked = true;
+  if (!peopleView && eraOverview) selectEntry('americo-liberian-atlantic-migration');
+  scheduleMap();
+});
 byId('borders').addEventListener('change',scheduleMap);
 byId('zoom-in').addEventListener('click',()=>zoomMap(1.45));
 byId('zoom-out').addEventListener('click',()=>zoomMap(1/1.45));
