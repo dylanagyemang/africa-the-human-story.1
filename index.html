@@ -14537,7 +14537,15 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "region": "Ighazer basin near Agadez, Niger · regional reference point",
       "mapLabel": "Chin Tafidet · dog burials",
       "summary": "Excavators documented deliberately buried dogs at the Late Neolithic site of Chin Tafidet. These burials are among the earliest evidence for domestic dogs in Saharan West Africa.",
-      "researchCaution": "The timeline uses a rounded archaeological window. Published chronological ranges vary, and the first arrival date and dispersal route remain uncertain. The map marker locates the wider basin. Preliminary under the atlas’s two-book cross-verification standard.",
+      "researchCaution": "The timeline uses a rounded archaeological window. The dotted arrow shows one possible westward dispersal across the Sahara, linking earlier evidence in Egypt with later evidence in Niger. The exact route, timing and role of trade remain unknown. The Niger marker locates the wider basin. Preliminary under the atlas’s two-book cross-verification standard.",
+      "migration": {
+        "label": "Possible westward dispersal of domestic dogs",
+        "origin": "Nabta Playa · earlier dog evidence",
+        "originCenter": [30.73, 22.51],
+        "destination": "Chin Tafidet · later dog burials",
+        "destinationCenter": [7.6, 16.9],
+        "tentative": true
+      },
       "sourceLabel": "In Gall–Teggida N Tesemt archaeological programme · Chin Tafidet excavation report",
       "source": "https://horizon.documentation.ird.fr/exl-doc/pleins_textes/divers16-09/16248.pdf#page=70",
       "additionalSources": [
@@ -71518,7 +71526,7 @@ function drawTimelineMigration(markers, entry, showLabels = true) {
   const from = mapPoint(...movement.originCenter);
   const to = mapPoint(...movement.destinationCenter);
   if (from && to) {
-    drawMigrationArrow(markers,from,to,entry.name,movement.tentative,()=>selectEntry(entry.id),movement.waypoints,showLabels ? movement.waypointLabels : undefined);
+    drawMigrationArrow(markers,from,to,movement.label || entry.name,movement.tentative,()=>selectEntry(entry.id),movement.waypoints,showLabels ? movement.waypointLabels : undefined);
   }
   if (!showLabels) return;
   const separateLabels = Boolean(visiblePoliticalSnapshot()) && from && to;
