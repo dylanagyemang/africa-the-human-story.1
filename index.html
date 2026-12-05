@@ -494,15 +494,15 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "start": -550,
       "end": -550,
       "center": [
-        14.5,
-        -3.9
+        19,
+        -4.2
       ],
-      "region": "Western Central Africa south of the rainforest · regional reference",
+      "region": "Kwilu–Kasai region, Democratic Republic of the Congo · proposed homeland",
       "mapLabel": "West-Coastal Bantu plantain vocabulary",
       "period": "c. 550 BCE · linguistic estimate",
       "milestoneDate": "c. 550 BCE · linguistic estimate",
       "summary": "Comparing modern West-Coastal Bantu languages, researchers reconstructed two words for plantain and one for a bunch of bananas. They infer that communities speaking their common ancestral language likely cultivated or used AAB plantains as some communities settled south of the Central African rainforest. Evidence from Kikongo varieties helps support the reconstruction.",
-      "researchCaution": "The date approximates the proposed expansion of these communities. Linguistic evidence does not identify the inhabitants of Nkang, the first carriers into Africa, or a dated route to West Africa.",
+      "researchCaution": "The dashed migration arrow represents a broad reconstruction of settlement south of the rainforest. Its endpoints are regional references. The evidence does not establish a particular itinerary, a shipment of plantains or a link to Nkang’s inhabitants.",
       "sourceLabel": "Van Acker et al. · Reconstructing West-Coastal Bantu Vocabulary",
       "source": "https://doi.org/10.32473/sal.v50i2.122286",
       "additionalSources": [
@@ -513,12 +513,35 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         [
           "Roger Blench · Bananas and Plantains in Africa",
           "https://ethnobotanyjournal.org/index.php/era/article/download/354/238/1787"
+        ],
+        [
+          "BantuFirst · research findings on West-Coastal Bantu origins",
+          "https://cordis.europa.eu/project/id/724275/reporting"
+        ],
+        [
+          "Phylogeographic analysis of the Bantu language expansion supports a rainforest route",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC9372543/"
         ]
       ],
       "peopleContext": [
         "central-forest-early-communities",
         "kongo-people"
-      ]
+      ],
+      "migration": {
+        "origin": "Congo forest interior · broad reference",
+        "originMapLabel": "Congo forest interior",
+        "originCenter": [
+          17.4,
+          -1.3
+        ],
+        "destination": "Kwilu–Kasai region · proposed early West-Coastal Bantu homeland",
+        "destinationMapLabel": "Kwilu–Kasai region",
+        "destinationCenter": [
+          19,
+          -4.2
+        ],
+        "tentative": true
+      }
     },
     {
       "id": "mouride-peanut-basin-migration",
@@ -18934,11 +18957,12 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           ]
         },
         {
-          "label": "Cameroon forest zone",
+          "label": "Nkang area · debated Musa finds",
           "center": [
             11.5,
             4.7
-          ]
+          ],
+          "showInOverview": true
         },
         {
           "label": "Southeastern Nigeria",
@@ -18952,7 +18976,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "center": [
             -1.6,
             6.3
-          ]
+          ],
+          "showInOverview": true
         }
       ],
       "additionalSources": [
@@ -18973,7 +18998,9 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         "central-forest-early-communities",
         "early-west-african-foodways",
         "kongo-people"
-      ]
+      ],
+      "tradeDirection": true,
+      "tradeRouteUncertain": true
     },
     {
       "id": "musa-western-indian-ocean-islands",
@@ -28564,6 +28591,12 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ]
     ],
     "Demographic change": [
+      [
+        "kingdoms",
+        -550,
+        "west-coastal-bantu-plantain-vocabulary",
+        "Plantain cultivation in early West-Coastal Bantu communities"
+      ],
       [
         "modern",
         1930,
@@ -47696,14 +47729,14 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "id": "west-coastal-bantu-plantain-vocabulary",
           "label": "Plantain cultivation in early West-Coastal Bantu communities",
           "date": "c. 550 BCE · linguistic estimate",
-          "place": "Western Central Africa south of the rainforest · regional reference",
+          "place": "Kwilu–Kasai region, Democratic Republic of the Congo · proposed homeland",
           "center": [
-            14.5,
-            -3.9
+            17.4,
+            -1.3
           ],
-          "mapLabel": "West-Coastal Bantu plantain vocabulary",
+          "mapLabel": "Congo forest interior",
           "summary": "Comparing modern West-Coastal Bantu languages, researchers reconstructed two words for plantain and one for a bunch of bananas. They infer that communities speaking their common ancestral language likely cultivated or used AAB plantains as some communities settled south of the Central African rainforest. Evidence from Kikongo varieties helps support the reconstruction.",
-          "note": "The date approximates the proposed expansion of these communities. Linguistic evidence does not identify the inhabitants of Nkang, the first carriers into Africa, or a dated route to West Africa.",
+          "note": "The dashed migration arrow represents a broad reconstruction of settlement south of the rainforest. Its endpoints are regional references. The evidence does not establish a particular itinerary, a shipment of plantains or a link to Nkang’s inhabitants.",
           "sources": [
             [
               "Van Acker et al. · Reconstructing West-Coastal Bantu Vocabulary",
@@ -47712,11 +47745,26 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
             [
               "Iron Age plant subsistence in the Inner Congo Basin",
               "https://doi.org/10.1007/s00334-021-00865-8"
+            ],
+            [
+              "BantuFirst · research findings on West-Coastal Bantu origins",
+              "https://cordis.europa.eu/project/id/724275/reporting"
+            ],
+            [
+              "Phylogeographic analysis of the Bantu language expansion supports a rainforest route",
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC9372543/"
             ]
           ],
           "atlasEntry": "west-coastal-bantu-plantain-vocabulary",
           "atlasEra": "kingdoms",
-          "atlasYear": -550
+          "atlasYear": -550,
+          "destinationCenter": [
+            19,
+            -4.2
+          ],
+          "destination": "Kwilu–Kasai region · proposed early West-Coastal Bantu homeland",
+          "destinationLabel": "Kwilu–Kasai region",
+          "migrationTentative": true
         },
         {
           "id": "oboui-early-iron",
@@ -47864,11 +47912,12 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
               ]
             },
             {
-              "label": "Cameroon forest zone",
+              "label": "Nkang area · debated Musa finds",
               "center": [
                 11.5,
                 4.7
-              ]
+              ],
+              "showInOverview": true
             },
             {
               "label": "Southeastern Nigeria",
@@ -47882,10 +47931,13 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
               "center": [
                 -1.6,
                 6.3
-              ]
+              ],
+              "showInOverview": true
             }
           ],
-          "tradeHypothesis": true
+          "tradeHypothesis": true,
+          "tradeDirection": true,
+          "tradeRouteUncertain": true
         }
       ],
       "prehistoric": "archaeology"
@@ -53762,7 +53814,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         {
           "label": "Kikongo and early plantain vocabulary",
           "profile": "central-forest-early-communities",
-          "text": "Kikongo varieties preserve forms used to reconstruct plantain vocabulary in Proto-West-Coastal Bantu. This is evidence of linguistic inheritance and early crop use. Nkang lies outside the evidence used to identify any particular ancestral Kongo community.",
+          "text": "Kikongo varieties preserve forms used to reconstruct plantain vocabulary in Proto-West-Coastal Bantu. This is evidence of linguistic inheritance and early crop use. Nkang lies outside the evidence used to identify any particular ancestral Kongo community. The BantuFirst project places the early West-Coastal Bantu homeland near the Kasai and Kamtsha rivers. This predates the historical Kingdom of Kongo.",
           "source": "https://doi.org/10.32473/sal.v50i2.122286",
           "eras": [
             "kingdoms"
@@ -55580,11 +55632,12 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
               ]
             },
             {
-              "label": "Cameroon forest zone",
+              "label": "Nkang area · debated Musa finds",
               "center": [
                 11.5,
                 4.7
-              ]
+              ],
+              "showInOverview": true
             },
             {
               "label": "Southeastern Nigeria",
@@ -55598,10 +55651,13 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
               "center": [
                 -1.6,
                 6.3
-              ]
+              ],
+              "showInOverview": true
             }
           ],
-          "tradeHypothesis": true
+          "tradeHypothesis": true,
+          "tradeDirection": true,
+          "tradeRouteUncertain": true
         },
         {
           "id": "kirikongo-domestic-chickens",
@@ -61992,6 +62048,22 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     }
   ],
   "books": [
+    {
+      "eras": [
+        "kingdoms"
+      ],
+      "title": "Phylogeographic analysis of the Bantu language expansion supports a rainforest route",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9372543/",
+      "topics": "Proposed movement through the Central African rainforest and settlement along its southern margin."
+    },
+    {
+      "eras": [
+        "kingdoms"
+      ],
+      "title": "BantuFirst · research findings on West-Coastal Bantu origins",
+      "url": "https://cordis.europa.eu/project/id/724275/reporting",
+      "topics": "Proposed movement through the Central African rainforest and settlement along its southern margin."
+    },
     {
       "eras": [
         "kingdoms"
