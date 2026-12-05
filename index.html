@@ -227,7 +227,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 <input id="timeline" type="range" step="1">
 <div id="chapter-track" class="chapter-track" role="group" aria-label="Timeline chapters" hidden></div>
 <div class="extents"><span id="first-year"></span><span id="last-year"></span></div>
-<div class="controls"><button id="earlier" type="button"></button><button id="later" type="button"></button><button id="era-overview" type="button">Show era overview</button><button id="entire-era" type="button" hidden>Entire era</button></div>
+<div class="controls"><button id="earlier" type="button"></button><button id="later" type="button"></button><button id="next-timeline-event" type="button">Next event</button><button id="next-timeline-chapter" type="button" hidden>Next chapter</button><button id="era-overview" type="button">Show era overview</button><button id="entire-era" type="button" hidden>Entire era</button></div>
 </section>
 <aside class="rail" aria-labelledby="milestone-title"><h2 id="milestone-title">Timeline</h2><div id="timeline-tabs" class="timeline-tabs" role="tablist" aria-label="Timeline views">
   <button id="timeline-tab" type="button" role="tab" data-pane="timeline" aria-selected="true" aria-controls="timeline-milestone-panel">Timeline</button>
@@ -66129,6 +66129,9 @@ function render() {
   slider.setAttribute('aria-valuetext',label);
   byId('earlier').disabled = +slider.value <= +slider.min;
   byId('later').disabled = +slider.value >= +slider.max;
+  byId('next-timeline-event').disabled = !nextTimelineEvent();
+  byId('next-timeline-chapter').hidden = !eraChapters[era.id];
+  byId('next-timeline-chapter').disabled = !nextTimelineChapter();
 
   const focused = document.activeElement;
   const focusedId = focused?.dataset.entry;
@@ -66302,6 +66305,32 @@ byId('era-overview').addEventListener('click',()=>{
   else eraOverview = true;
   render();
 });
+function nextTimelineEvent() {
+  const buttons = [...byId('milestones').querySelectorAll('button[data-milestone-entry]')];
+  if (eraOverview) return buttons[0];
+  const year = currentYear();
+  const index = buttons.findIndex(button=>button.dataset.milestoneEntry===selected && Number(button.dataset.year)===year);
+  return index>=0 ? buttons[index+1] : buttons.find(button=>Number(button.dataset.year)>year);
+}
+
+function nextTimelineChapter() {
+  const chapters = eraChapters[era.id];
+  if (!chapters) return;
+  const next = eraChapter ? chapters[chapters.indexOf(eraChapter)+1]
+    : eraOverview ? chapters[0] : chapters.find(chapter=>chapter.start>currentYear());
+  if (next) return {eraId:era.id,chapter:next};
+  const laterEra = eras.slice(eras.indexOf(era)+1).find(item=>eraChapters[item.id]?.length);
+  if (laterEra) return {eraId:laterEra.id,chapter:eraChapters[laterEra.id][0]};
+}
+
+byId('next-timeline-event').addEventListener('click',()=>nextTimelineEvent()?.click());
+byId('next-timeline-chapter').addEventListener('click',()=>{
+  const next = nextTimelineChapter();
+  if (!next) return;
+  if (next.eraId!==era.id) showEra(next.eraId);
+  selectTimelineChapter(String(next.chapter.start));
+});
+
 function selectTimelineChapter(value) {
   eraChapter = (eraChapters[era.id] ?? []).find(chapter=>String(chapter.start)===value);
   selectedGeography = undefined;
@@ -66331,6 +66360,8 @@ function setView(isPeople) {
   byId('trade-routes').disabled = isPeople && !peopleOverview;
   byId('paleogeography').title = isPeople ? 'Available in Timeline view.' : '';
   byId('eras').hidden = isPeople;
+  byId('next-timeline-event').hidden = isPeople;
+  byId('next-timeline-chapter').hidden = isPeople || !eraChapters[era?.id];
   byId('entire-era').hidden = isPeople || !eraChapter;
   byId('chapter-track').hidden = isPeople || !eraChapters[era?.id];
   byId('active-chapter-name').hidden = isPeople || !eraChapter;
