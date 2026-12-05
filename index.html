@@ -67855,11 +67855,13 @@ function linkedPeopleForEntry(entry) {
   }).sort((a,b)=>a.person.name.localeCompare(b.person.name));
 }
 
-function appendLinkedPeople(container, entry) {
-  const links = linkedPeopleForEntry(entry);
+function appendLinkedPeople(container, entry, currentProfile) {
+  const links = linkedPeopleForEntry(entry).filter(({person})=>person!==currentProfile);
   const section = make('section','');
   section.append(make('h4','Related Peoples profiles'));
-  if (!links.length) section.append(make('p','No Peoples profile is linked to this record yet.','muted'));
+  if (!links.length) section.append(make('p',currentProfile
+    ? 'No other Peoples profile is linked to this event.'
+    : 'No Peoples profile is linked to this record yet.','muted'));
   for (const {person,chapter,member,connections,context,ancestry} of links) {
     const button = make('button',person.name,'profile-link');
     button.type='button';
@@ -68091,6 +68093,28 @@ function openPeopleChapter(index) {
   render();
 }
 
+function appendProfileResearch(record, profile) {
+  if (profile.context?.length) {
+    const context = make('details','');
+    context.append(make('summary',profile.context.some(topic=>topic.profile) || profile.prehistoric ? 'Research and related peoples' : 'Languages and ancestral traditions'));
+    for (const topic of profile.context) {
+      const source = make('a',topic.label);
+      source.href = topic.source;
+      const heading = make('h4','');
+      heading.append(source);
+      context.append(heading,make('p',topic.text));
+      const relatedPerson = topic.profile && people.find(person=>person.id===topic.profile);
+      if (relatedPerson) {
+        const button = make('button','Open ' + relatedPerson.name,'profile-link');
+        button.type = 'button';
+        button.addEventListener('click',()=>openProfile(relatedPerson));
+        context.append(button);
+      }
+    }
+    record.append(context);
+  }
+}
+
 function renderProfile() {
   const index = Number(slider.value);
   const chapter = profile.chapters[index];
@@ -68114,6 +68138,10 @@ function renderProfile() {
     appendPeopleProfileNavigation(active,profile);
     const record = byId('record');
     record.replaceChildren(make('h3',title),make('p',profile.intro));
+    if (profile.prehistoric) {
+      appendProfileResearch(record,profile);
+      appendRelatedPeople(record,[profile]);
+    }
     appendPeopleMilestones(record,new Set([profile.id]));
     renderMapEntries();
     const legend = byId('legend');
@@ -68212,25 +68240,7 @@ function renderProfile() {
     li.append(link);
     list.append(li);
   }
-  if (profile.context?.length) {
-    const context = make('details','');
-    context.append(make('summary',profile.context.some(topic=>topic.profile) || profile.prehistoric ? 'Research and related peoples' : 'Languages and ancestral traditions'));
-    for (const topic of profile.context) {
-      const source = make('a',topic.label);
-      source.href = topic.source;
-      const heading = make('h4','');
-      heading.append(source);
-      context.append(heading,make('p',topic.text));
-      const relatedPerson = topic.profile && people.find(person=>person.id===topic.profile);
-      if (relatedPerson) {
-        const button = make('button','Open ' + relatedPerson.name,'profile-link');
-        button.type = 'button';
-        button.addEventListener('click',()=>openProfile(relatedPerson));
-        context.append(button);
-      }
-    }
-    record.append(context);
-  }
+  if (!profile.prehistoric) appendProfileResearch(record,profile);
   details.append(make('summary','Sources (' + chapter.sources.length + ')'),list);
   record.append(details);
   const currentEntry = entries.find(item => item.id === (chapter.atlasEntry || profile.polity));
@@ -68238,7 +68248,9 @@ function renderProfile() {
     appendMilestoneImpact(record,currentEntry.peopleMilestone);
     appendTimelineLink(record,currentEntry,chapter.atlasYear,chapter.atlasLabel);
   }
-  appendRelatedPeople(record,[profile],currentEntry);
+  if (profile.prehistoric) {
+    if (currentEntry) appendLinkedPeople(record,currentEntry,profile);
+  } else appendRelatedPeople(record,[profile],currentEntry);
   appendPolityContacts(record,polityContactEntries.filter(event=>event.polityContact.profiles.includes(profile.id)),currentEntry);
   appendPeopleMilestones(record,new Set([profile.id]),chapter.atlasYear === undefined ? undefined : currentEntry);
   const polities = entries.filter(entry=>entry.id!==(chapter.atlasEntry || profile.polity)
