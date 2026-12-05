@@ -15221,6 +15221,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "hassi-el-abiod",
+      "peopleContext": ["saharan-pastoral"],
       "name": "Hassi el Abiod · western Saharan lakeside sites",
       "era": "farmers",
       "groups": [
@@ -15245,6 +15246,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "konduga-mega-chad",
+      "peopleContext": ["early-lake-chad"],
       "geographyStudy": "Mega-Chad lake margin",
       "name": "Konduga · pottery near Mega-Chad",
       "era": "farmers",
@@ -15487,6 +15489,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "bosumpra-early-pottery",
+      "peopleContext": ["early-west-african-foodways"],
       "name": "Bosumpra Cave · early pottery",
       "era": "farmers",
       "kind": "site",
@@ -15507,6 +15510,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "tagalagal-pottery",
+      "peopleContext": ["saharan-pastoral"],
       "name": "Tagalagal · early ceramics",
       "era": "farmers",
       "kind": "site",
@@ -15528,6 +15532,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "adrar-bous-early",
+      "peopleContext": ["saharan-pastoral"],
       "name": "Adrar Bous · early ceramics",
       "era": "farmers",
       "kind": "site",
@@ -15620,6 +15625,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "gobero-later-cemetery",
+      "peopleContext": ["saharan-pastoral"],
       "name": "Gobero · later lakeside cemetery",
       "era": "farmers",
       "groups": [
@@ -15685,6 +15691,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "tamaya-mellet",
+      "peopleContext": ["saharan-pastoral"],
       "name": "Tamaya Mellet · Holocene occupations",
       "era": "farmers",
       "groups": [
@@ -16230,6 +16237,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "ounjougou-early-ceramics",
+      "peopleContext": ["early-west-african-foodways"],
       "name": "Ounjougou · early pottery and wild-plant use",
       "era": "farmers",
       "kind": "site",
@@ -16254,6 +16262,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "gobero-early-holocene-cemetery",
+      "peopleContext": ["saharan-pastoral"],
       "name": "Gobero · lakeside foragers and cemetery",
       "era": "farmers",
       "kind": "site",
@@ -16670,6 +16679,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "bosumpra-earliest-foragers",
+      "peopleContext": ["early-west-african-foodways"],
       "name": "Bosumpra Cave · earliest dated use",
       "era": "hunter",
       "kind": "site",
@@ -46950,7 +46960,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "regions": [
         "west"
       ],
-      "intro": "Explore dated finds from several archaeological contexts. Each chapter describes evidence from a particular site or layer. In West Africa, stone-tool traditions overlapped across regions. At Bété I in Côte d’Ivoire, dated deposits document rainforest occupation around 150,000 years ago.",
+      "intro": "Explore dated finds from several archaeological contexts. Links to other profiles describe regional archaeology, later communities or specific evidence. The identities and living descendants of these Stone Age communities are generally unknown. In West Africa, stone-tool traditions overlapped across regions. At Bété I in Côte d’Ivoire, dated deposits document rainforest occupation around 150,000 years ago.",
       "prehistoric": "archaeology",
       "languageFamily": "unknown",
       "languageGroup": "unknown",
@@ -61311,7 +61321,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "source": "https://api.pageplace.de/preview/DT0400.9780822374961_A35619839/preview-9780822374961_A35619839.pdf#page=48"
         },
         {
-          "label": "Prehistoric West Africa and questions of Akan origins",
+          "label": "Later Akan history · regional context only",
           "text": "Finds from Bosumpra, Kintampo and elsewhere provide regional context for investigating Akan origins. Forager persistence, changes in Saharan and Sahelian settlement, and exchanges involving farming communities are research questions. The archaeological evidence leaves direct descent from any named prehistoric tradition unresolved.",
           "source": "https://doi.org/10.1007/s10814-024-09201-w",
           "sourceTitle": "Dueppen · Reconnecting the Forest, Savanna, and Sahel in West Africa",
@@ -69407,8 +69417,11 @@ function appendRelatedPeople(container, profiles, currentEntry) {
     for (const {person,chapter,member} of linkedPeopleForEntry(entry)) {
       if (!(sharedPolity && member) && !(sharedMilestone && entry.peopleMilestone.profiles.includes(person.id))
         && !(sharedChapter && (entry===currentEntry || chapterEntries.has(entry.id) || chapter>=0) &&
-          !person.prehistoric && profiles.some(profile=>!profile.prehistoric))) continue;
-      add(person,entry.name,chapter);
+          !person.prehistoric && profiles.some(profile=>!profile.prehistoric))
+        && !(entry===currentEntry && sharedChapter && person.prehistoric && entry.peopleContext?.includes(person.id))) continue;
+      const reason = person.prehistoric && entry.peopleContext?.includes(person.id)
+        ? 'Archaeological context · ' + entry.name : entry.name;
+      add(person,reason,chapter);
     }
   }
   if (!related.size) return;
