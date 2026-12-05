@@ -699,13 +699,47 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "period": "c. 1.85–1.78 million years ago",
       "milestoneDate": "c. 1.85–1.78 million years ago",
       "summary": "Dated sediments and stone artifacts document repeated early Homo occupations at Dmanisi. The site is among the earliest firmly dated records of hominins outside Africa.",
-      "researchCaution": "These dates describe occupation in Georgia. The time of departure from Africa, the itinerary and the precise classification of the Dmanisi hominins remain uncertain. The site lies just beyond the fixed 2D Africa map and can be viewed on the globe.",
+      "researchCaution": "Dmanisi was occupied by about 1.85 million years ago. The departure from Africa had occurred by then, but its date and the group’s precise origin remain unknown. The dashed line illustrates one proposed route through northeastern Africa and the Levant. Use the globe to see the whole route.",
       "sourceLabel": "Ferring et al. · Earliest human occupations at Dmanisi",
       "source": "https://doi.org/10.1073/pnas.1107724108",
-      "additionalSources": [],
+      "additionalSources": [
+        [
+          "Eppelbaum and Katz · Proposed early hominin dispersal corridor",
+          "https://journalesgia.com/storage/1402/ANAS_Transactions_2025_1_compressed.pdf#page=14"
+        ]
+      ],
       "peopleContext": [
         "early-homo-dispersal"
-      ]
+      ],
+      "migration": {
+        "origin": "Eastern Africa · broad reference",
+        "originMapLabel": "Eastern Africa",
+        "originCenter": [
+          37,
+          10
+        ],
+        "destination": "Dmanisi, Georgia",
+        "destinationMapLabel": "Dmanisi",
+        "destinationCenter": [
+          44.35,
+          41.33
+        ],
+        "tentative": true,
+        "waypoints": [
+          [
+            32,
+            27
+          ],
+          [
+            35.4,
+            32.1
+          ],
+          [
+            39,
+            37.8
+          ]
+        ]
+      }
     },
     {
       "id": "west-coastal-bantu-plantain-vocabulary",
@@ -33881,21 +33915,46 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "label": "Dmanisi · early Homo outside Africa",
           "place": "Dmanisi, Georgia · southern Caucasus",
           "center": [
-            44.35,
-            41.33
+            37,
+            10
           ],
-          "mapLabel": "Dmanisi",
+          "mapLabel": "Eastern Africa",
           "summary": "Dated sediments and stone artifacts document repeated early Homo occupations at Dmanisi. The site is among the earliest firmly dated records of hominins outside Africa.",
-          "note": "These dates describe occupation in Georgia. The time of departure from Africa, the itinerary and the precise classification of the Dmanisi hominins remain uncertain. The site lies just beyond the fixed 2D Africa map and can be viewed on the globe.",
+          "note": "Dmanisi was occupied by about 1.85 million years ago. The departure from Africa had occurred by then, but its date and the group’s precise origin remain unknown. The dashed line illustrates one proposed route through northeastern Africa and the Levant. Use the globe to see the whole route.",
           "sources": [
             [
               "Ferring et al. · Earliest human occupations at Dmanisi",
               "https://doi.org/10.1073/pnas.1107724108"
+            ],
+            [
+              "Eppelbaum and Katz · Proposed early hominin dispersal corridor",
+              "https://journalesgia.com/storage/1402/ANAS_Transactions_2025_1_compressed.pdf#page=14"
             ]
           ],
           "atlasEntry": "dmanisi-early-homo",
           "atlasEra": "origins",
-          "atlasYear": -1820000
+          "atlasYear": -1820000,
+          "destinationCenter": [
+            44.35,
+            41.33
+          ],
+          "destination": "Dmanisi, Georgia",
+          "destinationLabel": "Dmanisi",
+          "migrationTentative": true,
+          "migrationWaypoints": [
+            [
+              32,
+              27
+            ],
+            [
+              35.4,
+              32.1
+            ],
+            [
+              39,
+              37.8
+            ]
+          ]
         }
       ]
     },
@@ -62657,6 +62716,14 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
   ],
   "books": [
     {
+      "title": "Eppelbaum and Katz · Proposed early hominin dispersal corridor",
+      "url": "https://journalesgia.com/storage/1402/ANAS_Transactions_2025_1_compressed.pdf#page=14",
+      "eras": [
+        "origins"
+      ],
+      "topics": "A proposed corridor for early Homo dispersal into Eurasia."
+    },
+    {
       "title": "Ancient DNA and deep population structure in sub-Saharan African foragers",
       "url": "https://doi.org/10.1038/s41586-022-04430-9",
       "eras": [
@@ -65455,11 +65522,12 @@ function render() {
     appendLinkedPeople(record,current);
   }
   if (current?.id==='dmanisi-early-homo' && !eraOverview) {
-    const locate = make('button','Locate Dmanisi on the globe','profile-link');
+    const locate = make('button','View the Dmanisi route on the globe','profile-link');
     locate.type = 'button';
     locate.addEventListener('click',()=>{
       dimensionSelect.value = 'globe';
-      Object.assign(sphere,{lon:current.center[0],lat:current.center[1],zoom:3});
+      byId('people-migration-layer').checked = true;
+      Object.assign(sphere,{lon:38,lat:26,zoom:2});
       scheduleMap();
     });
     byId('record').append(locate);
