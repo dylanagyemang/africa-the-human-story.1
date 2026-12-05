@@ -196,6 +196,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 .people-directory-group details[open]::details-content{display:contents}
 .people-directory-group details[open]>summary{width:max-content;max-width:100%}
 .people-directory-members{display:flex;align-items:flex-start;gap:.4rem;flex-wrap:wrap}
+.people-directory-branch{display:grid;gap:.25rem;max-width:100%}
+.people-directory-branch>h4{margin:0}
 #people-results button[aria-pressed=true]{color:var(--gold);border-color:#9c8250}
 #books,#atlas-search{max-width:min(92vw,42rem);max-height:85vh;width:100%;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:.75rem;padding:1.15rem}
 #books::backdrop,#atlas-search::backdrop{background:#000a}
@@ -74739,9 +74741,10 @@ function renderPeopleSearch() {
         branches.get(person.languageBranch).push(person);
       }
       for (const [label,members] of [...branches].sort(([a],[b])=>comparePeopleLabels(a,b))) {
-        const section = make('section','');
-        section.append(make('h4',label));
-        for (const person of members) appendPerson(person,section,groupLabel);
+        const section = make('section','','people-directory-branch');
+        const list = make('div','','people-directory-members');
+        for (const person of members) appendPerson(person,list,groupLabel);
+        section.append(make('h4',label),list);
         results.append(section);
       }
     } else {
