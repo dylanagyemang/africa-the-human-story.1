@@ -65838,13 +65838,13 @@ function politicalSnapshotAtYear(snapshot,year) {
 
 function visiblePoliticalSnapshot() {
   if (peopleView || !byId('political-influence').checked) return;
-  const [first,last] = eraOverview ? timelineRange(currentYear()) : [currentYear(),currentYear()];
+  if (eraOverview) return;
   const year = currentYear();
+  const [first,last] = [year,year];
   const candidates = politicalSnapshotsForEra().filter(({start,end})=>start<=last && first<=end);
-  const snapshot = eraOverview ? candidates.sort((a,b)=>a.year-b.year)[0]
-    : candidates.find(item=>(item.recordId ?? item.id)===selected)
-      ?? candidates.sort((a,b)=>Math.abs(a.year-year)-Math.abs(b.year-year))[0];
-  return snapshot && politicalSnapshotAtYear(snapshot,eraOverview ? snapshot.year : year);
+  const snapshot = candidates.find(item=>(item.recordId ?? item.id)===selected)
+    ?? candidates.sort((a,b)=>Math.abs(a.year-year)-Math.abs(b.year-year))[0];
+  return snapshot && politicalSnapshotAtYear(snapshot,year);
 }
 
 // The dates anchor schematic changes in the Nile corridor. Its width is
@@ -66010,15 +66010,44 @@ function historicalFootprints(markers,politicalAreas) {
   return zones;
 }
 
+function peakPoliticalAreas(snapshots, first = -Infinity, last = Infinity) {
+  const peaks = new Map();
+  for (const snapshot of snapshots) {
+    if (snapshot.overviewOnly || (!snapshot.area && !snapshot.zones && !snapshot.model && !snapshot.influence)) continue;
+    const start = Math.max(first,snapshot.start);
+    const end = Math.min(last,snapshot.end);
+    if (start>end) continue;
+    const stages = snapshot.model?.stages ?? politicalInfluencePhases[snapshot.influence]?.stages ?? [];
+    const years = new Set([Math.max(start,Math.min(end,snapshot.year))]);
+    if (stages.length) {
+      years.add(start).add(end);
+      for (const [year] of stages) if (year>=start && year<=end) years.add(year);
+    }
+    const key = snapshot.area==='egypt' ? 'egypt-nile' : snapshot.recordId ?? snapshot.id;
+    for (const year of years) {
+      const mapped = politicalSnapshotAtYear(snapshot,year);
+      const area = mapped.zones?.reduce((total,[,,points])=>total+Math.abs(points.reduce((sum,[x,y],i)=>{
+        const [nx,ny] = points[(i+1)%points.length];
+        return sum+x*ny-nx*y;
+      },0)) * Math.cos(points[0][1]*Math.PI/180)/2,0);
+      const site = mapped.sites?.filter(([, , independent])=>mapped.area!=='egypt' || !independent).at(-1);
+      const endLatitude = entries.find(entry=>entry.id===(site?.[3] ?? site?.[0]))?.center[1];
+      const size = area ?? (endLatitude===undefined ? 1 : Math.abs(30-endLatitude));
+      if (!peaks.has(key) || size>peaks.get(key).size) peaks.set(key,{size,mapped:{...mapped,year}});
+    }
+  }
+  return [...peaks.values()].sort((a,b)=>b.size-a.size).map(({mapped})=>[mapped,.8]);
+}
+
 function politicalAreasAtYear() {
   if (!byId('political-influence').checked) return [];
   if (peopleView) {
-    const {snapshot,year} = peoplePoliticalLayers();
+    const {snapshot,year,options} = peoplePoliticalLayers();
+    if (peopleOverview || profileOverview) return peakPoliticalAreas(options.flatMap(option=>option.snapshots));
     return snapshot ? [[politicalSnapshotAtYear(snapshot,year),1]] : [];
   }
   if (eraOverview) {
-    const snapshot = visiblePoliticalSnapshot();
-    return snapshot?.area || snapshot?.zones ? [[snapshot,1]] : [];
+    return peakPoliticalAreas(politicalSnapshotsForEra(),...timelineRange(currentYear()));
   }
   const year = currentYear();
   const local = politicalSnapshotsForEra().filter(snapshot=>(snapshot.zones || snapshot.influence || snapshot.model) && !snapshot.overviewOnly && snapshot.id!=='napatan-kush' && snapshot.start<=year && year<=snapshot.end);
@@ -66028,7 +66057,9 @@ function politicalAreasAtYear() {
 function appendPoliticalLegend(legend) {
   if (!politicalSnapshotsForEra().length || !byId('political-influence').checked) return;
   const snapshot = visiblePoliticalSnapshot();
-  legend.append(make('small',snapshot?.label ?? 'Choose a dated political snapshot'));
+  legend.append(make('small',eraOverview
+    ? 'Largest mapped extents in this overview. The outlines represent different dates.'
+    : snapshot?.label ?? 'Choose a dated political snapshot'));
   if (snapshot?.area==='egypt') legend.append(make('small','■ Egyptian sites · Gold shading shows approximate influence along the Nile'));
   if (snapshot?.area==='kush') legend.append(make('small','Turquoise shading · Schematic axis of Kushite rule in Nubia and Egypt'));
   if (snapshot?.area==='meroitic') legend.append(make('small','Turquoise shading · Meroitic Nile corridor, from the Maharraqa frontier toward Khartoum. Outer limits uncertain.'));
@@ -66342,7 +66373,7 @@ function peoplePoliticalLayers() {
   const polity = peopleOverview ? selectedPeoplePolity() : null;
   const chapter = profile?.chapters[Number(byId('timeline').value)];
   const ids = profile ? new Set([profile.id])
-    : new Set(peopleMultiSelect ? peopleOnOverviewMap(byId('people-region').value,polity).filter(person=>selectedPeople.has(person.id)).map(person=>person.id) : []);
+    : new Set(peopleOnOverviewMap(byId('people-region').value,polity).map(person=>person.id));
   const options = [];
   for (const [id,members] of Object.entries(allPeoplePolities)) {
     const related = members.filter(([personId])=>ids.has(personId));
@@ -66364,9 +66395,10 @@ function peoplePoliticalLayers() {
   }
   const enabled = byId('political-influence').checked;
   const option = options.find(item=>item.id===menu.value);
-  byId('people-political-polity-option').hidden = !enabled || !options.length;
-  byId('people-political-year-option').hidden = !enabled || !option;
-  if (!enabled || !option) return {options};
+  const overview = peopleOverview || profileOverview;
+  byId('people-political-polity-option').hidden = overview || !enabled || !options.length;
+  byId('people-political-year-option').hidden = overview || !enabled || !option;
+  if (overview || !enabled || !option) return {options};
   if (slider.dataset.polity!==option.id) {
     slider.dataset.polity = option.id;
     const position = year=>year<0 ? year+1 : year;
@@ -66387,7 +66419,13 @@ function peoplePoliticalLayers() {
 
 function appendPeoplePoliticalLegend(legend) {
   if (!byId('political-influence').checked) return;
-  const {option,snapshot,year} = peoplePoliticalLayers();
+  const {option,snapshot,year,options} = peoplePoliticalLayers();
+  if (peopleOverview || profileOverview) {
+    legend.append(make('small',options.length
+      ? 'Largest mapped extents of linked polities. The outlines represent different dates.'
+      : 'No mapped political influence for this selection.'));
+    return;
+  }
   if (!option) {
     const message = profile || selectedPeople.size || selectedPeoplePolity()
       ? 'No mapped political influence for this selection.'
