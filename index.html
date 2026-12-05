@@ -71377,8 +71377,11 @@ function visibleTradeRoutes(active) {
 function visibleMigrationRoutes(active) {
   const showAll = byId('people-migration-layer').checked;
   const religious = new Set(religionOverviewEntries(active));
+  const demographic = eraOverview && selectedMilestoneTopic() === 'Demographic change'
+    ? new Set(themeStops('Demographic change').map(stop=>stop.entry))
+    : new Set();
   return active.filter(entry=>entry.migration &&
-    (showAll || religious.has(entry) || (showPrehistoricRoutes() && entry.prehistoricEvidence) ||
+    (showAll || religious.has(entry) || demographic.has(entry.id) || (showPrehistoricRoutes() && entry.prehistoricEvidence) ||
       (!eraOverview && (entry.id===selected || entry.id==='punpun-west'))));
 }
 
@@ -71398,9 +71401,10 @@ function timelineLayerMarkers(active,footprints = [],politicalAreas = politicalA
   const political = visiblePoliticalSnapshot();
   const footprintIds = new Set(footprints.flatMap(zone=>zone[4]));
   const politicalIds = new Set(politicalAreas.flatMap(([snapshot])=>snapshot.sites.map(([id])=>id)));
+  const migrationEntries = new Set(visibleMigrationRoutes(active));
   for (const [id] of political?.sites ?? []) politicalIds.add(id);
-  if (!byId('layer-markers-only').checked || !(trade || migration || geography || prehistoric || politicalIds.size || footprintIds.size)) return active;
-  return active.filter(entry=>(trade && entry.tradeStops) || (migration && entry.migration)
+  if (!byId('layer-markers-only').checked || !(trade || migration || migrationEntries.size || geography || prehistoric || politicalIds.size || footprintIds.size)) return active;
+  return active.filter(entry=>(trade && entry.tradeStops) || migrationEntries.has(entry)
     || (geography && (isGeographyStudy(entry) || entry.schematicCorridor))
     || (prehistoric && (entry.prehistoricEvidence || entry.schematicCorridor))
     || footprintIds.has(entry.id)
@@ -72131,8 +72135,10 @@ slider.addEventListener('wheel',event => {
 byId('earlier').addEventListener('click',() => nudge(-1));
 byId('later').addEventListener('click',() => nudge(1));
 byId('era-overview').addEventListener('click',()=>{
-  if (profile) profileOverview = !profileOverview;
-  else eraOverview = true;
+  if (profile) {
+    profileOverview = !profileOverview;
+    if (profileOverview && profile.id === 'hausa') byId('people-migration-layer').checked = true;
+  } else eraOverview = true;
   render();
 });
 function nextTimelineEvent() {
