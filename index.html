@@ -133,6 +133,9 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 .map[data-base=standard] .land{fill:url(#land-tone)}
 .map.globe-mode .flat-layer,.map.globe-mode .land,.map.globe-mode .water{display:none}
 .legend{display:flex;flex-wrap:wrap;gap:.35rem .65rem}
+.political-legend-details{max-width:100%}
+.political-legend-details summary{cursor:pointer;color:var(--gold)}
+.political-legend-content{display:flex;flex-wrap:wrap;gap:.35rem .65rem;max-height:min(12rem,25dvh);overflow:auto;margin-top:.4rem;padding:.25rem .2rem}
 .legend-dot{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;margin-right:.25rem}
 .demographic-route{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .demographic-route.campaign{stroke:#ff9e80}
@@ -64266,8 +64269,9 @@ function timelineLayerMarkers(active,footprints = [],politicalAreas = politicalA
 
 function drawLegend(active) {
   const legend=byId('legend');
+  const politicalLegendOpen = legend.querySelector('.political-legend-details')?.open;
   legend.replaceChildren();
-  appendPoliticalLegend(legend);
+  appendPoliticalLegend(legend,politicalLegendOpen);
   const politicalAreas = politicalAreasAtYear();
   const footprints = historicalFootprints(active,politicalAreas);
   const markers = timelineLayerMarkers(active,footprints,politicalAreas);
@@ -66054,7 +66058,7 @@ function politicalAreasAtYear() {
   return local.map(snapshot=>[politicalSnapshotAtYear(snapshot,year),1]);
 }
 
-function appendPoliticalLegend(legend) {
+function appendPoliticalLegend(legend,expanded = false) {
   if (!politicalSnapshotsForEra().length || !byId('political-influence').checked) return;
   const snapshot = visiblePoliticalSnapshot();
   legend.append(make('small',eraOverview
@@ -66064,12 +66068,21 @@ function appendPoliticalLegend(legend) {
   if (snapshot?.area==='kush') legend.append(make('small','Turquoise shading · Schematic axis of Kushite rule in Nubia and Egypt'));
   if (snapshot?.area==='meroitic') legend.append(make('small','Turquoise shading · Meroitic Nile corridor, from the Maharraqa frontier toward Khartoum. Outer limits uncertain.'));
   const areas = politicalAreasAtYear();
-  for (const [area] of areas) for (const [label,color] of area.zones || []) {
+  let detail = legend;
+  if (eraOverview && areas.length) {
+    const disclosure = make('details','','political-legend-details');
+    disclosure.open = expanded;
+    detail = make('div','','political-legend-content');
+    disclosure.append(make('summary','Political outlines and sources'),detail);
+    legend.append(disclosure);
+  }
+  const zones = new Map(areas.flatMap(([area])=>(area.zones ?? []).map(([label,color])=>[label,color])));
+  for (const [label,color] of zones) {
     const key = make('small',label);
     const dot = make('i','','legend-dot');
     dot.style.background = color;
     key.prepend(dot);
-    legend.append(key);
+    detail.append(key);
   }
   if (snapshot?.areaNote || snapshot?.zones) legend.append(make('small',snapshot.areaNote || 'Shading marks approximate political cores. Frontiers and disputed areas are uncertain.'));
   const sourceLinks = new Map([...(snapshot?.sources ?? []),...areas.flatMap(([area])=>area.sources ?? [])]);
@@ -66078,9 +66091,9 @@ function appendPoliticalLegend(legend) {
     link.href = url;
     const item = make('small','');
     item.append(link);
-    legend.append(item);
+    detail.append(item);
   }
-  if (areas.some(([area])=>area.influence || area.model)) legend.append(make('small','Outlines expand or contract between historical reference dates. The intervening shapes are schematic.'));
+  if (!eraOverview && areas.some(([area])=>area.influence || area.model)) legend.append(make('small','Outlines expand or contract between historical reference dates. The intervening shapes are schematic.'));
   if (!eraOverview && areas.some(([area])=>!area.zones)) {
     legend.append(make('small','Dashed outlines show approximate influence.'));
   }
