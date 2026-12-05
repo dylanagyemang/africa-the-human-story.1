@@ -73920,7 +73920,7 @@ function drawMigrationArrow(markers, from, to, label, tentative, open, waypoints
   }
 }
 
-function drawTimelineMigration(markers, entry, showLabels = true) {
+function drawTimelineMigration(markers, entry, showLabels = true, visibleMarker = false) {
   const movement = entry.migration;
   const from = mapPoint(...movement.originCenter);
   const to = mapPoint(...movement.destinationCenter);
@@ -73929,9 +73929,10 @@ function drawTimelineMigration(markers, entry, showLabels = true) {
   }
   if (!showLabels) return;
   const separateLabels = Boolean(visiblePoliticalSnapshot()) && from && to;
-  for (const [point,label,other] of [[from,movement.originMapLabel || movement.origin,to],
-    [to,movement.destinationMapLabel || movement.destination,from]]) {
+  for (const [point,label,other,center] of [[from,movement.originMapLabel || movement.origin,to,movement.originCenter],
+    [to,movement.destinationMapLabel || movement.destination,from,movement.destinationCenter]]) {
     if (!point) continue;
+    if (visibleMarker && label===entry.mapLabel && center.every((coordinate,index)=>coordinate===entry.center[index])) continue;
     const [x,y] = point;
     const onLeft = separateLabels && x < other[0];
     const text = svg('text',{class:'map-label',x:x+(onLeft ? -9 : 9),y:y-8,
@@ -74965,9 +74966,9 @@ function renderMapEntries() {
     }
     for (const route of visibleTradeRoutes(active)) drawTradeRoute(markers,route,true,()=>selectEntry(route.id));
     const selectedEntry = active.find(entry=>entry.id===selected);
-    for (const route of visibleMigrationRoutes(active)) drawTimelineMigration(markers,route,route===selectedEntry);
-    if (selectedEntry?.demographicRoute) drawDemographicRoute(markers,selectedEntry);
     const visibleSelection = mapEntries.find(entry=>entry.id===selected);
+    for (const route of visibleMigrationRoutes(active)) drawTimelineMigration(markers,route,route===selectedEntry,route===visibleSelection);
+    if (selectedEntry?.demographicRoute) drawDemographicRoute(markers,selectedEntry);
     const order=[...mapEntries.filter(entry=>entry.id!==selected),...mapEntries.filter(entry=>entry.id===selected)];
     for (const entry of timelineLayerMarkers(legacyMarkers(active, year))) {
       drawMarker(entry, 0.32 * (1 - (year - entry.end) / legacyDisplayYears) * topicOpacity(entry), true);
