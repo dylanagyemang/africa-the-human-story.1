@@ -66186,10 +66186,11 @@ function drawPoliticalInfluence(markers,sites,snapshot) {
     const marker = mapRouteAction(markers,label,()=>jumpToTimelineRecord(entry,eventYear));
     marker.querySelector('title')?.remove();
     marker.classList.add('marker','political-site');
+    if (eraOverview) marker.classList.add('era-overview-marker');
     marker.dataset.entry = entry.id;
     marker.setAttribute('aria-pressed',entry.id===selected);
     if (independent) marker.classList.add('independent');
-    const half = 6*mapPinScale();
+    const half = (eraOverview ? 5 : 6)*mapPinScale();
     const pin = svg('rect',{class:'pin',x:x-half,y:y-half,width:2*half,height:2*half});
     if (independent) pin.setAttribute('transform',`rotate(45 ${x} ${y})`);
     const onLeft = index===0 && sites.length>1;
