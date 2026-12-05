@@ -66245,7 +66245,7 @@ function renderMapEntries() {
     const year=currentYear();
     const active=timelineEntries(year);
     const sites = politicalSitesForMap(political,politicalAreas);
-    const politicalIds = new Set(sites.filter(site=>!site.locationId).map(site=>site.entry.id));
+    const politicalIds = new Set(sites.map(site=>site.entry.id));
     const zones = historicalFootprints(active,politicalAreas);
     const mapEntries=timelineLayerMarkers(active,zones,politicalAreas).filter(entry=>!politicalIds.has(entry.id));
     if (zones.length) drawPoliticalArea(markers,{zones},1);
