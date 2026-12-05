@@ -126,6 +126,9 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 .map-date{top:auto;margin:.55rem 0 0}
 #destination{font-size:.75rem;color:var(--gold)}
 .map svg{touch-action:none;cursor:grab}
+.comparison-region{fill:#82d4ca;fill-opacity:.2;stroke:#82d4ca;stroke-width:1.5;vector-effect:non-scaling-stroke;pointer-events:none}
+.comparison-region.separate{fill:#c5b4eb;stroke:#c5b4eb;stroke-dasharray:4 3}
+.comparison-region-label{pointer-events:none}
 @media(pointer:coarse){.map-toolbar button,.map-toolbar select{min-height:44px}.map-toolbar button{min-width:44px}}
 .map svg:active{cursor:grabbing}
 .globe-layer,.satellite-layer{display:none}
@@ -5855,7 +5858,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         -11.86
       ],
       "region": "Mzimba District, Malawi · regional reference",
-      "summary": "Two younger burials at Hora 1 extend the genetic record beyond the Late Pleistocene samples. One individual carried a maternal lineage also found among present-day Central African forest foragers.",
+      "summary": "Two younger burials at Hora 1 extend the genetic record beyond the Late Pleistocene samples. The individual labelled I2967, dating to about 8,200 years ago, carried the mitochondrial lineage L0a2/L0a2b. Lipson and colleagues compare this lineage with those found among present-day Central African foragers, including Mbuti and Aka.",
       "researchCaution": "The window spans separate sampled burials. A shared maternal lineage cannot establish direct descent from either person.",
       "sourceLabel": "Lipson et al. (2022), Ancient DNA and deep population structure in sub-Saharan African foragers",
       "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8907066/",
@@ -5880,8 +5883,12 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         }
       ],
       "peopleContext": [
-        "prehistoric-east-africa"
-      ]
+        "prehistoric-east-africa",
+        "prehistoric-central-africa",
+        "mbuti",
+        "aka-biaka"
+      ],
+      "peopleContextNote": "The Mbuti and Aka profiles are linked as present-day comparisons for the sampled maternal lineage. The study does not establish direct descent from the Hora 1 individuals."
     },
     {
       "id": "kalemba-forager-ancient-dna",
@@ -11716,8 +11723,15 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ],
       "period": "c. 10,000–6,000 BCE · comparison window",
       "region": "Niger, Chad and Sudan · regional comparison reference",
+      "comparisonRegions": [
+        {"label":"Western Sahel · Ounjougou","center":[-3.5,14.4],"radius":[3.3,1.9]},
+        {"label":"Central Sahara and Sahel · Acacus and Aïr","center":[9.2,20.3],"radius":[4.4,5.2]},
+        {"label":"Chad Basin · northern Sahel","center":[17.6,14.3],"radius":[3.1,2.3]},
+        {"label":"Middle Nile · Nabta Playa and Early Khartoum","center":[31.7,19.1],"radius":[2.8,6]},
+        {"label":"Lake Victoria · separate Kansyore comparison","center":[34,-0.7],"radius":[2.2,2.3],"separate":true}
+      ],
       "summary": "A 2025 Bayesian study of radiocarbon dates identifies a roughly 2,000–3,000 km zone of early ceramic adoption across the central and southern Sahara, northern Sahel and Middle Nile. Ounjougou in Mali provides tenth-millennium BCE evidence. Compare Tagalagal in the Aïr, Acacus in Libya, Nabta Playa in Egypt, Early Khartoum in Sudan and Kansyore pottery around Lake Victoria as a separate eastern comparison.",
-      "researchCaution": "The model allows for innovations in the Sahelo-Sudanian region to spread north as rainfall and settlement shifted. Overlapping centers and multiple inventions remain possible. Similar barbed bone implements and ceramic styles do not identify a single migrating population.",
+      "researchCaution": "Shading marks comparison regions across the full date window. Finds from the different regions need not date to 10,000 BCE or show the same practices. The Lake Victoria comparison is shown separately. Overlapping centers and multiple inventions remain possible.",
       "sourceLabel": "Drake et al., Saharan watercourses and early Holocene archaeology",
       "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3021035/",
       "additionalSources": [
@@ -17044,8 +17058,9 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ],
       "region": "Ténéré Desert, Niger",
       "mapLabel": "Gobero",
+      "geographyStudy": "Gobero paleolake",
       "summary": "After a dry interval, people again occupied the lakeshore. Later burials vary in treatment; fishing and hunting continued and the assemblage includes evidence consistent with some livestock keeping. Skeletal differences between the phases leave their precise genetic relationship unresolved.",
-      "researchCaution": "Approximate archaeological chronology and locality. Preliminary under the atlas’s two-book cross-verification standard.",
+      "researchCaution": "The Historical geography marker locates the paleolake deposits beside the cemetery. Its shaded halo is a location guide. The lake level and shoreline varied over time. Preliminary under the atlas’s two-book cross-verification standard.",
       "sourceLabel": "Sereno et al. · Lakeside cemeteries in the Sahara",
       "source": "https://doi.org/10.1371/journal.pone.0002995"
     },
@@ -17720,8 +17735,9 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "region": "Ténéré Desert, Niger · approximate locality",
       "period": "c. 7700–6200 BCE · early occupation",
       "dateSystem": "BCE",
+      "geographyStudy": "Gobero paleolake",
       "summary": "When a lake occupied this area of the Sahara, communities fished, hunted and gathered and buried their dead on former dunes. The early Gobero cemetery and other remains document repeated use of a productive lakeshore.",
-      "researchCaution": "The dated phases were separated by a drier interval. The early occupations and later cemetery phases have distinct chronologies, and available evidence does not identify these people with a named modern population.",
+      "researchCaution": "The Historical geography marker locates the paleolake deposits beside the cemetery. The lake level and shoreline varied, and a drier interval separated the early occupation from the later cemetery phase. Available evidence does not identify these people with a named modern population.",
       "sourceLabel": "Sereno and colleagues · Lakeside cemeteries in the Sahara",
       "source": "https://doi.org/10.1371/journal.pone.0002995",
       "evidenceLabel": "Niger Heritage · Archaeology of the Green Sahara",
@@ -22583,22 +22599,30 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         15,
         24
       ],
-      "radius": [
-        78,
-        34
+      "comparisonRegions": [
+        {"label":"Basin of the Chotts","center":[8.3,33.6],"radius":[2.4,1.1]},
+        {"label":"Ahnet–Mouydir","center":[2.7,26.7],"radius":[2.5,2.0]},
+        {"label":"Fezzan Basin","center":[13.3,26.8],"radius":[2.8,1.8]},
+        {"label":"Kufra Basin","center":[23.3,24.3],"radius":[2.2,2.6]},
+        {"label":"Lake Mega-Chad Basin","center":[16.3,15.1],"radius":[3.5,3.4]}
       ],
-      "region": "Central Sahara and Chad Basin · broad study area",
+      "comparisonLegend": "Saharan waterways · approximate basin locations across the study period",
+      "region": "Saharan drainage basins and the Lake Mega-Chad Basin",
       "summary": "During early-Holocene humid conditions, some Saharan basins contained connected lakes, rivers, and inland deltas. The evidence supports a dynamic waterway network, not uniform lake coverage or a single boundary for a 'Green Sahara.' Biogeographic evidence supports possible links between parts of the Niger, Chad and Nile basins. These connections changed with water levels and provided opportunities for movement. Kuper and Kröpelin compared radiocarbon evidence from 150 excavations in Egypt, Sudan, Libya and Chad. Their eastern Saharan sequence places widespread reoccupation from about 8500 BCE and gradual settlement withdrawal from drying areas after about 5300 BCE.",
       "sourceLabel": "Drake et al. · Ancient watercourses and biogeography of the Sahara explain the peopling of the desert (2011)",
       "source": "https://doi.org/10.1073/pnas.1012231108",
       "evidenceLabel": "Kröpelin et al. · Climate-Driven Ecosystem Succession in the Sahara (2008)",
       "evidenceSource": "https://doi.org/10.1126/science.1154913",
-      "researchCaution": "Preliminary research layer. The dashed halo is a schematic study area, not mapped lakes, rivers, or a climate boundary. Basin timing and extent varied; this synthesis has not been cross-verified against two academic books. Hydrological connections do not demonstrate human migration or an uninterrupted trade route.",
+      "researchCaution": "The shaded areas locate selected drainage basins from the study. Their outlines are approximate guides, and lake levels and connections varied over time. The basin locations alone cannot establish a human migration or trade route. Preliminary under the atlas’s two-book cross-verification standard.",
       "kind": "paleogeography",
       "mapLayer": "paleogeography",
       "mapLabel": "Saharan waterways",
       "pinEra": "farmers",
       "additionalSources": [
+        [
+          "Drake et al. · Figure 1, Saharan palaeohydrology",
+          "https://projects.iq.harvard.edu/files/modern_human_origins/files/drake_etal_2011.pdf#page=2"
+        ],
         [
           "Kuper and Kröpelin, dated settlement changes in the eastern Sahara",
           "https://pubmed.ncbi.nlm.nih.gov/16857900/"
@@ -29959,7 +29983,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ],
       [
         "farmers",
-        -7500,
+        -10000,
         "saharo-sahelian-fishing-ceramic-comparisons",
         "Early pottery and fishing across the Sahara, Sahel and Middle Nile"
       ],
@@ -34954,7 +34978,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       },
       {
         "entry": "saharo-sahelian-fishing-ceramic-comparisons",
-        "year": -7500,
+        "year": -10000,
         "label": "Early pottery and fishing across the Sahara, Sahel and Middle Nile"
       },
       {
@@ -39206,6 +39230,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "mbuti",
+      "eraHighlights": [{"entry":"hora-one-holocene-dna","year":-6250,"label":"Hora 1: maternal lineage comparison"}],
       "name": "Mbuti",
       "aliases": [
         "Bambuti"
@@ -42879,6 +42904,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "aka-biaka",
+      "eraHighlights": [{"entry":"hora-one-holocene-dna","year":-6250,"label":"Hora 1: maternal lineage comparison"}],
       "name": "Aka (Biaka)",
       "profileType": "Community",
       "regions": [
@@ -53268,6 +53294,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "prehistoric-central-africa",
+      "eraHighlights": [{"entry":"hora-one-holocene-dna","year":-6250,"label":"Hora 1: maternal lineage comparison"}],
       "name": "Central African Stone Age communities",
       "profileType": "Archaeological record",
       "regions": [
@@ -72610,6 +72637,13 @@ function showsPrehistoricCorridor(entry) {
   return entry.schematicCorridor && (showPrehistoricRoutes() || entry.id===selected || byId('paleogeography').checked);
 }
 
+function visibleRegionalComparisons(active) {
+  return active.filter(entry=>entry.comparisonRegions &&
+    (entry.id===selected || (entry.mapLayer==='paleogeography'
+      ? byId('paleogeography').checked
+      : !eraOverview && currentYear()===entry.start)));
+}
+
 function timelineLayerMarkers(active,footprints = [],politicalAreas = politicalAreasAtYear()) {
   const trade = byId('trade-routes').checked;
   const migration = byId('people-migration-layer').checked;
@@ -72633,6 +72667,10 @@ function drawLegend(active) {
   const legend=byId('legend');
   const politicalLegendOpen = legend.querySelector('.political-legend-details')?.open;
   legend.replaceChildren();
+  for (const entry of visibleRegionalComparisons(active)) {
+    legend.append(make('small',entry.comparisonLegend ??
+      'Shaded areas compare evidence across dates · dashed outline marks the separate Lake Victoria comparison'));
+  }
   appendPoliticalLegend(legend,politicalLegendOpen);
   const politicalAreas = politicalAreasAtYear();
   const footprints = historicalFootprints(active,politicalAreas);
@@ -72966,7 +73004,7 @@ function drawMarker(entry, opacity = 1, legacy = false, overviewPoint) {
   const showGeography = byId('paleogeography').checked && isGeographyStudy(entry);
   const [rx, ry] = entry.radius || [12,12];
   if (showGeography) group.setAttribute('data-geography-study','');
-  if (showGeography) group.append(svg('ellipse',{class:'region',cx:point[0],cy:point[1],rx,ry}));
+  if (showGeography && !entry.comparisonRegions) group.append(svg('ellipse',{class:'region',cx:point[0],cy:point[1],rx,ry}));
   if (x!==point[0] || y!==point[1]) {
     group.append(svg('line',{class:'era-overview-leader',x1:point[0],y1:point[1],x2:x,y2:y,'aria-hidden':'true'}));
   }
@@ -72985,7 +73023,7 @@ function drawMarker(entry, opacity = 1, legacy = false, overviewPoint) {
   } else {
     group.append(svg('circle',{class:'pin',cx:x,cy:y,r:5*scale}));
   }
-  const labelOffset = (showGeography ? rx : 5*scale) + 6;
+  const labelOffset = (showGeography && !entry.comparisonRegions ? rx : 5*scale) + 6;
   const labelOnLeft = !globeMode && !map.classList.contains('zoomed') && x > 610;
   const text = svg('text',{class:'map-label',x:x+(labelOnLeft ? -labelOffset : labelOffset),
     y:y+(entry.labelDrop || 4),'text-anchor':labelOnLeft ? 'end' : 'start'});
@@ -73970,6 +74008,22 @@ function overviewMarkerPositions(active, spread = map.classList.contains('zoomed
   return positions;
 }
 
+function drawComparisonRegions(markers, regions) {
+  for (const {label,center:[lon,lat],radius:[width,height],separate} of regions) {
+    const points = Array.from({length:32},(_,index)=>{
+      const angle = index*Math.PI/16;
+      return mapPoint(lon+width*Math.cos(angle),lat+height*Math.sin(angle));
+    });
+    if (points.some(point=>!point)) continue;
+    markers.append(svg('polygon',{class:'comparison-region'+(separate ? ' separate' : ''),
+      points:points.map(point=>point.join(',')).join(' '),'aria-hidden':'true'}));
+    const [x,y] = mapPoint(lon,lat);
+    const text = svg('text',{class:'map-label comparison-region-label',x,y:y-9,'text-anchor':'middle'});
+    text.textContent = label;
+    markers.append(text);
+  }
+}
+
 function drawGeographicReferences(markers) {
   for (const feature of geographicFeatures) {
     const point = mapPoint(...feature.center);
@@ -74938,6 +74992,7 @@ function renderMapEntries() {
     const zones = historicalFootprints(active,politicalAreas);
     const mapEntries=timelineLayerMarkers(active,zones,politicalAreas).filter(entry=>!politicalIds.has(entry.id));
     if (zones.length) drawPoliticalArea(markers,{zones},1);
+    drawComparisonRegions(markers,visibleRegionalComparisons(active).flatMap(entry=>entry.comparisonRegions));
     const topicOpacity = milestoneMarkerOpacity(selectedMilestoneTopic());
     for (const entry of active) {
       if (!showsPrehistoricCorridor(entry)) continue;
