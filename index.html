@@ -492,6 +492,16 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
   "entries": [
     {
       "id": "hausa-medieval-kola-contact",
+      "peopleMilestone": {
+        "year": 1450,
+        "kind": "Long-distance trade",
+        "profiles": [
+          "hausa",
+          "akan",
+          "wangara-juula"
+        ],
+        "impact": "Wangara merchant networks connected Akan kola producers and Hausa markets by the fifteenth century."
+      },
       "name": "Akan kola reaches Hausaland",
       "era": "kingdoms",
       "kind": "site",
@@ -531,6 +541,15 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "hausa-borgu-caravan-diaspora",
+      "peopleMilestone": {
+        "year": 1800,
+        "kind": "Merchant settlement",
+        "profiles": [
+          "hausa",
+          "wangara-juula"
+        ],
+        "impact": "Hausa merchants formed communities along the Borgu caravan routes, where Wangara networks already operated."
+      },
       "name": "Hausa merchants settle along the Borgu corridor",
       "era": "modern",
       "kind": "site",
@@ -648,6 +667,17 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "hausa-salaga-caravan-diaspora",
+      "peopleMilestone": {
+        "year": 1835,
+        "kind": "Caravan trade and settlement",
+        "profiles": [
+          "hausa",
+          "gonja",
+          "asante",
+          "wangara-juula"
+        ],
+        "impact": "Gonja brokers and Hausa, Asante and Juula merchants connected Salaga with the forest and the savanna."
+      },
       "name": "Hausa caravans and settlement in Salaga",
       "era": "modern",
       "kind": "site",
@@ -717,6 +747,17 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "hausa-kumasi-zongo-diaspora",
+      "peopleMilestone": {
+        "year": 1896,
+        "kind": "Urban migration and language contact",
+        "profiles": [
+          "hausa",
+          "asante",
+          "gonja",
+          "wangara-juula"
+        ],
+        "impact": "Kumasi developed a multiethnic zongo where Hausa served as a shared language."
+      },
       "name": "Hausa networks reach Kintampo and Kumasi",
       "era": "modern",
       "kind": "site",
@@ -792,6 +833,14 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "hausa-ader-coastal-migration",
+      "peopleMilestone": {
+        "year": 1950,
+        "kind": "Trade and labour migration",
+        "profiles": [
+          "hausa"
+        ],
+        "impact": "Networks from Ader linked Hausa merchants and other migrants to coastal Ghana."
+      },
       "name": "Ader migrants follow trade and work routes to the coast",
       "era": "modern",
       "kind": "site",
@@ -835,6 +884,14 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "hausa-ader-ivorian-migration",
+      "peopleMilestone": {
+        "year": 1950,
+        "kind": "Trade and labour migration",
+        "profiles": [
+          "hausa"
+        ],
+        "impact": "Ader merchant networks and labour migration linked Niger to commercial centres in Côte d’Ivoire."
+      },
       "name": "Ader migration to Côte d’Ivoire",
       "era": "modern",
       "kind": "site",
@@ -43190,6 +43247,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ],
       "languageFamily": "afroasiatic",
       "languageGroup": "chadic",
+      "languageBranch": "Central Chadic",
+      "languages": ["Buduma (Yedina)"],
       "chapters": [
         {
           "id": "yedina-lake-chad-communities",
@@ -43269,6 +43328,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ],
       "languageFamily": "afroasiatic",
       "languageGroup": "chadic",
+      "languageBranch": "Central Chadic",
+      "languages": ["Malgwa"],
       "chapters": [
         {
           "id": "malgwa-bornu-frontier",
@@ -44241,6 +44302,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ],
       "languageFamily": "afroasiatic",
       "languageGroup": "chadic",
+      "languageBranch": "Central Chadic",
+      "languages": ["Lagwan","Other Kotoko languages"],
       "intro": "Kotoko communities are associated with towns of the lower Logone and Chari, including Logone-Birni, where Lagwan, a Central Chadic language, is spoken. Oral traditions and the history of fortified towns connect Kotoko communities with Sao heritage.",
       "chapters": [
         {
@@ -58760,6 +58823,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ],
       "languageFamily": "afroasiatic",
       "languageGroup": "chadic",
+      "languageBranch": "West Chadic",
       "religiousHistory": [
         {
           "entry": "kano-muslim-networks",
@@ -74664,7 +74728,7 @@ function renderPeopleSearch() {
     const groupLabel = languageGroups[byId('people-group').value];
     const displayed = groupLabel ? [...matches].sort((a,b)=>compareGroupProfiles(a,b,groupLabel)) : matches;
     const group = byId('people-group').value;
-    if (['amazigh','maghrebi-arabic'].includes(group) && !term) {
+    if (['amazigh','maghrebi-arabic','chadic'].includes(group) && !term) {
       const branches = new Map();
       for (const person of displayed) {
         if (!person.languageBranch) {
