@@ -65847,6 +65847,7 @@ function visiblePoliticalSnapshot() {
   const [first,last] = [year,year];
   const candidates = politicalSnapshotsForEra().filter(({start,end})=>start<=last && first<=end);
   const snapshot = candidates.find(item=>(item.recordId ?? item.id)===selected)
+    ?? candidates.find(item=>item.sites.some(([id])=>id===selected))
     ?? candidates.sort((a,b)=>Math.abs(a.year-year)-Math.abs(b.year-year))[0];
   return snapshot && politicalSnapshotAtYear(snapshot,year);
 }
@@ -66171,6 +66172,12 @@ function politicalSitesForMap(selectedSnapshot,politicalAreas) {
   return [...sites.values()];
 }
 
+function politicalSiteYear(entry,snapshot,era,preferredYear) {
+  const first = Math.max(entry.start,snapshot.start,era.start);
+  const last = Math.min(entry.end,snapshot.end,era.end);
+  return first<=last ? Math.max(first,Math.min(last,preferredYear)) : snapshot.year;
+}
+
 function drawPoliticalInfluence(markers,sites,snapshot) {
   const options = politicalSnapshotsForEra();
   const menu = byId('political-period');
@@ -66193,9 +66200,7 @@ function drawPoliticalInfluence(markers,sites,snapshot) {
   for (const [index,site] of sites.entries()) {
     const {entry,label,independent,snapshot:owner} = site;
     const [x,y] = positions.get(site) ?? site.point;
-    const first = Math.max(entry.start,era.start);
-    const last = Math.min(entry.end,era.end);
-    const eventYear = first<=last ? Math.max(first,Math.min(last,currentYear())) : owner.year;
+    const eventYear = politicalSiteYear(entry,owner,era,eraOverview ? owner.year : currentYear());
     const marker = mapRouteAction(markers,label,()=>jumpToTimelineRecord(entry,eventYear));
     marker.querySelector('title')?.remove();
     marker.classList.add('marker','political-site');
