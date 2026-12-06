@@ -234,6 +234,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 #journey-panel h2,#guided-journeys h2{margin:.15rem 0 .4rem}
 #journey-panel p,#guided-journeys p{margin:.35rem 0}
 .journey-controls{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+#journey-branches{margin-top:.55rem}
 .journey-controls button,#guided-journeys button{font:inherit;color:var(--ink);background:#18252b;border:1px solid #566465;border-radius:.35rem;padding:.35rem .55rem}
 #guided-journeys{width:min(92vw,38rem);max-height:85vh;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:.75rem;padding:1rem}
 #guided-journeys::backdrop{background:#000a}
@@ -257,7 +258,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 <div class="extents"><span id="first-year"></span><span id="last-year"></span></div>
 <div class="controls"><button id="earlier" type="button"></button><button id="later" type="button"></button><button id="next-timeline-event" type="button">Next event</button><button id="next-timeline-chapter" type="button" hidden>Next chapter</button><button id="era-overview" type="button">Show era overview</button><button id="entire-era" type="button" hidden>Entire era</button></div>
 <section id="journey-panel" aria-labelledby="journey-title" hidden>
-  <h2 id="journey-title"></h2>
+  <h2 id="journey-title" tabindex="-1"></h2>
   <p id="journey-stop" role="status"></p>
   <p id="journey-description"></p>
   <div class="journey-controls">
@@ -266,6 +267,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     <button id="journey-return" type="button" hidden>Return to stop</button>
     <button id="journey-end" type="button">End journey</button>
   </div>
+  <div id="journey-branches" class="journey-controls" role="group" aria-label="Journey branches" hidden></div>
 </section>
 </section>
 <aside class="rail" aria-labelledby="milestone-title"><h2 id="milestone-title">Timeline</h2><div id="timeline-tabs" class="timeline-tabs" role="tablist" aria-label="Timeline views">
@@ -20930,6 +20932,412 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "evidenceSource": "https://cne.cm/wp-content/uploads/2022/04/RISHS-2e-edition-complet-pour-mise-en-ligne.pdf#page=46"
     },
     {
+      "id": "amazigh-revolts-740s",
+      "name": "Amazigh revolts challenge Umayyad rule",
+      "era": "kingdoms",
+      "kind": "event",
+      "start": 740,
+      "end": 743,
+      "center": [
+        -5.81,
+        35.77
+      ],
+      "mapLabel": "Amazigh revolts challenge Umayyad rule",
+      "region": "Western Maghreb · Tangier regional reference",
+      "period": "Early 740s CE",
+      "summary": "Beginning around Tangier in 740, Amazigh insurgents challenged Umayyad governors and defeated armies sent to suppress the revolt. Movements associated with Kharijite Islam helped mobilize opposition. The revolts weakened Umayyad control in the western Maghreb and opened space for independent states.",
+      "researchCaution": "The revolts involved several coalitions. Their political and religious affiliations varied.",
+      "sourceLabel": "UNESCO · General History of Africa, Volume III",
+      "source": "https://unesdoc.unesco.org/in/rest/annotationSVC/DownloadWatermarkedAttachment/attach_import_1e3041cd-1bda-4d54-8248-accceb040bce?_=184282engo.pdf#page=90",
+      "peopleMilestone": {
+        "year": 740,
+        "kind": "Revolt and political fragmentation",
+        "profiles": [
+          "amazigh"
+        ],
+        "impact": "Beginning around Tangier in 740, Amazigh insurgents challenged Umayyad governors and defeated armies sent to suppress the revolt."
+      },
+      "relatedTimeline": [
+        {
+          "entry": "kairouan-islam",
+          "year": 670,
+          "label": "See Kairouan and early Muslim rule"
+        },
+        {
+          "entry": "rustamid-tahert",
+          "year": 780,
+          "label": "Explore the Ibadi imamate at Tahert"
+        }
+      ],
+      "additionalSources": [
+        [
+          "Cambridge History of Islam · North Africa to the Sixteenth Century",
+          "https://www.cambridge.org/core/books/abs/cambridge-history-of-islam/north-africa-to-the-sixteenth-century/DD6EE5D79EB71C42D647E26C596C43EC"
+        ]
+      ]
+    },
+    {
+      "id": "rustamid-tahert",
+      "name": "Rustamid Tahert and Ibadi exchange",
+      "era": "kingdoms",
+      "kind": "event",
+      "start": 777,
+      "end": 909,
+      "center": [
+        1.32,
+        35.38
+      ],
+      "mapLabel": "Rustamid Tahert and Ibadi exchange",
+      "region": "Tahert, near modern Tiaret, Algeria",
+      "period": "c. 777–909 CE",
+      "summary": "The Rustamid imamate made Tahert a major Ibadi political and religious center. Its merchants participated in Saharan networks that linked the central Maghreb with markets in the western Sahel, including contacts described in sources on Gao and Wagadu. Fatimid forces ended Rustamid rule in 909.",
+      "researchCaution": "The trading networks joined distinct communities and political centers across the Sahara.",
+      "sourceLabel": "UNESCO · General History of Africa, Volume III",
+      "source": "https://unesdoc.unesco.org/in/rest/annotationSVC/DownloadWatermarkedAttachment/attach_import_1e3041cd-1bda-4d54-8248-accceb040bce?_=184282engo.pdf#page=122",
+      "peopleMilestone": {
+        "year": 780,
+        "kind": "Ibadi state and merchant networks",
+        "profiles": [
+          "amazigh"
+        ],
+        "impact": "The Rustamid imamate made Tahert a major Ibadi political and religious center."
+      },
+      "relatedTimeline": [
+        {
+          "entry": "western-sahel-islam-contact",
+          "year": 800,
+          "label": "Follow early contacts in the western Sahel"
+        },
+        {
+          "entry": "wargla-mzab-ibadi-settlement",
+          "year": 1050,
+          "label": "See later Ibadi settlement in the M’Zab"
+        }
+      ],
+      "additionalSources": [
+        [
+          "Jamil Abun-Nasr · A History of the Maghrib in the Islamic Period",
+          "https://www.cambridge.org/core/books/history-of-the-maghrib-in-the-islamic-period/1AD896140D5C2D009DDCA4969C0E0554"
+        ]
+      ]
+    },
+    {
+      "id": "fatimid-kutama-ifriqiya",
+      "name": "Kutama support the founding of the Fatimid Caliphate",
+      "era": "kingdoms",
+      "kind": "event",
+      "start": 909,
+      "end": 909,
+      "center": [
+        10.1,
+        35.6
+      ],
+      "mapLabel": "Kutama support the founding of the Fatimid Caliphate",
+      "region": "Raqqada, near Kairouan, Tunisia",
+      "period": "909 CE",
+      "summary": "Abu Abd Allah al-Shiʿi organized an Ismaʿili movement among the Kutama Amazigh. Kutama forces helped overthrow Aghlabid rule in Ifriqiya in 909, paving the way for Abd Allah al-Mahdi and the Fatimid Caliphate.",
+      "researchCaution": "The movement drew on organized support among the Kutama. Religious affiliations across the Maghreb remained diverse.",
+      "sourceLabel": "Mediaeval Studies · From Slaves to Supporters",
+      "source": "https://pims.ca/wp-content/uploads/2019/11/ms77-103.pdf#page=2",
+      "peopleMilestone": {
+        "year": 909,
+        "kind": "Ismaʿili movement and dynastic change",
+        "profiles": [
+          "amazigh"
+        ],
+        "impact": "Abu Abd Allah al-Shiʿi organized an Ismaʿili movement among the Kutama Amazigh."
+      },
+      "relatedTimeline": [
+        {
+          "entry": "fatimid-conquest-egypt",
+          "year": 969,
+          "label": "Follow Fatimid expansion into Egypt"
+        }
+      ],
+      "additionalSources": [
+        [
+          "Metropolitan Museum of Art · The Art of the Fatimid Period",
+          "https://www.metmuseum.org/en/essays/the-art-of-the-fatimid-period-909-1171"
+        ]
+      ]
+    },
+    {
+      "id": "fatimid-conquest-egypt",
+      "name": "The Fatimids take Egypt and found Cairo",
+      "era": "kingdoms",
+      "kind": "event",
+      "start": 969,
+      "end": 969,
+      "center": [
+        31.26,
+        30.05
+      ],
+      "mapLabel": "The Fatimids take Egypt and found Cairo",
+      "region": "Cairo, Egypt",
+      "period": "969 CE",
+      "summary": "Fatimid forces conquered Egypt in 969 and established Cairo. Al-Azhar developed as a mosque and center of teaching under their Ismaʿili Shiʿi caliphate, linking a movement founded in Ifriqiya to new institutions in Egypt.",
+      "researchCaution": "The change in dynasty dates the creation of new institutions. Religious affiliations among Egyptians varied.",
+      "sourceLabel": "Metropolitan Museum of Art · The Art of the Fatimid Period",
+      "source": "https://www.metmuseum.org/en/essays/the-art-of-the-fatimid-period-909-1171",
+      "peopleMilestone": {
+        "year": 969,
+        "kind": "Conquest and establishment of a capital",
+        "profiles": [
+          "nile-valley"
+        ],
+        "impact": "Fatimid forces conquered Egypt in 969 and established Cairo."
+      },
+      "relatedTimeline": [
+        {
+          "entry": "fatimid-kutama-ifriqiya",
+          "year": 909,
+          "label": "See the Fatimid rise in Ifriqiya"
+        },
+        {
+          "entry": "al-azhar-mosque",
+          "year": 972,
+          "label": "Explore Al-Azhar Mosque"
+        }
+      ]
+    },
+    {
+      "id": "al-maghili-askia-legal-counsel",
+      "name": "Al-Maghili advises Askia Muhammad on Islamic law",
+      "era": "kingdoms",
+      "kind": "event",
+      "start": 1498,
+      "end": 1499,
+      "center": [
+        -0.05,
+        16.27
+      ],
+      "mapLabel": "Al-Maghili advises Askia Muhammad on Islamic law",
+      "region": "Gao, Mali",
+      "period": "c. 1498 CE",
+      "summary": "Around 1498, the Maghrebi scholar Muhammad al-Maghili answered Askia Muhammad’s questions on Islamic government and law. His replies record a ruler seeking scholarly advice on governance. Al-Maghili’s travels and teaching also brought him to Kano.",
+      "researchCaution": "The written replies document legal advice to the ruler. How far individual prescriptions were implemented is a separate historical question.",
+      "sourceLabel": "John O. Hunwick · Sharīʿa in Songhay, British Academy edition",
+      "source": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/0D360E902B6B49C69DA5CA832208B2A9/S0041977X00033309a.pdf/bso_volume_48_issue_2_back_matter.pdf#page=4",
+      "peopleMilestone": {
+        "year": 1498,
+        "kind": "Scholarly travel and legal writing",
+        "profiles": [
+          "songhai-people",
+          "hausa"
+        ],
+        "impact": "Around 1498, the Maghrebi scholar Muhammad al-Maghili answered Askia Muhammad’s questions on Islamic government and law."
+      },
+      "relatedTimeline": [
+        {
+          "entry": "songhai-askia-islam",
+          "year": 1498,
+          "label": "See Askia Muhammad’s patronage"
+        },
+        {
+          "entry": "kano-muslim-networks",
+          "year": 1470,
+          "label": "Compare scholarly networks at Kano"
+        }
+      ],
+      "additionalSources": [
+        [
+          "John O. Hunwick · Timbuktu and the Songhay Empire",
+          "https://brill.com/display/book/9789004491137/front-5.pdf#page=21"
+        ]
+      ]
+    },
+    {
+      "id": "nasir-al-din-senegambia",
+      "name": "Nasir al-Din’s reform movement reaches Senegambia",
+      "era": "modern",
+      "kind": "event",
+      "start": 1673,
+      "end": 1677,
+      "center": [
+        -15.86,
+        16.51
+      ],
+      "mapLabel": "Nasir al-Din’s reform movement reaches Senegambia",
+      "region": "Lower Senegal Valley · regional reference",
+      "period": "c. 1673–1677 CE",
+      "summary": "Nasir al-Din’s reform movement grew among clerical communities in what is now Mauritania. In the 1670s, its supporters briefly gained political power in Fuuta Tooro, Waalo, Kajoor and Jolof. After Nasir al-Din’s death in 1674, its allies lost ground. The episode connects lower Senegal Valley politics with earlier clerical reform north of the river.",
+      "researchCaution": "Authority differed by kingdom and shifted quickly. The campaigns do not date general conversion among Wolof or Haalpulaar communities.",
+      "sourceLabel": "Philip Curtin · Jihad in West Africa",
+      "source": "https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/jihad-in-west-africa-early-phases-and-interrelations-in-mauritania-and-senegal/B1B7744F882C2C1B9D67560C2DEBB48A",
+      "peopleMilestone": {
+        "year": 1673,
+        "kind": "Clerical reform and political conflict",
+        "profiles": [
+          "wolof",
+          "haalpulaar"
+        ],
+        "impact": "Nasir al-Din’s reform movement grew among clerical communities in what is now Mauritania."
+      },
+      "relatedTimeline": [
+        {
+          "entry": "bundu-imamate",
+          "year": 1690,
+          "label": "Follow the later reform movement in Bundu"
+        },
+        {
+          "entry": "fuuta-tooro-islam-reform",
+          "year": 1776,
+          "label": "Compare with Torodbe reform"
+        }
+      ],
+      "additionalSources": [
+        [
+          "UNESCO · General History of Africa, Volume V",
+          "https://unesdoc.unesco.org/in/rest/annotationSVC/DownloadWatermarkedAttachment/attach_import_f751f656-39b6-4613-a403-0e71c4509ecd?_=134396engo.pdf#page=169"
+        ]
+      ]
+    },
+    {
+      "id": "ahmadu-bamba-muridiyya-wolofal",
+      "name": "Ahmadu Bamba, the Muridiyya, and Wolofal",
+      "era": "modern",
+      "kind": "event",
+      "start": 1880,
+      "end": 1927,
+      "center": [
+        -15.88,
+        14.86
+      ],
+      "mapLabel": "Ahmadu Bamba, the Muridiyya, and Wolofal",
+      "region": "Touba and central Senegal · regional reference",
+      "period": "c. 1880–1927 CE",
+      "summary": "Ahmadu Bamba’s following grew from the 1880s, with Touba emerging as a center of the Muridiyya. French colonial authorities exiled him to Gabon in 1895 and later to Mauritania. His disciples used Wolofal, Wolof written in Arabic script, to circulate the movement’s teachings and preserve its history.",
+      "researchCaution": "The selected year marks the first exile. The movement and its written tradition developed across several decades.",
+      "sourceLabel": "Oxford Research Encyclopedia · Ahmadu Bamba",
+      "source": "https://academic.oup.com/edited-volume/61663/chapter-abstract/553464439",
+      "peopleMilestone": {
+        "year": 1895,
+        "kind": "Sufi teaching, colonial exile and writing",
+        "profiles": [
+          "wolof"
+        ],
+        "impact": "Ahmadu Bamba’s following grew from the 1880s, with Touba emerging as a center of the Muridiyya."
+      },
+      "relatedTimeline": [
+        {
+          "entry": "wolof-islam-wider",
+          "year": 1900,
+          "label": "See wider Islamic adoption among Wolof communities"
+        },
+        {
+          "entry": "mouride-peanut-basin-migration",
+          "year": 1920,
+          "label": "Follow later Mouride farming settlements"
+        }
+      ],
+      "additionalSources": [
+        [
+          "Cambridge University Press · Hierarchy, Community, and Nonviolence in Senegal",
+          "https://www.cambridge.org/core/books/pacifism-and-nonviolence-in-contemporary-islamic-philosophy/hierarchy-community-and-nonviolence-in-senegal/4D07F3EE187BE3C46ACA049A75D09AC1"
+        ]
+      ]
+    },
+    {
+      "id": "shanga-early-mosques",
+      "name": "Early mosques at Shanga",
+      "era": "kingdoms",
+      "kind": "site",
+      "start": 780,
+      "end": 825,
+      "center": [
+        41.04,
+        -2.1
+      ],
+      "mapLabel": "Early mosques at Shanga",
+      "region": "Pate Island, Lamu Archipelago, Kenya · island reference",
+      "period": "Late 8th–early 9th centuries CE",
+      "summary": "Excavations at Shanga identified successive mosque buildings in an African coastal town connected to Indian Ocean trade. Archaeologists interpret traces of the earliest timber phase as possible evidence of Muslim worship by the late eighth century. The evidence for a mosque is clearer by the early ninth century.",
+      "researchCaution": "The small early structures document worship by part of the settlement. The earliest proposed phase depends on the interpretation of postholes and building orientation.",
+      "sourceLabel": "Mark Horton · Early Muslim Trading Settlements on the East African Coast",
+      "source": "https://www.cambridge.org/core/journals/antiquaries-journal/article/abs/early-muslim-trading-settlements-on-the-east-african-coast-new-evidence-from-shanga/4380B8CD8CC7F45EB77B98FD48C5E766",
+      "peopleMilestone": {
+        "year": 800,
+        "kind": "Mosque archaeology and maritime contact",
+        "profiles": [
+          "swahili-coastal-communities"
+        ],
+        "impact": "Excavations at Shanga identified successive mosque buildings in an African coastal town connected to Indian Ocean trade."
+      },
+      "relatedTimeline": [
+        {
+          "entry": "kilwa-great-mosque",
+          "year": 1050,
+          "label": "Compare monumental mosque architecture at Kilwa"
+        }
+      ],
+      "additionalSources": [
+        [
+          "Early Swahili Mosques · Muslim Cultures of the Indian Ocean",
+          "https://publicatt.unicatt.it/retrieve/15516835-587c-4db6-acbb-2ea4ed6df264/Muslim%20Cultures%20of%20the%20Indian%20Ocean_WEB.pdf#page=237"
+        ]
+      ]
+    },
+    {
+      "id": "kilwa-great-mosque",
+      "name": "Great Mosque of Kilwa Kisiwani",
+      "era": "kingdoms",
+      "kind": "site",
+      "start": 1000,
+      "end": 1300,
+      "center": [
+        39.52,
+        -8.96
+      ],
+      "mapLabel": "Great Mosque of Kilwa Kisiwani",
+      "region": "Kilwa Kisiwani, Tanzania",
+      "period": "11th century CE · first construction",
+      "summary": "The first phase of Kilwa’s Great Mosque dates approximately to the eleventh century. Later construction enlarged the mosque, whose surviving coral-stone structure includes domed and vaulted bays. The building records the growth of Islamic institutions in a Swahili port active in Indian Ocean exchange.",
+      "researchCaution": "The milestone dates the first construction phase. The standing mosque incorporates substantial later work.",
+      "sourceLabel": "UNESCO World Heritage Centre · Kilwa Kisiwani and Songo Mnara",
+      "source": "https://whc.unesco.org/en/list/144/",
+      "peopleMilestone": {
+        "year": 1050,
+        "kind": "Mosque construction and expansion",
+        "profiles": [
+          "swahili-coastal-communities"
+        ],
+        "impact": "The first phase of Kilwa’s Great Mosque dates approximately to the eleventh century."
+      },
+      "relatedTimeline": [
+        {
+          "entry": "shanga-early-mosques",
+          "year": 800,
+          "label": "Compare the early mosques at Shanga"
+        },
+        {
+          "entry": "trade-mogadishu-swahili-ports",
+          "year": 1350,
+          "label": "Explore Swahili maritime trade"
+        }
+      ]
+    },
+    {
+      "id": "first-hijra-aksum",
+      "name": "Early Muslim refugees cross to the Aksumite kingdom",
+      "era": "kingdoms",
+      "kind": "event",
+      "start": 615,
+      "end": 617,
+      "center": [38.72,14.13],
+      "region": "Aksumite kingdom · regional reference",
+      "period": "c. 615–617 CE",
+      "summary": "Early Islamic tradition places a group of Muhammad’s followers in the Christian kingdom of Aksum, where its ruler granted them refuge from persecution in Mecca. The episode is known as the first hijra. It predates Muslim rule in Egypt and the development of Islamic institutions in the Maghreb.",
+      "researchCaution": "The marker locates the Aksumite kingdom. The refugees’ exact landing place and itinerary are uncertain.",
+      "sourceLabel": "UNESCO · The Different Aspects of Islamic Culture",
+      "source": "https://unesdoc.unesco.org/in/rest/annotationSVC/DownloadWatermarkedAttachment/attach_import_c1ffa7fa-260b-427f-ae79-15a38549dbf8?_=244974eng.pdf&from=1&to=527#page=87",
+      "peopleMilestone": {
+        "year": 615,
+        "kind": "Flight and refuge",
+        "profiles": ["aksumites"],
+        "impact": "The first hijra is remembered as an early encounter between the Muslim community and the Christian Aksumite kingdom."
+      }
+    },
+    {
       "id": "egypt-early-islam",
       "demographicRoute": {
         "kind": "campaign",
@@ -29419,6 +29827,10 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
   },
   "thematicMilestones": {
     "Political contacts": [
+      ["kingdoms",740,"amazigh-revolts-740s","Amazigh revolts challenge Umayyad rule"],
+      ["kingdoms",909,"fatimid-kutama-ifriqiya","Kutama support the founding of the Fatimid Caliphate"],
+      ["kingdoms",969,"fatimid-conquest-egypt","The Fatimids take Egypt and found Cairo"],
+      ["modern",1673,"nasir-al-din-senegambia","Nasir al-Din’s reform movement reaches Senegambia"],
       [
         "modern",
         1881,
@@ -30853,6 +31265,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ]
     ],
     "Crafts & art": [
+      ["kingdoms",1498,"al-maghili-askia-legal-counsel","Al-Maghili advises Askia Muhammad on Islamic law"],
+      ["modern",1895,"ahmadu-bamba-muridiyya-wolofal","Ahmadu Bamba, the Muridiyya, and Wolofal"],
       ["modern",1655,"timbuktu-tarikh-al-sudan","Al-Saʿdi’s chronicle of Songhay and Timbuktu"],
       ["farmers",-6000,"djara-mudpans-pottery-transition","Djara and Mudpans · pottery and tool changes"],
       [
@@ -31230,6 +31644,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ]
     ],
     "Architecture": [
+      ["kingdoms",800,"shanga-early-mosques","Early mosques at Shanga"],
+      ["kingdoms",1050,"kilwa-great-mosque","Great Mosque of Kilwa Kisiwani"],
       ["kingdoms",1578,"timbuktu-sankore-rebuilding","Al-Aqib rebuilds Sankore’s sanctuary"],
       [
         "kingdoms",
@@ -31451,6 +31867,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ]
     ],
     "Trade": [
+      ["kingdoms",780,"rustamid-tahert","Rustamid Tahert and Ibadi exchange"],
       ["kingdoms",1520,"timbuktu-manuscript-trade","Manuscript trade and copying in Timbuktu"],
       [
         "modern",
@@ -33799,6 +34216,17 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ]
     ],
     "Religion": [
+      ["kingdoms",972,"al-azhar-mosque","Al-Azhar Mosque in Fatimid Cairo"],
+      ["kingdoms",740,"amazigh-revolts-740s","Amazigh revolts challenge Umayyad rule"],
+      ["kingdoms",780,"rustamid-tahert","Rustamid Tahert and Ibadi exchange"],
+      ["kingdoms",909,"fatimid-kutama-ifriqiya","Kutama support the founding of the Fatimid Caliphate"],
+      ["kingdoms",969,"fatimid-conquest-egypt","The Fatimids take Egypt and found Cairo"],
+      ["kingdoms",1498,"al-maghili-askia-legal-counsel","Al-Maghili advises Askia Muhammad on Islamic law"],
+      ["modern",1673,"nasir-al-din-senegambia","Nasir al-Din’s reform movement reaches Senegambia"],
+      ["modern",1895,"ahmadu-bamba-muridiyya-wolofal","Ahmadu Bamba, the Muridiyya, and Wolofal"],
+      ["kingdoms",800,"shanga-early-mosques","Early mosques at Shanga"],
+      ["kingdoms",1050,"kilwa-great-mosque","Great Mosque of Kilwa Kisiwani"],
+      ["kingdoms",615,"first-hijra-aksum","Early Muslim refugees cross to the Aksumite kingdom"],
       ["kingdoms",1325,"mansa-musa-timbuktu-patronage","Mansa Musa’s patronage in Timbuktu after the hajj"],
       ["kingdoms",1500,"timbuktu-scholarly-networks","Timbuktu’s networks of Islamic learning"],
       ["modern",1608,"ahmad-baba-timbuktu-return","Ahmad Baba returns to Timbuktu"],
@@ -33945,6 +34373,14 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       }
     ],
     "kingdoms": [
+      {"year":740,"entry":"amazigh-revolts-740s","label":"Amazigh revolts challenge Umayyad rule"},
+      {"year":780,"entry":"rustamid-tahert","label":"Rustamid Tahert and Ibadi exchange"},
+      {"year":909,"entry":"fatimid-kutama-ifriqiya","label":"Kutama support the founding of the Fatimid Caliphate"},
+      {"year":969,"entry":"fatimid-conquest-egypt","label":"The Fatimids take Egypt and found Cairo"},
+      {"year":1498,"entry":"al-maghili-askia-legal-counsel","label":"Al-Maghili advises Askia Muhammad on Islamic law"},
+      {"year":800,"entry":"shanga-early-mosques","label":"Early mosques at Shanga"},
+      {"year":1050,"entry":"kilwa-great-mosque","label":"Great Mosque of Kilwa Kisiwani"},
+      {"year":615,"entry":"first-hijra-aksum","label":"Early Muslim refugees cross to the Aksumite kingdom"},
       {"year":1325,"entry":"mansa-musa-timbuktu-patronage","label":"Mansa Musa’s patronage in Timbuktu after the hajj"},
       {"year":1500,"entry":"timbuktu-scholarly-networks","label":"Timbuktu’s networks of Islamic learning"},
       {"year":1520,"entry":"timbuktu-manuscript-trade","label":"Manuscript trade and copying in Timbuktu"},
@@ -36324,6 +36760,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       }
     ],
     "modern": [
+      {"year":1673,"entry":"nasir-al-din-senegambia","label":"Nasir al-Din’s reform movement reaches Senegambia"},
+      {"year":1895,"entry":"ahmadu-bamba-muridiyya-wolofal","label":"Ahmadu Bamba, the Muridiyya, and Wolofal"},
       {"year":1608,"entry":"ahmad-baba-timbuktu-return","label":"Ahmad Baba returns to Timbuktu"},
       {"year":1655,"entry":"timbuktu-tarikh-al-sudan","label":"Al-Saʿdi’s chronicle of Songhay and Timbuktu"},
       {
@@ -78719,6 +79157,94 @@ function fitMapRecord({points,label}) {
 
 const guidedJourneys = [
   {
+    id:'islam-in-africa',title:'Islam in Africa · Early encounters and westward networks',
+    intro:'Trace early refuge across the Red Sea, the growth of Muslim institutions in North Africa, and the routes through which Islam reached the western Sahel. Choose branches for different communities along the way.',
+    layers:['trade-routes','people-migration-layer'],
+    stops:[
+      {entry:'first-hijra-aksum',year:615,branches:['islam-swahili'],text:'Begin with refuge in the Christian Aksumite kingdom. The Swahili branch follows a separate history of Muslim communities on the Indian Ocean coast.'},
+      {entry:'egypt-early-islam',year:642,branches:['islam-fatimid-egypt'],text:'Move to Egypt, where conquest established Muslim rule. Religious change among local communities unfolded over generations. The Egypt branch follows the later Fatimid conquest and the building of Al-Azhar.'},
+      {entry:'makuria-baqt',year:652,text:'Along the Nile, diplomacy produced the Baqt between Muslim-ruled Egypt and Christian Makuria. The agreement helps explain how neighboring states maintained ties across a religious frontier.'},
+      {entry:'kairouan-islam',year:670,branches:['islam-amazigh'],text:'Kairouan grew from a garrison into a center of worship and learning. Follow the Amazigh branch to see how different communities shaped Islam in the Maghreb and Sahara.'},
+      {entry:'western-sahel-islam-contact',year:800,branches:['islam-soninke'],text:'Ibadi merchants linked Maghrebi markets and the western Sahel. Follow the Soninke branch to see how Muslim merchants and Wagadu’s court interacted.'},
+      {entry:'takrur-islam',year:1040,branches:['islam-wolof-seereer','islam-fulbe'],text:'War Jabi’s adoption of Islam marks a change at Takrur’s court. The branches show how religious change unfolded on different timelines in the Senegal Valley and beyond.'},
+      {entry:'mansa-musa-timbuktu-patronage',year:1325,branches:['islam-mande','islam-hausa'],text:'Mansa Musa’s patronage after the hajj connected Mali with scholars and supported mosque construction. Follow the Mande branch for Juula teaching networks, or trace their links to Hausaland.'},
+      {entry:'al-maghili-askia-legal-counsel',year:1498,branches:['islam-hausa'],text:'At Gao, Askia Muhammad sought written advice on Islamic government from al-Maghili, a Maghrebi scholar who also taught at Kano.'},
+      {entry:'timbuktu-scholarly-networks',year:1500,branches:['islam-hausa'],text:'At Timbuktu, teachers and students used Arabic manuscripts to transmit law and religious learning. The Hausa branch follows a later example of Arabic script adapted to African languages.'}
+    ]
+  },
+  {
+    id:'islam-amazigh',title:'Amazigh communities',branchOnly:true,layers:['trade-routes','political-influence'],
+    stops:[
+      {entry:'kairouan-islam',year:670,text:'The expansion of Muslim rule brought new institutions into a Maghreb inhabited by diverse Amazigh communities.'},
+      {entry:'amazigh-revolts-740s',year:740,text:'Amazigh coalitions challenged Umayyad governors. Kharijite movements helped shape part of the opposition and the political landscape that followed.'},
+      {entry:'rustamid-tahert',year:780,branches:['islam-soninke'],text:'Tahert became a center of Ibadi government and exchange. Follow the Soninke branch to see the communities at the other end of Saharan trade connections.'},
+      {entry:'fatimid-kutama-ifriqiya',year:909,branches:['islam-fatimid-egypt'],text:'Kutama support helped an Ismaʿili movement overthrow the Aghlabids. The Egypt branch follows the Fatimids east to Cairo.'},
+      {entry:'wargla-mzab-ibadi-settlement',year:1050,text:'Ibadi families helped build communities in the M’Zab. Their oasis settlements show how religious affiliation shaped migration and the built environment.'},
+      {entry:'almoravid-awdaghust-1054',year:1054,branches:['islam-soninke'],text:'The Sanhaja-led Almoravid movement reached Awdaghost. The capture of a caravan town shows political and religious power intersecting with trade. Continue into the Soninke branch to compare this with Wagadu’s merchant communities.'}
+    ]
+  },
+  {
+    id:'islam-fatimid-egypt',title:'Fatimid Egypt and Al-Azhar',branchOnly:true,layers:[],
+    stops:[
+      {entry:'fatimid-kutama-ifriqiya',year:909,text:'Start in Ifriqiya, where Kutama support helped establish the Fatimid Caliphate.'},
+      {entry:'fatimid-conquest-egypt',year:969,text:'The Fatimid conquest led to the founding of Cairo and the establishment of new Ismaʿili institutions.'},
+      {entry:'al-azhar-mosque',year:972,text:'Al-Azhar was built as a congregational mosque under the Fatimids and grew into a center of teaching.'}
+    ]
+  },
+  {
+    id:'islam-swahili',title:'Muslim communities on the Swahili coast',branchOnly:true,layers:['trade-routes'],
+    stops:[
+      {entry:'shanga-early-mosques',year:800,text:'At Shanga, successive mosque buildings document early Muslim worship in an African port linked to Indian Ocean trade.'},
+      {entry:'kilwa-great-mosque',year:1050,text:'Kilwa’s Great Mosque shows how religious institutions and monumental architecture grew in a Swahili trading port.'},
+      {entry:'trade-mogadishu-swahili-ports',year:1350,text:'Compare several East African ports connected by maritime exchange. Local Muslim communities developed over centuries.'}
+    ]
+  },
+  {
+    id:'islam-soninke',title:'Soninke and Wagadu',branchOnly:true,layers:['trade-routes','political-influence'],
+    stops:[
+      {entry:'western-sahel-islam-contact',year:800,text:'Written sources describe Ibadi merchant connections between the central Maghreb and towns in the western Sahel.'},
+      {entry:'wagadu-muslim-merchants',year:1068,branches:['islam-mande'],text:'Al-Bakri described a Muslim trading town and Muslims serving at Wagadu’s court, where local religious traditions continued. Follow the Mande branch to compare with later patronage and teaching networks.'}
+    ]
+  },
+  {
+    id:'islam-mande',title:'Mande and Wangara / Juula',branchOnly:true,layers:['trade-routes','people-migration-layer'],
+    stops:[
+      {entry:'koy-komboro-conversion',year:1285,text:'Djenné’s founding tradition ties Koy Komboro’s conversion to the building of the original Friday mosque.'},
+      {entry:'mansa-musa-timbuktu-patronage',year:1325,text:'After the hajj, Mansa Musa sponsored building at Timbuktu and brought men of learning to Mali, according to historical accounts.'},
+      {entry:'salim-suwari-scholarly-tradition',year:1500,branches:['islam-hausa'],text:'The Suwari tradition linked Muslim teachers and merchant communities across generations. The Hausa branch follows another connection through Wangara scholars at Kano.'}
+    ]
+  },
+  {
+    id:'islam-wolof-seereer',title:'Wolof and Seereer communities',branchOnly:true,layers:['political-influence'],
+    stops:[
+      {entry:'takrur-islam',year:1040,text:'Takrur provides an early regional reference. The conversion of its ruler gives no single date for wider adoption in Senegambia.'},
+      {entry:'nasir-al-din-senegambia',year:1673,text:'Nasir al-Din’s reform movement briefly gained power in several Senegambian kingdoms before its allies lost ground.'},
+      {entry:'saalum-maba-1860s',year:1865,text:'Maba Diakhou Ba’s reform movement transformed politics in Saalum. The rulers of neighboring Siin pursued their own religious and political aims.'},
+      {entry:'wolof-islam-wider',year:1890,text:'Sufi institutions and Muslim affiliation expanded in many Wolof communities during the late nineteenth and early twentieth centuries.'},
+      {entry:'ahmadu-bamba-muridiyya-wolofal',year:1895,text:'Colonial authorities exiled Ahmadu Bamba. His disciples used Wolofal to circulate teachings and record the history of the Muridiyya.'},
+      {entry:'sereer-bandia-islam',year:1930,text:'Bandia documents later adoption among some Sereer-Safèn households. Other Seereer communities followed different paths.'}
+    ]
+  },
+  {
+    id:'islam-fulbe',title:'Fulani / Fulɓe communities',branchOnly:true,layers:['people-migration-layer','political-influence'],
+    stops:[
+      {entry:'fuuta-tooro-muslim-networks',year:1600,text:'Explore Muslim learning and adoption in the Senegal Valley before the eighteenth-century reform states.'},
+      {entry:'nasir-al-din-senegambia',year:1673,text:'Nasir al-Din’s movement brought clerical reform into regional politics before the later Torodbe movement.'},
+      {entry:'fuuta-jaloo-imamate',year:1750,text:'In Fuuta Jaloo, Muslim reform contributed to the formation of an imamate in a distinct regional setting.'},
+      {entry:'fuuta-tooro-islam-reform',year:1776,text:'Return to Fuuta Tooro for the Torodbe reform movement and the political changes it brought.'},
+      {entry:'sokoto',year:1804,branches:['islam-hausa'],text:'At Sokoto, Fulɓe leadership and Hausa communities both shaped the emirates. The Hausa branch follows earlier contact at Kano and later writing associated with Sokoto.'}
+    ]
+  },
+  {
+    id:'islam-hausa',title:'Hausa communities',branchOnly:true,layers:['trade-routes','political-influence'],
+    stops:[
+      {entry:'kano-muslim-networks',year:1470,text:'Kano’s chronicles associate Wangara scholars with Islam at court. They differ on the timing of the arrivals.'},
+      {entry:'al-maghili-askia-legal-counsel',year:1498,text:'Al-Maghili’s career connected Kano and Gao. His surviving replies to Askia Muhammad show how legal scholarship traveled across the Sahel.'},
+      {entry:'sokoto',year:1804,text:'The Sokoto Caliphate changed political and religious institutions across several Hausa emirates, with Fulɓe and Hausa participation.'},
+      {entry:'sokoto-ajami-nana-asmau',year:1840,text:'Nana Asma’u’s works in Hausa and Fulfulde Ajami show how scholars adapted Arabic script to teach in regional languages.'}
+    ]
+  },
+  {
     id:'holocene-waterways', title:'From a wetter Sahara to desert landscapes',
     intro:'Follow lake, river, and settlement evidence across the Sahara and Sahel.',
     layers:['paleogeography'],
@@ -78840,9 +79366,26 @@ function renderJourney() {
   byId('journey-title').textContent = journey.title;
   byId('journey-stop').textContent = (index+1)+' of '+journey.stops.length+' · '+entry.name;
   byId('journey-description').textContent = stop.text;
-  byId('journey-previous').disabled = index===0;
+  const previous = byId('journey-previous');
+  previous.disabled = index===0 && !activeJourney.parent;
+  previous.textContent = index===0 && activeJourney.parent ? 'Back to branch point' : 'Previous stop';
   byId('journey-next').hidden = index===journey.stops.length-1;
   byId('journey-return').hidden = atStop;
+  const branches = byId('journey-branches');
+  branches.replaceChildren();
+  branches.hidden = !stop.branches?.length;
+  for (const branchId of stop.branches ?? []) {
+    const branch = guidedJourneys.find(item=>item.id===branchId);
+    const button = make('button','Follow '+branch.title);
+    button.type = 'button';
+    button.addEventListener('click',()=>{
+      const parent = activeJourney;
+      activeJourney = {id:branchId,index:0,layerSettings:parent.layerSettings,parent};
+      goToJourneyStop(0);
+      byId('journey-title').focus();
+    });
+    branches.append(button);
+  }
 }
 
 function goToJourneyStop(index) {
@@ -78865,6 +79408,7 @@ function showJourneyPicker() {
   const list = byId('journey-options');
   list.replaceChildren();
   for (const journey of guidedJourneys) {
+    if (journey.branchOnly && activeJourney?.id!==journey.id) continue;
     const item = make('article','');
     const start = make('button',activeJourney?.id===journey.id ? 'Resume journey' : 'Start journey');
     start.type = 'button';
@@ -78885,7 +79429,15 @@ function showJourneyPicker() {
 }
 
 byId('journeys-open').addEventListener('click',showJourneyPicker);
-byId('journey-previous').addEventListener('click',()=>goToJourneyStop(activeJourney.index-1));
+byId('journey-previous').addEventListener('click',()=>{
+  if (activeJourney.index>0) {
+    goToJourneyStop(activeJourney.index-1);
+  } else if (activeJourney.parent) {
+    activeJourney = activeJourney.parent;
+    goToJourneyStop(activeJourney.index);
+    byId('journey-title').focus();
+  }
+});
 byId('journey-next').addEventListener('click',()=>goToJourneyStop(activeJourney.index+1));
 byId('journey-return').addEventListener('click',()=>goToJourneyStop(activeJourney.index));
 byId('journey-end').addEventListener('click',()=>{
