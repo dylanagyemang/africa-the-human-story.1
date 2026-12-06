@@ -291,7 +291,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 </head>
 <body>
 <div class="shell">
-<header class="mast"><h1 class="brand"><a id="atlas-home" href="index.html" aria-label="Africa: The Human Story home">AFRICA<span>THE HUMAN STORY</span></a></h1><div class="view-controls" aria-label="Atlas views"><button id="atlas-view" type="button" aria-pressed="true">Timeline</button><button id="people-view" type="button" aria-pressed="false">Peoples</button><button id="atlas-search-open" type="button" aria-haspopup="dialog">Search</button><button id="journeys-open" type="button" aria-haspopup="dialog">Guided journeys</button><button id="batch-open" type="button" aria-haspopup="dialog">Archaeology catalog</button><button id="books-open" type="button">Books &amp; references</button><a href="about.html">About the Atlas</a><a href="feedback.html">Feedback</a></div></header>
+<header class="mast"><h1 class="brand"><a id="atlas-home" href="index.html" aria-label="Africa: The Human Story home">AFRICA<span>THE HUMAN STORY</span></a></h1><div class="view-controls" aria-label="Atlas views"><button id="atlas-view" type="button" aria-pressed="true">Timeline</button><button id="people-view" type="button" aria-pressed="false">Peoples</button><button id="atlas-search-open" type="button" aria-haspopup="dialog">Search</button><button id="journeys-open" type="button" aria-haspopup="dialog">Guided journeys</button><button id="batch-open" type="button" aria-haspopup="dialog">Archaeology catalog</button><button id="books-open" type="button">Books &amp; references</button><a href="about.html">About the Atlas</a><a href="feedback.html" aria-haspopup="dialog">Feedback</a></div></header>
 <section id="people-search" hidden><label for="people-region">Region</label><select id="people-region"><option value="west">West Africa</option><option value="north">North Africa</option><option value="central">Central Africa</option><option value="east">East Africa</option><option value="southern">Southern Africa</option><option value="all">All regions</option></select><label for="people-browse">Browse by</label><select id="people-browse"><option value="language">Language family</option><option value="polity">Kingdoms &amp; empires</option><option value="prehistoric">Prehistoric peoples &amp; hominins</option></select><label for="people-family" id="people-family-label">Language family</label><select id="people-family"></select><label for="people-group" id="people-group-label">Group</label><select id="people-group"></select><label for="people-polity" id="people-polity-label" hidden>Kingdom or state</label><select id="people-polity" hidden></select><label for="people-branch" id="people-branch-label" hidden>Within group</label><select id="people-branch" hidden></select><button id="people-region-map" type="button">Show overview map</button><button id="people-multi-select" type="button" aria-pressed="false">Select multiple peoples</button><small id="people-selection-count" role="status"></small><label for="people-query">Find a people</label><input id="people-query" type="search" placeholder="Search names, places, or kingdoms"><details id="people-directory"><summary id="people-directory-label">Browse profiles</summary><small id="people-site-key" class="muted" hidden>(H) Historical center or archaeological site</small><div id="people-results"></div></details></section>
 <nav class="eras" id="eras" aria-label="Historical eras"></nav>
 <main class="atlas">
@@ -98249,6 +98249,24 @@ batchLayer.addEventListener('change',renderMapEntries);
 renderBatchCatalog();
 
 openAtlasFromLocation();
+</script>
+<dialog id="atlas-feedback" aria-label="Atlas feedback" style="width:min(44rem,calc(100% - 2rem));padding:0;background:#090e11;color:#f0e9db;border:1px solid #566465;border-radius:.72rem">
+  <form method="dialog" style="display:flex;justify-content:flex-end;padding:.5rem .75rem">
+    <button type="submit">Close feedback</button>
+  </form>
+  <iframe title="Atlas feedback form" style="display:block;width:100%;height:min(70vh,39rem);border:0"></iframe>
+</dialog>
+<script>
+(() => {
+  const dialog = document.getElementById('atlas-feedback');
+  const frame = dialog.querySelector('iframe');
+  document.querySelector('.view-controls a[href="feedback.html"]').addEventListener('click', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    if (!frame.hasAttribute('src')) frame.src = event.currentTarget.href;
+    dialog.showModal();
+  });
+})();
 </script>
 </body>
 </html>
