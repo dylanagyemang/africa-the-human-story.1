@@ -22025,6 +22025,12 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "kanem-muslim-court",
+      "peopleContext": ["kanembu"],
+      "relatedTimeline": [
+        {"entry":"kanem","year":1090,"label":"Explore the Kingdom of Kanem"},
+        {"entry":"trade-fezzan-kanem","year":1090,"label":"Follow the Saharan caravan route to Kanem"},
+        {"entry":"kanem-cairo-school","year":1250,"label":"See Kanem’s scholarly ties with Cairo"}
+      ],
       "name": "Muslim rule at the Kanem court",
       "era": "kingdoms",
       "kind": "region",
@@ -22098,6 +22104,11 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "kanem-cairo-school",
+      "peopleContext": ["kanembu","nile-valley"],
+      "relatedTimeline": [
+        {"entry":"kanem-dunama-reforms","year":1250,"label":"Explore Dunama Dibalemi’s religious patronage"},
+        {"entry":"borno-old-kanembu-ajami","year":1669,"label":"See later Qur’anic scholarship in Old Kanembu"}
+      ],
       "demographicRoute": {
         "kind": "contact",
         "label": "Scholarly links from Kanem to Cairo. The travel itinerary is uncertain.",
@@ -79469,8 +79480,8 @@ const guidedJourneys = [
     stops:[
       {entry:'first-hijra-aksum',year:615,branches:['islam-horn','islam-swahili'],text:'Begin with refuge in the Christian Aksumite kingdom. The Horn and Swahili branches follow later Muslim communities in distinct highland and coastal settings.'},
       {entry:'egypt-early-islam',year:642,branches:['islam-fatimid-egypt'],text:'Move to Egypt, where conquest established Muslim rule. Religious change among local communities unfolded over generations. The Egypt branch follows the later Fatimid conquest and the building of Al-Azhar.'},
-      {entry:'makuria-baqt',year:652,branches:['islam-nile-valley'],text:'Along the Nile, diplomacy produced the Baqt between Muslim-ruled Egypt and Christian Makuria. Follow the Nile branch for later changes in royal patronage at Old Dongola and Sennar.'},
-      {entry:'kairouan-islam',year:670,branches:['islam-amazigh'],text:'Kairouan grew from a garrison into a center of worship and learning. Follow the Amazigh branch to see how different communities shaped Islam in the Maghreb and Sahara.'},
+      {entry:'makuria-baqt',year:652,branches:['islam-nile-valley'],text:'Along the Nile, diplomacy produced the Baqt between Muslim-ruled Egypt and Christian Makuria. Follow the Sudan branch to explore later changes in Nubia, Sennar and Darfur.'},
+      {entry:'kairouan-islam',year:670,branches:['islam-amazigh','islam-kanem-bornu'],text:'Kairouan grew from a garrison into a center of worship and learning. Follow the Amazigh branch across the Maghreb and Sahara, or trace Saharan exchange and Islamic scholarship in Kanem–Bornu.'},
       {entry:'western-sahel-islam-contact',year:800,branches:['islam-soninke'],text:'Ibadi merchants linked Maghrebi markets and the western Sahel. Follow the Soninke branch to see how Muslim merchants and Wagadu’s court interacted.'},
       {entry:'takrur-islam',year:1040,branches:['islam-wolof-seereer','islam-fulbe'],text:'War Jabi’s adoption of Islam marks a change at Takrur’s court. The branches show how religious change unfolded on different timelines in the Senegal Valley and beyond.'},
       {entry:'gao-ancien-muslim-gravestone-1210',year:1210,text:'A Muslim gravestone near Gao Ancien appears to bear a local Songhay name. It offers evidence of adoption beyond the better-documented court.'},
@@ -79491,11 +79502,29 @@ const guidedJourneys = [
     ]
   },
   {
-    id:'islam-nile-valley',title:'Makuria and Funj Sennar',branchOnly:true,layers:['political-influence'],
+    id:'islam-nile-valley',title:'Islam in Sudan · Nubia, Sennar and Darfur',branchOnly:true,layers:['political-influence','trade-routes'],
     stops:[
       {entry:'makuria-baqt',year:652,text:'The Baqt linked Christian Makuria and Muslim-ruled Egypt through diplomacy.'},
       {entry:'dongola-throne-hall-mosque',year:1317,text:'A dated inscription marks the dedication of a mosque in Old Dongola’s former royal hall.'},
-      {entry:'funj-amara-dunqas-islam',year:1523,text:'Farther south on the Blue Nile, a visitor describes Amara Dunqas as Muslim in the early years of the Funj Sultanate.'}
+      {entry:'dotawo-gebel-adda',year:1483,text:'Christian royal authority survived in northern Nubia after the Old Dongola mosque dedication. The late inscription helps trace the different paths taken within Nubia.'},
+      {entry:'funj-amara-dunqas-islam',year:1523,text:'Farther south on the Blue Nile, a visitor describes Amara Dunqas as Muslim in the early years of the Funj Sultanate. The account dates the ruler’s affiliation, while wider adoption was gradual.'},
+      {entry:'darfur-sultanate',year:1750,text:'West of the Nile, Fur rulers of the Keira dynasty governed a separate Muslim sultanate centered on Darfur.'},
+      {entry:'trade-nile-darfur-arbain',year:1820,text:'Follow the Forty Days Road between Darfur and Egypt. Caravan commerce connected the two regions and included the forced movement of enslaved people.'},
+      {entry:'mahdiyya-sudan',year:1885,text:'Muhammad Ahmad’s Mahdist movement took Khartoum and established a state. This was a later religious and political movement in regions where Muslim communities were already established.'}
+    ]
+  },
+  {
+    id:'islam-kanem-bornu',title:'Islam in Kanem–Bornu and around Lake Chad',branchOnly:true,
+    layers:['trade-routes','people-migration-layer','political-influence'],
+    stops:[
+      {entry:'trade-fezzan-kanem',year:1050,text:'Follow the caravan corridor from the Mediterranean through Fezzan and Kawar to Lake Chad. Commerce brought Kanem into contact with Muslim communities north of the desert.'},
+      {entry:'kanem-muslim-court',year:1090,text:'Traditions associate Hummay and the early Sayfawa with Muslim rule at Kanem’s court. The chronology of the earliest rulers is uncertain.'},
+      {entry:'kanem-dunama-reforms',year:1250,text:'Under Mai Dunama Dibalemi, Kanem supported Muslim scholars and extended its influence toward the Sahara. His court also exchanged embassies with Hafsid Tunis.'},
+      {entry:'kanem-cairo-school',year:1250,frame:[[12,10],[33,32]],text:'Scholars from Kanem established a Maliki school in Cairo. This was a connection between Lake Chad and the Nile through study and travel.'},
+      {entry:'sayfawa-kanem-bornu-relocation',year:1390,text:'The Sayfawa court moved west of Lake Chad under pressure from Bulala rivals. Follow the court’s relocation from Kanem to Bornu.'},
+      {entry:'bornu',year:1472,text:'Ali Gaji established a fortified capital at Birni Ngazargamu. Kanuri became widely used in the sultanate, while Old Kanembu remained important in Qur’anic scholarship.'},
+      {entry:'baguirmi-muslim-court',year:1575,text:'In neighboring Baguirmi, Mbang Abdullah adopted Islam. The court drew on Fulɓe scholarship and shared some political practices with Bornu.'},
+      {entry:'borno-old-kanembu-ajami',year:1669,text:'Old Kanembu glosses show how Bornu’s scholars used Arabic-derived writing to explain the Qur’an. A commentary dated 1669 anchors evidence for a tradition that began earlier.'}
     ]
   },
   {
