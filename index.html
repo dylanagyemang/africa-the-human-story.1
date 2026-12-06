@@ -96775,13 +96775,13 @@ const guidedJourneys = [
     ]
   },
   {
-    id:'writing-north-west-africa',title:'Writing in North and West Africa',
-    intro:'Compare scripts that record languages with graphic traditions that convey concepts. Dates refer to the selected inscriptions, manuscripts or archaeological contexts.',
+    id:'writing-north-west-africa',title:'Writing',
+    intro:'Explore writing and graphic traditions across Africa through inscriptions, manuscripts, court records and trade letters.',
     layers:[],
     stops:[
-      {entry:'abydos-early-hieroglyphic-writing',year:-3250,text:'Small inscribed tags from Abydos preserve early evidence of Egyptian writing.'},
+      {entry:'abydos-early-hieroglyphic-writing',year:-3250,branches:['writing-nile-valley'],text:'Small inscribed tags from Abydos preserve early evidence of Egyptian writing. Follow the Nile Valley branch from these tags to legal documents from Qasr Ibrim.'},
       {entry:'egypt-hieratic-heqanakht',year:-1940,text:'Hieratic brought Egyptian writing onto papyrus for correspondence and accounts, as the Heqanakht letters show.'},
-      {entry:'carthage-early-phoenician-inscriptions',year:-775,text:'Early written finds from Carthage trace the Phoenician alphabet’s use in North Africa.'},
+      {entry:'carthage-early-phoenician-inscriptions',year:-775,branches:['writing-maghreb-and-sahara'],text:'Early written finds from Carthage trace the Phoenician alphabet’s use in North Africa. Follow the branch to compare Punic, Libyco-Berber, Tifinagh and Ajami evidence.'},
       {entry:'egypt-demotic-early-use',year:-650,text:'Demotic developed for practical writing in Egypt and was used for contracts, business and literature.'},
       {entry:'elephantine-aramaic-documents',year:-449,text:'Aramaic documents from Elephantine show how a Jewish community recorded marriages, property and other legal matters.'},
       {entry:'meroe-meroitic-writing',year:-200,text:'At Meroë, Kushite scribes wrote their own language in a monumental and a cursive script.'},
@@ -96790,7 +96790,7 @@ const guidedJourneys = [
       {entry:'lepcis-neo-punic-latin',year:1,text:'Neo-Punic appeared alongside Latin in public inscriptions at Lepcis Magna under Roman rule.'},
       {entry:'philae-final-egyptian-inscriptions',year:394,text:'Philae preserves the latest dated examples of Egyptian hieroglyphic and Demotic writing.'},
       {entry:'egypt-coptic-writing',year:400,text:'Coptic used a Greek-based alphabet with additional signs to write Egyptian. Early Christian manuscripts preserve this tradition.'},
-      {entry:'calabar-terracotta-graphic-motifs',year:1000,text:'Calabar terracottas preserve motifs that researchers compare with later Nsibidi signs. The pottery dates anchor the comparison.'},
+      {entry:'calabar-terracotta-graphic-motifs',year:1000,branches:['writing-graphic-traditions'],text:'Calabar terracottas preserve motifs that researchers compare with later Nsibidi signs. Follow the graphic traditions branch to compare the pottery with documented uses of Adinkra and Nsibidi.'},
       {entry:'tadmakka-muslim-inscriptions',year:1068,text:'Tadmakka preserves dated Arabic funerary inscriptions alongside rock inscriptions in Arabic and Tifinagh. The rock inscriptions are harder to date.'},
       {entry:'gao-saney-stelae',year:1088,text:'Dated funerary stelae at Gao-Saney provide early examples of Arabic writing on the Middle Niger.'},
       {entry:'old-nubian-qasr-ibrim-documents',year:1180,text:'Legal records show Old Nubian in practical use. Its alphabet drew on Coptic and Greek writing and included signs from Meroitic.'},
@@ -96813,15 +96813,47 @@ const guidedJourneys = [
       {entry:'tadmakka-muslim-inscriptions',year:1068,text:'Arabic funerary inscriptions survive at Tadmakka, a caravan town. Nearby rock inscriptions include Arabic and Tifinagh.'},
       {entry:'bentyia-songhay-ajami',year:1300,text:'Find Songhay words and titles in Arabic funerary inscriptions. Ajami uses Arabic letters to write languages such as Songhay or Wolof.'},
       {entry:'soninke-wangara-merchant-diaspora',year:1400,text:'Some Wangara lineages may trace back to Soninke merchant communities near Wagadu. In the Djenné–Begho network, merchants also known as Juula included families of varied origins.'},
-      {entry:'trade-wangara-forest-trade',year:1450,text:'Follow the Djenné–Begho trade corridor. Merchant networks created ties between Niger Bend markets and the forest edge, where Muslim scholars from Begho later entered the service of Gonja rulers.'},
+      {entry:'trade-wangara-forest-trade',year:1450,branches:['wangara-juula-dispersal'],text:'Follow the Djenné–Begho trade corridor. Merchant networks created ties between Niger Bend markets and the forest edge, where Muslim scholars from Begho later entered the service of Gonja rulers.'},
       {entry:'kano-muslim-networks',year:1470,text:'Kano’s chronicles link Wangara scholars to the court. The accounts give different dates for their arrival.'},
       {entry:'timbuktu-tarikh-al-sudan',year:1655,text:'Al-Saʿdi’s Arabic chronicle records Songhay history and the political changes that followed the Saadian conquest.'},
       {entry:'gonja-arabic-chronicles',year:1751,text:'Juula-linked scholars in Gonja recorded reigns and wars in Arabic annals and committed oral accounts of the kingdom’s origins to writing.'},
-      {entry:'wolofal-writing-1817',year:1817,text:'A bilingual diplomatic record shows Wolof written with adapted Arabic letters.'},
+      {entry:'wolofal-writing-1817',year:1817,branches:['writing-after-1600'],text:'A bilingual diplomatic record shows Wolof written with adapted Arabic letters. Follow the branch to compare other Ajami examples and later scripts.'},
       {entry:'kumasi-arabic-court-writing',year:1820,text:'A Muslim adviser from a Gonja scholarly family helped produce a history commissioned by the Asantehene. Arabic correspondence also linked Kumasi with Gonja, Dagbon and Mamprugu.'},
       {entry:'vai-syllabary-early',year:1833,text:'Vai writers developed a syllabary for their language in the nineteenth century.'},
       {entry:'timbuktu-arabic-trade-letters',year:1860,text:'Read about the letters of Ṣanbu and Anjay, enslaved agents in a Ghadames merchant network. Their Arabic correspondence records prices, accounts and shipments across the Niger Bend.'},
       {entry:'maninka-nko-literary-movement',year:1949,text:'Sulemaana Kantè developed N’Ko for Mande languages, with its own alphabet and conventions.'}
+    ]
+  },
+  {
+    id:'writing-nile-valley',title:'Writing in the Nile Valley',branchOnly:true,layers:[],
+    intro:'Compare writing on tags, papyrus and stone across Egypt and Nubia.',
+    stops:[
+      {entry:'abydos-early-hieroglyphic-writing',year:-3250,text:'Inscribed tags from Abydos preserve early evidence of Egyptian writing.'},
+      {entry:'egypt-hieratic-heqanakht',year:-1940,text:'The Heqanakht papyri preserve household instructions and accounts in hieratic.'},
+      {entry:'egypt-demotic-early-use',year:-650,text:'Demotic was used for contracts, accounts and literature.'},
+      {entry:'elephantine-aramaic-documents',year:-449,text:'Aramaic documents record marriages, property and other legal matters at Elephantine.'},
+      {entry:'meroe-meroitic-writing',year:-200,text:'Kushite scribes wrote Meroitic in monumental and cursive forms.'},
+      {entry:'rosetta-decree-scripts',year:-196,text:'One royal decree appears in Egyptian hieroglyphs, Demotic and Greek.'},
+      {entry:'egypt-coptic-writing',year:400,text:'Coptic used a Greek-based alphabet with additional letters to write Egyptian.'},
+      {entry:'old-nubian-qasr-ibrim-documents',year:1180,text:'Legal documents from Qasr Ibrim show Old Nubian in everyday use.'}
+    ]
+  },
+  {
+    id:'writing-maghreb-and-sahara',title:'Writing in the Maghreb and Sahara',branchOnly:true,layers:[],
+    stops:[
+      {entry:'carthage-early-phoenician-inscriptions',year:-775,text:'Early inscriptions show Phoenician writing at Carthage.'},
+      {entry:'dougga-libyco-berber-inscription',year:-138,text:'Compare Libyco-Berber and Punic on the same inscription.'},
+      {entry:'lepcis-neo-punic-latin',year:1,text:'Public inscriptions at Lepcis Magna used Neo-Punic alongside Latin.'},
+      {entry:'tadmakka-muslim-inscriptions',year:1068,text:'Dated Arabic funerary inscriptions survive at Tadmakka. Nearby Arabic and Tifinagh rock inscriptions are harder to date.'},
+      {entry:'tamasheq-ajami-early-manuscript',year:1550,text:'A manuscript attributed to the sixteenth century offers provisional evidence of Tamasheq written with Arabic letters.'}
+    ]
+  },
+  {
+    id:'writing-graphic-traditions',title:'Graphic traditions in West Africa',branchOnly:true,layers:[],
+    stops:[
+      {entry:'calabar-terracotta-graphic-motifs',year:1000,text:'Researchers compare Calabar terracotta motifs with later Nsibidi signs. The archaeological dates apply to the pottery.'},
+      {entry:'adinkra-cloth-1817',year:1817,text:'Stamped Adinkra motifs on a cloth collected at Kumasi convey ideas and proverbs.'},
+      {entry:'nsibidi-cross-river',year:1905,text:'A 1905 report documents Nsibidi in use in the Cross River region. Later descriptions record signs used across several media and social settings.'}
     ]
   },
   {
