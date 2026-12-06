@@ -15956,8 +15956,12 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "region": "Southern Benin · lake sediment record",
       "mapLabel": "Lake Sélé pollen",
       "geographyStudy": "Lake Sélé pollen",
-      "summary": "Pollen and geochemical evidence indicate forest fragmentation and savanna expansion between about 4,500 and 3,400 calibrated years before present. A wetter interval later supported a forest–savanna mosaic. The record describes vegetation change in a tropical forest margin.",
-      "researchCaution": "Approximate dates and study location. Preliminary under the atlas’s two-book cross-verification standard.",
+      "comparisonRegions": [
+        {"label":"Dahomey Gap · drying and savanna expansion","center":[1.65,7.15],"radius":[1.75,1.2]}
+      ],
+      "comparisonLegend": "Shading locates the Dahomey Gap. The Lake Sélé core provides local evidence of drying and savanna expansion.",
+      "summary": "Lake Sélé pollen records a decline in rainforest vegetation and an expansion of savanna in southern Benin around 2550–1450 BCE. Pollen and sediment chemistry led Salzmann and Hoelzmann to associate the change with drier conditions. A wetter interval later supported a forest–savanna mosaic before drier conditions returned around 850 CE.",
+      "researchCaution": "The shading shows the broad Dahomey Gap region around the Lake Sélé study site. A single core cannot locate the ancient forest edge or date vegetation change throughout the region. Preliminary under the atlas’s two-book cross-verification standard.",
       "sourceLabel": "Salzmann and Hoelzmann · Late Holocene Dahomey Gap",
       "source": "https://doi.org/10.1191/0959683605hl799rp"
     },
@@ -16901,6 +16905,9 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "lake-yoa-saharan-drying",
+      "relatedTimeline": [
+        {"entry":"northern-chad-drying","year":-2350,"label":"See increased dust mobilization in northern Chad"}
+      ],
       "geographyStudy": "Lake Yoa sediments",
       "name": "Lake Yoa · gradual Saharan drying",
       "era": "farmers",
@@ -22748,6 +22755,10 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     {
       "id": "northern-chad-drying",
       "name": "Northern Chad: gradual Holocene drying",
+      "comparisonRegions": [
+        {"label":"Northern Chad · drying and dust mobilization","center":[20.8,20.4],"radius":[2.25,1.65]}
+      ],
+      "comparisonLegend": "Shading locates the northern Chad study region. Lake Yoa sediments record rising dust mobilization from about 2350 BCE.",
       "era": "kingdoms",
       "groups": [
         "farmers",
@@ -22758,21 +22769,20 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "dateSystem": "BCE",
       "period": "Approx. 2350–750 BCE, converted from calibrated source dates",
       "center": [
-        20.5,
-        23.5
-      ],
-      "radius": [
-        27,
-        25
+        20.8,
+        20.4
       ],
       "region": "Northern Chad · broad study area",
-      "summary": "A continuous northern-Chad record describes gradual drying over roughly six millennia, with large-scale dust mobilization beginning around 2350 BCE and the present desert ecosystem and regional wind regime established around 750 BCE. This is one regional record, not a Sahara-wide boundary.",
+      "summary": "Lake Yoa sediments record gradual drying in northern Chad over roughly six millennia. As tree and grass cover declined, large-scale dust mobilization began around 2350 BCE. The desert ecosystem and regional wind regime were established by about 750 BCE.",
       "sourceLabel": "Kröpelin et al. · Climate-Driven Ecosystem Succession in the Sahara (2008)",
       "source": "https://doi.org/10.1126/science.1154913",
-      "researchCaution": "Preliminary regional interpretation. The dashed halo marks a broad study area, not an exact core location or regional boundary. This claim has not been cross-verified against two academic books.",
+      "researchCaution": "The shading locates the broad study region around Lake Yoa. The c. 2350 BCE date marks increased dust mobilization within a longer drying trend. The record cannot establish a precise geographic boundary for that change. Preliminary under the atlas’s two-book cross-verification standard.",
       "kind": "paleogeography",
       "mapLayer": "paleogeography",
-      "mapLabel": "Northern Chad study area"
+      "mapLabel": "Northern Chad study area",
+      "relatedTimeline": [
+        {"entry":"lake-yoa-saharan-drying","year":-4000,"label":"See the earlier Lake Yoa sediment record"}
+      ]
     },
     {
       "id": "kerma",
@@ -28879,6 +28889,12 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ["modern",1867,"kaabu-kansala-fall","The fall of Kansala and Kaabu"]
     ],
     "Climate & environments": [
+      ["farmers",-7200,"gobero-early-holocene-cemetery","Gobero · early Holocene lakeshore occupation"],
+      ["farmers",-6500,"sahel-holocene-interaction-corridor","Possible Holocene Sahelian connections"],
+      ["farmers",-6000,"hassi-el-abiod","Hassi el Abiod · occupation beside former lake beds"],
+      ["farmers",-5500,"konduga-mega-chad","Konduga · pottery near the former Mega-Chad shoreline"],
+      ["farmers",-5200,"gobero-later-cemetery","Gobero · return to the lakeshore after a dry interval"],
+      ["kingdoms",-2350,"northern-chad-drying","Northern Chad · drying and increased dust mobilization"],
       [
         "farmers",
         -9750,
@@ -34548,7 +34564,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       },
       {
         "year": -2350,
-        "label": "Northern Chad's gradual drying begins",
+        "label": "Northern Chad · drying and increased dust mobilization",
         "entry": "northern-chad-drying"
       },
       {
@@ -73028,7 +73044,7 @@ function entriesInRange(start,end) {
     (entry.groups || [entry.era]).includes(era.id) &&
     entry.start <= end &&
     entry.end >= start &&
-    (entry.mapLayer !== 'paleogeography' || entry.pinEra === era.id || byId('paleogeography').checked)
+    (entry.mapLayer !== 'paleogeography' || entry.id === selected || entry.pinEra === era.id || byId('paleogeography').checked)
   );
 }
 
@@ -73197,7 +73213,7 @@ function drawMarker(entry, opacity = 1, legacy = false, overviewPoint) {
     group.style.pointerEvents = 'none';
   }
   if(entry.kind!=='fossil') group.style.color=regions[mapRegion(entry.center)];
-  const showGeography = byId('paleogeography').checked && isGeographyStudy(entry);
+  const showGeography = isGeographyStudy(entry) && (entry.id===selected || byId('paleogeography').checked);
   const [rx, ry] = entry.radius || [12,12];
   if (showGeography) group.setAttribute('data-geography-study','');
   const showHalo = showGeography && !entry.comparisonRegions && !entry.historicalRiver;
@@ -73984,8 +74000,16 @@ function timelineEra(entry, year) {
 }
 
 function jumpToTimelineRecord(entry, year) {
-  if (entry?.mapLayer === 'paleogeography' && entry.pinEra !== era.id) {
-    byId('paleogeography').checked = true;
+  if (entry && (isGeographyStudy(entry) || entry.comparisonRegions || entry.schematicCorridor)) {
+    const [lon,lat] = entry.center;
+    const point = mapPoint(lon,lat);
+    if (globeMode) {
+      if (!point || point[0]<20 || point[0]>630 || point[1]<20 || point[1]>620) {
+        Object.assign(sphere,{lon,lat});
+      }
+    } else if (Math.abs(point[0]-flat.x)>305/flat.zoom || Math.abs(point[1]-flat.y)>300/flat.zoom) {
+      clampFlatCenter(...point);
+    }
   }
   selected = entry?.id;
   setYear(year);
