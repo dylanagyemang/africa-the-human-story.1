@@ -75935,6 +75935,12 @@ const makuriaNile = [[30.2,20.25],[30.82,20.25],[30.95,18.73],[31.5,18.44],[32.6
 const songhayNiger = [[-5.7,14.15],[-5.3,15.66],[-4.85,16.63],[-3.6,17.15],[-1.4,17.44],[.77,16.89],[1.84,15.91],[1.07,14.94],[-.14,15.22],[-2,15.86],[-3.08,15.81],[-4.28,13.76],[-5.17,13.64]];
 // Stages anchor schematic reach. A phase can shift its center as well as its size.
 const phasedInfluence = [
+  {recordId:'sokoto',name:'Sokoto Caliphate',color:'#e7b861',frame:[8.2,11.4],zoom:6,outlineCenter:[8.2,11.4],
+    stages:[[1804,.10,'founding around Gudu and Degel',[5.2,13.4]],[1809,.64,'early emirate expansion',[7.2,12.2]],[1850,1,'wider emirate network',[8.2,11.4]],[1902,.42,'colonial conquest underway',[5.5,12.8]],[1903,.10,'fall of Sokoto',[5.25,13.06]]],
+    outline:[[3.5,11.6],[4.1,13.2],[5.6,13.9],[7.6,13.5],[9.8,13.1],[10.9,12.1],[11.7,10.2],[13.0,9.1],[12.4,8.4],[10.8,8.6],[9.4,8.2],[7.9,8.4],[6.0,8.2],[4.5,9.0],[3.8,10.2]],
+    sources:[['Warfare in the Sokoto Caliphate · early campaigns and emirate maps','https://ndl.ethernet.edu.et/bitstream/123456789/9451/1/92.pdf.pdf#page=43'],
+      ['Murray Last · the Sokoto emirate system','https://api.pageplace.de/preview/DT0400.9780192526311_A35506288/preview-9780192526311_A35506288.pdf#page=47']],
+    areaNote:'Approximate reach of the emirate network. The shading generalizes local autonomy, contested areas and enclaves.'},
   {recordId:'wassoulou',name:'Wassoulou · Upper Niger and Upper Guinea',color:'#f5ac72',frame:[-9.1,10.4],zoom:7,end:1892,
     stages:[[1878,.49,'early Bissandougou core'],[1885,1,'western expansion'],[1887,.88,'treaties and rival powers'],[1891,.58,'loss of Kankan'],[1892,.26,'loss of Bissandougou']],
     outline:[[-11.2,9.10],[-11.26,10.18],[-10.87,10.88],[-10.09,11.39],[-9.47,11.75],
@@ -76296,7 +76302,8 @@ function phasedPoliticalZones(model,year) {
   const x = influenceAtYear(model.stages.map(([date,,,center])=>[date,center?.[0] ?? lon]),year);
   const y = influenceAtYear(model.stages.map(([date,,,center])=>[date,center?.[1] ?? lat]),year);
   const scale = influenceAtYear(model.stages,year);
-  const zones = [[model.name,model.color,model.outline.map(([px,py])=>[x+(px-lon)*scale,y+(py-lat)*scale])]];
+  const [outlineLon,outlineLat] = model.outlineCenter ?? entry.center;
+  const zones = [[model.name,model.color,model.outline.map(([px,py])=>[x+(px-outlineLon)*scale,y+(py-outlineLat)*scale])]];
   const extension = model.extension;
   if (extension && year>=extension.stages[0][0]) {
     const [cx,cy] = extension.center;
@@ -76579,7 +76586,7 @@ function appendPoliticalLegend(legend,expanded = false) {
   if (snapshot?.area==='meroitic') legend.append(make('small','Turquoise shading · Meroitic Nile corridor, from the Maharraqa frontier toward Khartoum. Outer limits uncertain.'));
   const areas = politicalAreasAtYear();
   let detail = legend;
-  if (eraOverview && areas.length) {
+  if (areas.length) {
     const disclosure = make('details','','political-legend-details');
     disclosure.open = expanded;
     detail = make('div','','political-legend-content');
@@ -78481,6 +78488,76 @@ const guidedJourneys = [
       {entry:'asante',year:1820,text:'Explore the wider early nineteenth-century sphere. The shading includes areas with different degrees of autonomy.'},
       {entry:'asante-fomena-treaty',year:1874,text:'The war and the Treaty of Fomena weakened Asante claims and alliances along the coast.'},
       {entry:'asante-british-expedition',year:1896,text:'British forces occupied Kumasi and removed Prempeh I. The map shows the contraction of imperial authority.'}
+    ]
+  },
+  {
+    id:'fulbe-movements', title:'Fulani / Fulɓe movements and states',
+    intro:'Follow eastward settlement and compare political and religious changes in several Fulɓe regions.',
+    layers:['people-migration-layer','political-influence'],
+    stops:[
+      {entry:'fulbe-maasina',year:1450,text:'Start in the Senegal Valley and follow the broad direction of movement toward Maasina in the Inland Niger Delta. The route represents movements over generations.'},
+      {entry:'fulbe-hausa-country',year:1500,text:'Fulɓe communities established themselves farther east in Hausaland. The timing and routes of individual groups varied.'},
+      {entry:'fuuta-tooro-denyanke',year:1550,text:'Return west to the Senegal Valley to compare the Denyanke state with the communities marked along the eastward routes.'},
+      {entry:'fuuta-jaloo-imamate',year:1750,text:'In Fuuta Jaloo, reform and state formation took shape in a different regional setting in the eighteenth century.'},
+      {entry:'fulbe-adamawa-migration',year:1780,text:'Follow a separate phase of settlement farther east toward Adamawa, where pastoral and political networks developed over time.'},
+      {entry:'sokoto',year:1804,frame:[[0,7],[16,17]],text:'End with the founding of the Sokoto Caliphate. Fulɓe leadership and Hausa communities both shaped the emirates.'}
+    ]
+  },
+  {
+    id:'wassoulou-rise', title:'The rise of Wassoulou and its eastern shift',
+    intro:'Trace Samori Touré’s expansion, the trade and alliances that supported it, and the move east under French pressure.',
+    layers:['political-influence','trade-routes','people-migration-layer'],
+    stops:[
+      {entry:'wassoulou',year:1878,frame:[[-12,8],[-5,13]],text:'Start at the western core of Samori’s state, centred on Bissandougou and the Upper Niger.'},
+      {entry:'wassoulou-kabadugu-alliance',year:1881,frame:[[-11,7],[-5,12]],text:'The Touré rulers of Kabadugu entered an alliance with Samori while retaining some independence. Samatigila’s Dyula merchants supported the relationship.'},
+      {entry:'wassoulou-freetown-trade',year:1885,text:'Follow the commercial link to Freetown. Gold and ivory helped finance arms imports, and Samori sent an envoy to Freetown in 1885.'},
+      {entry:'sikasso-wassoulou-siege',year:1888,frame:[[-11,8],[-3,14]],text:'Sikasso withstood Samori’s siege, showing the limits of Wassoulou’s reach against neighbouring Kénédougou.'},
+      {entry:'wassoulou-bissandougou-loss',year:1892,frame:[[-12,8],[-5,13]],text:'After the loss of Kankan, French forces took Bissandougou. The court, army, and displaced people moved east.'},
+      {entry:'wassoulou-dabakala-phase',year:1896,text:'Follow the broad relocation route via Kabadugu to the eastern centre at Dabakala. Authority across the new sphere remained uneven.'},
+      {entry:'wassoulou-samori-capture',year:1898,frame:[[-9,6],[-3,11]],text:'Samori’s capture near Guélémou ended the independent Samorian state.'}
+    ]
+  },
+  {
+    id:'wagadu-mali-songhai', title:'Wagadu, Mali, and Songhai',
+    intro:'Compare three Sahelian empires, their trade connections, and the periods when their influence overlapped.',
+    layers:['political-influence'],frame:[[-18,8],[6,23]],
+    stops:[
+      {entry:'ghana',year:1000,text:'Begin with Wagadu, also called the Ghana Empire. Its rulers benefited from commerce between the western Sahel and the Sahara.'},
+      {entry:'almoravid-awdaghust-1054',year:1054,text:'The Almoravid capture of Awdaghost changed control of an important caravan town. Wagadu continued after this setback.'},
+      {entry:'sosso-wagadu-expansion',year:1220,text:'Sosso extended its influence into former Wagadu territories as authority in the western Sahel fragmented.'},
+      {entry:'mali',year:1240,text:'The early Mali Empire grew from the Manden core after Sunjata’s coalition defeated Sosso.'},
+      {entry:'mali',year:1325,text:'Compare the much wider sphere mapped for Mansa Musa’s era. Tributary ties extended beyond the Manden heartland and varied by place.'},
+      {entry:'songhai',year:1468,text:'Songhai expanded from Gao and took Timbuktu as Mali’s authority contracted. The two states still overlapped in time.'},
+      {entry:'mali',year:1525,text:'Compare Mali’s later western heartland with Songhai’s wider reach. Mali retained a political core after losing much of its former influence.'},
+      {entry:'saadian-songhay-conquest',year:1591,text:'The Saadian victory at Tondibi broke Songhai’s imperial control of the Middle Niger. Songhay political authority continued in Dendi.'},
+      {entry:'dendi-kingdom',year:1595,text:'End at Dendi to see one successor polity after the loss of the former imperial centres.'}
+    ]
+  },
+  {
+    id:'wangara-juula-dispersal', title:'Wangara and Juula trading networks',
+    intro:'Follow merchants and scholars from the western Sahel and Inland Niger Delta toward forest-edge markets.',
+    layers:['trade-routes','people-migration-layer'],
+    stops:[
+      {entry:'wagadu-muslim-merchants',year:1068,frame:[[-14,11],[-4,20]],text:'Start with Muslim merchant communities linked to Wagadu. The sources use names such as Wangara differently across dates and places.'},
+      {entry:'trade-wangara-forest-trade',year:1450,text:'Follow exchange between Djenné and Begho, linking the Niger Bend with markets near the Akan forest.'},
+      {entry:'dyula-upper-niger-begho',year:1500,text:'Compare trade with settlement. Begho was home to merchant and scholarly communities alongside other residents.'},
+      {entry:'dyula-begho-bondoukou',year:1700,text:'Traditions link some Begho merchant families to Bondoukou. The arrow locates a proposed movement rather than every family’s itinerary.'},
+      {entry:'dyula-begho-bouna',year:1710,text:'Compare the traditions linking Begho and Bouna. These accounts explain part of the towns’ diverse settlement histories.'},
+      {entry:'kong-juula-senufo',year:1720,frame:[[-7,6],[-2,11]],text:'End at Kong, where Ouattara authority, Juula commercial networks, and neighbouring Senufo communities intersected.'}
+    ]
+  },
+  {
+    id:'saharan-trade', title:'The rise of trade across the Sahara',
+    intro:'Explore early desert connections, established caravan centres, and several major routes for gold, salt, and other goods.',
+    layers:['trade-routes'],
+    stops:[
+      {entry:'garama-fezzan',year:200,frame:[[7,20],[21,32]],text:'Start at Garama, an early centre of exchange in the Fezzan. This early connection preceded the medieval caravan networks shown in the later stops.'},
+      {entry:'tadmakka-gold-moulds',year:900,text:'Tadmakka’s gold-working evidence links a southern Saharan market to wider exchange. It preserves evidence of local processing.'},
+      {entry:'sanhaja-camel-caravans',year:1000,frame:[[-17,12],[-2,33]],text:'Sanhaja camel caravans linked western desert communities with markets on either side of the Sahara.'},
+      {entry:'trade-wagadu-caravans',year:1050,text:'Follow the Awdaghost–Sijilmasa route, one of the western corridors linking the Sahel and the Maghreb.'},
+      {entry:'trade-tadmakka-ouargla-kairouan',year:1075,text:'Compare a central corridor linking Tadmakka with Ouargla and Kairouan. Caravans used routes that shifted over time.'},
+      {entry:'trade-fezzan-kanem',year:1250,text:'Farther east, trade linked Tripoli and the Fezzan with Kanem near Lake Chad, creating another corridor across the desert.'},
+      {entry:'trade-timbuktu-caravans',year:1450,text:'End with the Taghaza–Timbuktu–Djenné corridor. Salt moved south into Sahelian and Niger Valley markets.'}
     ]
   }
 ];
