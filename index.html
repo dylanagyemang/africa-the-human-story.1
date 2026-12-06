@@ -11525,6 +11525,10 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "turkana-pastoral-cemetery-beads",
+      "relatedTimeline": [
+        {"entry":"turkana-wet-dry-transition","year":-3320,"label":"See the earlier lake-level fall and shoreline study area"},
+        {"entry":"turkana-first-herders","year":-3000,"label":"See early herding around Lake Turkana"}
+      ],
       "name": "Lake Turkana · stone beads and material sourcing",
       "mapLabel": "Turkana beads",
       "era": "farmers",
@@ -15576,6 +15580,9 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "turkana-first-herders",
+      "relatedTimeline": [
+        {"entry":"turkana-wet-dry-transition","year":-3320,"label":"See the earlier lake-level fall and shoreline study area"}
+      ],
       "peopleContext": ["early-great-lakes-communities","prehistoric-east-africa"],
       "name": "Lake Turkana · cattle, sheep and goats in early herding",
       "era": "farmers",
@@ -15864,6 +15871,10 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "turkana-wet-dry-transition",
+      "relatedTimeline": [
+        {"entry":"turkana-first-herders","year":-3000,"label":"See early herding around Lake Turkana"},
+        {"entry":"turkana-pastoral-cemetery-beads","year":-3000,"label":"See stone beads from the Lake Turkana cemeteries"}
+      ],
       "name": "Lake Turkana · mid-Holocene lake-level fall",
       "era": "farmers",
       "groups": [
@@ -15883,8 +15894,12 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "region": "Northern Kenya Rift · southern Turkana study area",
       "mapLabel": "Lake Turkana shorelines",
       "geographyStudy": "Lake Turkana shorelines",
-      "summary": "Raised shorelines indicate that Lake Turkana fell about 50 metres around 5,270 ± 300 calibrated years before present. This records a major regional shift toward drier conditions after the wetter early Holocene.",
-      "researchCaution": "Approximate dates and study location. Preliminary under the atlas’s two-book cross-verification standard.",
+      "comparisonRegions": [
+        {"label":"Southern Turkana study area","center":[36.55,2.72],"radius":[0.72,0.9]}
+      ],
+      "comparisonLegend": "Shading locates the southern Turkana shoreline study area. Ancient shorelines varied as the lake level fell.",
+      "summary": "Raised shorelines indicate that Lake Turkana fell about 50 metres around 5,270 ± 300 calibrated years before present. This records a shift toward drier conditions after the wetter early Holocene. Early herding and cemetery evidence around the lake gives later archaeological context. The lake-level record alone cannot establish what prompted the adoption of herding.",
+      "researchCaution": "The shaded area locates the southern Lake Turkana shoreline study region. The shape is approximate and does not trace the lake’s shoreline at a particular date. Preliminary under the atlas’s two-book cross-verification standard.",
       "sourceLabel": "Garcin et al. · Lake Turkana palaeoshorelines",
       "source": "https://doi.org/10.1016/j.epsl.2012.03.016"
     },
@@ -17560,8 +17575,47 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "peopleContextNote": "Later Nile Valley populations provide regional history. This link does not identify the ancient occupants or establish descent."
     },
     {
+      "id": "djara-mudpans-pottery-transition",
+      "name": "Djara and Mudpans · pottery and tool changes",
+      "era": "farmers",
+      "kind": "site",
+      "start": -6100,
+      "end": -5900,
+      "dateSystem": "BCE",
+      "period": "Around 6000 BCE · local archaeological transition",
+      "center": [28.2,26.3],
+      "region": "Djara and the Abu Ballas Mudpans, Egyptian Western Desert",
+      "mapLabel": "Djara and Mudpans",
+      "geographyStudy": "Djara and Mudpans pottery transition",
+      "comparisonRegions": [
+        {"label":"Djara · Abu Muhariq Plateau","center":[29.8,27.2],"radius":[1.1,0.85]},
+        {"label":"Mudpans · western Abu Ballas","center":[26.5,24.65],"radius":[1.25,0.9]}
+      ],
+      "comparisonLegend": "Shading locates the two regions with changes in pottery and stone tools around 6000 BCE.",
+      "summary": "At Djara and the Abu Ballas Mudpans, differences in ceramics and stone tools mark a change in the local archaeological record around 6000 BCE. The change overlaps with the appearance of sheep and goats. Changes in how people moved and used camps as herding developed could help explain why earlier pottery assemblages became less visible at these sites.",
+      "researchCaution": "The dates are approximate. Kuper and Kröpelin found no clear regional climatic break around 6000 BCE. Pottery continued in later contexts. The stronger evidence for climate-driven retreat from parts of the Egyptian Sahara begins around 5300 BCE.",
+      "sourceLabel": "Kuper and Kröpelin · Climate-controlled Holocene occupation, Figure 2 and discussion",
+      "source": "https://uni-koeln.de/sfb389/sonstiges/kroepelin/242%202006%20Kuper%20Kroepelin%20Science%20313%20%20%2811%20August%202006%29.pdf#page=3",
+      "additionalSources": [
+        ["El-Hassanin et al. · Mudpans archaeology","https://shedet.journals.ekb.eg/article_362162_678fbcb23dea2809f9839e88793e6046.pdf"]
+      ],
+      "relatedTimeline": [
+        {"entry":"sahara-humid-period","year":-7500},
+        {"entry":"sahara-drying-occupation","year":-5300}
+      ],
+      "peopleContext": ["saharan-pastoral"]
+    },
+    {
       "id": "sahara-drying-occupation",
       "geographyStudy": "Eastern Sahara drying",
+      "comparisonRegions": [
+        {"label":"Great Sand Sea","center":[26.2,27.2],"radius":[1.9,1.8]},
+        {"label":"Abu Ballas","center":[27.1,24.8],"radius":[1.65,1]},
+        {"label":"Gilf Kebir refuge","center":[25.65,23.15],"radius":[1.15,0.95],"separate":true},
+        {"label":"Selima Sand Sheet","center":[28.4,21.6],"radius":[1.8,1.1]},
+        {"label":"Laqiya and Wadi Howar","center":[27.4,18.8],"radius":[2.5,1.05],"separate":true}
+      ],
+      "comparisonLegend": "Shaded areas locate drying landscapes. Dashed areas mark refuges or places farther south where occupation continued longer.",
       "name": "Eastern Sahara · drying and changing settlement",
       "era": "farmers",
       "kind": "site",
@@ -17575,6 +17629,11 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ],
       "region": "Eastern Sahara · regional climate reference point",
       "mapLabel": "Eastern Sahara",
+      "relatedTimeline": [
+        {"entry":"sahara-humid-period","year":-7500,"label":"See the earlier Holocene Saharan waterways"},
+        {"entry":"djara-mudpans-pottery-transition","year":-6000,"label":"See pottery and tool changes around 6000 BCE"},
+        {"entry":"wadi-howar-holocene","year":-4500}
+      ],
       "summary": "Dated archaeological sites record declining occupation in parts of the Eastern Sahara as rainfall belts shifted, alongside continued occupation in some better-watered areas. The shift varied by region and does not trace specific migrations or identities. The changing distribution of sites is consistent with some movement toward the Nile and Sahel. Movement of livestock and techniques could also occur through contact and exchange. Regional redistribution and contact provide context for later developments in the southern Sahara and Sahel. A direct migration into the Ghanaian forest before 3100 BCE and ancestry links to later Kintampo, Tilemsi and Dhar Tichitt communities have not been established.",
       "researchCaution": "Approximate archaeological chronology and locality. Preliminary under the atlas’s two-book cross-verification standard.",
       "sourceLabel": "Kuper and Kröpelin · Climate-controlled Holocene occupation",
@@ -22623,6 +22682,10 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "sahara-humid-period",
+      "relatedTimeline": [
+        {"entry":"djara-mudpans-pottery-transition","year":-6000},
+        {"entry":"sahara-drying-occupation","year":-5300}
+      ],
       "name": "Sahara: early-Holocene waterway network",
       "era": "farmers",
       "groups": [
@@ -28823,7 +28886,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         "farmers",
         -3320,
         "turkana-wet-dry-transition",
-        "Lake Turkana · mid-Holocene lake-level fall"
+        "Lake Turkana · shoreline evidence for the mid-Holocene lake-level fall"
       ],
       [
         "kingdoms",
@@ -28835,7 +28898,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         "kingdoms",
         -3100,
         "turkana-wet-dry-transition",
-        "Lake Turkana · mid-Holocene lake-level fall"
+        "Lake Turkana · shoreline evidence for the mid-Holocene lake-level fall"
       ],
       [
         "kingdoms",
@@ -29903,6 +29966,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ]
     ],
     "Crafts & art": [
+      ["farmers",-6000,"djara-mudpans-pottery-transition","Djara and Mudpans · pottery and tool changes"],
       [
         "modern",
         1850,
@@ -34948,6 +35012,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       }
     ],
     "farmers": [
+      {"entry":"djara-mudpans-pottery-transition","year":-6000,"label":"Djara and Mudpans · pottery and tool changes"},
       {
         "year": -5650,
         "label": "Ifri Ouberrid · continuity among Maghrebi foragers",
@@ -69830,6 +69895,21 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ]
     },
     {
+      "id": "lake-yoa-reference",
+      "name": "Lake Yoa",
+      "mapLabel": "Lake Yoa",
+      "center": [20.52, 19.05],
+      "region": "Ounianga Kebir, northern Chad",
+      "period": "Groundwater-fed lake with a Holocene sediment record",
+      "summary": "Lake Yoa occupies a basin at Ounianga Kebir and is sustained by groundwater. Its sediment cores record gradual regional drying and changes in the lake itself.",
+      "sourceLabel": "Stefan Kröpelin · Ounianga Kebir and Lake Yoa",
+      "source": "https://www.uni-koeln.de/sfb389/sonstiges/kroepelin/238%202007%20Atlas%20Kroepelin%20Ounianga%20Kebir.pdf#page=2",
+      "datedMarker": "lake-yoa-saharan-drying",
+      "timeline": [
+        ["lake-yoa-saharan-drying", -4000]
+      ]
+    },
+    {
       "id": "ounianga-lakes-reference",
       "name": "Lakes of Ounianga",
       "mapLabel": "Ounianga Lakes",
@@ -72361,7 +72441,7 @@ function mapRegion([lon,lat]) {
   if (lon > 29 && lat > -14) return 'East Africa';
   return 'Central Africa';
 }
-// Simplified Natural Earth 1:10m lake and reservoir shorelines.
+// Simplified Natural Earth 1:10m shorelines. Reservoir thresholds approximate the end of initial filling.
 const majorLakes = [
   {"name":"Lake Victoria","rings":[[[33.914,-1.532],[33.654,-1.471],[33.681,-1.535],[33.612,-1.566],[33.709,-1.66],[33.543,-1.675],[33.641,-1.775],[33.493,-1.84],[33.365,-1.804],[33.283,-1.922],[33.462,-1.881],[33.551,-2.029],[33.282,-2],[33.208,-2.115],[33.606,-2.183],[33.749,-2.086],[33.838,-2.221],[33.408,-2.467],[33.428,-2.553],[33.208,-2.513],[33.08,-2.389],[32.963,-2.388],[32.875,-2.477],[32.879,-2.705],[33.023,-2.883],[32.899,-2.8],[32.756,-3.012],[32.797,-2.91],[32.72,-2.87],[32.847,-2.824],[32.873,-2.729],[32.797,-2.635],[32.838,-2.512],[32.673,-2.518],[32.66,-2.38],[32.502,-2.546],[32.551,-2.436],[32.371,-2.432],[32.361,-2.329],[32.219,-2.251],[32.159,-2.388],[32.066,-2.386],[32.157,-2.551],[32.03,-2.47],[31.934,-2.594],[32.015,-2.76],[31.9,-2.635],[31.906,-2.711],[31.832,-2.691],[31.845,-2.786],[31.783,-2.815],[31.774,-2.654],[31.858,-2.601],[31.755,-2.62],[31.72,-2.539],[31.796,-2.463],[31.755,-2.327],[31.634,-2.356],[31.707,-2.005],[31.613,-2.004],[31.874,-1.025],[31.824,-0.984],[31.769,-1.048],[31.769,-0.864],[31.699,-0.799],[31.847,-0.471],[32.037,-0.326],[31.92,-0.134],[32.07,-0.099],[32.016,-0.045],[32.188,-0.068],[32.208,0.037],[32.29,-0.018],[32.256,0.051],[32.379,-0.024],[32.365,0.085],[32.448,0.119],[32.438,0.034],[32.496,0.085],[32.557,0.044],[32.645,0.291],[32.661,0.172],[32.742,0.174],[32.667,0.092],[32.893,0.196],[32.901,0.077],[32.986,0.101],[33.092,0.186],[33.071,0.263],[33.126,0.217],[33.154,0.316],[33.27,0.373],[33.187,0.428],[33.366,0.497],[33.318,0.352],[33.469,0.352],[33.495,0.27],[33.4,0.298],[33.482,0.188],[33.493,0.236],[33.566,0.184],[33.642,0.323],[33.749,0.319],[33.709,0.202],[33.79,0.236],[33.818,0.154],[33.982,0.266],[33.996,-0.041],[34.065,-0.107],[34.135,-0.065],[34.094,-0.169],[34.249,-0.252],[34.288,-0.396],[34.387,-0.285],[34.345,-0.189],[34.737,-0.086],[34.838,-0.309],[34.449,-0.346],[34.506,-0.468],[34.424,-0.525],[34.386,-0.445],[34.189,-0.422],[34.15,-0.532],[34.057,-0.559],[34.037,-0.73],[34.183,-0.871],[33.873,-1.256],[33.986,-1.37],[33.793,-1.334],[33.859,-1.408],[33.781,-1.41],[33.936,-1.49],[33.914,-1.532]],[[31.775,-2.14],[31.825,-2.13],[31.776,-2.08],[31.775,-2.14]],[[31.92,-2.416],[31.811,-2.183],[31.783,-2.321],[31.848,-2.455],[31.92,-2.416]],[[31.9,-1.635],[31.94,-1.662],[31.858,-1.621],[31.858,-1.745],[31.9,-1.635]],[[32.07,-2.293],[32.026,-2.234],[31.955,-2.347],[32.07,-2.293]],[[32.283,-0.353],[32.29,-0.299],[32.166,-0.326],[32.172,-0.24],[32.05,-0.257],[32.248,-0.397],[32.138,-0.538],[32.283,-0.47],[32.283,-0.353]],[[32.531,-2.327],[32.434,-2.266],[32.441,-2.416],[32.531,-2.327]],[[32.804,-0.106],[32.735,-0.038],[32.756,-0.086],[32.66,-0.099],[32.804,-0.106]],[[33.006,-1.805],[33.023,-1.888],[33.091,-1.849],[33.006,-1.805]],[[33.187,-2.132],[33.105,-1.967],[32.992,-1.991],[32.92,-1.895],[32.825,-1.929],[32.899,-1.977],[32.853,-2.072],[33.187,-2.132]],[[33.387,0.251],[33.239,0.298],[33.262,0.191],[33.208,0.188],[33.339,0.08],[33.318,0.211],[33.387,0.251]]]},
   {"name":"Lake Tanganyika","rings":[[[30.81,-8.585],[30.676,-8.481],[30.548,-8.582],[30.567,-8.502],[30.47,-8.508],[30.452,-8.396],[30.57,-8.303],[30.584,-8.14],[30.269,-7.836],[30.128,-7.249],[29.79,-7.047],[29.549,-6.771],[29.487,-6.514],[29.198,-6.078],[29.179,-5.918],[29.321,-5.816],[29.373,-5.61],[29.096,-5.068],[29.113,-4.615],[29.201,-4.516],[29.259,-4.119],[29.234,-4.047],[29.138,-4.349],[29.042,-4.307],[29.105,-4.224],[29.135,-3.427],[29.206,-3.334],[29.329,-3.362],[29.373,-3.887],[29.654,-4.399],[29.593,-4.904],[29.782,-5.006],[29.823,-5.144],[29.741,-5.431],[29.953,-5.842],[29.946,-5.918],[29.734,-6.045],[29.712,-6.247],[29.953,-6.507],[30.159,-6.469],[30.565,-6.956],[30.56,-7.102],[30.494,-7.11],[30.604,-7.332],[30.583,-7.508],[30.955,-8.111],[30.971,-8.262],[31.145,-8.426],[31.194,-8.724],[31.025,-8.799],[30.81,-8.585]]]},
@@ -72675,6 +72755,11 @@ function appendLayerLegend(legend, active = []) {
     const lakes=make('a','Natural Earth lake outlines');
     lakes.href='https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-lakes/';
     note.append(' · ',source,' · ',lakes);
+    if (waterwayReferenceYear()>=1963) {
+      const dates=make('a','Reservoir filling dates');
+      dates.href='https://www.fao.org/fishery/docs/CDrom/aquaculture/a0844t/docrep/008/AD795B/AD795B03.htm';
+      note.append(' · ',dates);
+    }
     legend.append(note);
   }
   if (byId('paleogeography').checked && !peopleView) {
@@ -74139,8 +74224,9 @@ function drawComparisonRegions(markers, regions) {
   }
 }
 
-function drawGeographicReferences(markers) {
+function drawGeographicReferences(markers,visibleEntries) {
   for (const feature of geographicFeatures) {
+    if (feature.datedMarker && visibleEntries.some(entry=>entry.id===feature.datedMarker)) continue;
     const point = mapPoint(...feature.center);
     if (!point) continue;
     const [x,y] = point;
@@ -75133,7 +75219,7 @@ function renderMapEntries() {
       const otherEntries = mapEntries.filter(entry=>entry.id!==selected);
       const positions = overviewMarkerPositions(featured ? [featured,...otherEntries] : otherEntries);
       for (const entry of otherEntries) drawMarker(entry,0.88*topicOpacity(entry),false,positions.get(entry.id));
-      if (byId('paleogeography').checked) drawGeographicReferences(markers);
+      if (byId('paleogeography').checked) drawGeographicReferences(markers,mapEntries);
       if (featured) drawMarker(featured,topicOpacity(featured),false,positions.get(featured.id));
       drawPoliticalInfluence(markers,sites,political);
       return;
@@ -75152,7 +75238,7 @@ function renderMapEntries() {
       const markerYear = Math.max(entry.start,Math.min(entry.end,year));
       drawMarker(entry,markerOpacity(entry,markerYear)*topicOpacity(entry),false,positions.get(entry.id));
     }
-    if (byId('paleogeography').checked) drawGeographicReferences(markers);
+    if (byId('paleogeography').checked) drawGeographicReferences(markers,mapEntries);
     drawPoliticalInfluence(markers,sites,political);
     return;
   }
