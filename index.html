@@ -56,10 +56,10 @@ h2,h3{font:1.35rem/1.13 Georgia,serif;margin:0}
 .political-site{color:#ffd284}
 .political-site.independent{color:#7de5d1}
 .political-link{stroke:#ffd284;stroke-dasharray:4 6}
-.political-area{fill:#ffd284;fill-opacity:.32;stroke:#ffd284;stroke-opacity:.9;stroke-width:1.5;stroke-dasharray:5 4;vector-effect:non-scaling-stroke;pointer-events:visiblePainted}
+.political-area{fill:#ffd284;fill-opacity:calc(.32 * var(--political-fill,1));stroke:#ffd284;stroke-opacity:.9;stroke-width:1.5;stroke-dasharray:5 4;vector-effect:non-scaling-stroke;pointer-events:visiblePainted}
 .political-area.kushite{fill:#7de5d1;stroke:#7de5d1}
 .political-area[data-zone]{fill:var(--political-color);stroke:var(--political-color)}
-.political-area.regional-influence{fill-opacity:.42;stroke-width:2;stroke-opacity:1}
+.political-area.regional-influence{fill-opacity:calc(.42 * var(--political-fill,1));stroke-width:2;stroke-opacity:1}
 .political-area:hover,.political-area:focus-visible{fill-opacity:.56;stroke-opacity:1}
 .political-site .map-label{stroke-width:calc(4px * var(--map-label-scale, 1))}
 .map-date{position:absolute;top:.7rem;left:.7rem;z-index:1;color:var(--gold);background:#10191eea;border:1px solid #566064;border-radius:.5rem;padding:.38rem .64rem;font:1.05rem Georgia,serif}
@@ -108,7 +108,9 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 .people-overview-marker.people-unrelated{opacity:.3}
 .people-overview-marker.people-unrelated:hover,.people-overview-marker.people-unrelated:focus-visible{opacity:1}
 .people-overview-leader{stroke:var(--gold);stroke-width:1;pointer-events:none}
-.people-overview-marker .map-label,.era-overview-marker[aria-pressed=false] .map-label{display:none}
+.people-overview-marker .map-label{display:none}
+.map.show-local-labels .people-overview-marker:not(.has-marker-tooltip) .map-label{display:block}
+.map-label[data-label-hidden]{visibility:hidden}
 .people-overview-marker[aria-pressed=true]:not(.has-marker-tooltip) .map-label{display:block}
 .record details{margin-top:.75rem}
 .record summary{color:var(--gold);cursor:pointer}
@@ -122,6 +124,11 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 .marker[data-kind=anchor] .region{fill-opacity:.18}
 .map-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;padding:.55rem;background:#111b20;border-bottom:1px solid var(--line)}
 .map-toolbar label{display:flex;gap:.3rem;align-items:center;font-size:.8rem;color:var(--muted)}
+.map-layers{flex-basis:100%;min-width:0}
+.map-layers summary{cursor:pointer;width:max-content;color:var(--ink);padding:.35rem .45rem;background:#18252b;border:1px solid #566465;border-radius:.35rem}
+.map-layer-controls{display:flex;flex-wrap:wrap;gap:.45rem .75rem;align-items:center;padding:.5rem 0 .15rem}
+.map-layer-status{color:var(--muted);font-size:.8rem}
+@media(pointer:coarse){.map-layers summary{min-height:44px;align-content:center}}
 .map-toolbar select,.map-toolbar button,#people-search input,#people-search select,#people-search button,#people-results button,#books input,#books button{font:inherit;color:var(--ink);background:#18252b;border:1px solid #566465;border-radius:.35rem;padding:.28rem .42rem}
 .map-date{top:auto;margin:.55rem 0 0}
 #destination{font-size:.75rem;color:var(--gold)}
@@ -267,6 +274,13 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 </div></aside>
 <section class="map with-relief" aria-label="Map of Africa">
 <div class="map-toolbar">
+<label>Basemap <select id="basemap" aria-label="Basemap"><option value="standard">Standard</option><option value="satellite">Satellite</option><option value="terrain" selected>Terrain</option></select></label>
+<label>View <select id="projection" aria-label="Map projection"><option value="flat">2D map</option><option value="globe">3D globe</option></select></label>
+<button id="zoom-in" type="button" aria-label="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out">−</button><button id="reset-map" type="button">Reset view</button>
+<button id="show-liberian-atlantic-route" type="button" hidden>Show full Atlantic route</button>
+<details class="map-layers" id="map-layers">
+<summary id="map-layers-summary">Layers</summary>
+<div class="map-layer-controls">
 <label id="prehistoric-routes-option" hidden><input id="prehistoric-routes" type="checkbox" checked> Prehistoric connections</label>
 <label id="layer-markers-option"><input id="layer-markers-only" type="checkbox"> Layer markers only</label>
 <label id="hide-unrelated-peoples-option" hidden><input id="hide-unrelated-peoples" type="checkbox"> Hide unrelated peoples</label>
@@ -276,11 +290,12 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 </select></label>
 <label id="people-political-polity-option" hidden>Linked polity <select id="people-political-polity"></select></label>
 <label id="people-political-year-option" hidden>Influence year <input id="people-political-year" type="range" step="1"> <output id="people-political-date" for="people-political-year"></output></label>
-<label>Basemap <select id="basemap" aria-label="Basemap"><option value="standard">Standard</option><option value="satellite">Satellite</option><option value="terrain" selected>Terrain</option></select></label>
-<label>View <select id="projection" aria-label="Map projection"><option value="flat">2D map</option><option value="globe">3D globe</option></select></label>
-<button id="zoom-in" type="button" aria-label="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out">−</button><button id="reset-map" type="button">Reset view</button>
-<button id="show-liberian-atlantic-route" type="button" hidden>Show full Atlantic route</button>
-<label><input type="checkbox" id="borders"> Modern borders</label><label><input type="checkbox" id="waterways"> Major African rivers and lakes (modern reference)</label><label><input type="checkbox" id="trade-routes"> Trade routes</label><label id="people-migration-option" hidden><input id="people-migration-layer" type="checkbox"> Migration routes</label><label id="people-connection-option" hidden><input id="people-connection-layer" type="checkbox"> Descent &amp; integration</label><label><input type="checkbox" id="paleogeography"> Historical geography</label><span id="destination" hidden></span></div>
+<label><input type="checkbox" id="borders"> Modern borders</label><label><input type="checkbox" id="waterways"> Major African rivers and lakes (modern reference)</label><label><input type="checkbox" id="trade-routes"> Trade routes</label><label id="people-migration-option" hidden><input id="people-migration-layer" type="checkbox"> Migration routes</label><label id="people-connection-option" hidden><input id="people-connection-layer" type="checkbox"> Descent &amp; integration</label><label><input type="checkbox" id="paleogeography"> Historical geography</label>
+<label id="political-opacity-option" hidden>Political shading <input id="political-opacity" type="range" min="15" max="150" value="100"></label>
+<span id="map-layer-status" class="map-layer-status" role="status" hidden></span>
+</div>
+</details>
+<span id="destination" hidden></span></div>
 <div class="map-date" id="map-date" aria-hidden="true"></div>
 <span id="map-status" role="status"></span>
 <div id="map-marker-tooltip" class="map-marker-tooltip" aria-hidden="true" hidden></div>
@@ -75164,7 +75179,43 @@ function drawPoliticalInfluence(markers,sites,snapshot) {
   }
 }
 
+function placeMapLabels() {
+  const zoom = globeMode ? sphere.zoom : flat.zoom;
+  map.classList.toggle('show-local-labels',zoom>=2);
+  const viewport = mapSvg.getBoundingClientRect();
+  const limit = Math.floor((viewport.width<600 ? 5 : 9)*Math.max(1,zoom));
+  const labels = Array.from(byId('markers').querySelectorAll('.map-label'),label=>({
+    label,rect:label.getBoundingClientRect(),
+    priority:label.closest('[aria-pressed="true"],.story-site') ? 2
+      : label.closest('.political-site,[data-geography-study]') || label.classList.contains('comparison-region-label') ? 1 : 0
+  }));
+  labels.sort((a,b)=>b.priority-a.priority);
+  const placed = [];
+  for (const {label,rect,priority} of labels) {
+    const inView = rect.width>0 && rect.height>0 && rect.right>viewport.left &&
+      rect.left<viewport.right && rect.bottom>viewport.top && rect.top<viewport.bottom;
+    const overlaps = placed.some(other=>rect.left<other.right+4 && rect.right+4>other.left &&
+      rect.top<other.bottom+3 && rect.bottom+3>other.top);
+    const show = inView && (priority===2 || (placed.length<limit && !overlaps));
+    label.toggleAttribute('data-label-hidden',!show);
+    if (show) placed.push(rect);
+  }
+}
+
 function renderMapEntries() {
+  drawMapEntries();
+  placeMapLabels();
+  const active = byId('map-layers').querySelectorAll('label:not([hidden]) input[type="checkbox"]:checked').length;
+  byId('map-layers-summary').textContent = active ? 'Layers ('+active+')' : 'Layers';
+  const political = byId('political-influence').checked && !byId('political-influence-option').hidden;
+  const hasOutline = Boolean(byId('markers').querySelector('.political-area'));
+  byId('political-opacity-option').hidden = !political || !hasOutline;
+  const status = byId('map-layer-status');
+  status.hidden = !political || hasOutline;
+  status.textContent = status.hidden ? '' : 'No political outlines in this view.';
+}
+
+function drawMapEntries() {
   byId('show-liberian-atlantic-route').hidden = profile
     ? profile.id!=='americo-liberians' || (!profileOverview && profile.chapters[Number(slider.value)]?.id!=='americo-liberian-atlantic-migration')
     : peopleView || selected!=='americo-liberian-atlantic-migration';
@@ -76811,6 +76862,11 @@ byId('show-liberian-atlantic-route').addEventListener('click',()=>{
   scheduleMap();
 });
 byId('borders').addEventListener('change',scheduleMap);
+byId('political-opacity').addEventListener('input',event=>{
+  map.style.setProperty('--political-fill',Number(event.target.value)/100);
+});
+byId('map-layers').addEventListener('toggle',scheduleMap);
+window.addEventListener('resize',scheduleMap);
 byId('zoom-in').addEventListener('click',()=>zoomMap(1.45));
 byId('zoom-out').addEventListener('click',()=>zoomMap(1/1.45));
 byId('reset-map').addEventListener('click',()=>{
