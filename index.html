@@ -219,9 +219,10 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 #atlas-search-form{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.5rem;margin-top:1rem}
 #atlas-search :is(input,select,button){font:inherit;color:var(--ink);background:#18252b;border:1px solid #566465;border-radius:.35rem;padding:.45rem .55rem}
 #atlas-search input,#atlas-search select{width:100%;min-width:0}
-#atlas-search-results{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
-#atlas-search-results button{width:100%;text-align:left}
-#atlas-search-results small{display:block;margin-top:.2rem}
+#atlas-search-results,#atlas-search-journey-results{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
+#atlas-search-results button,#atlas-search-journey-results button{width:100%;text-align:left}
+#atlas-search-results small,#atlas-search-journey-results small{display:block;margin-top:.2rem}
+#atlas-search-journeys{margin-bottom:.75rem}
 #books form{float:right}
 #books label{display:block;margin-top:.8rem}
 #books input{width:100%}
@@ -480,6 +481,10 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     </select>
   </form>
   <p id="atlas-search-status" class="muted" role="status"></p>
+  <section id="atlas-search-journeys" aria-labelledby="atlas-search-journeys-heading" hidden>
+    <h3 id="atlas-search-journeys-heading">Guided journeys</h3>
+    <ul id="atlas-search-journey-results"></ul>
+  </section>
   <ul id="atlas-search-results"></ul>
 </dialog>
 <dialog id="books" aria-labelledby="bibliography-title">
@@ -83186,15 +83191,35 @@ function findAtlasRecords(records, query, scope) {
 let atlasSearchIndex;
 function renderAtlasSearch() {
   const query=byId('atlas-search-query').value;
+  const scope=byId('atlas-search-scope').value;
   const list=byId('atlas-search-results');
   const status=byId('atlas-search-status');
+  const journeySection=byId('atlas-search-journeys');
+  const journeyResults=byId('atlas-search-journey-results');
   list.replaceChildren();
-  if (!normalizeAtlasSearch(query)) {
+  journeyResults.replaceChildren();
+  journeySection.hidden=true;
+  const term=normalizeAtlasSearch(query);
+  if (!term) {
     status.textContent='Enter a name, place, date or topic.';
     return;
   }
   atlasSearchIndex ??= buildAtlasSearchIndex();
-  const matches=findAtlasRecords(atlasSearchIndex,query,byId('atlas-search-scope').value);
+  const matches=findAtlasRecords(atlasSearchIndex,query,scope);
+  const suggested=scope==='all' ? findAtlasJourneySuggestions(term) : [];
+  journeySection.hidden=!suggested.length;
+  for (const journey of suggested) {
+    const item=make('li','');
+    const button=make('button',journey.title);
+    button.type='button';
+    button.append(make('small',journey.stops.length+' stops','muted'));
+    button.addEventListener('click',()=>{
+      byId('atlas-search').close();
+      startJourneyAt(journey,0);
+    });
+    item.append(button);
+    journeyResults.append(item);
+  }
   const limit=30;
   for (const {title,detail,target} of matches.slice(0,limit)) {
     const item=make('li','');
@@ -83211,6 +83236,7 @@ function renderAtlasSearch() {
   status.textContent=!matches.length ? 'No matching records.'
     : matches.length>limit ? 'Showing '+limit+' of '+matches.length+' results. Refine the search for more.'
     : matches.length+' '+(matches.length===1 ? 'result' : 'results');
+  if (suggested.length) status.textContent=suggested.length+' guided '+(suggested.length===1 ? 'journey' : 'journeys')+' suggested. '+status.textContent;
 }
 
 byId('atlas-search-open').addEventListener('click',()=>{
@@ -83222,7 +83248,8 @@ byId('atlas-search-query').addEventListener('input',renderAtlasSearch);
 byId('atlas-search-scope').addEventListener('change',renderAtlasSearch);
 byId('atlas-search-form').addEventListener('submit',event=>{
   event.preventDefault();
-  byId('atlas-search-results').querySelector('button')?.click();
+  (byId('atlas-search-journey-results').querySelector('button') ||
+    byId('atlas-search-results').querySelector('button'))?.click();
 });
 
 function renderBooks() {
@@ -84087,6 +84114,17 @@ const journeySearchText = new Map(guidedJourneys.map(journey=>{
   });
   return [journey.id,normalizeAtlasSearch([journey.title,journey.intro,...stops].join(' '))];
 }));
+
+function findAtlasJourneySuggestions(term) {
+  const tokens=term.split(' ');
+  return guidedJourneys.flatMap(journey=>{
+    const title=normalizeAtlasSearch(journey.title);
+    const contains=(text,token)=>text.split(' ').some(word=>word===token || (token.length>=4 && word.startsWith(token)));
+    if (!tokens.every(token=>contains(journeySearchText.get(journey.id),token))) return [];
+    const rank=title===term ? 0 : tokens.every(token=>contains(title,token)) ? 1 : journey.branchOnly ? 3 : 2;
+    return [{journey,rank}];
+  }).sort((a,b)=>a.rank-b.rank).slice(0,3).map(({journey})=>journey);
+}
 
 function renderJourneyPicker() {
   const list = byId('journey-options');
