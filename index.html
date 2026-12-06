@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Africa | The Human Story</title>
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <style>:root{color-scheme:dark;--bg:#090e11;--panel:#11191c;--line:#304045;--ink:#f0e9db;--muted:#b3bfc0;--gold:#f1ca78}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.48 system-ui,sans-serif}
@@ -89,8 +90,9 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 [hidden]{display:none!important}
 .view-controls{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.3rem}
 @media(max-width:650px){.mast{flex-wrap:wrap;gap:.65rem}.view-controls{justify-content:flex-start}}
-.view-controls button,.profile-link,.profile-trail button{background:#131e22;border:1px solid #566465;border-radius:.42rem;padding:.43rem .68rem}
-.view-controls button[aria-pressed=true],.profile-link:hover,.profile-trail button:hover{color:var(--gold);border-color:#9c8250;background:#30291c}
+.view-controls :is(button,a),.profile-link,.profile-trail button{background:#131e22;border:1px solid #566465;border-radius:.42rem;padding:.43rem .68rem}
+.view-controls a{color:inherit;text-decoration:none}
+.view-controls a:hover,.view-controls button[aria-pressed=true],.profile-link:hover,.profile-trail button:hover{color:var(--gold);border-color:#9c8250;background:#30291c}
 .profile-link{margin-top:.65rem}
 .map-options{position:absolute;z-index:2;right:.65rem;top:.65rem;display:grid;justify-items:end;gap:.35rem;max-width:60%}
 .map-options label,.map-options span{border-radius:.4rem;background:#10191eec;border:1px solid #566064;padding:.28rem .48rem;color:var(--ink);font-size:.73rem}
@@ -233,7 +235,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 #book-results h3{margin-top:1.2rem}
 #book-results article{padding:.65rem 0;border-bottom:1px solid var(--line)}
 #book-results p{margin:.22rem 0}
-#book-results a{color:var(--gold)}
+#book-results a,.reference-request{color:var(--gold)}
 #journey-panel{border-top:1px solid var(--line);padding-top:.65rem;margin-top:.6rem}
 #journey-panel h2,#guided-journeys h2{margin:.15rem 0 .4rem}
 #journey-panel p,#guided-journeys p{margin:.35rem 0}
@@ -250,6 +252,23 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 #journey-options{display:grid;gap:.65rem}
 #journey-options article{padding:.65rem 0;border-bottom:1px solid var(--line)}
 #journey-options h3{margin:0}
+#journey-preview-map{display:block;width:100%;height:clamp(12rem,38vh,22rem);margin:.65rem 0;border:1px solid var(--line);border-radius:.55rem;background:#0a1d28}
+.journey-preview-land{fill:#1a3a40;stroke:#746b53;stroke-width:1}
+.journey-guide{pointer-events:none}
+.journey-guide-next,.journey-guide-branch{fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.journey-guide-branch{stroke:#6bd6c3;stroke-dasharray:4 3}
+.journey-guide-upcoming{opacity:.68}
+.journey-guide-branch-path{opacity:.62}
+.journey-guide-point{fill:var(--gold);stroke:var(--panel);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.journey-guide-point.journey-guide-branch-point{fill:#6bd6c3}
+.journey-guide-current{fill:none;stroke:var(--gold);stroke-width:2;vector-effect:non-scaling-stroke}
+#journey-preview-stops{padding-inline-start:1.45rem}
+#journey-preview-stops li{margin:.25rem 0}
+.journey-key{display:flex;flex-wrap:wrap;gap:.35rem .8rem;color:var(--muted);font-size:.86rem}
+.journey-key span::before{display:inline-block;width:1.1rem;margin-inline-end:.35rem;vertical-align:middle;border-top:2px solid var(--gold);content:""}
+.journey-key .journey-branch-key::before{border-color:#6bd6c3;border-top-style:dashed}
+#journey-preview h3{color:var(--gold)}
+#journey-preview .journey-controls{margin:.55rem 0}
 @media(pointer:coarse){.journey-controls button,.journey-controls select,#guided-journeys button{min-height:44px}}
 #batch-catalog{overflow:auto;scrollbar-color:#746b53 var(--panel)}
 #batch-catalog h2{color:var(--gold)}
@@ -272,7 +291,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 </head>
 <body>
 <div class="shell">
-<header class="mast"><h1 class="brand"><a id="atlas-home" href="index.html" aria-label="Africa: The Human Story home">AFRICA<span>THE HUMAN STORY</span></a></h1><div class="view-controls" aria-label="Atlas views"><button id="atlas-view" type="button" aria-pressed="true">Timeline</button><button id="people-view" type="button" aria-pressed="false">Peoples</button><button id="atlas-search-open" type="button" aria-haspopup="dialog">Search</button><button id="journeys-open" type="button" aria-haspopup="dialog">Guided journeys</button><button id="batch-open" type="button" aria-haspopup="dialog">Archaeology catalog</button><button id="books-open" type="button">Books &amp; references</button></div></header>
+<header class="mast"><h1 class="brand"><a id="atlas-home" href="index.html" aria-label="Africa: The Human Story home">AFRICA<span>THE HUMAN STORY</span></a></h1><div class="view-controls" aria-label="Atlas views"><button id="atlas-view" type="button" aria-pressed="true">Timeline</button><button id="people-view" type="button" aria-pressed="false">Peoples</button><button id="atlas-search-open" type="button" aria-haspopup="dialog">Search</button><button id="journeys-open" type="button" aria-haspopup="dialog">Guided journeys</button><button id="batch-open" type="button" aria-haspopup="dialog">Archaeology catalog</button><button id="books-open" type="button">Books &amp; references</button><a href="about.html">About the Atlas</a><a href="feedback.html">Feedback</a></div></header>
 <section id="people-search" hidden><label for="people-region">Region</label><select id="people-region"><option value="west">West Africa</option><option value="north">North Africa</option><option value="central">Central Africa</option><option value="east">East Africa</option><option value="southern">Southern Africa</option><option value="all">All regions</option></select><label for="people-browse">Browse by</label><select id="people-browse"><option value="language">Language family</option><option value="polity">Kingdoms &amp; empires</option><option value="prehistoric">Prehistoric peoples &amp; hominins</option></select><label for="people-family" id="people-family-label">Language family</label><select id="people-family"></select><label for="people-group" id="people-group-label">Group</label><select id="people-group"></select><label for="people-polity" id="people-polity-label" hidden>Kingdom or state</label><select id="people-polity" hidden></select><label for="people-branch" id="people-branch-label" hidden>Within group</label><select id="people-branch" hidden></select><button id="people-region-map" type="button">Show overview map</button><button id="people-multi-select" type="button" aria-pressed="false">Select multiple peoples</button><small id="people-selection-count" role="status"></small><label for="people-query">Find a people</label><input id="people-query" type="search" placeholder="Search names, places, or kingdoms"><details id="people-directory"><summary id="people-directory-label">Browse profiles</summary><small id="people-site-key" class="muted" hidden>(H) Historical center or archaeological site</small><div id="people-results"></div></details></section>
 <nav class="eras" id="eras" aria-label="Historical eras"></nav>
 <main class="atlas">
@@ -292,6 +311,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     <button id="journey-return" type="button" hidden>Return to stop</button>
     <button id="journey-end" type="button">End journey</button>
   </div>
+  <p id="journey-guide-key" class="journey-key" hidden></p>
   <div id="journey-branches" class="journey-controls" role="group" aria-label="Journey branches" hidden></div>
 </section>
 </section>
@@ -329,6 +349,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 <label>View <select id="projection" aria-label="Map projection"><option value="flat">2D map</option><option value="globe">3D globe</option></select></label>
 <button id="zoom-in" type="button" aria-label="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out">−</button><button id="reset-map" type="button">Reset view</button>
 <button id="show-liberian-atlantic-route" type="button" hidden>Show full Atlantic route</button>
+<button id="show-maroon-atlantic-routes" type="button" hidden>Show Maroon Atlantic routes</button>
 <button id="fit-map-record" type="button" hidden>Fit route</button>
 <details class="map-layers" id="map-layers">
 <summary id="map-layers-summary">Layers</summary>
@@ -342,7 +363,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 </select></label>
 <label id="people-political-polity-option" hidden>Linked polity <select id="people-political-polity"></select></label>
 <label id="people-political-year-option" hidden>Influence year <input id="people-political-year" type="range" step="1"> <output id="people-political-date" for="people-political-year"></output></label>
-<label><input type="checkbox" id="borders"> Modern borders</label><label><input type="checkbox" id="waterways"> Major African rivers and lakes (modern reference)</label><label><input type="checkbox" id="trade-routes"> Trade routes</label><label id="people-migration-option" hidden><input id="people-migration-layer" type="checkbox"> Migration routes</label><label id="people-connection-option" hidden><input id="people-connection-layer" type="checkbox"> Descent &amp; integration</label><label><input type="checkbox" id="paleogeography"> Historical geography</label>
+<label><input type="checkbox" id="borders"> Modern borders</label><label><input type="checkbox" id="waterways"> Major African rivers and lakes (modern reference)</label><label><input type="checkbox" id="trade-routes"> Trade routes</label><label id="people-migration-option" hidden><input id="people-migration-layer" type="checkbox"> Migration routes</label>
+<label id="people-connection-option" hidden><input id="people-connection-layer" type="checkbox"> Descent &amp; integration</label><label><input type="checkbox" id="paleogeography"> Historical geography</label>
 <label id="political-opacity-option" hidden>Political shading <input id="political-opacity" type="range" min="15" max="150" value="100"></label>
 <label id="batch-layer-option"><input id="batch-layer" type="checkbox"> Preliminary archaeological records (selected date)</label>
 <span id="map-layer-status" class="map-layer-status" role="status" hidden></span>
@@ -473,6 +495,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 <dialog id="guided-journeys" aria-labelledby="guided-journeys-title">
   <form method="dialog"><button type="submit">Close</button></form>
   <h2 id="guided-journeys-title">Guided journeys</h2>
+  <div id="journey-picker">
   <div class="journey-controls journey-filters">
     <label for="journey-query">Find a journey</label>
     <input id="journey-query" type="search" placeholder="Title, place, or event" autocomplete="off">
@@ -487,6 +510,19 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
   </div>
   <p id="journey-result-count" class="muted" role="status"></p>
   <div id="journey-options"></div>
+  </div>
+  <section id="journey-preview" aria-labelledby="journey-preview-title" hidden>
+    <div class="journey-controls">
+      <button id="journey-preview-back" type="button">All journeys</button>
+    </div>
+    <h3 id="journey-preview-title" tabindex="-1"></h3>
+    <p id="journey-preview-intro"></p>
+    <svg id="journey-preview-map" role="img" aria-label="Map of the journey stops and available branches"></svg>
+    <p class="journey-key"><span>Journey order</span><span id="journey-preview-branch-key" class="journey-branch-key">Branch</span></p>
+    <p class="muted">Arrows show the order of tour stops.</p>
+    <div class="journey-controls"><button id="journey-preview-start" type="button">Start journey</button></div>
+    <ol id="journey-preview-stops" aria-label="Stops in tour order"></ol>
+  </section>
 </dialog>
 <dialog id="atlas-search" aria-labelledby="atlas-search-title">
   <form method="dialog" class="atlas-search-close"><button type="submit" aria-label="Close search">Close</button></form>
@@ -529,6 +565,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 <dialog id="books" aria-labelledby="bibliography-title">
   <form method="dialog"><button>Close</button></form>
   <h2 id="bibliography-title">Books &amp; references</h2>
+  <p><a class="reference-request" href="feedback.html?topic=source-request">Request a book or source</a></p>
   <div class="bibliography-filters">
     <label for="book-query">Search the bibliography</label>
     <input id="book-query" type="search" placeholder="Title, author, place, or subject">
@@ -5204,6 +5241,71 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         "dei"
       ],
       "peopleContextNote": "Dei history provides later local context near the Mesurado estuary. The ceramics leave the potters unidentified."
+    },
+    {
+      "id": "barbados-liberia-migration-1865",
+      "name": "Barbadian families migrate to Liberia",
+      "era": "modern",
+      "kind": "event",
+      "start": 1865,
+      "end": 1865,
+      "period": "1865 CE",
+      "center": [
+        -10.8,
+        6.31
+      ],
+      "mapLabel": "Monrovia · Barbadian arrival",
+      "region": "Bridgetown, Barbados, to Monrovia, Liberia",
+      "summary": "In 1865, 346 Afro-Barbadian migrants travelled to Liberia aboard the Cora. Many settled at Crozierville after arriving at Monrovia. They sought opportunities for family life and citizenship in an independent Black republic after emancipation in the British Caribbean.",
+      "researchCaution": "The arrow links port areas schematically. This Barbadian migration took place 65 years after the Trelawny Town Maroons sailed from Halifax to Freetown, Sierra Leone.",
+      "evidenceClassification": "supported-reconstruction",
+      "sourceLabel": "Library of Congress · History of Liberia timeline",
+      "source": "https://www.loc.gov/collections/maps-of-liberia-1830-to-1870/articles-and-essays/history-of-liberia/",
+      "additionalSources": [
+        [
+          "The Africa Barbados Heritage Initiative · Bridgetown to Monrovia",
+          "https://back2barbados.com/our-story/"
+        ],
+        [
+          "GeoNames · Bridgetown geographic reference",
+          "https://www.geonames.org/3374036/bridgetown.html"
+        ]
+      ],
+      "citations": [
+        {
+          "title": "More Auspicious Shores: Barbadian Migration to Liberia, Blackness, and the Making of an African Republic",
+          "author": "Caree A. Banton",
+          "publisher": "Cambridge University Press",
+          "year": 2019,
+          "url": "https://www.cambridge.org/core/books/more-auspicious-shores/42ECF340D495B9172011DDEC9CC0A56C",
+          "supports": "Emigration of 346 Afro-Barbadians to Liberia in 1865 and its post-emancipation context."
+        }
+      ],
+      "migration": {
+        "label": "Bridgetown → Monrovia · Barbadian migration, 1865",
+        "origin": "Bridgetown, Barbados",
+        "originCenter": [
+          -59.62,
+          13.11
+        ],
+        "destination": "Monrovia, Liberia",
+        "destinationCenter": [
+          -10.8,
+          6.31
+        ]
+      },
+      "relatedTimeline": [
+        {
+          "entry": "americo-liberian-atlantic-migration",
+          "year": 1822,
+          "label": "See the earlier settlement around Monrovia"
+        },
+        {
+          "entry": "freetown-maroons-1800",
+          "year": 1800,
+          "label": "Compare the Trelawny Town Maroon resettlement in Sierra Leone"
+        }
+      ]
     },
     {
       "id": "americo-liberian-atlantic-migration",
@@ -11521,6 +11623,171 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ]
     },
     {
+      "id": "cudjoe-first-maroon-war",
+      "name": "Cudjoe leads Leeward resistance in the First Maroon War",
+      "era": "modern",
+      "kind": "event",
+      "start": 1730,
+      "end": 1738,
+      "period": "c. 1730s CE · before the 1739 treaty",
+      "center": [
+        -77.74,
+        18.33
+      ],
+      "mapLabel": "Cockpit Country · Leeward Maroon resistance",
+      "region": "Cockpit Country, western Jamaica",
+      "summary": "Cudjoe (Kojo) led Leeward Maroon communities in armed resistance to British colonial attempts to defeat their independent settlements. In eastern Jamaica, Nanny and Quao led Windward Maroon resistance. British forces failed to secure a decisive victory, and the colonial government negotiated a treaty with Cudjoe in 1739.",
+      "researchCaution": "The date bracket locates the documented campaign of the 1730s within a longer history of resistance, whose beginning is dated differently in oral histories and colonial accounts. The pin is a regional reference. Akan influence on Maroon traditions and the name Kojo leave Cudjoe’s birthplace and individual ancestry uncertain.",
+      "evidenceClassification": "supported-reconstruction",
+      "sourceLabel": "National Library of Jamaica · The Maroons",
+      "source": "https://www.nlj.gov.jm/history-notes/The%20Maroons%20edited%20final.htm",
+      "citations": [
+        {
+          "title": "The Cultural Politics of Obeah: Religion, Colonialism and Modernity in the Caribbean World",
+          "author": "Diana Paton",
+          "publisher": "Cambridge University Press",
+          "year": 2015,
+          "pages": "32",
+          "locator": "Chapter 1, “The Emergence of Caribbean Spiritual Politics”",
+          "url": "https://www.cambridge.org/core/books/cultural-politics-of-obeah/emergence-of-caribbean-spiritual-politics/FC51D36577DC37AC641288F0AC718D28",
+          "supports": "Cudjoe’s leadership of the Leeward Maroons and the military stalemate preceding the treaties."
+        }
+      ],
+      "peopleContext": [
+        "jamaican-maroons"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "cudjoe-maroon-treaty",
+          "year": 1739,
+          "label": "Read the terms of Cudjoe’s 1739 treaty"
+        }
+      ]
+    },
+    {
+      "id": "st-john-akwamu-insurrection-1733",
+      "name": "Akwamu-led uprising on St. John",
+      "era": "modern",
+      "kind": "event",
+      "start": 1733,
+      "end": 1734,
+      "period": "23 November 1733–1734 CE",
+      "center": [
+        -64.71,
+        18.34
+      ],
+      "mapLabel": "Fortsberg, Coral Bay",
+      "region": "St. John, Danish West Indies (present-day U.S. Virgin Islands)",
+      "summary": "On 23 November 1733, enslaved rebels seized the Danish fort at Coral Bay. Akwamu leaders including King Juni (June), Kanta, and King Claes organized the uprising. Some had held positions in Akwamu society before enslavement. The uprising continued into 1734.",
+      "researchCaution": "“Amina” in the Danish records for this uprising is linked by historians to Akwamu, an Akan-speaking polity. The meaning of that label varied across places and periods. Fortsberg anchors the opening action, and the rebellion extended beyond the fort.",
+      "evidenceClassification": "supported-reconstruction",
+      "sourceLabel": "U.S. National Park Service · The 1733 Akwamu Insurrection",
+      "source": "https://www.nps.gov/viis/learn/historyculture/the-1733-akwamu-insurrection.htm",
+      "additionalSources": [
+        [
+          "Sean M. Kelley and Paul E. Lovejoy, Oldendorp’s “Amina”: Ethnonyms, History, and Identity in the African Diaspora",
+          "https://doi.org/10.1163/2405836X-00802015"
+        ],
+        [
+          "National Register of Historic Places · Fortsberg",
+          "https://npgallery.nps.gov/AssetDetail/NRIS/76002218"
+        ],
+        [
+          "GeoNames · Fort Berg Hill",
+          "https://www.geonames.org/advanced-search.html?q=J&startRow=300"
+        ]
+      ],
+      "citations": [
+        {
+          "title": "Gold Coast Diasporas: Identity, Culture, and Power",
+          "author": "Walter C. Rucker",
+          "publisher": "Indiana University Press",
+          "year": 2015,
+          "locator": "Chapter 4, “State, Governance, and War”",
+          "url": "https://www.jstor.org/stable/j.ctt16xwb8b.8",
+          "supports": "King June’s Akwamu background and the Gold Coast context of the uprising."
+        }
+      ],
+      "peopleContext": [
+        "akan"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "akyem-akwamu-1730",
+          "year": 1730,
+          "label": "See the defeat of Akwamu on the Gold Coast"
+        },
+        {
+          "entry": "tacky-revolt-jamaica",
+          "year": 1760,
+          "label": "Compare the Coromantee War in Jamaica"
+        }
+      ]
+    },
+    {
+      "id": "berbice-enslaved-uprising-1763",
+      "name": "Berbice uprising led by Coffij and Accarra",
+      "era": "modern",
+      "kind": "event",
+      "start": 1763,
+      "end": 1764,
+      "period": "1763–1764 CE",
+      "center": [
+        -57.51,
+        6.26
+      ],
+      "mapLabel": "Lower Berbice · regional reference",
+      "region": "Berbice and Canje river region, Dutch Berbice (present-day Guyana)",
+      "summary": "Enslaved people rose against Dutch colonial rule in February 1763. Coffij (Cuffy) and Accarra became leading organizers, and Gold Coast Amina predominated among the senior leadership. African-born and locally born people from several backgrounds took part. The uprising continued into 1764.",
+      "researchCaution": "The evidence identifies a strong Amina or Akan-linked leadership network. The label alone cannot identify each participant’s language, origin, or political affiliation. The pin uses the lower Berbice near the Canje as a regional reference for a revolt that spread across many plantations.",
+      "evidenceClassification": "supported-reconstruction",
+      "sourceLabel": "Marjoleine Kars · Research on the Berbice uprising",
+      "source": "https://umbc.edu/stories/in-blood-on-the-river-umbcs-marjoleine-kars-examines-enslaved-peoples-accounts-of-a-nearly-successful-rebellion-250-years-ago/",
+      "citations": [
+        {
+          "title": "Dodging Rebellion: Politics and Gender in the Berbice Slave Uprising of 1763",
+          "author": "Marjoleine Kars",
+          "journal": "The American Historical Review",
+          "year": 2016,
+          "volume": "121",
+          "issue": "1",
+          "pages": "45–47, 53",
+          "url": "https://history.umbc.edu/wp-content/uploads/sites/19/2016/02/The-American-Historical-Review-2016-Kars-39-69.pdf",
+          "supports": "The outbreak, the regional extent, and the roles of Coffij, Accarra, and senior Amina leaders."
+        },
+        {
+          "title": "Blood on the River: A Chronicle of Mutiny and Freedom on the Wild Coast",
+          "author": "Marjoleine Kars",
+          "publisher": "The New Press",
+          "year": 2020,
+          "url": "https://profilebooks.com/wp-content/uploads/wpallimport/files/PDFs/9781800812277_preview.pdf",
+          "locator": "Published preview, maps and introduction",
+          "supports": "The 1763–1764 date range and the Berbice–Canje setting."
+        }
+      ],
+      "additionalSources": [
+        [
+          "GeoNames · Fort Canje regional reference",
+          "https://www.geonames.org/8314090/fort-canje.html"
+        ]
+      ],
+      "peopleContext": [
+        "akan"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "tacky-revolt-jamaica",
+          "year": 1760,
+          "label": "Compare the Coromantee War in Jamaica"
+        },
+        {
+          "entry": "st-john-akwamu-insurrection-1733",
+          "year": 1733,
+          "label": "Compare the Akwamu-led uprising on St. John"
+        }
+      ]
+    },
+    {
       "id": "cudjoe-maroon-treaty",
       "evidenceClassification": "direct-evidence",
       "name": "Cudjoe and the Leeward Maroon treaty",
@@ -11533,9 +11800,14 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "mapLabel": "Trelawny Town area",
       "region": "Cockpit Country, northwestern Jamaica",
       "period": "1739 CE",
-      "summary": "Cudjoe negotiated a treaty that recognised freedom and land for his Leeward Maroon community and imposed obligations, including the capture and return of future fugitives from slavery. Maroon communities had developed from people who escaped slavery and their descendants, drawing on several African backgrounds.",
+      "summary": "On 1 March 1739, Cudjoe reached a treaty with British colonial representatives after years of fighting. It recognized the freedom of his Leeward Maroon community and allocated land. It also required Cudjoe’s community to return future fugitives from slavery and support the colonial authorities against uprisings or invasion.",
       "researchCaution": "Akan influence appears in Maroon Kromanti language and ritual. Community histories differed. Research on the Windward Maroons provides cultural context for Jamaica but cannot establish the ancestry of every Leeward family.",
       "relatedTimeline": [
+        {
+          "entry": "cudjoe-first-maroon-war",
+          "year": 1730,
+          "label": "See Cudjoe’s campaign in the First Maroon War"
+        },
         {
           "entry": "trelawny-maroons-deportation",
           "year": 1796,
@@ -11564,6 +11836,18 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "Kenneth Bilby, The Kromanti Dance of the Windward Maroons of Jamaica",
           "https://brill.com/downloadpdf/journals/nwig/55/1/article-p52_6.pdf"
         ]
+      ],
+      "citations": [
+        {
+          "title": "The Cultural Politics of Obeah: Religion, Colonialism and Modernity in the Caribbean World",
+          "author": "Diana Paton",
+          "publisher": "Cambridge University Press",
+          "year": 2015,
+          "pages": "32",
+          "locator": "Chapter 1, “The Emergence of Caribbean Spiritual Politics”",
+          "url": "https://www.cambridge.org/core/books/cultural-politics-of-obeah/emergence-of-caribbean-spiritual-politics/FC51D36577DC37AC641288F0AC718D28",
+          "supports": "Cudjoe’s leadership of the Leeward Maroons and the military stalemate preceding the treaties."
+        }
       ]
     },
     {
@@ -11579,7 +11863,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "region": "St. Mary and other parts of Jamaica",
       "period": "1760–1761 CE",
       "summary": "Gold Coast-born Tacky helped lead an uprising of enslaved people in St. Mary in 1760. Other risings followed across Jamaica. Akan-speaking and other Africans took part. Some treaty-bound Maroons assisted the colonial forces, underscoring the different positions of established Maroon towns and the enslaved insurgents.",
-      "researchCaution": "Coromantee was an Atlantic label associated with the Gold Coast. It cannot identify a person’s exact birthplace, Akan subgroup or ancestry. These uprisings were separate from the Second Maroon War of 1795–1796.",
+      "researchCaution": "Coromantee was an Atlantic label associated with the Gold Coast. It cannot identify a person’s exact birthplace, Akan subgroup or ancestry. These uprisings were separate from the Second Maroon War of 1795–1796. The arrow summarizes forced crossings from the Gold Coast to Jamaica before the uprising. Its endpoints are regional references. The event date marks the revolt and the line represents multiple voyages, with no specific port or family assigned.",
       "relatedTimeline": [
         {
           "entry": "antigua-court-plot",
@@ -11595,6 +11879,16 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "entry": "trelawny-maroons-deportation",
           "year": 1796,
           "label": "See the forced deportation from Jamaica"
+        },
+        {
+          "entry": "st-john-akwamu-insurrection-1733",
+          "year": 1733,
+          "label": "Compare the earlier Akwamu-led uprising on St. John"
+        },
+        {
+          "entry": "berbice-enslaved-uprising-1763",
+          "year": 1763,
+          "label": "Compare the Berbice uprising"
         }
       ],
       "era": "modern",
@@ -11609,8 +11903,25 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         [
           "Kwasi Konadu, The Akan Diaspora in the Americas",
           "https://academic.oup.com/book/2136"
+        ],
+        [
+          "Vincent Brown, Tacky’s Revolt: The Story of an Atlantic Slave War (excerpt)",
+          "https://ageofrevolutions.com/2020/08/10/routes-of-reverberation-afterlives-of-tackys-revolt/"
         ]
-      ]
+      ],
+      "migration": {
+        "label": "Gold Coast → Jamaica · forced transport before the 1760 revolt",
+        "origin": "Gold Coast · approximate embarkation region",
+        "originCenter": [
+          -1,
+          5.27
+        ],
+        "destination": "Jamaica · island reference",
+        "destinationCenter": [
+          -76.89,
+          18.36
+        ]
+      }
     },
     {
       "id": "trelawny-maroons-deportation",
@@ -11636,7 +11947,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         "destinationCenter": [
           -63.57,
           44.65
-        ]
+        ],
+        "label": "Jamaica → Halifax · Trelawny Town deportation, 1796"
       },
       "relatedTimeline": [
         {
@@ -11648,6 +11960,11 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "entry": "freetown-maroons-1800",
           "year": 1800,
           "label": "See the Trelawny Town Maroons arrive in Freetown"
+        },
+        {
+          "entry": "tacky-revolt-jamaica",
+          "year": 1760,
+          "label": "See forced crossings from the Gold Coast to Jamaica"
         }
       ],
       "peopleMilestone": {
@@ -11668,6 +11985,10 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         [
           "Ruma Chopra, Almost Home",
           "https://yalebooks.yale.edu/book/9780300235227/almost-home/"
+        ],
+        [
+          "Ruma Chopra, Maroons and Mi’kmaq in Nova Scotia, 1796–1800",
+          "https://journals.lib.unb.ca/Acadiensis/en/article/view/25748"
         ]
       ]
     },
@@ -12783,7 +13104,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         8.49
       ],
       "region": "Halifax, Nova Scotia, to Freetown, Sierra Leone",
-      "summary": "Most of the Trelawny Town Maroons forcibly deported from Jamaica to Nova Scotia in 1796 sailed onward to Freetown in 1800. Their descendants contributed to Krio society. Akan-speaking West Africans shaped Jamaican Maroon traditions, but the surviving evidence does not establish the ancestry of each Trelawny Town family who settled in Sierra Leone.",
+      "summary": "Most of the Trelawny Town Maroons forcibly deported from Jamaica to Nova Scotia in 1796 sailed onward to Freetown in 1800. Their descendants contributed to Krio society. Akan-speaking West Africans shaped Jamaican Maroon traditions, but the surviving evidence does not establish the ancestry of each Trelawny Town family who settled in Sierra Leone. In 1800, newly arrived Maroons helped the Sierra Leone Company put down a revolt by Nova Scotian Black Loyalist settlers. Some Temne people supported the settlers. These were contingent political alliances in and around Freetown.",
       "researchCaution": "The route connects documented ports schematically. The Freetown settlers came from one Jamaican Maroon community, and Krio society formed through several distinct migrations.",
       "sourceLabel": "Parks Canada · Jamaican Maroons in Nova Scotia",
       "source": "https://parks.canada.ca/culture/designation/evenement-event/marrons-maroons",
@@ -12803,6 +13124,10 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         [
           "Kenneth Bilby, The Kromanti Dance of the Windward Maroons of Jamaica",
           "https://brill.com/downloadpdf/journals/nwig/55/1/article-p52_6.pdf"
+        ],
+        [
+          "International Review of Social History · Review of Almost Home",
+          "https://www.cambridge.org/core/journals/international-review-of-social-history/article/chopra-ruma-almost-home-maroons-between-slavery-and-freedom-in-jamaica-nova-scotia-and-sierra-leone-yale-university-press-new-haven-ct-etc2018-viii-313-pp-ill-maps-3500/0B7A58935054F48EA272B7A2FCF9ECB5"
         ]
       ],
       "migration": {
@@ -12815,7 +13140,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         "destinationCenter": [
           -13.23,
           8.49
-        ]
+        ],
+        "label": "Halifax → Freetown · Trelawny Town Maroon resettlement, 1800"
       },
       "peopleMilestone": {
         "year": 1800,
@@ -12823,7 +13149,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         "profiles": [
           "krio",
           "jamaican-maroons",
-          "akan"
+          "akan",
+          "nova-scotian-settlers"
         ],
         "impact": "The Trelawny Town Maroons brought a distinct Jamaican history to Freetown, where they became one of several communities that helped form Krio society."
       },
@@ -12837,6 +13164,27 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "entry": "freetown-krio-formation",
           "year": 1792,
           "label": "See the other communities that helped form Krio society"
+        },
+        {
+          "entry": "freetown-liberated-africans",
+          "year": 1808,
+          "label": "See the later settlement of Liberated Africans"
+        },
+        {
+          "entry": "barbados-liberia-migration-1865",
+          "year": 1865,
+          "label": "Compare the later Barbadian migration to Liberia"
+        }
+      ],
+      "citations": [
+        {
+          "title": "Almost Home: Maroons between Slavery and Freedom in Jamaica, Nova Scotia, and Sierra Leone",
+          "author": "Ruma Chopra",
+          "publisher": "Yale University Press",
+          "year": 2018,
+          "locator": "Chapter 7, “Crisis”",
+          "url": "https://academic.oup.com/yale-scholarship-online/book/15882/chapter-abstract/170774781",
+          "supports": "Maroon arrival and involvement in suppressing the Nova Scotian settlers’ revolt."
         }
       ]
     },
@@ -16152,7 +16500,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         "year": 1792,
         "kind": "Resettlement and community formation",
         "profiles": [
-          "krio"
+          "krio",
+          "nova-scotian-settlers"
         ],
         "impact": "Black Loyalists, Jamaican Maroons and later Liberated Africans were among the communities that contributed to Krio society and language. Their arrivals took place in separate phases."
       },
@@ -16166,8 +16515,22 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         "destinationCenter": [
           -13.23,
           8.49
-        ]
-      }
+        ],
+        "label": "Halifax → Freetown · Nova Scotian Black Loyalist settlers, 1792",
+        "year": 1792
+      },
+      "relatedTimeline": [
+        {
+          "entry": "freetown-maroons-1800",
+          "year": 1800,
+          "label": "Compare the Trelawny Town Maroon arrival"
+        },
+        {
+          "entry": "freetown-liberated-africans",
+          "year": 1808,
+          "label": "See the later settlement of Liberated Africans"
+        }
+      ]
     },
     {
       "id": "monrovia-liberian-independence",
@@ -19472,7 +19835,19 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "akyem-akwamu-1730",
-      "polityContact": {"year":1730,"kind":"Change of political authority","polities":["akyem-akwamu-1730"],"profiles":["ga","akwamu","akyem"],"summary":"After overthrowing Akwamu in 1730, Akyem rulers exercised political authority in Accra. Ga towns and coastal brokers continued to negotiate with Akan overlords and European forts."},
+      "polityContact": {
+        "year": 1730,
+        "kind": "Change of political authority",
+        "polities": [
+          "akyem-akwamu-1730"
+        ],
+        "profiles": [
+          "ga",
+          "akwamu",
+          "akyem"
+        ],
+        "summary": "After overthrowing Akwamu in 1730, Akyem rulers exercised political authority in Accra. Ga towns and coastal brokers continued to negotiate with Akan overlords and European forts."
+      },
       "name": "Akyem and the defeat of Akwamu",
       "mapLabel": "Akyem and the defeat of Akwamu",
       "era": "modern",
@@ -19495,6 +19870,13 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "R. Addo-Fening - Akim or Achim in historical contexts",
           "https://pdfproc.lib.msu.edu/?file=%2FDMC%2FAfrican%20Journals%2Fpdfs%2FInstitue%20of%20African%20Studies%20Research%20Review%2F1988v4n2%2Fasrv004002002.pdf#page=2"
         ]
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "st-john-akwamu-insurrection-1733",
+          "year": 1733,
+          "label": "Follow the Akwamu connection to the uprising on St. John"
+        }
       ]
     },
     {
@@ -36305,16 +36687,10 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ["mozabite","mozabite-migration-algiers","Mozabite commercial migration to Algiers"],
       ["cyrene-greeks","thera-cyrene-settlement","Thera to Cyrene, founding tradition",["amazigh"]],
       ["soninke","diafunu-diara-settlement-tradition","Diafunu to Diara, settlement tradition"],
-      [
-        "krio",
-        "freetown-krio-formation",
-        "Halifax to Freetown · Black Loyalists, 1792"
-      ],
-      [
-        "krio",
-        "freetown-maroons-1800",
-        "Halifax to Freetown · Trelawny Town Maroons, 1800"
-      ],
+      ["nova-scotian-settlers","freetown-krio-formation","Halifax → Freetown · Nova Scotian Black Loyalist settlers, 1792",["krio"]],
+      ["jamaican-maroons","tacky-revolt-jamaica","Gold Coast → Jamaica · forced transport before the 1760 revolt",["akan"]],
+      ["jamaican-maroons","trelawny-maroons-deportation","Jamaica → Halifax · Trelawny Town deportation, 1796",["krio"]],
+      ["jamaican-maroons","freetown-maroons-1800","Halifax → Freetown · Trelawny Town Maroon resettlement, 1800",["krio"]],
       [
         "kanembu",
         "sayfawa-relocation",
@@ -37767,6 +38143,14 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     }
   },
   "thematicMilestones": {
+    "Resistance to slavery": [
+      ["modern",1730,"cudjoe-first-maroon-war","Cudjoe leads Leeward resistance in the First Maroon War"],
+      ["modern",1733,"st-john-akwamu-insurrection-1733","Akwamu-led uprising on St. John"],
+      ["modern",1736,"antigua-court-plot","Court and the planned uprising in Antigua"],
+      ["modern",1739,"cudjoe-maroon-treaty","Cudjoe and the Leeward Maroon treaty"],
+      ["modern",1760,"tacky-revolt-jamaica","Tacky’s Revolt and the Coromantee War in Jamaica"],
+      ["modern",1763,"berbice-enslaved-uprising-1763","Berbice uprising led by Coffij and Accarra"]
+    ],
     "Political contacts": [
       [
         "kingdoms",
@@ -40932,6 +41316,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ]
     ],
     "Demographic change": [
+      ["modern",1865,"barbados-liberia-migration-1865","Barbadian families migrate to Liberia"],
       [
         "farmers",
         -3200,
@@ -45090,6 +45475,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       }
     ],
     "modern": [
+      {"entry":"barbados-liberia-migration-1865","year":1865,"label":"Barbadian families migrate to Liberia"},
       {"entry":"adinkra-cloth-1817","label":"Adinkra motifs on a cloth collected at Kumasi","year":1817},
       {"entry":"bassa-vah-early-print","label":"Bassa Vah enters print","year":1907},
       {"entry":"mende-kikakui-writing","label":"Mende Kikakui syllabary","year":1917},
@@ -45492,6 +45878,9 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       {"entry":"asante-conquers-bono-manso","year":1723,"label":"Asante conquers Bono Manso"},
       {"entry":"fante-confederation","year":1868,"label":"Fante Confederation at Mankessim"},
       {"entry":"antigua-court-plot","label":"Court and the planned uprising in Antigua","year":1736},
+      {"entry":"cudjoe-first-maroon-war","label":"Cudjoe leads Leeward resistance in the First Maroon War","year":1730},
+      {"entry":"st-john-akwamu-insurrection-1733","label":"Akwamu-led uprising on St. John","year":1733},
+      {"entry":"berbice-enslaved-uprising-1763","label":"Berbice uprising led by Coffij and Accarra","year":1763},
       {"entry":"cudjoe-maroon-treaty","label":"Cudjoe and the Leeward Maroon treaty","year":1739},
       {"entry":"tacky-revolt-jamaica","label":"Tacky’s Revolt and the Coromantee War in Jamaica","year":1760},
       {"entry":"trelawny-maroons-deportation","label":"Trelawny Town Maroons are deported to Nova Scotia","year":1796},
@@ -54875,6 +55264,41 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "languageGroup": "unknown",
       "chapters": [
         {
+          "id": "cudjoe-first-maroon-war",
+          "date": "c. 1730s CE · before the 1739 treaty",
+          "label": "Cudjoe leads Leeward resistance in the First Maroon War",
+          "place": "Cockpit Country, western Jamaica",
+          "center": [
+            -77.74,
+            18.33
+          ],
+          "mapLabel": "Cockpit Country · Leeward Maroon resistance",
+          "summary": "Cudjoe (Kojo) led Leeward Maroon communities in armed resistance to British colonial attempts to defeat their independent settlements. In eastern Jamaica, Nanny and Quao led Windward Maroon resistance. British forces failed to secure a decisive victory, and the colonial government negotiated a treaty with Cudjoe in 1739.",
+          "note": "The date bracket locates the documented campaign of the 1730s within a longer history of resistance, whose beginning is dated differently in oral histories and colonial accounts. The pin is a regional reference. Akan influence on Maroon traditions and the name Kojo leave Cudjoe’s birthplace and individual ancestry uncertain.",
+          "evidenceClassification": "supported-reconstruction",
+          "sources": [
+            [
+              "National Library of Jamaica · The Maroons",
+              "https://www.nlj.gov.jm/history-notes/The%20Maroons%20edited%20final.htm"
+            ]
+          ],
+          "citations": [
+            {
+              "title": "The Cultural Politics of Obeah: Religion, Colonialism and Modernity in the Caribbean World",
+              "author": "Diana Paton",
+              "publisher": "Cambridge University Press",
+              "year": 2015,
+              "pages": "32",
+              "locator": "Chapter 1, “The Emergence of Caribbean Spiritual Politics”",
+              "url": "https://www.cambridge.org/core/books/cultural-politics-of-obeah/emergence-of-caribbean-spiritual-politics/FC51D36577DC37AC641288F0AC718D28",
+              "supports": "Cudjoe’s leadership of the Leeward Maroons and the military stalemate preceding the treaties."
+            }
+          ],
+          "atlasEntry": "cudjoe-first-maroon-war",
+          "atlasEra": "modern",
+          "atlasYear": 1730
+        },
+        {
           "id": "cudjoe-maroon-treaty",
           "date": "1739 CE",
           "label": "Cudjoe and the Leeward Maroon treaty",
@@ -54884,7 +55308,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
             18.33
           ],
           "mapLabel": "Trelawny Town area",
-          "summary": "Cudjoe negotiated a treaty that recognised freedom and land for his Leeward Maroon community and imposed obligations, including the capture and return of future fugitives from slavery. Maroon communities had developed from people who escaped slavery and their descendants, drawing on several African backgrounds.",
+          "summary": "On 1 March 1739, Cudjoe reached a treaty with British colonial representatives after years of fighting. It recognized the freedom of his Leeward Maroon community and allocated land. It also required Cudjoe’s community to return future fugitives from slavery and support the colonial authorities against uprisings or invasion.",
           "note": "Akan influence appears in Maroon Kromanti language and ritual. Community histories differed. Research on the Windward Maroons provides cultural context for Jamaica but cannot establish the ancestry of every Leeward family.",
           "sources": [
             [
@@ -54906,7 +55330,59 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           ],
           "atlasEntry": "cudjoe-maroon-treaty",
           "atlasEra": "modern",
-          "atlasYear": 1739
+          "atlasYear": 1739,
+          "citations": [
+            {
+              "title": "The Cultural Politics of Obeah: Religion, Colonialism and Modernity in the Caribbean World",
+              "author": "Diana Paton",
+              "publisher": "Cambridge University Press",
+              "year": 2015,
+              "pages": "32",
+              "locator": "Chapter 1, “The Emergence of Caribbean Spiritual Politics”",
+              "url": "https://www.cambridge.org/core/books/cultural-politics-of-obeah/emergence-of-caribbean-spiritual-politics/FC51D36577DC37AC641288F0AC718D28",
+              "supports": "Cudjoe’s leadership of the Leeward Maroons and the military stalemate preceding the treaties."
+            }
+          ]
+        },
+        {
+          "id": "tacky-revolt-jamaica",
+          "date": "1760–1761 CE",
+          "label": "Tacky’s Revolt and the Coromantee War in Jamaica",
+          "place": "St. Mary and other parts of Jamaica",
+          "center": [
+            -1,
+            5.27
+          ],
+          "mapLabel": "Gold Coast region",
+          "summary": "Gold Coast-born Tacky helped lead an uprising of enslaved people in St. Mary in 1760. Other risings followed across Jamaica. Akan-speaking and other Africans took part. Some treaty-bound Maroons assisted the colonial forces, underscoring the different positions of established Maroon towns and the enslaved insurgents.",
+          "note": "Coromantee was an Atlantic label associated with the Gold Coast. It cannot identify a person’s exact birthplace, Akan subgroup or ancestry. These uprisings were separate from the Second Maroon War of 1795–1796. The arrow summarizes forced crossings from the Gold Coast to Jamaica before the uprising. Its endpoints are regional references. The event date marks the revolt and the line represents multiple voyages, with no specific port or family assigned.",
+          "sources": [
+            [
+              "Vincent Brown, Slave Revolt in Jamaica, 1760–1761",
+              "https://digitalhumanities.fas.harvard.edu/projects/slave-revolt-in-jamaica/"
+            ],
+            [
+              "Diana Paton, The Emergence of Caribbean Spiritual Politics",
+              "https://www.cambridge.org/core/books/cultural-politics-of-obeah/emergence-of-caribbean-spiritual-politics/FC51D36577DC37AC641288F0AC718D28"
+            ],
+            [
+              "Kwasi Konadu, The Akan Diaspora in the Americas",
+              "https://academic.oup.com/book/2136"
+            ],
+            [
+              "Vincent Brown, Tacky’s Revolt: The Story of an Atlantic Slave War (excerpt)",
+              "https://ageofrevolutions.com/2020/08/10/routes-of-reverberation-afterlives-of-tackys-revolt/"
+            ]
+          ],
+          "atlasEntry": "tacky-revolt-jamaica",
+          "atlasEra": "modern",
+          "atlasYear": 1760,
+          "destination": "Jamaica · island reference",
+          "destinationCenter": [
+            -76.89,
+            18.36
+          ],
+          "migrationLabel": "Gold Coast → Jamaica · forced transport before the 1760 revolt"
         },
         {
           "id": "trelawny-maroons-deportation",
@@ -54919,7 +55395,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           ],
           "mapLabel": "Trelawny Town area, Jamaica",
           "summary": "After the Second Maroon War of 1795–1796, British authorities forcibly transported more than 500 Trelawny Town Maroons to Nova Scotia. In 1800, most left Halifax for Freetown, Sierra Leone.",
-          "note": "The arrow connects community and landing areas. The deportation concerned the Trelawny Town community. Other Jamaican Maroon towns had distinct histories.",
+          "note": "The arrow connects community and landing areas. The deportation concerned the Trelawny Town community. Other Jamaican Maroon towns had distinct histories. Colonial policy in Nova Scotia also affected Black Loyalist settlements and Indigenous Mi’kmaq communities in different ways.",
           "sources": [
             [
               "Parks Canada, The Jamaican Maroons in Nova Scotia",
@@ -54928,6 +55404,10 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
             [
               "Ruma Chopra, Almost Home",
               "https://yalebooks.yale.edu/book/9780300235227/almost-home/"
+            ],
+            [
+              "Ruma Chopra, Maroons and Mi’kmaq in Nova Scotia, 1796–1800",
+              "https://journals.lib.unb.ca/Acadiensis/en/article/view/25748"
             ]
           ],
           "atlasEntry": "trelawny-maroons-deportation",
@@ -54937,7 +55417,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "destinationCenter": [
             -63.57,
             44.65
-          ]
+          ],
+          "migrationLabel": "Jamaica → Halifax · Trelawny Town deportation, 1796"
         },
         {
           "id": "freetown-maroons-1800",
@@ -54949,7 +55430,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
             44.65
           ],
           "mapLabel": "Halifax",
-          "summary": "Most of the Trelawny Town Maroons forcibly deported from Jamaica to Nova Scotia in 1796 sailed onward to Freetown in 1800. Their descendants contributed to Krio society. Akan-speaking West Africans shaped Jamaican Maroon traditions, but the surviving evidence does not establish the ancestry of each Trelawny Town family who settled in Sierra Leone.",
+          "summary": "Most of the Trelawny Town Maroons forcibly deported from Jamaica to Nova Scotia in 1796 sailed onward to Freetown in 1800. Their descendants contributed to Krio society. Akan-speaking West Africans shaped Jamaican Maroon traditions, but the surviving evidence does not establish the ancestry of each Trelawny Town family who settled in Sierra Leone. In 1800, newly arrived Maroons helped the Sierra Leone Company put down a revolt by Nova Scotian Black Loyalist settlers. Some Temne people supported the settlers. These were contingent political alliances in and around Freetown.",
           "note": "The route connects documented ports schematically. The Freetown settlers came from one Jamaican Maroon community, and Krio society formed through several distinct migrations.",
           "sources": [
             [
@@ -54971,6 +55452,14 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
             [
               "Kenneth Bilby, The Kromanti Dance of the Windward Maroons of Jamaica",
               "https://brill.com/downloadpdf/journals/nwig/55/1/article-p52_6.pdf"
+            ],
+            [
+              "Ruma Chopra, Almost Home, chapter 7 · Crisis",
+              "https://academic.oup.com/yale-scholarship-online/book/15882/chapter-abstract/170774781"
+            ],
+            [
+              "International Review of Social History · Review of Almost Home",
+              "https://www.cambridge.org/core/journals/international-review-of-social-history/article/chopra-ruma-almost-home-maroons-between-slavery-and-freedom-in-jamaica-nova-scotia-and-sierra-leone-yale-university-press-new-haven-ct-etc2018-viii-313-pp-ill-maps-3500/0B7A58935054F48EA272B7A2FCF9ECB5"
             ]
           ],
           "atlasEntry": "freetown-maroons-1800",
@@ -54980,7 +55469,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "destinationCenter": [
             -13.23,
             8.49
-          ]
+          ],
+          "migrationLabel": "Halifax → Freetown · Trelawny Town Maroon resettlement, 1800"
         },
         {
           "id": "kromanti-maroon-heritage",
@@ -55009,6 +55499,47 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
               "UNESCO, Maroon Heritage of Moore Town",
               "https://ich.unesco.org/en/RL/maroon-heritage-of-moore-town-00053"
             ]
+          ]
+        }
+      ],
+      "context": [
+        {
+          "profile": "krio",
+          "label": "Trelawny Town Maroons in the formation of Krio society",
+          "text": "The Maroons who settled in Freetown in 1800 were one of several groups that contributed to Krio society. The earlier Nova Scotian settlers and later Liberated Africans arrived through distinct migrations.",
+          "sourceTitle": "Ruma Chopra, Almost Home, Introduction",
+          "source": "https://academic.oup.com/yale-scholarship-online/book/15882/chapter-abstract/170772923",
+          "eras": [
+            "modern"
+          ]
+        },
+        {
+          "profile": "akan",
+          "label": "Akan influence on Jamaican Kromanti heritage",
+          "text": "Akan influence is documented in Jamaican Maroon Kromanti ritual and speech. Jamaican Maroon communities had varied origins. The cultural evidence does not assign individual Trelawny Town families to a particular African homeland.",
+          "sourceTitle": "Parks Canada · Jamaican Maroons in Nova Scotia",
+          "source": "https://parks.canada.ca/culture/designation/evenement-event/marrons-maroons",
+          "eras": [
+            "modern"
+          ]
+        },
+        {
+          "profile": "nova-scotian-settlers",
+          "label": "Nova Scotian settlers and the Freetown revolt of 1800",
+          "text": "In 1800, newly arrived Maroons helped the Sierra Leone Company put down a revolt by Nova Scotian Black Loyalist settlers. Some Temne people supported the settlers. These were contingent political alliances in and around Freetown.",
+          "sourceTitle": "International Review of Social History · Review of Almost Home",
+          "source": "https://www.cambridge.org/core/journals/international-review-of-social-history/article/chopra-ruma-almost-home-maroons-between-slavery-and-freedom-in-jamaica-nova-scotia-and-sierra-leone-yale-university-press-new-haven-ct-etc2018-viii-313-pp-ill-maps-3500/0B7A58935054F48EA272B7A2FCF9ECB5",
+          "eras": [
+            "modern"
+          ]
+        },
+        {
+          "label": "Mi’kmaq and the colonial setting of the Nova Scotia exile",
+          "text": "Indigenous Mi’kmaq communities faced land loss and colonial pressure in Nova Scotia. Chopra compares how the colony tried to reshape Mi’kmaq and Maroon livelihoods under the same administration.",
+          "sourceTitle": "Ruma Chopra, Maroons and Mi’kmaq in Nova Scotia, 1796–1800",
+          "source": "https://journals.lib.unb.ca/Acadiensis/en/article/view/25748",
+          "eras": [
+            "modern"
           ]
         }
       ]
@@ -58188,7 +58719,9 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "krio",
-      "languages": ["Krio"],
+      "languages": [
+        "Krio"
+      ],
       "name": "Krio",
       "profileType": "Community",
       "regions": [
@@ -58239,7 +58772,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "destinationCenter": [
             -13.23,
             8.49
-          ]
+          ],
+          "migrationLabel": "Halifax → Freetown · Nova Scotian Black Loyalist settlers, 1792"
         },
         {
           "id": "trelawny-maroons-deportation",
@@ -58270,7 +58804,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "destinationCenter": [
             -63.57,
             44.65
-          ]
+          ],
+          "migrationLabel": "Jamaica → Halifax · Trelawny Town deportation, 1796"
         },
         {
           "id": "freetown-maroons-1800",
@@ -58313,7 +58848,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "destinationCenter": [
             -13.23,
             8.49
-          ]
+          ],
+          "migrationLabel": "Halifax → Freetown · Trelawny Town Maroon resettlement, 1800"
         },
         {
           "id": "freetown-liberated-africans",
@@ -58357,11 +58893,122 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ],
       "context": [
         {
+          "profile": "jamaican-maroons",
+          "label": "Trelawny Town Maroons arrive in Freetown in 1800",
+          "text": "After exile in Nova Scotia, most of the Trelawny Town Maroons resettled in Freetown. Their descendants became part of Krio society alongside other communities.",
+          "sourceTitle": "Parks Canada · Jamaican Maroons in Nova Scotia",
+          "source": "https://parks.canada.ca/culture/designation/evenement-event/marrons-maroons",
+          "eras": [
+            "modern"
+          ]
+        },
+        {
+          "profile": "nova-scotian-settlers",
+          "label": "Nova Scotian settlers arrive in 1792",
+          "text": "Black Loyalists arriving from Nova Scotia helped establish Freetown eight years before the Maroons arrived. The two migrations followed distinct histories.",
+          "sourceTitle": "Ruma Chopra, Almost Home, Introduction",
+          "source": "https://academic.oup.com/yale-scholarship-online/book/15882/chapter-abstract/170772923",
+          "eras": [
+            "modern"
+          ]
+        },
+        {
           "profile": "limba",
           "label": "Krio as a lingua franca in Limba country",
           "text": "Recordings from northern Sierra Leone document occasional Krio alongside Hulimba, and describe Krio’s growing use as a local lingua franca in the early 1960s.",
           "source": "https://www.oralliterature.org/collections/rfinnegan001.html",
           "sourceTitle": "World Oral Literature Project · Limba Stories and Songs",
+          "eras": [
+            "modern"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nova-scotian-settlers",
+      "name": "Nova Scotian settlers (Black Loyalists)",
+      "profileType": "Diaspora community",
+      "aliases": [
+        "Black Loyalists",
+        "Nova Scotian Black Loyalists",
+        "Nova Scotians in Freetown"
+      ],
+      "overviewCenter": [
+        -13.23,
+        8.49
+      ],
+      "regions": [
+        "west"
+      ],
+      "languageFamily": "unknown",
+      "languageGroup": "unknown",
+      "intro": "Black Loyalists who migrated from Nova Scotia in 1792 helped establish Freetown. Their descendants were among the communities that formed Krio society.",
+      "chapters": [
+        {
+          "id": "freetown-krio-formation",
+          "date": "1792 CE",
+          "label": "Black Loyalist settlers arrive in Freetown",
+          "place": "Halifax, Nova Scotia, to Freetown, Sierra Leone",
+          "center": [
+            -63.57,
+            44.65
+          ],
+          "mapLabel": "Halifax",
+          "summary": "Black Loyalist settlers left Nova Scotia for Sierra Leone in 1792 and helped establish Freetown.",
+          "note": "The arrow is schematic and represents the 1792 migration. Maroon families arrived from Halifax in a separate movement in 1800.",
+          "sources": [
+            [
+              "Ruma Chopra, Almost Home, Introduction",
+              "https://academic.oup.com/yale-scholarship-online/book/15882/chapter-abstract/170772923"
+            ],
+            [
+              "Parks Canada - Black migrations to Sierra Leone in 1792 and 1800",
+              "https://parks.canada.ca/culture/~/~/link.aspx?_id=AE30CF878F6A46078B50AC948964AABD&_z=z"
+            ]
+          ],
+          "atlasEntry": "freetown-krio-formation",
+          "atlasYear": 1792,
+          "atlasEra": "modern",
+          "destination": "Freetown",
+          "destinationCenter": [
+            -13.23,
+            8.49
+          ],
+          "migrationLabel": "Halifax → Freetown · Nova Scotian Black Loyalist settlers, 1792"
+        },
+        {
+          "id": "freetown-nova-scotian-revolt-1800",
+          "date": "1800 CE",
+          "label": "Nova Scotian settlers revolt in Freetown",
+          "place": "Freetown peninsula, Sierra Leone",
+          "center": [
+            -13.23,
+            8.49
+          ],
+          "mapLabel": "Freetown",
+          "summary": "In 1800, newly arrived Maroons helped the Sierra Leone Company put down a revolt by Nova Scotian Black Loyalist settlers. Some Temne people supported the settlers. These were contingent political alliances in and around Freetown.",
+          "sources": [
+            [
+              "Ruma Chopra, Almost Home, chapter 7 · Crisis",
+              "https://academic.oup.com/yale-scholarship-online/book/15882/chapter-abstract/170774781"
+            ],
+            [
+              "International Review of Social History · Review of Almost Home",
+              "https://www.cambridge.org/core/journals/international-review-of-social-history/article/chopra-ruma-almost-home-maroons-between-slavery-and-freedom-in-jamaica-nova-scotia-and-sierra-leone-yale-university-press-new-haven-ct-etc2018-viii-313-pp-ill-maps-3500/0B7A58935054F48EA272B7A2FCF9ECB5"
+            ]
+          ],
+          "atlasEntry": "freetown-maroons-1800",
+          "atlasEra": "modern",
+          "atlasYear": 1800
+        }
+      ],
+      "context": [
+        {
+          "profile": "krio",
+          "label": "Nova Scotian settlers in the formation of Krio society",
+          "text": "The 1792 settlers contributed to later Krio society in Freetown along with Jamaican Maroons, Liberated Africans, and other communities.",
+          "sourceTitle": "Ruma Chopra, Almost Home, Introduction",
+          "source": "https://academic.oup.com/yale-scholarship-online/book/15882/chapter-abstract/170772923",
           "eras": [
             "modern"
           ]
@@ -82682,6 +83329,52 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           ]
         },
         {
+          "id": "st-john-akwamu-insurrection-1733",
+          "date": "23 November 1733–1734 CE",
+          "label": "Akwamu-led uprising on St. John",
+          "place": "St. John, Danish West Indies (present-day U.S. Virgin Islands)",
+          "center": [
+            -64.71,
+            18.34
+          ],
+          "mapLabel": "Fortsberg, Coral Bay",
+          "summary": "On 23 November 1733, enslaved rebels seized the Danish fort at Coral Bay. Akwamu leaders including King Juni (June), Kanta, and King Claes organized the uprising. Some had held positions in Akwamu society before enslavement. The uprising continued into 1734.",
+          "note": "“Amina” in the Danish records for this uprising is linked by historians to Akwamu, an Akan-speaking polity. The meaning of that label varied across places and periods. Fortsberg anchors the opening action, and the rebellion extended beyond the fort.",
+          "evidenceClassification": "supported-reconstruction",
+          "sources": [
+            [
+              "U.S. National Park Service · The 1733 Akwamu Insurrection",
+              "https://www.nps.gov/viis/learn/historyculture/the-1733-akwamu-insurrection.htm"
+            ],
+            [
+              "Sean M. Kelley and Paul E. Lovejoy, Oldendorp’s “Amina”: Ethnonyms, History, and Identity in the African Diaspora",
+              "https://doi.org/10.1163/2405836X-00802015"
+            ],
+            [
+              "National Register of Historic Places · Fortsberg",
+              "https://npgallery.nps.gov/AssetDetail/NRIS/76002218"
+            ],
+            [
+              "GeoNames · Fort Berg Hill",
+              "https://www.geonames.org/advanced-search.html?q=J&startRow=300"
+            ]
+          ],
+          "citations": [
+            {
+              "title": "Gold Coast Diasporas: Identity, Culture, and Power",
+              "author": "Walter C. Rucker",
+              "publisher": "Indiana University Press",
+              "year": 2015,
+              "locator": "Chapter 4, “State, Governance, and War”",
+              "url": "https://www.jstor.org/stable/j.ctt16xwb8b.8",
+              "supports": "King June’s Akwamu background and the Gold Coast context of the uprising."
+            }
+          ],
+          "atlasEntry": "st-john-akwamu-insurrection-1733",
+          "atlasEra": "modern",
+          "atlasYear": 1733
+        },
+        {
           "id": "antigua-court-plot",
           "date": "1736 CE",
           "label": "Court and the planned uprising in Antigua",
@@ -82717,7 +83410,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
             18.33
           ],
           "mapLabel": "Trelawny Town area",
-          "summary": "Cudjoe negotiated a treaty that recognised freedom and land for his Leeward Maroon community and imposed obligations, including the capture and return of future fugitives from slavery. Maroon communities had developed from people who escaped slavery and their descendants, drawing on several African backgrounds.",
+          "summary": "On 1 March 1739, Cudjoe reached a treaty with British colonial representatives after years of fighting. It recognized the freedom of his Leeward Maroon community and allocated land. It also required Cudjoe’s community to return future fugitives from slavery and support the colonial authorities against uprisings or invasion.",
           "note": "Akan influence appears in Maroon Kromanti language and ritual. Community histories differed. Research on the Windward Maroons provides cultural context for Jamaica but cannot establish the ancestry of every Leeward family.",
           "sources": [
             [
@@ -82739,7 +83432,19 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           ],
           "atlasEntry": "cudjoe-maroon-treaty",
           "atlasEra": "modern",
-          "atlasYear": 1739
+          "atlasYear": 1739,
+          "citations": [
+            {
+              "title": "The Cultural Politics of Obeah: Religion, Colonialism and Modernity in the Caribbean World",
+              "author": "Diana Paton",
+              "publisher": "Cambridge University Press",
+              "year": 2015,
+              "pages": "32",
+              "locator": "Chapter 1, “The Emergence of Caribbean Spiritual Politics”",
+              "url": "https://www.cambridge.org/core/books/cultural-politics-of-obeah/emergence-of-caribbean-spiritual-politics/FC51D36577DC37AC641288F0AC718D28",
+              "supports": "Cudjoe’s leadership of the Leeward Maroons and the military stalemate preceding the treaties."
+            }
+          ]
         },
         {
           "id": "tacky-revolt-jamaica",
@@ -82747,12 +83452,12 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "label": "Tacky’s Revolt and the Coromantee War in Jamaica",
           "place": "St. Mary and other parts of Jamaica",
           "center": [
-            -76.89,
-            18.36
+            -1,
+            5.27
           ],
-          "mapLabel": "St. Mary, Jamaica",
+          "mapLabel": "Gold Coast region",
           "summary": "Gold Coast-born Tacky helped lead an uprising of enslaved people in St. Mary in 1760. Other risings followed across Jamaica. Akan-speaking and other Africans took part. Some treaty-bound Maroons assisted the colonial forces, underscoring the different positions of established Maroon towns and the enslaved insurgents.",
-          "note": "Coromantee was an Atlantic label associated with the Gold Coast. It cannot identify a person’s exact birthplace, Akan subgroup or ancestry. These uprisings were separate from the Second Maroon War of 1795–1796.",
+          "note": "Coromantee was an Atlantic label associated with the Gold Coast. It cannot identify a person’s exact birthplace, Akan subgroup or ancestry. These uprisings were separate from the Second Maroon War of 1795–1796. The arrow summarizes forced crossings from the Gold Coast to Jamaica before the uprising. Its endpoints are regional references. The event date marks the revolt and the line represents multiple voyages, with no specific port or family assigned.",
           "sources": [
             [
               "Vincent Brown, Slave Revolt in Jamaica, 1760–1761",
@@ -82765,11 +83470,70 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
             [
               "Kwasi Konadu, The Akan Diaspora in the Americas",
               "https://academic.oup.com/book/2136"
+            ],
+            [
+              "Vincent Brown, Tacky’s Revolt: The Story of an Atlantic Slave War (excerpt)",
+              "https://ageofrevolutions.com/2020/08/10/routes-of-reverberation-afterlives-of-tackys-revolt/"
             ]
           ],
           "atlasEntry": "tacky-revolt-jamaica",
           "atlasEra": "modern",
-          "atlasYear": 1760
+          "atlasYear": 1760,
+          "destination": "Jamaica · island reference",
+          "destinationCenter": [
+            -76.89,
+            18.36
+          ],
+          "migrationLabel": "Gold Coast → Jamaica · forced transport before the 1760 revolt"
+        },
+        {
+          "id": "berbice-enslaved-uprising-1763",
+          "date": "1763–1764 CE",
+          "label": "Berbice uprising led by Coffij and Accarra",
+          "place": "Berbice and Canje river region, Dutch Berbice (present-day Guyana)",
+          "center": [
+            -57.51,
+            6.26
+          ],
+          "mapLabel": "Lower Berbice · regional reference",
+          "summary": "Enslaved people rose against Dutch colonial rule in February 1763. Coffij (Cuffy) and Accarra became leading organizers, and Gold Coast Amina predominated among the senior leadership. African-born and locally born people from several backgrounds took part. The uprising continued into 1764.",
+          "note": "The evidence identifies a strong Amina or Akan-linked leadership network. The label alone cannot identify each participant’s language, origin, or political affiliation. The pin uses the lower Berbice near the Canje as a regional reference for a revolt that spread across many plantations.",
+          "evidenceClassification": "supported-reconstruction",
+          "sources": [
+            [
+              "Marjoleine Kars · Research on the Berbice uprising",
+              "https://umbc.edu/stories/in-blood-on-the-river-umbcs-marjoleine-kars-examines-enslaved-peoples-accounts-of-a-nearly-successful-rebellion-250-years-ago/"
+            ],
+            [
+              "GeoNames · Fort Canje regional reference",
+              "https://www.geonames.org/8314090/fort-canje.html"
+            ]
+          ],
+          "citations": [
+            {
+              "title": "Dodging Rebellion: Politics and Gender in the Berbice Slave Uprising of 1763",
+              "author": "Marjoleine Kars",
+              "journal": "The American Historical Review",
+              "year": 2016,
+              "volume": "121",
+              "issue": "1",
+              "pages": "45–47, 53",
+              "url": "https://history.umbc.edu/wp-content/uploads/sites/19/2016/02/The-American-Historical-Review-2016-Kars-39-69.pdf",
+              "supports": "The outbreak, the regional extent, and the roles of Coffij, Accarra, and senior Amina leaders."
+            },
+            {
+              "title": "Blood on the River: A Chronicle of Mutiny and Freedom on the Wild Coast",
+              "author": "Marjoleine Kars",
+              "publisher": "The New Press",
+              "year": 2020,
+              "url": "https://profilebooks.com/wp-content/uploads/wpallimport/files/PDFs/9781800812277_preview.pdf",
+              "locator": "Published preview, maps and introduction",
+              "supports": "The 1763–1764 date range and the Berbice–Canje setting."
+            }
+          ],
+          "atlasEntry": "berbice-enslaved-uprising-1763",
+          "atlasEra": "modern",
+          "atlasYear": 1763
         },
         {
           "id": "freetown-maroons-1800",
@@ -82812,7 +83576,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "destinationCenter": [
             -13.23,
             8.49
-          ]
+          ],
+          "migrationLabel": "Halifax → Freetown · Trelawny Town Maroon resettlement, 1800"
         },
         {
           "id": "kromanti-maroon-heritage",
@@ -91029,7 +91794,9 @@ function visibleMigrationRoutes(active) {
   const demographic = eraOverview && selectedMilestoneTopic() === 'Demographic change'
     ? new Set(themeStops('Demographic change').map(stop=>stop.entry))
     : new Set();
+  const [start,end] = timelineRange(currentYear());
   return active.filter(entry=>entry.migration &&
+    (entry.migration.year === undefined || (entry.migration.year>=start && entry.migration.year<=end)) &&
     (showAll || religious.has(entry) || demographic.has(entry.id) || (showPrehistoricRoutes() && entry.prehistoricEvidence) ||
       (!eraOverview && entry.id===selected)));
 }
@@ -91465,6 +92232,19 @@ function specificResearchCaution(text='') {
   return text.replace(/(?:^|(?<=\. ))(?:Preliminary(?: under the atlas’s two-book standard)?|Approximate (?:archaeological |historical )?(?:dates|date|chronology|locality|location)(?: and (?:dates|chronology|locations?|locality|map location|study location))?)\.(?=\s|$)/gi,'').trim();
 }
 
+function reviewDateLine(record, label = 'Last reviewed') {
+  const value = record?.lastReviewed;
+  const row = make('p',label+' · ','muted');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) {
+    row.append('Date not recorded');
+    return row;
+  }
+  const date = make('time',value);
+  date.dateTime = value;
+  row.append(date);
+  return row;
+}
+
 function appendEvidenceDetails(container,entry,chapter) {
   const classification = evidenceClasses[chapter?.evidenceClassification || entry?.evidenceClassification];
   const review = chapter?.reviewStatus || entry?.reviewStatus;
@@ -91619,45 +92399,17 @@ function showRecord(entry) {
     record.append(continuity);
   }
   appendEvidenceDetails(record,entry);
+  record.append(reviewDateLine(entry));
   if (entry.kind === 'anchor') record.append(make('p','Approximate map reference. Territorial extent changed over time.','muted'));
   if (entry.site) record.append(make('p','Find site · ' + entry.site,'muted'));
-  const source = make(entry.source ? 'a' : 'small',entry.sourceLabel);
-  if (entry.source) source.href = entry.source;
-  if (entry.workbookReference) {
-    const refs = document.createElement('details');
-    refs.append(make('summary','Sources & workbook notes'),make('p','Africa Time Line workbook · Empires. Research reference recorded there: ' + entry.workbookReference + '.', 'muted'),source);
-    if (entry.evidenceSource) {
-      const link = make('a',entry.evidenceLabel);
-      link.href = entry.evidenceSource;
-      const citation = make('p','');
-      citation.append(link);
-      refs.append(citation);
-    }
-    if (entry.researchSource) {
-      const link = make('a',entry.researchSourceLabel || 'Supplementary reading');
-      link.href = entry.researchSource;
-      const citation = make('p','');
-      citation.append(link);
-      refs.append(citation);
-    }
-    record.append(refs);
-  } else {
-    record.append(source);
-    if (entry.evidenceSource) {
-      const more=make('a',entry.evidenceLabel);
-      more.href=entry.evidenceSource;
-      const row=make('p','');
-      row.append(more);
-      record.append(row);
-    }
-  }
-  for (const [label, href] of entry.additionalSources || []) {
-    const link = make('a',label);
-    link.href = href;
-    const row = make('p','');
-    row.append(link);
-    record.append(row);
-  }
+  const citations = [
+    {title:entry.sourceLabel,url:entry.source},
+    {title:entry.evidenceLabel,url:entry.evidenceSource},
+    {title:entry.researchSourceLabel || 'Supplementary reading',url:entry.researchSource},
+    ...legacyCitations(entry.additionalSources),
+    ...(entry.citations || [])
+  ].filter(citation=>citation.url || (citation.title && citation.title !== 'Supplementary reading'));
+  appendCitations(record,citations,entry.workbookReference);
 }
 function render() {
   if (peopleOverview) { renderPeopleOverview(); return; }
@@ -92188,6 +92940,8 @@ function renderProfile() {
     const record = byId('record');
     record.replaceChildren(make('h3',title),make('p',profile.intro));
     appendProfileLanguages(record,profile);
+    record.append(reviewDateLine(profile));
+    appendCitations(record,profile.citations || []);
     if (profile.prehistoric) {
       appendProfileResearch(record,profile);
       appendRelatedPeople(record,[profile]);
@@ -92292,18 +93046,10 @@ function renderProfile() {
     beliefs.append(make('summary','Spirituality and religious change'),make('p',chapter.belief));
     timeline.append(beliefs);
   }
-  const details = document.createElement('details');
-  const list = make('ul','');
-  for (const [name,url] of chapter.sources) {
-    const li = make('li','');
-    const link = make('a',name);
-    link.href = url;
-    li.append(link);
-    list.append(li);
-  }
+  sources.append(reviewDateLine(profile,'Profile last reviewed'),reviewDateLine(chapter,'Chapter last reviewed'));
+  appendCitations(sources,[...legacyCitations(chapter.sources),...(chapter.citations || [])]);
+  if (profile.citations?.length) appendCitations(sources,profile.citations,undefined,'Profile citations');
   appendProfileResearch(sources,profile);
-  details.append(make('summary','Sources (' + chapter.sources.length + ')'),list);
-  sources.append(details);
   if (chapter.atlasYear !== undefined && currentEntry) {
     appendEventJourneys(timeline,currentEntry,chapter.atlasYear);
     appendMilestoneImpact(timeline,currentEntry.peopleMilestone);
@@ -93630,6 +94376,7 @@ function placeMapLabels() {
 function renderMapEntries() {
   drawMapEntries();
   drawBatchMarkers();
+  drawJourneyGuides();
   placeMapLabels();
   renderJourney();
   const focus = currentMapFocus();
@@ -93647,6 +94394,10 @@ function renderMapEntries() {
 }
 
 function drawMapEntries() {
+  const maroonContext = profile
+    ? profile.id==='jamaican-maroons' || maroonAtlanticEntries.has(profile.chapters[Number(slider.value)]?.atlasEntry)
+    : !peopleView && maroonAtlanticEntries.has(selected);
+  byId('show-maroon-atlantic-routes').hidden = !maroonContext;
   byId('show-liberian-atlantic-route').hidden = profile
     ? profile.id!=='americo-liberians' || (!profileOverview && profile.chapters[Number(slider.value)]?.id!=='americo-liberian-atlantic-migration')
     : peopleView || selected!=='americo-liberian-atlantic-migration';
@@ -93745,7 +94496,7 @@ function drawMapEntries() {
   const destination=chapter.destinationCenter && mapPoint(...chapter.destinationCenter);
   if (point&&destination) {
     if (!connection) {
-      drawMigrationArrow(markers,point,destination,chapter.label,chapter.migrationTentative,undefined,chapter.migrationWaypoints,chapter.migrationWaypointLabels);
+      drawMigrationArrow(markers,point,destination,chapter.migrationLabel || chapter.label,chapter.migrationTentative,undefined,chapter.migrationWaypoints,chapter.migrationWaypointLabels);
     }
     markers.append(svg('circle',{cx:destination[0],cy:destination[1],r:5,class:'story-dot'}));
     const label=svg('text',{class:'map-label',x:destination[0]+8,y:destination[1]+4});
@@ -94491,7 +95242,7 @@ function renderPeoplePolity(polity) {
 function drawPeopleOverviewLayers(markers, layers, selectedConnection = false) {
   for (const {kind,chapter,person,label} of layers) {
     const open = selectedConnection ? undefined : ()=>openProfile(person,person.chapters.indexOf(chapter));
-    const routeLabel = label || chapter.label;
+    const routeLabel = label || chapter.migrationLabel || chapter.label;
     if (kind === 'trade') {
       drawTradeRoute(markers,chapter,false,open);
       continue;
@@ -94781,6 +95532,50 @@ function citationKey(href) {
   return url.href;
 }
 
+const publicationMetadata = new Map(
+  [...books,...holoceneReading].map(book=>[citationKey(book.url).split('#')[0],book])
+);
+
+function legacyCitations(sources = []) {
+  return sources.map(([title,url])=>({title,url}));
+}
+
+function citationDetails(citation) {
+  const key = citation.url ? citationKey(citation.url).split('#')[0] : '';
+  const publication = publicationMetadata.get(key);
+  const metadata = [citation.author || publication?.author, citation.journal,
+    citation.publisher || publication?.publisher, citation.year || publication?.year,
+    citation.edition && 'Edition '+citation.edition,
+    citation.volume && 'Vol. '+citation.volume,
+    citation.issue && 'Issue '+citation.issue,
+    citation.pages && 'pp. '+citation.pages, citation.locator,
+    citation.isbn && 'ISBN '+citation.isbn,
+    (citation.doi || key.startsWith('https://doi.org/')) &&
+      'DOI '+(citation.doi || key.slice('https://doi.org/'.length))
+  ].filter(Boolean).join(' · ');
+  return metadata;
+}
+
+function appendCitations(container, citations, workbookReference, heading = 'Citations') {
+  if (!citations.length && !workbookReference) return;
+  const details = make('details','');
+  details.append(make('summary',citations.length ? heading+' ('+citations.length+')' : heading));
+  if (workbookReference) details.append(make('p','Africa Time Line workbook · Empires. Research reference recorded there: '+workbookReference+'.','muted'));
+  const list = make('ul','');
+  for (const citation of citations) {
+    const item = make('li','');
+    const reference = make(citation.url ? 'a' : 'cite',citation.title || citation.url);
+    if (citation.url) reference.href = citation.url;
+    const metadata = citationDetails(citation);
+    item.append(reference);
+    if (metadata) item.append(make('p',metadata,'muted'));
+    if (citation.supports) item.append(make('p','Supports: '+citation.supports,'muted'));
+    list.append(item);
+  }
+  if (list.childElementCount) details.append(list);
+  container.append(details);
+}
+
 function atlasReferences() {
   const references = new Map();
   function add(title,url,scope,subject,target) {
@@ -94802,6 +95597,7 @@ function atlasReferences() {
     add(entry.evidenceLabel,entry.evidenceSource,scope,subject,target);
     add(entry.researchSourceLabel || 'Supplementary reading',entry.researchSource,scope,subject,target);
     for (const [title,url] of entry.additionalSources || []) add(title,url,scope,subject,target);
+    for (const {title,url} of entry.citations || []) add(title,url,scope,subject,target);
   }
   for (const person of people) {
     for (const [index,chapter] of person.chapters.entries()) {
@@ -94811,6 +95607,8 @@ function atlasReferences() {
       const linkedEntries = entries.filter(item=>allPeoplePolities[item.id]?.some(([id,chapterId])=>id===person.id && chapterId===chapter.id));
       const scope = eraId ? [eraId] : (entry ? [entry] : linkedEntries).flatMap(entryScope);
       for (const [title,url] of chapter.sources || []) add(title,url,scope,subject,{person,index});
+      for (const {title,url} of chapter.citations || []) add(title,url,scope,subject,{person,index});
+      for (const {title,url} of person.citations || []) add(title,url,scope,person.name,{person});
     }
     for (const topic of person.context || []) {
       const subject = [person.name,topic.label].join(" · ");
@@ -94964,7 +95762,7 @@ function renderAtlasSearch() {
     button.append(make('small',journey.stops.length+' stops','muted'));
     button.addEventListener('click',()=>{
       byId('atlas-search').close();
-      startJourneyAt(journey,0);
+      showJourneyOverview(journey);
     });
     item.append(button);
     journeyResults.append(item);
@@ -95014,7 +95812,7 @@ function renderBooks() {
     for (const record of sorted) {
       const eraNames=eras.filter(era=>[...record.eras].includes(era.id));
       if (selectedEra && !eraNames.some(era=>era.id===selectedEra)) continue;
-      const metadata=[record.author,record.publisher,record.year].filter(Boolean).join(' · ');
+      const metadata=citationDetails(record);
       const subjects=[...(record.subjects || referencesByPublication.get(citationKey(record.url).split('#')[0]) || [])];
       const scope=eraNames.map(era=>era.name).join(' · ');
       const search=[record.title,metadata,record.topics,scope,...(record.titles || []),...subjects.map(([subject])=>subject)].join(' ').toLowerCase();
@@ -95196,8 +95994,9 @@ let globeMode = false;
 let frame = 0;
 let loadingTexture = false;
 function sphereRadius() { return 296*sphere.zoom; }
+function flatMapPoint(lon,lat) { return [(lon+24)*8.2,(40-lat)*8.2]; }
 function mapPoint(lon,lat) {
-  if (!globeMode) return [(lon+24)*8.2,(40-lat)*8.2];
+  if (!globeMode) return flatMapPoint(lon,lat);
   const d = (lon-sphere.lon)*rad;
   const p = lat*rad;
   const center = sphere.lat*rad;
@@ -95348,7 +96147,7 @@ function currentMapFocus() {
 }
 
 function fitMapRecord({points,label}) {
-  const flatPoints = points.map(([lon,lat])=>[(lon+24)*8.2,(40-lat)*8.2]);
+  const flatPoints = points.map(point=>flatMapPoint(...point));
   if (!globeMode && flatPoints.some(([x,y])=>x<0 || x>650 || y<0 || y>640)) {
     dimensionSelect.value = 'globe';
   }
@@ -95367,6 +96166,33 @@ function fitMapRecord({points,label}) {
 }
 
 const guidedJourneys = [
+  {
+    id:"akan-atlantic-resistance",
+    title:"Akan Atlantic journeys: forced migration, revolt, and resettlement",
+    intro:"Trace forced crossings from the Gold Coast, uprisings in the Caribbean and Berbice, and the Trelawny Town Maroons’ passage through Nova Scotia to Sierra Leone.",
+    layers:["people-migration-layer"],
+    stops:[
+      {"entry":"akyem-akwamu-1730","year":1730,"text":"Begin on the Gold Coast. Akyem’s defeat of Akwamu in 1730 led to the enslavement and forced Atlantic transport of some Akwamu people. Follow this specific history within the wider trade in enslaved people."},
+      {"entry":"st-john-akwamu-insurrection-1733","year":1733,"text":"On St. John in the Danish West Indies, enslaved rebels seized the fort at Coral Bay. Akwamu leaders including King June and Kanta helped organize the uprising, which continued into 1734."},
+      {"entry":"cudjoe-first-maroon-war","year":1738,"text":"In western Jamaica, Cudjoe led Leeward Maroon resistance to British forces in the 1730s. Maroon communities included people who had escaped slavery and their descendants. Akan influences are documented in Jamaican Maroon traditions, and Cudjoe’s own origins remain uncertain."},
+      {"entry":"cudjoe-maroon-treaty","year":1739,"text":"The treaty recognized the freedom and land of Cudjoe’s Leeward Maroons. It also required the community to return future fugitives and aid the colonial authorities against uprisings. Those obligations shaped later relations with enslaved insurgents."},
+      {"entry":"tacky-revolt-jamaica","year":1760,"text":"Gold Coast-born Tacky helped lead the revolt in St. Mary, one of several uprisings in Jamaica in 1760–1761. Akan-speaking and other Africans took part. The migration layer shows the earlier forced crossings schematically, with the revolt as the dated stop."},
+      {"entry":"berbice-enslaved-uprising-1763","year":1763,"text":"Compare Coffij and Accarra’s uprising in Dutch Berbice, now Guyana. Gold Coast Amina were prominent in the leadership, and people from several backgrounds took part in the rebellion."},
+      {"entry":"trelawny-maroons-deportation","year":1796,"text":"Decades after Cudjoe’s treaty, the Second Maroon War ended with the forced deportation of the Trelawny Town community from Jamaica to Nova Scotia. The migration arrow follows this first documented leg."},
+      {"entry":"freetown-maroons-1800","year":1800,"text":"Most Trelawny Town Maroons left Halifax for Freetown in 1800. They joined a settlement that already included Nova Scotian Black Loyalists, and their descendants contributed to Krio society. The comparison branch follows separate movements to Liberia.","branches":["barbados-liberia-comparison"]}
+    ]
+  },
+  {
+    id:"barbados-liberia-comparison",
+    title:"Comparison: Atlantic settlement in Liberia",
+    branchOnly:true,
+    intro:"Compare the early settlement of Monrovia with the documented 1865 migration of Barbadian families to Liberia.",
+    layers:["people-migration-layer"],
+    stops:[
+      {"entry":"americo-liberian-atlantic-migration","year":1822,"text":"Compare an earlier Liberia-bound movement organized by the American Colonization Society. The expedition from the United States first went to Sierra Leone in 1820, before a separate settlement was established at Cape Mesurado in 1822."},
+      {"entry":"barbados-liberia-migration-1865","year":1865,"text":"Follow the Cora from Bridgetown to Monrovia. Afro-Barbadian migrants made this crossing in 1865, and many settled in Crozierville. This later movement has its own departure, destination, and community history."}
+    ]
+  },
   {
     "id": "bantu-expansion",
     "title": "The Bantu expansion",
@@ -96275,6 +97101,152 @@ function appendEventJourneys(container,entry,year) {
   container.append(group);
 }
 
+const journeyEntries = new Map(entries.map(entry=>[entry.id,entry]));
+
+function journeyPoint(stop) {
+  return journeyEntries.get(stop?.entry)?.center;
+}
+
+function journeyBranches(stop) {
+  return (stop.branches ?? []).map(id=>journeysById.get(id)).filter(Boolean);
+}
+
+function sameJourneyPoint(first,second) {
+  return first && second && first[0]===second[0] && first[1]===second[1];
+}
+
+function journeyGuideTargets(journey,index) {
+  const stop = journey.stops[index];
+  const origin = journeyPoint(stop);
+  const next = journeyPoint(journey.stops[index+1]);
+  return {
+    origin,next,
+    branches:journeyBranches(stop).map(branch=>
+      branch.stops.map(journeyPoint).find(point=>point && !sameJourneyPoint(origin,point))
+    ).filter(Boolean)
+  };
+}
+
+function journeyAtStop(stop) {
+  return !peopleView && !eraOverview && selected===stop.entry && currentYear()===stop.year;
+}
+
+function drawJourneyArrow(group,from,to,scale,branch=false) {
+  if (!from || !to) return;
+  const [x,y] = from;
+  const dx = to[0]-x, dy = to[1]-y;
+  const distance = Math.hypot(dx,dy);
+  if (!distance) return;
+  const ux = dx/distance, uy = dy/distance;
+  const inset = Math.min(7*scale,distance*.2);
+  const arrow = Math.min(9*scale,distance*.25);
+  const start = [x+ux*inset,y+uy*inset];
+  const tip = [to[0]-ux*inset,to[1]-uy*inset];
+  const base = [tip[0]-ux*arrow,tip[1]-uy*arrow];
+  const wing = arrow*.5;
+  const firstWing = [base[0]-uy*wing,base[1]+ux*wing];
+  const secondWing = [base[0]+uy*wing,base[1]-ux*wing];
+  group.append(svg('path',{
+    class:branch ? 'journey-guide-branch' : 'journey-guide-next',
+    d:'M'+start.join(' ')+' L'+tip.join(' ')+' M'+firstWing.join(' ')+' L'+tip.join(' ')+' L'+secondWing.join(' ')
+  }));
+}
+
+function drawJourneyDot(group,point,radius,style='journey-guide-point') {
+  if (point) group.append(svg('circle',{cx:point[0],cy:point[1],r:radius,class:style}));
+}
+
+function drawJourneyGuides() {
+  const journey = journeysById.get(activeJourney?.id);
+  const index = activeJourney?.index;
+  if (!journey || !journeyAtStop(journey.stops[index])) return;
+  const {origin,next,branches} = journeyGuideTargets(journey,index);
+  if (!origin) return;
+  const current = mapPoint(...origin);
+  if (!current) return;
+  const group = svg('g',{class:'journey-guide','aria-hidden':'true'});
+  const branchGroup = svg('g',{class:'journey-guide-branch-path'});
+  const upcoming = svg('g',{class:'journey-guide-upcoming'});
+  const scale = mapPinScale();
+  for (const target of branches) {
+    const point = mapPoint(...target);
+    drawJourneyArrow(branchGroup,current,point,scale,true);
+    drawJourneyDot(branchGroup,point,5*scale,'journey-guide-point journey-guide-branch-point');
+  }
+  if (next && !sameJourneyPoint(origin,next)) {
+    const point = mapPoint(...next);
+    drawJourneyArrow(upcoming,current,point,scale);
+    drawJourneyDot(upcoming,point,5*scale);
+  }
+  group.append(branchGroup,upcoming);
+  const currentStyle = next && sameJourneyPoint(origin,next)
+    ? 'journey-guide-current journey-guide-upcoming' : 'journey-guide-current';
+  drawJourneyDot(group,current,10*scale,currentStyle);
+  byId('markers').append(group);
+}
+
+function renderJourneyPreview(journey) {
+  const preview = byId('journey-preview-map');
+  const projectStops = stops=>stops.map(journeyPoint).filter(Boolean).map(point=>flatMapPoint(...point));
+  const points = projectStops(journey.stops);
+  const branches = journey.stops.flatMap(stop=>journeyBranches(stop).map(branch=>
+    projectStops([stop,...branch.stops])));
+  const allPoints = [...points,...branches.flat()];
+  const land = svg('g',{class:'journey-preview-land'});
+  for (const outline of mapSvg.querySelectorAll('.land path')) land.append(outline.cloneNode(false));
+  preview.replaceChildren(land);
+  const extent = axis=>[
+    Math.min(...allPoints.map(point=>point[axis])),Math.max(...allPoints.map(point=>point[axis]))
+  ];
+  const [left,right] = extent(0), [top,bottom] = extent(1);
+  const width = Math.max(150,right-left+64);
+  const height = Math.max(110,bottom-top+64);
+  preview.setAttribute('viewBox',[(left+right-width)/2,(top+bottom-height)/2,width,height].join(' '));
+  const scale = Math.max(width,height)/360;
+  const branchGroup = svg('g',{class:'journey-guide-branch-path'});
+  for (const branch of branches) {
+    branch.forEach((point,index)=>{
+      drawJourneyArrow(branchGroup,branch[index-1],point,scale,true);
+      if (index) drawJourneyDot(branchGroup,point,4*scale,'journey-guide-point journey-guide-branch-point');
+    });
+  }
+  const main = svg('g',{});
+  points.forEach((point,index)=>drawJourneyArrow(main,points[index-1],point,scale));
+  points.forEach(point=>drawJourneyDot(main,point,5*scale));
+  preview.append(branchGroup,main);
+  byId('journey-preview-branch-key').hidden = !branches.length;
+}
+
+function showJourneyOverview(journey) {
+  byId('journey-picker').hidden = true;
+  byId('journey-preview').hidden = false;
+  byId('journey-preview-title').textContent = journey.title;
+  byId('journey-preview-intro').textContent = journey.intro || '';
+  const stops = byId('journey-preview-stops');
+  stops.replaceChildren();
+  for (const stop of journey.stops) {
+    const entry = journeyEntries.get(stop.entry);
+    const item = make('li',entry.name);
+    const branches = journeyBranches(stop);
+    if (branches.length) item.append(make('small',' · Branch: '+branches.map(branch=>branch.title).join(', '),'muted'));
+    stops.append(item);
+  }
+  renderJourneyPreview(journey);
+  const start = byId('journey-preview-start');
+  start.textContent = activeJourney?.id===journey.id ? 'Resume journey' : 'Start journey';
+  start.onclick = ()=>{
+    byId('guided-journeys').close();
+    if (activeJourney?.id===journey.id) {
+      goToJourneyStop(activeJourney.index);
+      byId('journey-title').focus();
+    } else startJourneyAt(journey,0);
+  };
+  const dialog = byId('guided-journeys');
+  dialog.scrollTop = 0;
+  if (!dialog.open) dialog.showModal();
+  byId('journey-preview-title').focus();
+}
+
 function renderJourney() {
   const panel = byId('journey-panel');
   panel.hidden = !activeJourney;
@@ -96283,7 +97255,7 @@ function renderJourney() {
   const journey = guidedJourneys.find(item=>item.id===id);
   const stop = journey.stops[index];
   const entry = entries.find(item=>item.id===stop.entry);
-  const atStop = !peopleView && !eraOverview && selected===stop.entry && currentYear()===stop.year;
+  const atStop = journeyAtStop(stop);
   byId('journey-title').textContent = journey.title;
   byId('journey-stop').textContent = (index+1)+' of '+journey.stops.length+' · '+entry.name;
   byId('journey-description').textContent = stop.text;
@@ -96292,6 +97264,12 @@ function renderJourney() {
   previous.textContent = index===0 && activeJourney.parent ? 'Back to branch point' : 'Previous stop';
   byId('journey-next').hidden = index===journey.stops.length-1;
   byId('journey-return').hidden = atStop;
+  const key = byId('journey-guide-key');
+  key.replaceChildren();
+  const {origin,next,branches:branchPoints} = journeyGuideTargets(journey,index);
+  if (atStop && next) key.append(make('span',sameJourneyPoint(origin,next) ? 'Next stop at this location' : 'Next stop'));
+  if (atStop && branchPoints.length) key.append(make('span','Available branches','journey-branch-key'));
+  key.hidden = !key.childElementCount;
   const branches = byId('journey-branches');
   branches.replaceChildren();
   branches.hidden = !stop.branches?.length;
@@ -96321,7 +97299,11 @@ function goToJourneyStop(index) {
   jumpToTimelineRecord(entry,stop.year);
   const frame = stop.frame || journey.frame;
   const focus = frame ? {label:'Show region',points:frame} : currentMapFocus();
-  if (focus) fitMapRecord(focus);
+  const {origin,next,branches} = journeyGuideTargets(journey,index);
+  const upcoming = [next,...branches].filter(point=>point && !sameJourneyPoint(origin,point));
+  if (focus && upcoming.length) {
+    fitMapRecord({label:'Show journey stops',points:[...focus.points,...upcoming]});
+  } else if (focus) fitMapRecord(focus);
   renderJourney();
 }
 
@@ -96359,32 +97341,31 @@ function renderJourneyPicker() {
   byId('journey-result-count').textContent = matches.length ? matches.length+(matches.length===1 ? ' journey' : ' journeys') : 'No journeys match your search.';
   for (const journey of matches) {
     const item = make('article','');
-    const start = make('button',activeJourney?.id===journey.id ? 'Resume journey' : 'Start journey');
-    start.type = 'button';
-    start.setAttribute('aria-label',start.textContent+' · '+journey.title);
-    start.addEventListener('click',()=>{
-      byId('guided-journeys').close();
-      if (activeJourney?.id===journey.id) {
-        goToJourneyStop(activeJourney.index);
-        byId('journey-title').focus();
-      } else startJourneyAt(journey,0);
-    });
+    const overview = make('button','Preview journey');
+    overview.type = 'button';
+    overview.setAttribute('aria-label','Preview '+journey.title);
+    overview.addEventListener('click',()=>showJourneyOverview(journey));
     const parent = journeyParentStops.get(journey.id);
     item.append(make('h3',journey.title));
     if (parent) item.append(make('p','Branch of '+parent.journey.title,'muted'));
     if (journey.intro) item.append(make('p',journey.intro));
-    item.append(make('p',journey.stops.length+' stops','muted'),start);
+    item.append(make('p',journey.stops.length+' stops','muted'),overview);
     list.append(item);
   }
 }
 
 function showJourneyPicker() {
+  byId('journey-preview').hidden = true;
+  byId('journey-picker').hidden = false;
   renderJourneyPicker();
-  byId('guided-journeys').showModal();
+  const dialog = byId('guided-journeys');
+  dialog.scrollTop = 0;
+  if (!dialog.open) dialog.showModal();
   byId('journey-query').focus();
 }
 
 byId('journeys-open').addEventListener('click',showJourneyPicker);
+byId('journey-preview-back').addEventListener('click',showJourneyPicker);
 byId('journey-query').addEventListener('input',renderJourneyPicker);
 byId('journey-sort').addEventListener('change',renderJourneyPicker);
 byId('journey-include-branches').addEventListener('change',renderJourneyPicker);
@@ -96511,6 +97492,20 @@ byId('fit-map-record').addEventListener('click',()=>{
 });
 baseSelect.addEventListener('change',scheduleMap);
 dimensionSelect.addEventListener('change',scheduleMap);
+const maroonAtlanticEntries = new Set([
+  'cudjoe-first-maroon-war','cudjoe-maroon-treaty','tacky-revolt-jamaica','trelawny-maroons-deportation',
+  'freetown-maroons-1800','freetown-krio-formation','freetown-liberated-africans','moore-town-maroon-heritage-2008'
+]);
+byId('show-maroon-atlantic-routes').addEventListener('click',()=>{
+  const maroons = people.find(person=>person.id==='jamaican-maroons');
+  if (profile!==maroons) openProfile(maroons);
+  profileOverview = true;
+  byId('people-migration-layer').checked = true;
+  render();
+  const points = maroons.chapters.filter(chapter=>chapter.destinationCenter)
+    .flatMap(chapter=>[chapter.center,chapter.destinationCenter]);
+  fitMapRecord({label:'Fit Atlantic routes',points});
+});
 byId('show-liberian-atlantic-route').addEventListener('click',()=>{
   dimensionSelect.value = 'globe';
   Object.assign(sphere,{lon:-42,lat:23,zoom:1.65});
@@ -96694,15 +97689,9 @@ function showBatchRecord(record) {
   detail.replaceChildren(make('h3',record.name),make('p','Preliminary research · pending book verification','muted'),
     make('p',record.description),make('p','Provisional chronology · '+batchRange(record)),
     make('p',record.modernLocation+' · '+(record.geometry ? 'Approximate reference location' : 'Location pending research')),
-    make('p','Candidate books · passages and page numbers pending','muted'));
-  for (const id of record.sourceCandidates) {
-    const book = batchBooks.get(id);
-    const link = make('a',book.title);
-    link.href = book.url;
-    const row = make('p','');
-    row.append(link);
-    detail.append(row);
-  }
+    reviewDateLine(record));
+  appendCitations(detail,record.sourceCandidates.map(id=>batchBooks.get(id)).filter(Boolean),undefined,
+    'Candidate books · passages pending');
   const linkedEntry = entries.find(entry => entry.id === record.atlasEntry);
   const linkedPerson = people.find(person => person.id === record.atlasProfile);
   if (linkedEntry || linkedPerson) {
@@ -96723,7 +97712,9 @@ function showBatchPublication(stop) {
   const link = make('a',book.title);
   link.href = book.url;
   detail.replaceChildren(make('h3',stop.title),make('p',batchDate(stop.year)),
-    make('p','Bibliographic milestone · Africa-wide research reference. Publication metadata verified. Historical claims await book verification.'),link);
+    make('p','Bibliographic milestone · Africa-wide research reference. Publication metadata verified. Historical claims await book verification.'),reviewDateLine(stop),link);
+  const metadata = citationDetails(book);
+  if (metadata) detail.append(make('p',metadata,'muted'));
   if (!batchPanel.open) batchPanel.showModal();
   detail.focus();
 }

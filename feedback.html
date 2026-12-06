@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feedback | Africa: The Human Story</title>
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<style>
+:root{color-scheme:dark;--bg:#090e11;--panel:#11191c;--line:#304045;--ink:#f0e9db;--muted:#b3bfc0;--gold:#f1ca78}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:52rem;margin:auto;padding:clamp(1rem,4vw,2rem)}
+article{background:var(--panel);border:1px solid var(--line);border-radius:.72rem;padding:clamp(1rem,4vw,2rem)}
+nav{margin-bottom:1rem}
+nav a{display:inline-block;background:#131e22;border:1px solid #566465;border-radius:.42rem;padding:.43rem .68rem;text-decoration:none}
+a{color:var(--gold);text-underline-offset:.2em}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+h1{font-family:Georgia,serif;font-weight:normal;line-height:1.15;color:var(--gold)}
+h1{font-size:clamp(2rem,5vw,3rem);margin:0}
+.intro{color:var(--muted)}
+form{display:grid;gap:.85rem;margin-top:1.25rem}
+.field{display:grid;gap:.3rem}
+input,select,textarea,button{font:inherit;color:var(--ink);background:#18252b;border:1px solid #566465;border-radius:.35rem;padding:.5rem .65rem}
+input,select,textarea{width:100%;min-width:0}
+textarea{min-height:9rem;resize:vertical}
+:is(input,select,textarea,button):focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button{justify-self:start;cursor:pointer;background:#30291c;border-color:#9c8250;color:var(--gold)}
+button:hover{border-color:var(--gold)}
+small{color:var(--muted)}
+@media(pointer:coarse){input,select,button{min-height:44px}}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="Atlas navigation"><a href="index.html">Return to the atlas</a> <a href="about.html#corrections">Correction guidelines</a></nav>
+  <article aria-labelledby="feedback-title">
+    <h1 id="feedback-title">Atlas feedback</h1>
+    <p class="intro">Suggest an improvement, report a problem, or share a correction. For historical corrections, include the record title and supporting sources if available.</p>
+    <form action="https://formsubmit.co/africathehumanstory@gmail.com" method="post" aria-describedby="feedback-delivery">
+      <input type="hidden" name="_subject" value="Africa: The Human Story feedback" id="feedback-subject">
+      <div class="field">
+        <label for="feedback-topic">Topic</label>
+        <select id="feedback-topic" name="topic">
+          <option>Suggestion</option>
+          <option value="Historical correction">Historical correction</option>
+          <option>Book or source request</option>
+          <option>Technical problem</option>
+          <option>Other feedback</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="feedback-email">Email for a reply (optional)</label>
+        <input id="feedback-email" name="email" type="email" autocomplete="email" maxlength="254">
+      </div>
+      <div class="field">
+        <label for="feedback-message">Message</label>
+        <textarea id="feedback-message" name="message" rows="6" maxlength="5000" aria-describedby="source-request-help" required></textarea>
+        <small id="source-request-help" hidden>Include the book title and author if you know them, or the atlas topic you need a source for.</small>
+      </div>
+      <small id="feedback-delivery">FormSubmit processes this form and forwards submissions to the atlas team.</small>
+      <button type="submit">Send feedback</button>
+    </form>
+    <p><a href="mailto:africathehumanstory@gmail.com">Email the atlas team directly</a></p>
+  </article>
+</main>
+<script>
+const feedbackTopic = document.getElementById('feedback-topic');
+const requestedTopic = new URLSearchParams(location.search).get('topic');
+if (requestedTopic === 'correction') feedbackTopic.value = 'Historical correction';
+if (requestedTopic === 'source-request') feedbackTopic.value = 'Book or source request';
+
+function updateFeedbackTopic() {
+  const requestingSource = feedbackTopic.value === 'Book or source request';
+  document.getElementById('source-request-help').hidden = !requestingSource;
+  document.getElementById('feedback-subject').value = requestingSource
+    ? 'Africa: The Human Story source request'
+    : 'Africa: The Human Story feedback';
+}
+feedbackTopic.addEventListener('change',updateFeedbackTopic);
+updateFeedbackTopic();
+</script>
+</body>
+</html>
