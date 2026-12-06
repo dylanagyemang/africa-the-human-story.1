@@ -17,3 +17,5 @@ Coverage is uneven. West Africa has the most detailed political and trade histor
 The `atlas-data` JSON block in `index.html` contains era definitions, historical entries, timeline milestones, and people profiles. When adding a record, include its date range, the basis for its mapped location, a source link, and any important uncertainty.
 
 Map boundaries and shaded relief are from [Natural Earth](https://www.naturalearthdata.com/).
+Host at https://rioocode.github.io/africa-the-human-story/
+
