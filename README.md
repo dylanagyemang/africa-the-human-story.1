@@ -6,9 +6,11 @@ An interactive historical atlas of African peoples, civilizations, and archaeolo
 
 Download or clone this repository, then open [index.html](index.html) in a web browser. The atlas runs as a standalone webpage with no installation or build step.
 
-- **Timeline** includes 29 kingdoms and civilizations and five fossil sites.
-- **Peoples** begins with the Soninke and follows four chapters from Wagadu to the present.
-- **Sources** are included in the entry and profile panels. Dates and map locations are approximate where indicated.
+- **Timeline** spans six eras. Drag the slider to explore mapped records and use the **Milestones** tab to filter by topic.
+- **Peoples** includes historical communities and prehistoric archaeological profiles. Use the directory to open a profile or select several peoples on the map.
+- **Books & references** includes a bibliography, recommended Holocene reading, and sources drawn from Timeline and Peoples. Open a source’s **Atlas topics** to find linked records or profiles.
+
+Coverage is uneven. West Africa has the most detailed political and trade histories, while parts of Central Africa, the western Indian Ocean and several histories of decolonization have fewer records. Dates and map locations are approximate where indicated. A source link records supporting material, while cross-verification requires checking the claim against two independent published academic books.
 
 ## Contribute research
 
