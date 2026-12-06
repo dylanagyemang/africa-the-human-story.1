@@ -5243,6 +5243,71 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "peopleContextNote": "Dei history provides later local context near the Mesurado estuary. The ceramics leave the potters unidentified."
     },
     {
+      "id": "barbados-liberia-migration-1865",
+      "name": "Barbadian families migrate to Liberia",
+      "era": "modern",
+      "kind": "event",
+      "start": 1865,
+      "end": 1865,
+      "period": "1865 CE",
+      "center": [
+        -10.8,
+        6.31
+      ],
+      "mapLabel": "Monrovia · Barbadian arrival",
+      "region": "Bridgetown, Barbados, to Monrovia, Liberia",
+      "summary": "In 1865, 346 Afro-Barbadian migrants travelled to Liberia aboard the Cora. Many settled at Crozierville after arriving at Monrovia. They sought opportunities for family life and citizenship in an independent Black republic after emancipation in the British Caribbean.",
+      "researchCaution": "The arrow links port areas schematically. This Barbadian migration took place 65 years after the Trelawny Town Maroons sailed from Halifax to Freetown, Sierra Leone.",
+      "evidenceClassification": "supported-reconstruction",
+      "sourceLabel": "Library of Congress · History of Liberia timeline",
+      "source": "https://www.loc.gov/collections/maps-of-liberia-1830-to-1870/articles-and-essays/history-of-liberia/",
+      "additionalSources": [
+        [
+          "The Africa Barbados Heritage Initiative · Bridgetown to Monrovia",
+          "https://back2barbados.com/our-story/"
+        ],
+        [
+          "GeoNames · Bridgetown geographic reference",
+          "https://www.geonames.org/3374036/bridgetown.html"
+        ]
+      ],
+      "citations": [
+        {
+          "title": "More Auspicious Shores: Barbadian Migration to Liberia, Blackness, and the Making of an African Republic",
+          "author": "Caree A. Banton",
+          "publisher": "Cambridge University Press",
+          "year": 2019,
+          "url": "https://www.cambridge.org/core/books/more-auspicious-shores/42ECF340D495B9172011DDEC9CC0A56C",
+          "supports": "Emigration of 346 Afro-Barbadians to Liberia in 1865 and its post-emancipation context."
+        }
+      ],
+      "migration": {
+        "label": "Bridgetown → Monrovia · Barbadian migration, 1865",
+        "origin": "Bridgetown, Barbados",
+        "originCenter": [
+          -59.62,
+          13.11
+        ],
+        "destination": "Monrovia, Liberia",
+        "destinationCenter": [
+          -10.8,
+          6.31
+        ]
+      },
+      "relatedTimeline": [
+        {
+          "entry": "americo-liberian-atlantic-migration",
+          "year": 1822,
+          "label": "See the earlier settlement around Monrovia"
+        },
+        {
+          "entry": "freetown-maroons-1800",
+          "year": 1800,
+          "label": "Compare the Trelawny Town Maroon resettlement in Sierra Leone"
+        }
+      ]
+    },
+    {
       "id": "americo-liberian-atlantic-migration",
       "reviewStatus": "Pending",
       "name": "Early Americo-Liberian migration across the Atlantic",
@@ -13104,6 +13169,11 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "entry": "freetown-liberated-africans",
           "year": 1808,
           "label": "See the later settlement of Liberated Africans"
+        },
+        {
+          "entry": "barbados-liberia-migration-1865",
+          "year": 1865,
+          "label": "Compare the later Barbadian migration to Liberia"
         }
       ],
       "citations": [
@@ -41246,6 +41316,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ]
     ],
     "Demographic change": [
+      ["modern",1865,"barbados-liberia-migration-1865","Barbadian families migrate to Liberia"],
       [
         "farmers",
         -3200,
@@ -45404,6 +45475,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       }
     ],
     "modern": [
+      {"entry":"barbados-liberia-migration-1865","year":1865,"label":"Barbadian families migrate to Liberia"},
       {"entry":"adinkra-cloth-1817","label":"Adinkra motifs on a cloth collected at Kumasi","year":1817},
       {"entry":"bassa-vah-early-print","label":"Bassa Vah enters print","year":1907},
       {"entry":"mende-kikakui-writing","label":"Mende Kikakui syllabary","year":1917},
@@ -96094,6 +96166,33 @@ function fitMapRecord({points,label}) {
 }
 
 const guidedJourneys = [
+  {
+    id:"akan-atlantic-resistance",
+    title:"Akan Atlantic journeys: forced migration, revolt, and resettlement",
+    intro:"Trace forced crossings from the Gold Coast, uprisings in the Caribbean and Berbice, and the Trelawny Town Maroons’ passage through Nova Scotia to Sierra Leone.",
+    layers:["people-migration-layer"],
+    stops:[
+      {"entry":"akyem-akwamu-1730","year":1730,"text":"Begin on the Gold Coast. Akyem’s defeat of Akwamu in 1730 led to the enslavement and forced Atlantic transport of some Akwamu people. Follow this specific history within the wider trade in enslaved people."},
+      {"entry":"st-john-akwamu-insurrection-1733","year":1733,"text":"On St. John in the Danish West Indies, enslaved rebels seized the fort at Coral Bay. Akwamu leaders including King June and Kanta helped organize the uprising, which continued into 1734."},
+      {"entry":"cudjoe-first-maroon-war","year":1738,"text":"In western Jamaica, Cudjoe led Leeward Maroon resistance to British forces in the 1730s. Maroon communities included people who had escaped slavery and their descendants. Akan influences are documented in Jamaican Maroon traditions, and Cudjoe’s own origins remain uncertain."},
+      {"entry":"cudjoe-maroon-treaty","year":1739,"text":"The treaty recognized the freedom and land of Cudjoe’s Leeward Maroons. It also required the community to return future fugitives and aid the colonial authorities against uprisings. Those obligations shaped later relations with enslaved insurgents."},
+      {"entry":"tacky-revolt-jamaica","year":1760,"text":"Gold Coast-born Tacky helped lead the revolt in St. Mary, one of several uprisings in Jamaica in 1760–1761. Akan-speaking and other Africans took part. The migration layer shows the earlier forced crossings schematically, with the revolt as the dated stop."},
+      {"entry":"berbice-enslaved-uprising-1763","year":1763,"text":"Compare Coffij and Accarra’s uprising in Dutch Berbice, now Guyana. Gold Coast Amina were prominent in the leadership, and people from several backgrounds took part in the rebellion."},
+      {"entry":"trelawny-maroons-deportation","year":1796,"text":"Decades after Cudjoe’s treaty, the Second Maroon War ended with the forced deportation of the Trelawny Town community from Jamaica to Nova Scotia. The migration arrow follows this first documented leg."},
+      {"entry":"freetown-maroons-1800","year":1800,"text":"Most Trelawny Town Maroons left Halifax for Freetown in 1800. They joined a settlement that already included Nova Scotian Black Loyalists, and their descendants contributed to Krio society. The comparison branch follows separate movements to Liberia.","branches":["barbados-liberia-comparison"]}
+    ]
+  },
+  {
+    id:"barbados-liberia-comparison",
+    title:"Comparison: Atlantic settlement in Liberia",
+    branchOnly:true,
+    intro:"Compare the early settlement of Monrovia with the documented 1865 migration of Barbadian families to Liberia.",
+    layers:["people-migration-layer"],
+    stops:[
+      {"entry":"americo-liberian-atlantic-migration","year":1822,"text":"Compare an earlier Liberia-bound movement organized by the American Colonization Society. The expedition from the United States first went to Sierra Leone in 1820, before a separate settlement was established at Cape Mesurado in 1822."},
+      {"entry":"barbados-liberia-migration-1865","year":1865,"text":"Follow the Cora from Bridgetown to Monrovia. Afro-Barbadian migrants made this crossing in 1865, and many settled in Crozierville. This later movement has its own departure, destination, and community history."}
+    ]
+  },
   {
     "id": "bantu-expansion",
     "title": "The Bantu expansion",
