@@ -230,11 +230,23 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 #book-results article{padding:.65rem 0;border-bottom:1px solid var(--line)}
 #book-results p{margin:.22rem 0}
 #book-results a{color:var(--gold)}
+#journey-panel{border-top:1px solid var(--line);padding-top:.65rem;margin-top:.6rem}
+#journey-panel h2,#guided-journeys h2{margin:.15rem 0 .4rem}
+#journey-panel p,#guided-journeys p{margin:.35rem 0}
+.journey-controls{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.journey-controls button,#guided-journeys button{font:inherit;color:var(--ink);background:#18252b;border:1px solid #566465;border-radius:.35rem;padding:.35rem .55rem}
+#guided-journeys{width:min(92vw,38rem);max-height:85vh;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:.75rem;padding:1rem}
+#guided-journeys::backdrop{background:#000a}
+#guided-journeys form{float:right}
+#journey-options{display:grid;gap:.65rem}
+#journey-options article{padding:.65rem 0;border-bottom:1px solid var(--line)}
+#journey-options h3{margin:0}
+@media(pointer:coarse){.journey-controls button,.journey-controls select,#guided-journeys button{min-height:44px}}
 </style>
 </head>
 <body>
 <div class="shell">
-<header class="mast"><h1 class="brand"><a id="atlas-home" href="index.html" aria-label="Africa: The Human Story home">AFRICA<span>THE HUMAN STORY</span></a></h1><div class="view-controls" aria-label="Atlas views"><button id="atlas-view" type="button" aria-pressed="true">Timeline</button><button id="people-view" type="button" aria-pressed="false">Peoples</button><button id="atlas-search-open" type="button" aria-haspopup="dialog">Search</button><button id="books-open" type="button">Books &amp; references</button></div></header>
+<header class="mast"><h1 class="brand"><a id="atlas-home" href="index.html" aria-label="Africa: The Human Story home">AFRICA<span>THE HUMAN STORY</span></a></h1><div class="view-controls" aria-label="Atlas views"><button id="atlas-view" type="button" aria-pressed="true">Timeline</button><button id="people-view" type="button" aria-pressed="false">Peoples</button><button id="atlas-search-open" type="button" aria-haspopup="dialog">Search</button><button id="journeys-open" type="button" aria-haspopup="dialog">Guided journeys</button><button id="books-open" type="button">Books &amp; references</button></div></header>
 <section id="people-search" hidden><label for="people-region">Region</label><select id="people-region"><option value="west">West Africa</option><option value="north">North Africa</option><option value="central">Central Africa</option><option value="east">East Africa</option><option value="southern">Southern Africa</option><option value="all">All regions</option></select><label for="people-browse">Browse by</label><select id="people-browse"><option value="language">Language family</option><option value="polity">Kingdoms &amp; empires</option><option value="prehistoric">Prehistoric peoples &amp; hominins</option></select><label for="people-family" id="people-family-label">Language family</label><select id="people-family"></select><label for="people-group" id="people-group-label">Group</label><select id="people-group"></select><label for="people-polity" id="people-polity-label" hidden>Kingdom or state</label><select id="people-polity" hidden></select><label for="people-branch" id="people-branch-label" hidden>Within group</label><select id="people-branch" hidden></select><button id="people-region-map" type="button">Show overview map</button><button id="people-multi-select" type="button" aria-pressed="false">Select multiple peoples</button><small id="people-selection-count" role="status"></small><label for="people-query">Find a people</label><input id="people-query" type="search" placeholder="Search names, places, or kingdoms"><details id="people-directory"><summary id="people-directory-label">Browse profiles</summary><small id="people-site-key" class="muted" hidden>(H) Historical center or archaeological site</small><div id="people-results"></div></details></section>
 <nav class="eras" id="eras" aria-label="Historical eras"></nav>
 <main class="atlas">
@@ -244,6 +256,17 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 <div id="chapter-track" class="chapter-track" role="group" aria-label="Timeline chapters" hidden></div>
 <div class="extents"><span id="first-year"></span><span id="last-year"></span></div>
 <div class="controls"><button id="earlier" type="button"></button><button id="later" type="button"></button><button id="next-timeline-event" type="button">Next event</button><button id="next-timeline-chapter" type="button" hidden>Next chapter</button><button id="era-overview" type="button">Show era overview</button><button id="entire-era" type="button" hidden>Entire era</button></div>
+<section id="journey-panel" aria-labelledby="journey-title" hidden>
+  <h2 id="journey-title"></h2>
+  <p id="journey-stop" role="status"></p>
+  <p id="journey-description"></p>
+  <div class="journey-controls">
+    <button id="journey-previous" type="button">Previous stop</button>
+    <button id="journey-next" type="button">Next stop</button>
+    <button id="journey-return" type="button" hidden>Return to stop</button>
+    <button id="journey-end" type="button">End journey</button>
+  </div>
+</section>
 </section>
 <aside class="rail" aria-labelledby="milestone-title"><h2 id="milestone-title">Timeline</h2><div id="timeline-tabs" class="timeline-tabs" role="tablist" aria-label="Timeline views">
   <button id="timeline-tab" type="button" role="tab" data-pane="timeline" aria-selected="true" aria-controls="timeline-milestone-panel">Timeline</button>
@@ -419,6 +442,11 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 <section class="detail" aria-labelledby="active-heading"><h2 id="active-heading">On the map</h2><div class="active" id="active"></div><div class="record" id="record" aria-live="polite"></div></section>
 </main>
 <footer>Dates and core regions are approximate. Present-day borders provide context. Map data and terrain by <a href="https://www.naturalearthdata.com/">Natural Earth</a>. Satellite imagery by <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/">NASA Earth Observatory</a>.</footer>
+<dialog id="guided-journeys" aria-labelledby="guided-journeys-title">
+  <form method="dialog"><button type="submit">Close</button></form>
+  <h2 id="guided-journeys-title">Guided journeys</h2>
+  <div id="journey-options"></div>
+</dialog>
 <dialog id="atlas-search" aria-labelledby="atlas-search-title">
   <form method="dialog" class="atlas-search-close"><button type="submit" aria-label="Close search">Close</button></form>
   <h2 id="atlas-search-title">Search the atlas</h2>
@@ -76727,6 +76755,7 @@ function placeMapLabels() {
 function renderMapEntries() {
   drawMapEntries();
   placeMapLabels();
+  renderJourney();
   const focus = currentMapFocus();
   const fit = byId('fit-map-record');
   fit.hidden = !focus;
@@ -78417,6 +78446,114 @@ function fitMapRecord({points,label}) {
   scheduleMap();
 }
 
+const guidedJourneys = [
+  {
+    id:'holocene-waterways', title:'From a wetter Sahara to desert landscapes',
+    intro:'Follow lake, river, and settlement evidence across the Sahara and Sahel.',
+    layers:['paleogeography'],
+    stops:[
+      {entry:'sahara-humid-period',year:-9750,frame:[[-2,10],[32,35]],text:'Start with the basins where lakes and waterways supported life during wetter conditions. Their connections changed with water levels.'},
+      {entry:'gobero-early-holocene-cemetery',year:-7200,text:'At Gobero, burials and food remains show how communities used a former lakeshore for fishing, hunting, and gathering.'},
+      {entry:'wadi-howar-holocene',year:-6000,text:'Follow the former Wadi Howar drainage corridor toward the Nile. Occupation and water flow varied through time.'},
+      {entry:'sahara-drying-occupation',year:-5300,frame:[[23,16],[32,30]],text:'Compare the Egyptian Sahara’s drying landscapes with areas such as Gilf Kebir and Wadi Howar where occupation continued longer.'},
+      {entry:'mega-chad-recession',year:-3250,frame:[[12,11],[21,20]],text:'End in the Chad Basin, where shorelines and dunes record recession and the exposure of sediments.'}
+    ]
+  },
+  {
+    id:'hausa-diaspora', title:'Hausa merchants and migrations westward',
+    intro:'Follow kola trade, merchant settlement, and later labour migration from Hausaland and Ader.',
+    layers:['trade-routes','people-migration-layer'],
+    stops:[
+      {entry:'hausa-medieval-kola-contact',year:1450,text:'Akan kola reached Hausaland through trade associated with Wangara networks. This establishes early commercial contact.'},
+      {entry:'hausa-borgu-caravan-diaspora',year:1800,text:'Hausa merchants established communities along the trade corridor through Borgu toward Djougou.'},
+      {entry:'hausa-salaga-caravan-diaspora',year:1835,text:'At Salaga, Hausa caravans traded through networks that included Gonja brokers and Asante, Juula, and Yarse merchants.'},
+      {entry:'hausa-kumasi-zongo-diaspora',year:1896,text:'The Kumasi zongo brought together people of several origins. Hausa became a shared language in the quarter.'},
+      {entry:'hausa-ader-coastal-migration',year:1950,text:'Ader’s long-distance merchant networks and later labour migrations connected Niger to Ghana and Côte d’Ivoire.'}
+    ]
+  },
+  {
+    id:'asante-expansion', title:'Asante’s expansion and contraction',
+    intro:'Compare five dates on the same map extent, from the formation of the Asante union to the occupation of Kumasi.',
+    layers:['political-influence'],frame:[[-4.6,4.5],[1.1,10.5]],
+    stops:[
+      {entry:'asante-consolidation',year:1701,text:'Victory over Denkyira marked the rise of the Kumasi-centred Asante union.'},
+      {entry:'asante-conquers-bono-manso',year:1723,text:'The conquest of Bono Manso extended Asante influence northward. Takyiman later served as a tributary.'},
+      {entry:'asante',year:1820,text:'Explore the wider early nineteenth-century sphere. The shading includes areas with different degrees of autonomy.'},
+      {entry:'asante-fomena-treaty',year:1874,text:'The war and the Treaty of Fomena weakened Asante claims and alliances along the coast.'},
+      {entry:'asante-british-expedition',year:1896,text:'British forces occupied Kumasi and removed Prempeh I. The map shows the contraction of imperial authority.'}
+    ]
+  }
+];
+const journeyLayerIds = ['paleogeography','trade-routes','people-migration-layer','political-influence'];
+let activeJourney;
+
+function renderJourney() {
+  const panel = byId('journey-panel');
+  panel.hidden = !activeJourney;
+  if (!activeJourney) return;
+  const {id,index} = activeJourney;
+  const journey = guidedJourneys.find(item=>item.id===id);
+  const stop = journey.stops[index];
+  const entry = entries.find(item=>item.id===stop.entry);
+  const atStop = !peopleView && !eraOverview && selected===stop.entry && currentYear()===stop.year;
+  byId('journey-title').textContent = journey.title;
+  byId('journey-stop').textContent = (index+1)+' of '+journey.stops.length+' · '+entry.name;
+  byId('journey-description').textContent = stop.text;
+  byId('journey-previous').disabled = index===0;
+  byId('journey-next').hidden = index===journey.stops.length-1;
+  byId('journey-return').hidden = atStop;
+}
+
+function goToJourneyStop(index) {
+  const journey = guidedJourneys.find(item=>item.id===activeJourney?.id);
+  const stop = journey?.stops[index];
+  if (!stop) return;
+  const entry = entries.find(item=>item.id===stop.entry);
+  const target = timelineEra(entry,stop.year);
+  activeJourney = {...activeJourney,index};
+  for (const id of journeyLayerIds) byId(id).checked = journey.layers.includes(id) || activeJourney.layerSettings.includes(id);
+  if (peopleView || era!==target) showEra(target.id);
+  jumpToTimelineRecord(entry,stop.year);
+  const frame = stop.frame || journey.frame;
+  const focus = frame ? {label:'Show region',points:frame} : currentMapFocus();
+  if (focus) fitMapRecord(focus);
+  renderJourney();
+}
+
+function showJourneyPicker() {
+  const list = byId('journey-options');
+  list.replaceChildren();
+  for (const journey of guidedJourneys) {
+    const item = make('article','');
+    const start = make('button',activeJourney?.id===journey.id ? 'Resume journey' : 'Start journey');
+    start.type = 'button';
+    start.setAttribute('aria-label',start.textContent+' · '+journey.title);
+    start.addEventListener('click',()=>{
+      byId('guided-journeys').close();
+      if (activeJourney?.id!==journey.id) {
+        const layerSettings = activeJourney?.layerSettings || journeyLayerIds.filter(id=>byId(id).checked);
+        activeJourney = {id:journey.id,index:0,layerSettings};
+      }
+      goToJourneyStop(activeJourney.index);
+      (byId('journey-next').hidden ? byId('journey-end') : byId('journey-next')).focus();
+    });
+    item.append(make('h3',journey.title),make('p',journey.intro),start);
+    list.append(item);
+  }
+  byId('guided-journeys').showModal();
+}
+
+byId('journeys-open').addEventListener('click',showJourneyPicker);
+byId('journey-previous').addEventListener('click',()=>goToJourneyStop(activeJourney.index-1));
+byId('journey-next').addEventListener('click',()=>goToJourneyStop(activeJourney.index+1));
+byId('journey-return').addEventListener('click',()=>goToJourneyStop(activeJourney.index));
+byId('journey-end').addEventListener('click',()=>{
+  for (const id of journeyLayerIds) byId(id).checked = activeJourney.layerSettings.includes(id);
+  activeJourney = undefined;
+  render();
+  byId('journeys-open').focus();
+});
+
 const savedLayerIds = ['borders','waterways','trade-routes','paleogeography','political-influence',
   'people-migration-layer','people-connection-layer','layer-markers-only','prehistoric-routes','hide-unrelated-peoples'];
 const savedFilterIds = ['people-region','people-browse','people-family','people-group','people-branch','people-polity','people-query'];
@@ -78428,10 +78565,12 @@ function saveAtlasView() {
     topic:byId('milestone-topic').value,atlasPosition,peopleMultiSelect,selectedPeople:[...selectedPeople],
     flat:{...flat},sphere:{...sphere},controls:controls(['basemap','projection','political-opacity']),
     filters:controls(savedFilterIds),layers:savedLayerIds.filter(id=>byId(id).checked),layerPanel:byId('map-layers').open,
-    politicalPolity:byId('people-political-polity').value,politicalYear:byId('people-political-year').value};
+    politicalPolity:byId('people-political-polity').value,politicalYear:byId('people-political-year').value,
+    journey:activeJourney};
 }
 
 function restoreAtlasView(view) {
+  activeJourney = view.journey;
   showEra(view.era);
   Object.assign(flat,view.flat);
   Object.assign(sphere,view.sphere);
@@ -78480,7 +78619,8 @@ function restoreAtlasView(view) {
 
 function atlasViewKey(view) {
   return JSON.stringify([view.era,view.position,view.selected,view.geography,view.eraOverview,view.chapter,
-    view.person,view.peopleOverview,view.profileOverview,view.timelinePane,view.topic,view.filters,view.selectedPeople]);
+    view.person,view.peopleOverview,view.profileOverview,view.timelinePane,view.topic,view.filters,view.selectedPeople,
+    view.journey?.id,view.journey?.index]);
 }
 
 function updateMapBackButton() {
