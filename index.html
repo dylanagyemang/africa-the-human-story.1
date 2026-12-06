@@ -20708,6 +20708,30 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "bingerville-highway-microliths",
+      "chronology": {
+        "dates": [
+          {
+            "context": "Calibrated date for the sample associated with the microliths",
+            "earliest": 16345,
+            "latest": 14976,
+            "scale": "cal-bp",
+            "method": "Radiocarbon dating, sample Gif-5626.",
+            "intervalBasis": "Published calibrated range."
+          },
+          {
+            "context": "Original laboratory result for the same sample",
+            "estimate": 13050,
+            "earliest": 13280,
+            "latest": 12820,
+            "scale": "radiocarbon-bp",
+            "method": "Radiocarbon dating, sample Gif-5626.",
+            "intervalBasis": "Reported laboratory age of 13,050 ± 230 BP."
+          }
+        ],
+        "occupation": {
+          "note": "The sample anchors a tool-bearing context. The assemblage leaves the length of site use unresolved."
+        }
+      },
       "name": "Bingerville Highway · quartz microliths",
       "era": "hunter",
       "kind": "site",
@@ -20934,6 +20958,22 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "bete-i-rainforest",
+      "chronology": {
+        "dates": [
+          {
+            "context": "Sediment sample ANY20-08 near the deepest stone tools",
+            "estimate": 146,
+            "earliest": 155,
+            "latest": 137,
+            "scale": "ka",
+            "method": "Single-grain optically stimulated luminescence (OSL) on sediment quartz. Electron spin resonance provided an independent dating check.",
+            "intervalBasis": "146 ± 9 ka (1σ). The study summarizes the earliest occupation evidence as around 150 ka."
+          }
+        ],
+        "occupation": {
+          "note": "Sediment dates of roughly 146 and 55 ka bracket the Unit D tool-bearing deposits. The layers record evidence of site use, with the frequency and duration of visits unresolved."
+        }
+      },
       "name": "Bété I · wet tropical forest occupation",
       "era": "sapiens",
       "kind": "site",
@@ -21515,6 +21555,31 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "jebel-irhoud-fossils",
+      "chronology": {
+        "dates": [
+          {
+            "context": "Heated flints associated with the hominin fossils",
+            "estimate": 315,
+            "earliest": 349,
+            "latest": 281,
+            "scale": "ka",
+            "method": "Thermoluminescence on heated flints from Layer 7.",
+            "intervalBasis": "Weighted mean of 315 ± 34 ka (1σ). The endpoints express dating uncertainty."
+          },
+          {
+            "context": "Tooth from the Irhoud 3 mandible",
+            "estimate": 286,
+            "earliest": 318,
+            "latest": 254,
+            "scale": "ka",
+            "method": "Combined uranium-series and electron spin resonance (US–ESR) dating.",
+            "intervalBasis": "Recalculated estimate of 286 ± 32 ka."
+          }
+        ],
+        "occupation": {
+          "note": "The flints and tooth provide separate age estimates. The duration of occupation at the shelter is unresolved."
+        }
+      },
       "evidenceClassification": "direct-evidence",
       "name": "Jebel Irhoud · early Homo sapiens fossils",
       "era": "origins",
@@ -21531,6 +21596,9 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "researchCaution": "One model proposes that our species emerged through interactions among populations across Africa. A fossil at one site does not establish a single place of origin or ancestry for a modern community.",
       "sourceLabel": "Hublin and colleagues · New fossils from Jebel Irhoud",
       "source": "https://doi.org/10.1038/nature22336",
+      "additionalSources": [
+        ["Richter and colleagues · The age of the hominin fossils from Jebel Irhoud", "https://doi.org/10.1038/nature22335"]
+      ],
       "evidenceLabel": "Scerri and colleagues · Subdivided populations across Africa",
       "evidenceSource": "https://discovery.ucl.ac.uk/id/eprint/10052299/1/Scerri_TREE2018_Africa_Structure.pdf",
       "mapLabel": "Jebel Irhoud",
@@ -28477,6 +28545,21 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "kintampo-k8-punpun",
+      "chronology": {
+        "dates": [
+          {
+            "context": "Punpun layer at Kintampo K8",
+            "earliest": 1890,
+            "latest": 1521,
+            "scale": "bce",
+            "method": "Radiocarbon dating, sample Birm-31 from Layer 2.",
+            "intervalBasis": "Calibrated calendar interval as reported by Watson."
+          }
+        ],
+        "occupation": {
+          "note": "This interval dates one layer. The duration and wider chronology of the Punpun archaeological tradition remain uncertain."
+        }
+      },
       "name": "Kintampo K8 · Punpun archaeological tradition",
       "era": "kingdoms",
       "kind": "site",
@@ -76715,6 +76798,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     }
   ],
   "books": [
+    {"title":"Richter and colleagues · The age of the hominin fossils from Jebel Irhoud","url":"https://doi.org/10.1038/nature22335","eras":["origins"],"topics":"Thermoluminescence and uranium-series electron spin resonance age estimates for Jebel Irhoud."},
     {
       "title": "Ann Brower Stahl · Reinvestigation of Kintampo 6 rock shelter",
       "url": "https://doi.org/10.1007/BF01117457",
@@ -80225,6 +80309,54 @@ function appendHistoricalChange(container, related) {
   container.append(details);
 }
 
+const chronologyScales = {
+  ka:{label:'Thousands of years ago (ka)',suffix:' ka'},
+  'cal-bp':{label:'Calibrated years before 1950 (cal BP)',suffix:' cal BP'},
+  'radiocarbon-bp':{label:'Uncalibrated radiocarbon years before 1950 (BP)',suffix:' BP'},
+  bce:{label:'Calendar years BCE',suffix:' BCE'},
+  ce:{label:'Calendar years CE',suffix:' CE'}
+};
+
+function formatChronologyAge(value, scale) {
+  return value.toLocaleString('en-US') + chronologyScales[scale].suffix;
+}
+
+function appendArchaeologicalChronology(container, chronology) {
+  if (!chronology) return;
+  const details = make('details','');
+  details.append(make('summary','Archaeological chronology'));
+  details.open = true;
+  for (const date of chronology.dates) {
+    details.append(make('h4',date.context));
+    const facts = make('dl','','polity-facts');
+    const fields = [
+      ['Estimated age',date.estimate],
+      ['Earliest date in the reported interval',date.earliest],
+      ['Latest date in the reported interval',date.latest]
+    ];
+    for (const [label,value] of fields) {
+      if (value!=null) facts.append(make('dt',label),make('dd',formatChronologyAge(value,date.scale)));
+    }
+    facts.append(make('dt','Dating method'),make('dd',date.method),
+      make('dt','Dating scale'),make('dd',chronologyScales[date.scale].label));
+    if (date.intervalBasis) facts.append(make('dt','Interval basis'),make('dd',date.intervalBasis));
+    details.append(facts);
+  }
+  const occupation = chronology.occupation;
+  details.append(make('h4','Occupation duration'));
+  if (occupation?.span) {
+    const {start,end,scale} = occupation.span;
+    details.append(make('p',formatChronologyAge(start,scale)+' to '+formatChronologyAge(end,scale)));
+  }
+  if (occupation?.durationYears!=null) {
+    details.append(make('p',occupation.durationYears.toLocaleString('en-US')+' years'));
+  } else {
+    details.append(make('p','Duration unknown.'));
+  }
+  if (occupation?.note) details.append(make('p',occupation.note,'muted'));
+  container.append(details);
+}
+
 function showRecord(entry) {
   const record = byId('record');
   record.replaceChildren();
@@ -80235,6 +80367,7 @@ function showRecord(entry) {
   const date = entry.period || 'c. ' + formatYear(entry.start, entry.dateSystem) + ' – ' + formatYear(entry.end, entry.dateSystem);
   record.append(make('h3',entry.name),make('p',date,'muted'),make('p',entry.region));
   if (entry.summary) record.append(make('p',entry.summary));
+  appendArchaeologicalChronology(record,entry.chronology);
   appendEventJourneys(record,entry,currentYear());
   appendMilestoneImpact(record,entry.peopleMilestone);
   if (entry.orientation) {
@@ -80859,6 +80992,7 @@ function renderProfile() {
   const currentEntry = entries.find(item => item.id === (chapter.atlasEntry || profile.polity));
   record.replaceChildren(make('p',profile.profileType+' · '+profile.name,'muted'),
     make('h3',chapter.label),make('p',chapter.place,'muted'),make('p',chapter.summary));
+  appendArchaeologicalChronology(record,chapter.chronology || (chapter.atlasEntry && currentEntry?.chronology));
   appendEvidenceDetails(record,chapter.atlasEntry ? currentEntry : undefined,chapter);
   appendProfileLanguages(record,profile);
   const ancestryChapters = profile.chapters.filter(item=>item.possibleAncestry && item!==chapter);
