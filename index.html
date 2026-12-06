@@ -343,7 +343,9 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 </select></label>
 <label id="people-political-polity-option" hidden>Linked polity <select id="people-political-polity"></select></label>
 <label id="people-political-year-option" hidden>Influence year <input id="people-political-year" type="range" step="1"> <output id="people-political-date" for="people-political-year"></output></label>
-<label><input type="checkbox" id="borders"> Modern borders</label><label><input type="checkbox" id="waterways"> Major African rivers and lakes (modern reference)</label><label><input type="checkbox" id="trade-routes"> Trade routes</label><label id="people-migration-option" hidden><input id="people-migration-layer" type="checkbox"> Migration routes</label><label id="people-connection-option" hidden><input id="people-connection-layer" type="checkbox"> Descent &amp; integration</label><label><input type="checkbox" id="paleogeography"> Historical geography</label>
+<label><input type="checkbox" id="borders"> Modern borders</label><label><input type="checkbox" id="waterways"> Major African rivers and lakes (modern reference)</label><label><input type="checkbox" id="trade-routes"> Trade routes</label><label id="people-migration-option" hidden><input id="people-migration-layer" type="checkbox"> Migration routes</label>
+<label id="bantu-migration-option"><input id="bantu-migration-layer" type="checkbox"> Bantu migration routes</label>
+<label id="people-connection-option" hidden><input id="people-connection-layer" type="checkbox"> Descent &amp; integration</label><label><input type="checkbox" id="paleogeography"> Historical geography</label>
 <label id="political-opacity-option" hidden>Political shading <input id="political-opacity" type="range" min="15" max="150" value="100"></label>
 <label id="batch-layer-option"><input id="batch-layer" type="checkbox"> Preliminary archaeological records (selected date)</label>
 <span id="map-layer-status" class="map-layer-status" role="status" hidden></span>
@@ -91024,14 +91026,24 @@ function visibleTradeRoutes(active) {
     (showAll || religious.has(entry) || (showPrehistoricRoutes() && entry.prehistoricEvidence==='provenance') || (!eraOverview && entry.id===selected)));
 }
 
+const bantuMigrationIds = new Set([
+  'bantu-rainforest-dispersal',
+  'bantu-atlantic-margin-dispersal',
+  'bantu-eastern-great-lakes-corridor',
+  'west-coastal-bantu-plantain-vocabulary',
+  'bantu-kwilu-kasai-settlement',
+  'matola-early-coastal-farmers'
+]);
+
 function visibleMigrationRoutes(active) {
+  const showBantu = byId('bantu-migration-layer').checked;
   const showAll = byId('people-migration-layer').checked;
   const religious = new Set(religionOverviewEntries(active));
   const demographic = eraOverview && selectedMilestoneTopic() === 'Demographic change'
     ? new Set(themeStops('Demographic change').map(stop=>stop.entry))
     : new Set();
   return active.filter(entry=>entry.migration &&
-    (showAll || religious.has(entry) || demographic.has(entry.id) || (showPrehistoricRoutes() && entry.prehistoricEvidence) ||
+    (showAll || (showBantu && bantuMigrationIds.has(entry.id)) || religious.has(entry) || demographic.has(entry.id) || (showPrehistoricRoutes() && entry.prehistoricEvidence) ||
       (!eraOverview && entry.id===selected)));
 }
 
@@ -91060,7 +91072,7 @@ function timelineLayerMarkers(active,footprints = [],politicalAreas = politicalA
   const politicalIds = new Set(politicalAreas.flatMap(([snapshot])=>snapshot.sites.map(([id])=>id)));
   const migrationEntries = new Set(visibleMigrationRoutes(active));
   for (const [id] of political?.sites ?? []) politicalIds.add(id);
-  if (!byId('layer-markers-only').checked || !(trade || migration || migrationEntries.size || geography || prehistoric || politicalIds.size || footprintIds.size)) return active;
+  if (!byId('layer-markers-only').checked || !(trade || migration || byId('bantu-migration-layer').checked || migrationEntries.size || geography || prehistoric || politicalIds.size || footprintIds.size)) return active;
   return active.filter(entry=>(trade && entry.tradeStops) || migrationEntries.has(entry)
     || (geography && (isGeographyStudy(entry) || entry.schematicCorridor))
     || (prehistoric && (entry.prehistoricEvidence || entry.schematicCorridor))
@@ -91124,6 +91136,12 @@ function drawLegend(active) {
   }
   if (migrations.length) legend.append(make('small',eraOverview ? 'Migration routes from different dates in this era' : 'Migration routes (schematic)'));
   if (migrations.some(entry=>entry.migration.tentative)) legend.append(make('small','Dotted arrow: proposed movement'));
+  if (byId('bantu-migration-layer').checked) {
+    const note = migrations.some(entry=>bantuMigrationIds.has(entry.id))
+      ? 'Bantu migration routes · proposed regional corridors'
+      : 'Bantu migration routes · none in this view. See the Kingdoms & Civilizations era.';
+    legend.append(make('small',note));
+  }
   const routes = visibleTradeRoutes(active);
   if (routes.length) {
     const trade = make('small',eraOverview ? 'Trade corridors from different dates in this era (schematic)' : 'Trade corridors (schematic)');
@@ -91939,6 +91957,7 @@ function setView(isPeople) {
   byId('active-chapter-name').hidden = isPeople || !eraChapter;
   byId('people-search').hidden = !isPeople;
   byId('people-migration-option').hidden = isPeople && !peopleOverview;
+  byId('bantu-migration-option').hidden = isPeople;
   byId('people-connection-option').hidden = !peopleOverview;
   byId('timeline-tabs').hidden = isPeople;
   byId('milestone-filter').hidden = isPeople || timelinePane !== 'milestones';
@@ -95145,6 +95164,7 @@ byId('waterways').addEventListener('change',render);
 byId('trade-routes').addEventListener('change',render);
 byId('paleogeography').addEventListener('change',render);
 byId('prehistoric-routes').addEventListener('change',render);
+byId('bantu-migration-layer').addEventListener('change',render);
 byId('layer-markers-only').addEventListener('change',render);
 byId('hide-unrelated-peoples').addEventListener('change',render);
 byId('political-influence').addEventListener('change',render);
@@ -96434,7 +96454,7 @@ byId('journey-end').addEventListener('click',()=>{
 });
 
 const savedLayerIds = ['borders','waterways','trade-routes','paleogeography','political-influence',
-  'people-migration-layer','people-connection-layer','layer-markers-only','prehistoric-routes','hide-unrelated-peoples'];
+  'people-migration-layer','people-connection-layer','layer-markers-only','prehistoric-routes','bantu-migration-layer','hide-unrelated-peoples'];
 const savedFilterIds = ['people-region','people-browse','people-family','people-group','people-branch','people-polity','people-query'];
 
 function saveAtlasView() {
