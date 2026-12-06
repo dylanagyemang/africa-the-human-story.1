@@ -574,6 +574,98 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
   ],
   "entries": [
     {
+      "id": "northern-chad-genomic-contact",
+      "name": "Population mixture in northern Chad and the Lake Chad basin",
+      "start": 900,
+      "end": 1200,
+      "center": [
+        16.5,
+        16.4
+      ],
+      "region": "Northern Chad | regional reference",
+      "period": "c. 900-1200 CE | broad window around a modeled estimate",
+      "summary": "A genome-wide study modeled ancestry related to eastern and west-central African populations in sampled Daza, Tubu, and Kanembu groups, with a shared mixture estimate around 950 years before the study.",
+      "researchCaution": "The historical window rounds a model estimate from living samples. Source populations are statistical proxies. Separate studies differ on the timing and interpretation of older Eurasian-related ancestry in Chad.",
+      "evidenceClassification": "supported-reconstruction",
+      "peopleContext": [
+        "toubou",
+        "kanembu"
+      ],
+      "era": "kingdoms",
+      "kind": "site",
+      "mapLabel": "Population mixture in northern Chad and the Lake Chad basin",
+      "sourceLabel": "Shriner and Rotimi | Genetic history of Chad",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6240361/",
+      "relatedTimeline": [],
+      "peopleMilestone": {
+        "year": 1050,
+        "kind": "Demographic change",
+        "profiles": [
+          "toubou",
+          "kanembu"
+        ],
+        "impact": "A genome-wide study modeled ancestry related to eastern and west-central African populations in sampled Daza, Tubu, and Kanembu groups, with a shared mixture estimate around 950 years before the study."
+      },
+      "additionalSources": [
+        [
+          "Haber et al. | Chad genetic diversity and Holocene migrations",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC5142112/"
+        ]
+      ]
+    },
+    {
+      "id": "kulubnarti-nile-genetic-contact",
+      "name": "Kulubnarti burials and Nile Valley ancestry",
+      "start": 650,
+      "end": 1000,
+      "center": [
+        30.66,
+        21.07
+      ],
+      "region": "Kulubnarti, northern Sudan",
+      "period": "c. 650-1000 CE | sampled burials",
+      "summary": "Ancient DNA from 66 people in two Christian-period cemeteries shows both Nilotic-related and West Eurasian-related ancestry. The study identifies Egypt as a plausible conduit for part of that ancestry.",
+      "researchCaution": "The proposed Nile corridor is regional. The burial dates give a time window for the sampled community. The earlier gene flow occurred over multiple generations.",
+      "evidenceClassification": "direct-evidence",
+      "peopleContext": [
+        "nubian",
+        "nile-valley"
+      ],
+      "migration": {
+        "origin": "Upper Egypt | broad Nile corridor reference",
+        "originCenter": [
+          32.9,
+          24.09
+        ],
+        "destination": "Kulubnarti cemetery region",
+        "destinationCenter": [
+          30.66,
+          21.07
+        ],
+        "tentative": true
+      },
+      "era": "kingdoms",
+      "kind": "site",
+      "mapLabel": "Kulubnarti burials and Nile Valley ancestry",
+      "sourceLabel": "Sirak et al. | Ancient genomes from Christian-period Kulubnarti",
+      "source": "https://doi.org/10.1038/s41467-021-27356-8",
+      "relatedTimeline": [
+        {
+          "entry": "makuria-baqt",
+          "year": 652
+        }
+      ],
+      "peopleMilestone": {
+        "year": 800,
+        "kind": "Demographic change",
+        "profiles": [
+          "nubian",
+          "nile-valley"
+        ],
+        "impact": "Ancient DNA from 66 people in two Christian-period cemeteries shows both Nilotic-related and West Eurasian-related ancestry. The study identifies Egypt as a plausible conduit for part of that ancestry."
+      }
+    },
+    {
       "id": "eastern-africa-madagascar-migration",
       "name": "Eastern African settlement of Madagascar",
       "era": "kingdoms",
@@ -7550,8 +7642,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ],
       "region": "Mtwapa Creek, Kenya",
       "period": "c. 1250–1650 CE · sampled burials",
-      "summary": "Mtwapa was the largest sample in a six-town coastal study that found African and Southwest Asian ancestry in medieval Swahili communities. The genetic evidence complements archaeology and written traditions of Indian Ocean contact.",
-      "researchCaution": "The comparison concerns sampled individuals. Modern coastal communities vary, and later population movements changed their ancestry.",
+      "summary": "Mtwapa was the largest sample in a six-town coastal study that found African and Southwest Asian ancestry in medieval Swahili communities. The genetic evidence complements archaeology and written traditions of Indian Ocean contact. Ancient genomes from several coastal towns, including Songo Mnara, show African ancestry alongside ancestry related to Persian and Indian reference populations.",
+      "researchCaution": "The comparison concerns sampled individuals. Modern coastal communities vary, and later population movements changed their ancestry. Genetic mixture estimates and sampled burial dates describe different parts of this history. Routes and ports of origin remain unresolved.",
       "sourceLabel": "Brielle et al. (2023), Genetic roots of medieval peoples of the Swahili coast",
       "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10060156/",
       "additionalSources": [
@@ -7559,6 +7651,15 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "Mtwapa archaeological site study",
           "https://link.springer.com/article/10.1007/s10437-026-09651-1"
         ]
+      ],
+      "peopleContext": [
+        "swahili-coastal-communities"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "songo-mnara-households",
+          "year": 1400
+        }
       ]
     },
     {
@@ -11913,7 +12014,22 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     {
       "id": "makuria-baqt",
       "reviewStatus": "Pending",
-      "relatedTimeline": [{"entry":"makuria","year":652,"label":"Explore Christian Makuria"},{"entry":"egypt-early-islam","year":642,"label":"See the establishment of Muslim rule in Egypt"}],
+      "relatedTimeline": [
+        {
+          "entry": "makuria",
+          "year": 652,
+          "label": "Explore Christian Makuria"
+        },
+        {
+          "entry": "egypt-early-islam",
+          "year": 642,
+          "label": "See the establishment of Muslim rule in Egypt"
+        },
+        {
+          "entry": "kulubnarti-nile-genetic-contact",
+          "year": 800
+        }
+      ],
       "name": "Makuria and Egypt · the Baqt",
       "mapLabel": "Old Dongola",
       "start": 652,
@@ -19237,9 +19353,15 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ],
       "region": "Near George, South Africa · area reference point",
       "mapLabel": "Oakhurst",
-      "summary": "Genome-wide data from 13 individuals support roughly 9,000 years of shared ancestry in southernmost Africa across changes in stone tools and subsistence. The sampled sequence extends beyond this era. Genetic analysis found relatedness to present-day ‡Khomani San and Karretjiemense.",
+      "summary": "Genome-wide data from 13 individuals support roughly 9,000 years of shared ancestry in southernmost Africa across changes in stone tools and subsistence. The sampled sequence extends beyond this era. Genetic analysis found relatedness to present-day ‡Khomani San and Karretjiemense. A later individual from the shelter, dated to c. 550-650 CE (1,400-1,300 calibrated years BP), shared long inherited DNA segments with sampled Khomani San and Karretjiemense. The comparison supports long-term regional continuity.",
       "sourceLabel": "Gretzinger et al. · 9,000 years of genetic continuity",
-      "source": "https://doi.org/10.1038/s41559-024-02532-3"
+      "source": "https://doi.org/10.1038/s41559-024-02532-3",
+      "researchCaution": "The shared-segment comparison concerns a later burial outside the dated window displayed here.",
+      "peopleContext": [
+        "prehistoric-southern-africa",
+        "khomani-san",
+        "cape-khoekhoe"
+      ]
     },
     {
       "id": "pahon-later-stone-age",
@@ -19369,13 +19491,22 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ],
       "region": "Tadrart Acacus, Libya",
       "mapLabel": "Takarkori",
-      "summary": "Two women buried at Takarkori carried predominantly deeply differentiated North African ancestry, with limited detectable recent gene flow from populations south of the Sahara. Their genomes also share deep ancestry with the older Taforalt individuals in Morocco. The authors propose that herding practices may have spread to this sampled community through cultural contact. Their genetic differentiation persisted despite opportunities for contact during wetter conditions.",
-      "researchCaution": "Approximate dates and locations.  Two individuals provide evidence for this community. The findings do not describe all Saharan pastoralists.",
+      "summary": "Two women buried at Takarkori carried predominantly deeply differentiated North African ancestry, with limited detectable recent gene flow from populations south of the Sahara. Their genomes also share deep ancestry with the older Taforalt individuals in Morocco. The authors propose that herding practices may have spread to this sampled community through cultural contact. Their genetic differentiation persisted despite opportunities for contact during wetter conditions. Genome comparisons found elevated Takarkori-like affinity in one sampled Fulani group and in other Sahelian and West African groups. A separate study found ancient North African-related ancestry across its Fulani samples.",
+      "researchCaution": "Approximate dates and locations.  Two individuals provide evidence for this community. The findings do not describe all Saharan pastoralists. Shared ancestry leaves the source populations, timing of gene flow, and routes unresolved.",
       "sourceLabel": "Salem et al. · Ancient DNA from the Green Sahara",
       "source": "https://doi.org/10.1038/s41586-025-08793-7",
       "prehistoricEvidence": "dna",
-      "peopleContext": ["saharan-pastoral"],
-      "peopleContextNote": "Takarkori and sampled Maghrebi populations share deep North African ancestry. The genetic evidence applies to the populations sampled."
+      "peopleContext": [
+        "saharan-pastoral",
+        "fulbe"
+      ],
+      "peopleContextNote": "Takarkori and sampled Maghrebi populations share deep North African ancestry. The genetic evidence applies to the populations sampled.",
+      "additionalSources": [
+        [
+          "Fortes-Lima et al. | Population history and admixture of the Fulani",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC11866953/"
+        ]
+      ]
     },
     {
       "id": "takarkori-dairying",
@@ -21319,6 +21450,10 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         [
           "Jeffrey Fleisher and Stephanie Wynne-Jones · The multiple territories of Swahili urban landscapes",
           "https://doi.org/10.1080/00438243.2016.1179128"
+        ],
+        [
+          "Brielle et al. (2023), Genetic roots of medieval peoples of the Swahili coast",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10060156/"
         ]
       ],
       "peopleContext": [
@@ -28456,8 +28591,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "end": 1600,
       "period": "15th–16th centuries CE · eastward settlement context",
       "region": "Inland Niger Delta, present-day Mali · approximate regional reference",
-      "summary": "Fulɓe herders and other households established communities in and around Maasina along the Inland Niger Delta. Earlier movement is possible. The delta became an important base for further eastward dispersal toward the Hausa country.",
-      "researchCaution": "This window highlights the later medieval phase. Pastoral circuits and settlements developed over generations. Individual paths and earliest arrival dates remain uncertain.",
+      "summary": "Fulɓe herders and other households established communities in and around Maasina along the Inland Niger Delta. Earlier movement is possible. The delta became an important base for further eastward dispersal toward the Hausa country. Genome-wide comparisons independently support a broad west-to-east Fulani expansion with regional admixture.",
+      "researchCaution": "This window highlights the later medieval phase. Pastoral circuits and settlements developed over generations. Individual paths and earliest arrival dates remain uncertain. The genomic analysis supports the broad direction. This stage is dated from historical evidence.",
       "migration": {
         "origin": "Senegal Valley",
         "originCenter": [
@@ -28470,7 +28605,13 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           14.5
         ],
         "tentative": true
-      }
+      },
+      "additionalSources": [
+        [
+          "Fortes-Lima et al. | Population history and admixture of the Fulani",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC11866953/"
+        ]
+      ]
     },
     {
       "era": "kingdoms",
@@ -28494,8 +28635,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "end": 1600,
       "period": "Later 15th–16th centuries CE · approximate historical window",
       "region": "Katsina and Kano area, present-day northern Nigeria · Kano reference point",
-      "summary": "Readings of the Kano Chronicle place Fulɓe arrivals from the west in Katsina and Kano by the later 15th century. Dispersal continued over later centuries toward Borno and Adamawa. Fulɓe communities developed through repeated movement and settlement among existing societies.",
-      "researchCaution": "The dates are approximate. The late-medieval marker represents settlement and mobility. Nineteenth-century state formation belongs to a later phase.",
+      "summary": "Readings of the Kano Chronicle place Fulɓe arrivals from the west in Katsina and Kano by the later 15th century. Dispersal continued over later centuries toward Borno and Adamawa. Fulɓe communities developed through repeated movement and settlement among existing societies. Genome-wide comparisons independently support a broad west-to-east Fulani expansion with regional admixture.",
+      "researchCaution": "The dates are approximate. The late-medieval marker represents settlement and mobility. Nineteenth-century state formation belongs to a later phase. The genomic analysis supports the broad direction. This stage is dated from historical evidence.",
       "migration": {
         "origin": "Maasina",
         "originCenter": [
@@ -28508,7 +28649,13 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           12
         ],
         "tentative": true
-      }
+      },
+      "additionalSources": [
+        [
+          "Fortes-Lima et al. | Population history and admixture of the Fulani",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC11866953/"
+        ]
+      ]
     },
     {
       "era": "kingdoms",
@@ -33120,8 +33267,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ],
       "region": "Northern Nigeria and the Cameroon borderlands",
       "mapLabel": "Hausa country",
-      "summary": "Fulɓe communities had settled south of Bornu by the late eighteenth century. Dispersal proceeded through several movements. Communities remained in Fuuta Tooro, Maasina and northern Nigeria as others established themselves farther east.",
-      "researchCaution": "The arrow shows a broad direction of movement. The later rise of the Adamawa emirate has its own chapter.",
+      "summary": "Fulɓe communities had settled south of Bornu by the late eighteenth century. Dispersal proceeded through several movements. Communities remained in Fuuta Tooro, Maasina and northern Nigeria as others established themselves farther east. Genome-wide comparisons independently support a broad west-to-east Fulani expansion with regional admixture.",
+      "researchCaution": "The arrow shows a broad direction of movement. The later rise of the Adamawa emirate has its own chapter. The genomic analysis supports the broad direction. This stage is dated from historical evidence.",
       "sourceLabel": "Thinking Across the African Past · archaeology and Fulɓe origins",
       "source": "https://www.academia.edu/5846192/Thinking_Across_the_African_Past_Interdisciplinarity_and_Early_History",
       "evidenceLabel": "UNESCO · General History of Africa (series index)",
@@ -33137,7 +33284,13 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           12.48,
           9.2
         ]
-      }
+      },
+      "additionalSources": [
+        [
+          "Fortes-Lima et al. | Population history and admixture of the Fulani",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC11866953/"
+        ]
+      ]
     },
     {
       "id": "soninke-regional-labor",
@@ -33443,6 +33596,14 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
   ],
   "peopleMapConnections": {
     "migration": [
+      [
+        "nubian",
+        "kulubnarti-nile-genetic-contact-corridor",
+        "Possible Egypt to Nubia ancestry corridor",
+        [
+          "nile-valley"
+        ]
+      ],
       ["kasteelberg-pastoralists","kasteelberg-pastoralist-movement","Eastern African pastoralist ancestry reaches the southern Cape",[]],
       ["malagasy","eastern-africa-madagascar-migration","Eastern African settlement of Madagascar",[]],
       ["malagasy","island-southeast-asia-madagascar-migration","Island Southeast Asian settlement of Madagascar",[]],
@@ -33690,6 +33851,45 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ]
     ],
     "connection": [
+      [
+        "toubou",
+        "northern-chad-genomic-contact",
+        "Population mixture in northern Chad and the Lake Chad basin",
+        [
+          "kanembu"
+        ]
+      ],
+      [
+        "nubian",
+        "kulubnarti-nile-genetic-contact",
+        "Kulubnarti burials and Nile Valley ancestry",
+        [
+          "nile-valley"
+        ]
+      ],
+      [
+        "swahili-coastal-communities",
+        "mtwapa-swahili-ancient-dna-ancestry",
+        "African and Asian ancestry in sampled medieval Swahili burials",
+        []
+      ],
+      [
+        "khomani-san",
+        "oakhurst-ancient-dna",
+        "Oakhurst regional ancestry continuity",
+        [
+          "cape-khoekhoe",
+          "prehistoric-southern-africa"
+        ]
+      ],
+      [
+        "fulbe",
+        "takarkori-ancient-dna",
+        "Ancient Saharan ancestry comparison",
+        [
+          "saharan-pastoral"
+        ]
+      ],
       ["kasteelberg-pastoralists","kasteelberg-burial","Pastoralist-related ancestry at Kasteelberg",[]],
       ["malagasy","malagasy-population-formation","African and Austronesian ancestry in present-day Malagasy populations",[]],
       ["soninke", "soninke-wangara-merchant-diaspora", "Proposed Soninke ancestry in some Wangara lineages", ["wangara-juula", "mande"]],
@@ -37903,6 +38103,18 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ]
     ],
     "Demographic change": [
+      [
+        "kingdoms",
+        1050,
+        "northern-chad-genomic-contact",
+        "Population mixture in northern Chad and the Lake Chad basin"
+      ],
+      [
+        "kingdoms",
+        800,
+        "kulubnarti-nile-genetic-contact",
+        "Kulubnarti burials and Nile Valley ancestry"
+      ],
       [
         "kingdoms",
         1200,
@@ -49627,6 +49839,27 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "languageGroup": "unknown",
       "chapters": [
         {
+          "id": "oakhurst-ancient-dna",
+          "label": "Oakhurst · long-term ancestry continuity",
+          "date": "c. 8,300–3,100 BCE",
+          "place": "Near George, South Africa · area reference point",
+          "center": [
+            22.65,
+            -34
+          ],
+          "atlasEntry": "oakhurst-ancient-dna",
+          "atlasEra": "farmers",
+          "atlasYear": -5000,
+          "summary": "Genome-wide data from 13 individuals support roughly 9,000 years of shared ancestry in southernmost Africa across changes in stone tools and subsistence. The sampled sequence extends beyond this era. Genetic analysis found relatedness to present-day ‡Khomani San and Karretjiemense. A later individual from the shelter, dated to c. 550-650 CE (1,400-1,300 calibrated years BP), shared long inherited DNA segments with sampled Khomani San and Karretjiemense. The comparison supports long-term regional continuity.",
+          "note": "The shared-segment comparison concerns a later burial outside the dated window displayed here.",
+          "sources": [
+            [
+              "Gretzinger et al. · 9,000 years of genetic continuity",
+              "https://doi.org/10.1038/s41559-024-02532-3"
+            ]
+          ]
+        },
+        {
           "id": "oakhurst-ancient-dna-ancestry",
           "date": "c. 8,300–3,100 BCE",
           "label": "Oakhurst genetic relatedness",
@@ -58378,6 +58611,31 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "languageGroup": "toubou",
       "chapters": [
         {
+          "id": "northern-chad-genomic-contact",
+          "label": "Population mixture in northern Chad and the Lake Chad basin",
+          "date": "c. 900-1200 CE | broad window around a modeled estimate",
+          "place": "Northern Chad | regional reference",
+          "center": [
+            16.5,
+            16.4
+          ],
+          "atlasEntry": "northern-chad-genomic-contact",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1050,
+          "summary": "A genome-wide study modeled ancestry related to eastern and west-central African populations in sampled Daza, Tubu, and Kanembu groups, with a shared mixture estimate around 950 years before the study.",
+          "note": "The historical window rounds a model estimate from living samples. Source populations are statistical proxies. Separate studies differ on the timing and interpretation of older Eurasian-related ancestry in Chad.",
+          "sources": [
+            [
+              "Shriner and Rotimi | Genetic history of Chad",
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC6240361/"
+            ],
+            [
+              "Haber et al. | Chad genetic diversity and Holocene migrations",
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC5142112/"
+            ]
+          ]
+        },
+        {
           "id": "toubou-kawar-caravans",
           "date": "c. 1,850–1,900 CE",
           "label": "Toubou (Tubu) · Kawar camel commerce",
@@ -63100,6 +63358,27 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ],
       "chapters": [
         {
+          "id": "oakhurst-ancient-dna",
+          "label": "Oakhurst · long-term ancestry continuity",
+          "date": "c. 8,300–3,100 BCE",
+          "place": "Near George, South Africa · area reference point",
+          "center": [
+            22.65,
+            -34
+          ],
+          "atlasEntry": "oakhurst-ancient-dna",
+          "atlasEra": "farmers",
+          "atlasYear": -5000,
+          "summary": "Genome-wide data from 13 individuals support roughly 9,000 years of shared ancestry in southernmost Africa across changes in stone tools and subsistence. The sampled sequence extends beyond this era. Genetic analysis found relatedness to present-day ‡Khomani San and Karretjiemense. A later individual from the shelter, dated to c. 550-650 CE (1,400-1,300 calibrated years BP), shared long inherited DNA segments with sampled Khomani San and Karretjiemense. The comparison supports long-term regional continuity.",
+          "note": "The shared-segment comparison concerns a later burial outside the dated window displayed here.",
+          "sources": [
+            [
+              "Gretzinger et al. · 9,000 years of genetic continuity",
+              "https://doi.org/10.1038/s41559-024-02532-3"
+            ]
+          ]
+        },
+        {
           "id": "kasteelberg-burial-ancestry",
           "date": "c. 670–880 CE · calibrated burial date",
           "label": "Early Cape herding and genetic evidence",
@@ -63278,6 +63557,10 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
             [
               "Jeffrey Fleisher and Stephanie Wynne-Jones · The multiple territories of Swahili urban landscapes",
               "https://doi.org/10.1080/00438243.2016.1179128"
+            ],
+            [
+              "Brielle et al. (2023), Genetic roots of medieval peoples of the Swahili coast",
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC10060156/"
             ]
           ],
           "atlasEntry": "songo-mnara-households",
@@ -63392,12 +63675,16 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
             -3.92
           ],
           "mapLabel": "Mtwapa",
-          "summary": "Mtwapa was the largest sample in a six-town coastal study that found African and Southwest Asian ancestry in medieval Swahili communities. The genetic evidence complements archaeology and written traditions of Indian Ocean contact.",
-          "note": "Some people sampled on the coast today share ancestry with medieval townspeople. The extent varies, and later migration and mixture shaped present-day communities.",
+          "summary": "Mtwapa was the largest sample in a six-town coastal study that found African and Southwest Asian ancestry in medieval Swahili communities. The genetic evidence complements archaeology and written traditions of Indian Ocean contact. Ancient genomes from several coastal towns, including Songo Mnara, show African ancestry alongside ancestry related to Persian and Indian reference populations.",
+          "note": "The comparison concerns sampled individuals. Modern coastal communities vary, and later population movements changed their ancestry. Genetic mixture estimates and sampled burial dates describe different parts of this history. Routes and ports of origin remain unresolved.",
           "sources": [
             [
               "Brielle et al. (2023), Genetic roots of medieval peoples of the Swahili coast",
               "https://pmc.ncbi.nlm.nih.gov/articles/PMC10060156/"
+            ],
+            [
+              "Mtwapa archaeological site study",
+              "https://link.springer.com/article/10.1007/s10437-026-09651-1"
             ]
           ],
           "atlasEntry": "mtwapa-swahili-ancient-dna",
@@ -64445,6 +64732,27 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ],
       "chapters": [
         {
+          "id": "kulubnarti-nile-genetic-contact",
+          "label": "Kulubnarti burials and Nile Valley ancestry",
+          "date": "c. 650-1000 CE | sampled burials",
+          "place": "Kulubnarti, northern Sudan",
+          "center": [
+            30.66,
+            21.07
+          ],
+          "atlasEntry": "kulubnarti-nile-genetic-contact",
+          "atlasEra": "kingdoms",
+          "atlasYear": 800,
+          "summary": "Ancient DNA from 66 people in two Christian-period cemeteries shows both Nilotic-related and West Eurasian-related ancestry. The study identifies Egypt as a plausible conduit for part of that ancestry.",
+          "note": "The proposed Nile corridor is regional. The burial dates give a time window for the sampled community. The earlier gene flow occurred over multiple generations.",
+          "sources": [
+            [
+              "Sirak et al. | Ancient genomes from Christian-period Kulubnarti",
+              "https://doi.org/10.1038/s41467-021-27356-8"
+            ]
+          ]
+        },
+        {
           "id": "mersa-gawasis-punt-harbor",
           "label": "Mersa Gawasis harbor and Middle Kingdom voyages to Punt",
           "date": "c. 1950–1750 BCE · selected Middle Kingdom port activity",
@@ -65015,6 +65323,53 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         "Old Dongola"
       ],
       "chapters": [
+        {
+          "id": "kulubnarti-nile-genetic-contact-corridor",
+          "label": "Possible Egypt to Nubia ancestry corridor",
+          "date": "c. 650-1000 CE | sampled burials",
+          "place": "Upper Egypt | broad Nile corridor reference",
+          "center": [
+            32.9,
+            24.09
+          ],
+          "atlasEntry": "kulubnarti-nile-genetic-contact",
+          "atlasEra": "kingdoms",
+          "atlasYear": 800,
+          "summary": "Ancient DNA from 66 people in two Christian-period cemeteries shows both Nilotic-related and West Eurasian-related ancestry. The study identifies Egypt as a plausible conduit for part of that ancestry.",
+          "note": "The proposed Nile corridor is regional. The burial dates give a time window for the sampled community. The earlier gene flow occurred over multiple generations.",
+          "sources": [
+            [
+              "Sirak et al. | Ancient genomes from Christian-period Kulubnarti",
+              "https://doi.org/10.1038/s41467-021-27356-8"
+            ]
+          ],
+          "destinationCenter": [
+            30.66,
+            21.07
+          ],
+          "migrationTentative": true
+        },
+        {
+          "id": "kulubnarti-nile-genetic-contact",
+          "label": "Kulubnarti burials and Nile Valley ancestry",
+          "date": "c. 650-1000 CE | sampled burials",
+          "place": "Kulubnarti, northern Sudan",
+          "center": [
+            30.66,
+            21.07
+          ],
+          "atlasEntry": "kulubnarti-nile-genetic-contact",
+          "atlasEra": "kingdoms",
+          "atlasYear": 800,
+          "summary": "Ancient DNA from 66 people in two Christian-period cemeteries shows both Nilotic-related and West Eurasian-related ancestry. The study identifies Egypt as a plausible conduit for part of that ancestry.",
+          "note": "The proposed Nile corridor is regional. The burial dates give a time window for the sampled community. The earlier gene flow occurred over multiple generations.",
+          "sources": [
+            [
+              "Sirak et al. | Ancient genomes from Christian-period Kulubnarti",
+              "https://doi.org/10.1038/s41467-021-27356-8"
+            ]
+          ]
+        },
         {
           "id": "el-kurru-royal-horse-burials",
           "label": "Kushite royal horse burials at el-Kurru",
@@ -69437,6 +69792,31 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "intro": "Kanembu-speaking communities were central to medieval Kanem. Their language served the sultanate and continued to shape religious scholarship in Bornu.",
       "chapters": [
         {
+          "id": "northern-chad-genomic-contact",
+          "label": "Population mixture in northern Chad and the Lake Chad basin",
+          "date": "c. 900-1200 CE | broad window around a modeled estimate",
+          "place": "Northern Chad | regional reference",
+          "center": [
+            16.5,
+            16.4
+          ],
+          "atlasEntry": "northern-chad-genomic-contact",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1050,
+          "summary": "A genome-wide study modeled ancestry related to eastern and west-central African populations in sampled Daza, Tubu, and Kanembu groups, with a shared mixture estimate around 950 years before the study.",
+          "note": "The historical window rounds a model estimate from living samples. Source populations are statistical proxies. Separate studies differ on the timing and interpretation of older Eurasian-related ancestry in Chad.",
+          "sources": [
+            [
+              "Shriner and Rotimi | Genetic history of Chad",
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC6240361/"
+            ],
+            [
+              "Haber et al. | Chad genetic diversity and Holocene migrations",
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC5142112/"
+            ]
+          ]
+        },
+        {
           "id": "bornu-kukawa-mounted-reception",
           "label": "Bornu’s mounted reception at Kukawa",
           "date": "1823 CE · eyewitness account",
@@ -73067,6 +73447,31 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "intro": "Follow Fulɓe communities from a historical homeland in the Senegal River Valley through Maasina and Hausa country toward Adamawa, and explore their linguistic ties with the Serer (Sereer).",
       "chapters": [
         {
+          "id": "takarkori-ancient-dna",
+          "label": "Takarkori · Saharan pastoralist genomes",
+          "date": "c. 5,250–4,300 BCE",
+          "place": "Tadrart Acacus, Libya",
+          "center": [
+            10.5,
+            24.5
+          ],
+          "atlasEntry": "takarkori-ancient-dna",
+          "atlasEra": "farmers",
+          "atlasYear": -4800,
+          "summary": "Two women buried at Takarkori carried predominantly deeply differentiated North African ancestry, with limited detectable recent gene flow from populations south of the Sahara. Their genomes also share deep ancestry with the older Taforalt individuals in Morocco. The authors propose that herding practices may have spread to this sampled community through cultural contact. Their genetic differentiation persisted despite opportunities for contact during wetter conditions. Genome comparisons found elevated Takarkori-like affinity in one sampled Fulani group and in other Sahelian and West African groups. A separate study found ancient North African-related ancestry across its Fulani samples.",
+          "note": "Approximate dates and locations.  Two individuals provide evidence for this community. The findings do not describe all Saharan pastoralists. Shared ancestry leaves the source populations, timing of gene flow, and routes unresolved.",
+          "sources": [
+            [
+              "Salem et al. · Ancient DNA from the Green Sahara",
+              "https://doi.org/10.1038/s41586-025-08793-7"
+            ],
+            [
+              "Fortes-Lima et al. | Population history and admixture of the Fulani",
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC11866953/"
+            ]
+          ]
+        },
+        {
           "id": "senegal-valley",
           "date": "Late first–early second millennium CE",
           "label": "Fuuta Tooro and the Senegal Valley",
@@ -73141,16 +73546,20 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
             16.65
           ],
           "mapLabel": "Senegal Valley",
-          "summary": "Herding routes and settlement took Fulɓe communities east through the western Sahel into Maasina. Access to the Inland Niger Delta’s pastures supported community formation and further movement.",
-          "note": "The dashed segment shows a broad direction reconstructed from historical sources. The timing and paths of individual groups vary.",
+          "summary": "Fulɓe herders and other households established communities in and around Maasina along the Inland Niger Delta. Earlier movement is possible. The delta became an important base for further eastward dispersal toward the Hausa country. Genome-wide comparisons independently support a broad west-to-east Fulani expansion with regional admixture.",
+          "note": "This window highlights the later medieval phase. Pastoral circuits and settlements developed over generations. Individual paths and earliest arrival dates remain uncertain. The genomic analysis supports the broad direction. This stage is dated from historical evidence.",
           "sources": [
             [
-              "Thinking Across the African Past · archaeology and Fulɓe origins",
+              "Thinking Across the African Past · Fulɓe pastoral history",
               "https://www.academia.edu/5846192/Thinking_Across_the_African_Past_Interdisciplinarity_and_Early_History"
             ],
             [
               "UNESCO · General History of Africa, volume IV",
               "https://unesdoc.unesco.org/ark:/48223/pf0000184287"
+            ],
+            [
+              "Fortes-Lima et al. | Population history and admixture of the Fulani",
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC11866953/"
             ]
           ],
           "destination": "Maasina",
@@ -73175,16 +73584,20 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
             14.5
           ],
           "mapLabel": "Maasina",
-          "summary": "Accounts associated with the Kano Chronicle place Fulɓe communities in Katsina and Kano by the later 15th century. This was one stage of movement eastward across the Sahel.",
-          "note": "The line connects representative regional locations. The chronicle gives an approximate historical anchor.",
+          "summary": "Readings of the Kano Chronicle place Fulɓe arrivals from the west in Katsina and Kano by the later 15th century. Dispersal continued over later centuries toward Borno and Adamawa. Fulɓe communities developed through repeated movement and settlement among existing societies. Genome-wide comparisons independently support a broad west-to-east Fulani expansion with regional admixture.",
+          "note": "The dates are approximate. The late-medieval marker represents settlement and mobility. Nineteenth-century state formation belongs to a later phase. The genomic analysis supports the broad direction. This stage is dated from historical evidence.",
           "sources": [
             [
-              "Thinking Across the African Past · archaeology and Fulɓe origins",
+              "Thinking Across the African Past · Fulɓe pastoral history",
               "https://www.academia.edu/5846192/Thinking_Across_the_African_Past_Interdisciplinarity_and_Early_History"
             ],
             [
               "UNESCO · General History of Africa, volume IV",
               "https://unesdoc.unesco.org/ark:/48223/pf0000184287"
+            ],
+            [
+              "Fortes-Lima et al. | Population history and admixture of the Fulani",
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC11866953/"
             ]
           ],
           "destination": "Katsina and Kano area",
@@ -73335,8 +73748,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
             12
           ],
           "mapLabel": "Hausa country",
-          "summary": "Fulɓe communities had settled south of Bornu by the late eighteenth century. Dispersal proceeded through several movements. Communities remained in Fuuta Tooro, Maasina and northern Nigeria as others established themselves farther east.",
-          "note": "The arrow shows a broad direction of movement. The later rise of the Adamawa emirate has its own chapter.",
+          "summary": "Fulɓe communities had settled south of Bornu by the late eighteenth century. Dispersal proceeded through several movements. Communities remained in Fuuta Tooro, Maasina and northern Nigeria as others established themselves farther east. Genome-wide comparisons independently support a broad west-to-east Fulani expansion with regional admixture.",
+          "note": "The arrow shows a broad direction of movement. The later rise of the Adamawa emirate has its own chapter. The genomic analysis supports the broad direction. This stage is dated from historical evidence.",
           "sources": [
             [
               "Thinking Across the African Past · archaeology and Fulɓe origins",
@@ -73349,6 +73762,10 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
             [
               "Studies in African Languages and Cultures · regional Fula varieties",
               "https://wuw.pl/data/include/cms//Studies_in_African_2023_57.pdf#page=143"
+            ],
+            [
+              "Fortes-Lima et al. | Population history and admixture of the Fulani",
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC11866953/"
             ]
           ],
           "destination": "Adamawa region",
@@ -79912,6 +80329,38 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     }
   ],
   "books": [
+    {
+      "title": "Haber et al. | Chad genetic diversity and Holocene migrations",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5142112/",
+      "eras": [
+        "kingdoms"
+      ],
+      "topics": "Human population history and genomic evidence."
+    },
+    {
+      "title": "Shriner and Rotimi | Genetic history of Chad",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6240361/",
+      "eras": [
+        "kingdoms"
+      ],
+      "topics": "Human population history and genomic evidence."
+    },
+    {
+      "title": "Sirak et al. | Ancient genomes from Christian-period Kulubnarti",
+      "url": "https://doi.org/10.1038/s41467-021-27356-8",
+      "eras": [
+        "kingdoms"
+      ],
+      "topics": "Human population history and genomic evidence."
+    },
+    {
+      "title": "Fortes-Lima et al. | Population history and admixture of the Fulani",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11866953/",
+      "eras": [
+        "modern"
+      ],
+      "topics": "Human population history and genomic evidence."
+    },
     {
       "title": "Graham Connah · Indian Ocean networks: the East African coast and islands",
       "url": "https://www.cambridge.org/core/books/abs/african-civilizations/indian-ocean-networks-the-east-african-coast-and-islands/90D2611A7386C1FCB020045EBB98B4D9",
