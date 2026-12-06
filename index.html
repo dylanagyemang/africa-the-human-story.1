@@ -223,6 +223,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 #atlas-search-results button,#atlas-search-journey-results button{width:100%;text-align:left}
 #atlas-search-results small,#atlas-search-journey-results small{display:block;margin-top:.2rem}
 #atlas-search-journeys{margin-bottom:.75rem}
+#atlas-search-journeys:not([hidden]) + #atlas-search-records{border-top:1px solid var(--line);padding-top:.75rem}
+#atlas-search-records h3{margin:0 0 .35rem}
 #books form{float:right}
 #books label{display:block;margin-top:.8rem}
 #books input{width:100%}
@@ -485,7 +487,10 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     <h3 id="atlas-search-journeys-heading">Guided journeys</h3>
     <ul id="atlas-search-journey-results"></ul>
   </section>
-  <ul id="atlas-search-results"></ul>
+  <section id="atlas-search-records" aria-labelledby="atlas-search-records-heading" hidden>
+    <h3 id="atlas-search-records-heading">Search results</h3>
+    <ul id="atlas-search-results"></ul>
+  </section>
 </dialog>
 <dialog id="books" aria-labelledby="bibliography-title">
   <form method="dialog"><button>Close</button></form>
@@ -83202,9 +83207,11 @@ function renderAtlasSearch() {
   const status=byId('atlas-search-status');
   const journeySection=byId('atlas-search-journeys');
   const journeyResults=byId('atlas-search-journey-results');
+  const recordSection=byId('atlas-search-records');
   list.replaceChildren();
   journeyResults.replaceChildren();
   journeySection.hidden=true;
+  recordSection.hidden=true;
   const term=normalizeAtlasSearch(query);
   if (!term) {
     status.textContent='Enter a name, place, date or topic.';
@@ -83212,6 +83219,7 @@ function renderAtlasSearch() {
   }
   atlasSearchIndex ??= buildAtlasSearchIndex();
   const matches=findAtlasRecords(atlasSearchIndex,query,scope);
+  recordSection.hidden=!matches.length;
   const suggested=scope==='all' ? findAtlasJourneySuggestions(term) : [];
   journeySection.hidden=!suggested.length;
   for (const journey of suggested) {
