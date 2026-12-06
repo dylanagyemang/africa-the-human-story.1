@@ -239,6 +239,10 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 #guided-journeys{width:min(92vw,38rem);max-height:85vh;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:.75rem;padding:1rem}
 #guided-journeys::backdrop{background:#000a}
 #guided-journeys form{float:right}
+.journey-filters{clear:both;margin:.65rem 0}
+.journey-filters input,.journey-filters select{font:inherit;color:var(--ink);background:#18252b;border:1px solid #566465;border-radius:.35rem;padding:.35rem .55rem}
+.journey-filters input[type="search"]{max-width:100%;min-width:0}
+.event-journeys{margin:.65rem 0}
 #journey-options{display:grid;gap:.65rem}
 #journey-options article{padding:.65rem 0;border-bottom:1px solid var(--line)}
 #journey-options h3{margin:0}
@@ -447,6 +451,19 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 <dialog id="guided-journeys" aria-labelledby="guided-journeys-title">
   <form method="dialog"><button type="submit">Close</button></form>
   <h2 id="guided-journeys-title">Guided journeys</h2>
+  <div class="journey-controls journey-filters">
+    <label for="journey-query">Find a journey</label>
+    <input id="journey-query" type="search" placeholder="Title, place, or event" autocomplete="off">
+    <label for="journey-sort">Sort by</label>
+    <select id="journey-sort">
+      <option value="featured">Featured</option>
+      <option value="title">Title A–Z</option>
+      <option value="earliest">Earliest starting date</option>
+      <option value="shortest">Fewest stops</option>
+    </select>
+    <label><input id="journey-include-branches" type="checkbox"> Include branches</label>
+  </div>
+  <p id="journey-result-count" class="muted" role="status"></p>
   <div id="journey-options"></div>
 </dialog>
 <dialog id="atlas-search" aria-labelledby="atlas-search-title">
@@ -79882,6 +79899,7 @@ function showRecord(entry) {
   const date = entry.period || 'c. ' + formatYear(entry.start, entry.dateSystem) + ' – ' + formatYear(entry.end, entry.dateSystem);
   record.append(make('h3',entry.name),make('p',date,'muted'),make('p',entry.region));
   if (entry.summary) record.append(make('p',entry.summary));
+  appendEventJourneys(record,entry,currentYear());
   appendMilestoneImpact(record,entry.peopleMilestone);
   if (entry.orientation) {
     const facts = make('dl','','polity-facts');
@@ -80363,6 +80381,7 @@ function appendPeopleMilestones(container, peopleIds, currentEntry) {
     item.append(make('h4',entry.name),make('p',[entry.period,milestone.kind].filter(Boolean).join(' · '),'muted'),
       make('p',milestone.impact));
     appendTimelineLink(item,entry,milestone.year);
+    appendEventJourneys(item,entry,milestone.year);
     appendLinkedPeople(item,entry);
     details.append(item);
   }
@@ -80557,6 +80576,7 @@ function renderProfile() {
   record.append(details);
   const currentEntry = entries.find(item => item.id === (chapter.atlasEntry || profile.polity));
   if (chapter.atlasYear !== undefined && currentEntry) {
+    appendEventJourneys(record,currentEntry,chapter.atlasYear);
     appendMilestoneImpact(record,currentEntry.peopleMilestone);
     appendTimelineLink(record,currentEntry,chapter.atlasYear,chapter.atlasLabel);
   }
@@ -83957,6 +83977,58 @@ const guidedJourneys = [
 ];
 const journeyLayerIds = ['paleogeography','trade-routes','people-migration-layer','political-influence'];
 let activeJourney;
+const journeysById = new Map(guidedJourneys.map(journey=>[journey.id,journey]));
+const journeyStopsByEntry = new Map();
+const journeyParentStops = new Map();
+const journeyQueue = guidedJourneys.filter(journey=>!journey.branchOnly);
+for (const journey of journeyQueue) {
+  journey.stops.forEach((stop,index)=>{
+    for (const id of stop.branches ?? []) {
+      const branch = journeysById.get(id);
+      if (!branch?.branchOnly || journeyParentStops.has(id)) continue;
+      journeyParentStops.set(id,{journey,index});
+      journeyQueue.push(branch);
+    }
+  });
+}
+for (const journey of guidedJourneys) {
+  journey.stops.forEach((stop,index)=>{
+    if (!journeyStopsByEntry.has(stop.entry)) journeyStopsByEntry.set(stop.entry,[]);
+    journeyStopsByEntry.get(stop.entry).push({journey,index,year:stop.year});
+  });
+}
+
+function startJourneyAt(journey,index) {
+  const layerSettings = activeJourney?.layerSettings || journeyLayerIds.filter(id=>byId(id).checked);
+  const trail = [{journey,index}];
+  for (let parent=journeyParentStops.get(journey.id); parent; parent=journeyParentStops.get(parent.journey.id)) {
+    trail.unshift(parent);
+  }
+  activeJourney = trail.reduce((parent,step)=>({id:step.journey.id,index:step.index,layerSettings,parent}),undefined);
+  goToJourneyStop(index);
+  byId('journey-title').focus();
+}
+
+function appendEventJourneys(container,entry,year) {
+  const options = new Map();
+  for (const match of journeyStopsByEntry.get(entry.id) ?? []) {
+    const existing = options.get(match.journey.id);
+    if (!existing || Math.abs(match.year-year)<Math.abs(existing.year-year)) options.set(match.journey.id,match);
+  }
+  if (!options.size) return;
+  const group = make(options.size===1 ? 'section' : 'details','','event-journeys');
+  group.append(make(options.size===1 ? 'h4' : 'summary',options.size===1 ? 'Guided journey' : 'Guided journeys ('+options.size+')'));
+  const links = make('div','','journey-controls');
+  for (const {journey,index} of options.values()) {
+    const button = make('button',journey.title);
+    button.type = 'button';
+    button.setAttribute('aria-label','Join '+journey.title+' at this event');
+    button.addEventListener('click',()=>startJourneyAt(journey,index));
+    links.append(button);
+  }
+  group.append(links);
+  container.append(group);
+}
 
 function renderJourney() {
   const panel = byId('journey-panel');
@@ -84008,31 +84080,58 @@ function goToJourneyStop(index) {
   renderJourney();
 }
 
-function showJourneyPicker() {
+const journeySearchText = new Map(guidedJourneys.map(journey=>{
+  const stops = journey.stops.map(stop=>{
+    const entry = entries.find(item=>item.id===stop.entry);
+    return [entry?.name,entry?.region,stop.text].join(' ');
+  });
+  return [journey.id,normalizeAtlasSearch([journey.title,journey.intro,...stops].join(' '))];
+}));
+
+function renderJourneyPicker() {
   const list = byId('journey-options');
   list.replaceChildren();
-  for (const journey of guidedJourneys) {
-    if (journey.branchOnly && activeJourney?.id!==journey.id) continue;
+  const terms = normalizeAtlasSearch(byId('journey-query').value).split(' ').filter(Boolean);
+  const includeBranches = byId('journey-include-branches').checked || terms.length>0;
+  const matches = guidedJourneys.filter(journey=>
+    (!journey.branchOnly || includeBranches || activeJourney?.id===journey.id) &&
+    terms.every(term=>journeySearchText.get(journey.id).includes(term)));
+  const sort = byId('journey-sort').value;
+  if (sort==='title') matches.sort((a,b)=>a.title.localeCompare(b.title));
+  if (sort==='earliest') matches.sort((a,b)=>a.stops[0].year-b.stops[0].year || a.title.localeCompare(b.title));
+  if (sort==='shortest') matches.sort((a,b)=>a.stops.length-b.stops.length || a.title.localeCompare(b.title));
+  byId('journey-result-count').textContent = matches.length ? matches.length+(matches.length===1 ? ' journey' : ' journeys') : 'No journeys match your search.';
+  for (const journey of matches) {
     const item = make('article','');
     const start = make('button',activeJourney?.id===journey.id ? 'Resume journey' : 'Start journey');
     start.type = 'button';
     start.setAttribute('aria-label',start.textContent+' · '+journey.title);
     start.addEventListener('click',()=>{
       byId('guided-journeys').close();
-      if (activeJourney?.id!==journey.id) {
-        const layerSettings = activeJourney?.layerSettings || journeyLayerIds.filter(id=>byId(id).checked);
-        activeJourney = {id:journey.id,index:0,layerSettings};
-      }
-      goToJourneyStop(activeJourney.index);
-      (byId('journey-next').hidden ? byId('journey-end') : byId('journey-next')).focus();
+      if (activeJourney?.id===journey.id) {
+        goToJourneyStop(activeJourney.index);
+        byId('journey-title').focus();
+      } else startJourneyAt(journey,0);
     });
-    item.append(make('h3',journey.title),make('p',journey.intro),start);
+    const parent = journeyParentStops.get(journey.id);
+    item.append(make('h3',journey.title));
+    if (parent) item.append(make('p','Branch of '+parent.journey.title,'muted'));
+    if (journey.intro) item.append(make('p',journey.intro));
+    item.append(make('p',journey.stops.length+' stops','muted'),start);
     list.append(item);
   }
+}
+
+function showJourneyPicker() {
+  renderJourneyPicker();
   byId('guided-journeys').showModal();
+  byId('journey-query').focus();
 }
 
 byId('journeys-open').addEventListener('click',showJourneyPicker);
+byId('journey-query').addEventListener('input',renderJourneyPicker);
+byId('journey-sort').addEventListener('change',renderJourneyPicker);
+byId('journey-include-branches').addEventListener('change',renderJourneyPicker);
 byId('journey-previous').addEventListener('click',()=>{
   if (activeJourney.index>0) {
     goToJourneyStop(activeJourney.index-1);
