@@ -83484,6 +83484,78 @@ function fitMapRecord({points,label}) {
 
 const guidedJourneys = [
   {
+    id:'horses-in-africa',title:'Horses in Africa',
+    intro:'Start with early evidence of domestic horses in Egypt. Follow branches on horse trading, cavalry, royal art, breeding, and mounted festivals across Africa.',
+    layers:[],
+    stops:[
+      {entry:'avaris-domestic-horses',year:-1625,text:'Horse remains at Avaris document domestic horses in the Nile Delta during the Second Intermediate Period. The date of their first arrival in Africa remains uncertain.'},
+      {entry:'el-kurru-royal-horse-burials',year:-700,branches:['horses-nile-and-horn'],text:'Kushite rulers buried horses near their own tombs at el-Kurru. Follow the Nile and Horn branch to compare this royal evidence with the riding and breeding traditions of Selale Oromo communities.'},
+      {entry:'bura-equestrian-terracotta',year:650,branches:['horses-middle-niger'],text:'The horse and rider appeared in funerary art at Bura-Asinda-Sikka. Follow the Middle Niger branch to see how later empires used cavalry and how Bamana artists depicted mounted warriors.'},
+      {entry:'kanem-cavalry',year:1240,branches:['horses-lake-chad-hausaland'],text:'Kanem used cavalry as it expanded around Lake Chad and toward Fezzan. The Lake Chad and Hausaland branch follows horse imports, armor, and later court displays.'},
+      {entry:'mossi-early-horse-use',year:1450,branches:['horses-mossi'],text:'Cavalry linked with Mamprugu helped shape the emerging Mossi states. Follow the Mossi branch for the Yatenga horse trade, distinct horse types, and mounted performances.'},
+      {entry:'edo-equestrian-oba-plaque',year:1555,branches:['horses-oyo-benin-borgu'],text:'An Edo brass plaque shows a mounted ọ́bà among ranked attendants. Compare the symbolism of the horse at Benin with Oyo cavalry and the Gaani procession in Borgu.'},
+      {entry:'morocco-tbourida-mounted-display',year:1590,branches:['horses-maghreb-senegambia'],text:'In Morocco, Tbourida turns mounted drill into a coordinated public performance. The Maghreb and Senegambia branch pairs it with evidence of the western Saharan horse trade.'},
+      {entry:'kano-durbar-1925',year:1925,branches:['horses-lake-chad-hausaland'],text:'A documented Kano Durbar shows how mounted charges could serve as court ceremony. The living Eid processions combine horsemanship, music, and homage to the emir.'},
+      {entry:'nikki-gaani-mounted-rites',year:2025,branches:['horses-oyo-benin-borgu'],text:'At Nikki, the Sinaboko rides a circuit honoring royal ancestors, accompanied by Wasangari horsemen. The documented festival offers another example of how mounted traditions express royal authority.'}
+    ]
+  },
+  {
+    id:'horses-nile-and-horn',title:'Kush and the Ethiopian highlands',branchOnly:true,layers:[],
+    stops:[
+      {entry:'el-kurru-royal-horse-burials',year:-700,text:'Excavators recorded 24 horse graves at el-Kurru. Royal images from Jebel Barkal also show horses being ridden and drawing chariots.'},
+      {entry:'selale-oromo-gugsii',year:2010,text:'In Selale, Oromo breeders distinguish saddle horses from pack animals. At Jida’s market, riders and traders gather for displays and competitions among stallions and colts.'}
+    ]
+  },
+  {
+    id:'horses-middle-niger',title:'Bura, Mali, Songhai, and Segu',branchOnly:true,layers:['trade-routes','political-influence'],
+    stops:[
+      {entry:'bura-equestrian-terracotta',year:650,text:'Begin with the excavated terracotta horse and rider from Bura. The object’s broad date and the rider’s unknown identity limit what it can tell us about the earliest horse users.'},
+      {entry:'mali-horse-trade',year:1350,text:'Mali’s rulers relied on horse imports to equip elite cavalry. Long-distance trade made these forces possible.'},
+      {entry:'songhai-elite-cavalry',year:1495,text:'At Gao, mounted forces helped Songhai extend its power along the Middle Niger.'},
+      {entry:'bamana-segu-equestrian-sculpture',year:1850,text:'Later Bamana woodcarvers depicted mounted warriors. The carvings evoke the authority of states such as Segu and Kaarta.'}
+    ]
+  },
+  {
+    id:'horses-lake-chad-hausaland',title:'Kanem–Bornu and Hausaland',branchOnly:true,layers:['trade-routes','political-influence'],
+    stops:[
+      {entry:'kanem-cavalry',year:1240,text:'Kanem’s cavalry operated around Lake Chad. Follow the mapped caravan corridor north toward Fezzan.'},
+      {entry:'kano-kanajeji-cavalry',year:1400,text:'Kano’s court chronicle credits Kanajeji with introducing protective equipment for his forces. It also records an exchange of horses for enslaved people.'},
+      {entry:'bornu-horse-trade',year:1550,text:'Bornu supplied its cavalry through regional horse breeding and imports along the Fezzan–Lake Chad corridor.'},
+      {entry:'bornu-kukawa-mounted-reception',year:1823,text:'At Kukawa, mounted charges and sudden halts formed part of a diplomatic reception. Al-Kanemi rode a bay horse from Mandara.'},
+      {entry:'kano-durbar-1925',year:1925,text:'The 1925 Kano Durbar is a documented example of courtly display. In the living Eid tradition, horsemen process with musicians and pay homage to the emir.'}
+    ]
+  },
+  {
+    id:'horses-mossi',title:'Mossi horses, trade, and racing',branchOnly:true,layers:['trade-routes'],
+    stops:[
+      {entry:'mossi-early-horse-use',year:1450,text:'The 15th-century estimate is for military adoption in the emerging Mossi states. The date when horses first arrived in Mossi country remains uncertain.'},
+      {entry:'mossi-horse-types',year:1888,text:'Binger distinguished the tall, sturdy Yatenga horse, a lighter type, and compact offspring of crosses between the two.'},
+      {entry:'mossi-yatenga-court-horse-trade',year:1888,text:'Follow the route from Yatenga to the Ouagadougou court. Binger’s account describes prices quoted in enslaved people.'},
+      {entry:'mossi-yatenga-kong-horse-trade',year:1888,text:'Follow another connection south toward Kong. Yatenga supplied horses that could pass through several markets.'},
+      {entry:'wassoulou-mossi-horse-trade',year:1888,text:'Samori’s Wassoulou state also obtained horses through trade with the Mossi states. The mapped line connects regions whose intermediate stops remain uncertain.'},
+      {entry:'mossi-boukary-mounted-festival',year:1888,text:'At Sakhaboutenga, court attendants on smaller horses rode in pairs holding hands while other riders demonstrated lance charges.'},
+      {entry:'mossi-regional-horse-breeding',year:1907,text:'Accounts from the early 20th century document breeding mares and stallions across several Mossi provinces.'},
+      {entry:'pabre-international-horse-races',year:2021,text:'At Pabré, the inaugural international Grand Prix offers a modern example of organized horse racing in Burkina Faso.'}
+    ]
+  },
+  {
+    id:'horses-oyo-benin-borgu',title:'Oyo, Edo Benin, and Borgu',branchOnly:true,layers:['political-influence','trade-routes'],
+    stops:[
+      {entry:'trade-kano-oyo',year:1510,text:'Begin with a trading corridor that connected Hausa markets with Oyo. Later sources document Oyo’s dependence on supplies of horses from northern markets.'},
+      {entry:'edo-equestrian-oba-plaque',year:1555,text:'A mounted ruler dominates this Edo palace plaque. Attendants of different sizes signal ranks at court.'},
+      {entry:'oyo-imperial-cavalry',year:1735,text:'Maintaining large cavalry forces was expensive. Their mobility helped Oyo extend its influence toward Dahomey.'},
+      {entry:'nikki-gaani-mounted-rites',year:2025,text:'At Nikki’s Gaani festival, the royal ride and mounted displays honor ancestors and affirm the ties of Baatonu communities to the court.'}
+    ]
+  },
+  {
+    id:'horses-maghreb-senegambia',title:'Morocco and the western Saharan horse trade',branchOnly:true,layers:['trade-routes'],
+    stops:[
+      {entry:'cayor-cadamosto-1455',year:1455,text:'A fifteenth-century account of Kajoor provides an early view of horses and commerce in Senegambia.'},
+      {entry:'morocco-tbourida-mounted-display',year:1590,text:'Tbourida riders perform a formal salute and a synchronized gallop. Sources place the tradition’s emergence in the 16th or early 17th century.'},
+      {entry:'trarza-waalo-kajoor-horse-exchange',year:1688,text:'Follow the regional trade from Trarza to Waalo and toward Kajoor. Horse imports supported cavalry, and enslaved people were among the principal goods exchanged for horses.'}
+    ]
+  },
+  {
     id:'writing-north-west-africa',title:'Writing in North and West Africa',
     intro:'Compare scripts that record languages with graphic traditions that convey concepts. Dates refer to the selected inscriptions, manuscripts or archaeological contexts.',
     layers:[],
