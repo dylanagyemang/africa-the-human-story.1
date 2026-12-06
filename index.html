@@ -252,6 +252,23 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 #journey-options{display:grid;gap:.65rem}
 #journey-options article{padding:.65rem 0;border-bottom:1px solid var(--line)}
 #journey-options h3{margin:0}
+#journey-preview-map{display:block;width:100%;height:clamp(12rem,38vh,22rem);margin:.65rem 0;border:1px solid var(--line);border-radius:.55rem;background:#0a1d28}
+.journey-preview-land{fill:#1a3a40;stroke:#746b53;stroke-width:1}
+.journey-guide{pointer-events:none}
+.journey-guide-next,.journey-guide-branch{fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.journey-guide-branch{stroke:#6bd6c3;stroke-dasharray:4 3}
+.journey-guide-upcoming{opacity:.68}
+.journey-guide-branch-path{opacity:.62}
+.journey-guide-point{fill:var(--gold);stroke:var(--panel);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.journey-guide-point.journey-guide-branch-point{fill:#6bd6c3}
+.journey-guide-current{fill:none;stroke:var(--gold);stroke-width:2;vector-effect:non-scaling-stroke}
+#journey-preview-stops{padding-inline-start:1.45rem}
+#journey-preview-stops li{margin:.25rem 0}
+.journey-key{display:flex;flex-wrap:wrap;gap:.35rem .8rem;color:var(--muted);font-size:.86rem}
+.journey-key span::before{display:inline-block;width:1.1rem;margin-inline-end:.35rem;vertical-align:middle;border-top:2px solid var(--gold);content:""}
+.journey-key .journey-branch-key::before{border-color:#6bd6c3;border-top-style:dashed}
+#journey-preview h3{color:var(--gold)}
+#journey-preview .journey-controls{margin:.55rem 0}
 @media(pointer:coarse){.journey-controls button,.journey-controls select,#guided-journeys button{min-height:44px}}
 #batch-catalog{overflow:auto;scrollbar-color:#746b53 var(--panel)}
 #batch-catalog h2{color:var(--gold)}
@@ -294,6 +311,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     <button id="journey-return" type="button" hidden>Return to stop</button>
     <button id="journey-end" type="button">End journey</button>
   </div>
+  <p id="journey-guide-key" class="journey-key" hidden></p>
   <div id="journey-branches" class="journey-controls" role="group" aria-label="Journey branches" hidden></div>
 </section>
 </section>
@@ -476,6 +494,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 <dialog id="guided-journeys" aria-labelledby="guided-journeys-title">
   <form method="dialog"><button type="submit">Close</button></form>
   <h2 id="guided-journeys-title">Guided journeys</h2>
+  <div id="journey-picker">
   <div class="journey-controls journey-filters">
     <label for="journey-query">Find a journey</label>
     <input id="journey-query" type="search" placeholder="Title, place, or event" autocomplete="off">
@@ -490,6 +509,19 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
   </div>
   <p id="journey-result-count" class="muted" role="status"></p>
   <div id="journey-options"></div>
+  </div>
+  <section id="journey-preview" aria-labelledby="journey-preview-title" hidden>
+    <div class="journey-controls">
+      <button id="journey-preview-back" type="button">All journeys</button>
+    </div>
+    <h3 id="journey-preview-title" tabindex="-1"></h3>
+    <p id="journey-preview-intro"></p>
+    <svg id="journey-preview-map" role="img" aria-label="Map of the journey stops and available branches"></svg>
+    <p class="journey-key"><span>Journey order</span><span id="journey-preview-branch-key" class="journey-branch-key">Branch</span></p>
+    <p class="muted">Arrows show the order of tour stops.</p>
+    <div class="journey-controls"><button id="journey-preview-start" type="button">Start journey</button></div>
+    <ol id="journey-preview-stops" aria-label="Stops in tour order"></ol>
+  </section>
 </dialog>
 <dialog id="atlas-search" aria-labelledby="atlas-search-title">
   <form method="dialog" class="atlas-search-close"><button type="submit" aria-label="Close search">Close</button></form>
@@ -93613,6 +93645,7 @@ function placeMapLabels() {
 function renderMapEntries() {
   drawMapEntries();
   drawBatchMarkers();
+  drawJourneyGuides();
   placeMapLabels();
   renderJourney();
   const focus = currentMapFocus();
@@ -94994,7 +95027,7 @@ function renderAtlasSearch() {
     button.append(make('small',journey.stops.length+' stops','muted'));
     button.addEventListener('click',()=>{
       byId('atlas-search').close();
-      startJourneyAt(journey,0);
+      showJourneyOverview(journey);
     });
     item.append(button);
     journeyResults.append(item);
@@ -95226,8 +95259,9 @@ let globeMode = false;
 let frame = 0;
 let loadingTexture = false;
 function sphereRadius() { return 296*sphere.zoom; }
+function flatMapPoint(lon,lat) { return [(lon+24)*8.2,(40-lat)*8.2]; }
 function mapPoint(lon,lat) {
-  if (!globeMode) return [(lon+24)*8.2,(40-lat)*8.2];
+  if (!globeMode) return flatMapPoint(lon,lat);
   const d = (lon-sphere.lon)*rad;
   const p = lat*rad;
   const center = sphere.lat*rad;
@@ -95378,7 +95412,7 @@ function currentMapFocus() {
 }
 
 function fitMapRecord({points,label}) {
-  const flatPoints = points.map(([lon,lat])=>[(lon+24)*8.2,(40-lat)*8.2]);
+  const flatPoints = points.map(point=>flatMapPoint(...point));
   if (!globeMode && flatPoints.some(([x,y])=>x<0 || x>650 || y<0 || y>640)) {
     dimensionSelect.value = 'globe';
   }
@@ -96305,6 +96339,152 @@ function appendEventJourneys(container,entry,year) {
   container.append(group);
 }
 
+const journeyEntries = new Map(entries.map(entry=>[entry.id,entry]));
+
+function journeyPoint(stop) {
+  return journeyEntries.get(stop?.entry)?.center;
+}
+
+function journeyBranches(stop) {
+  return (stop.branches ?? []).map(id=>journeysById.get(id)).filter(Boolean);
+}
+
+function sameJourneyPoint(first,second) {
+  return first && second && first[0]===second[0] && first[1]===second[1];
+}
+
+function journeyGuideTargets(journey,index) {
+  const stop = journey.stops[index];
+  const origin = journeyPoint(stop);
+  const next = journeyPoint(journey.stops[index+1]);
+  return {
+    origin,next,
+    branches:journeyBranches(stop).map(branch=>
+      branch.stops.map(journeyPoint).find(point=>point && !sameJourneyPoint(origin,point))
+    ).filter(Boolean)
+  };
+}
+
+function journeyAtStop(stop) {
+  return !peopleView && !eraOverview && selected===stop.entry && currentYear()===stop.year;
+}
+
+function drawJourneyArrow(group,from,to,scale,branch=false) {
+  if (!from || !to) return;
+  const [x,y] = from;
+  const dx = to[0]-x, dy = to[1]-y;
+  const distance = Math.hypot(dx,dy);
+  if (!distance) return;
+  const ux = dx/distance, uy = dy/distance;
+  const inset = Math.min(7*scale,distance*.2);
+  const arrow = Math.min(9*scale,distance*.25);
+  const start = [x+ux*inset,y+uy*inset];
+  const tip = [to[0]-ux*inset,to[1]-uy*inset];
+  const base = [tip[0]-ux*arrow,tip[1]-uy*arrow];
+  const wing = arrow*.5;
+  const firstWing = [base[0]-uy*wing,base[1]+ux*wing];
+  const secondWing = [base[0]+uy*wing,base[1]-ux*wing];
+  group.append(svg('path',{
+    class:branch ? 'journey-guide-branch' : 'journey-guide-next',
+    d:'M'+start.join(' ')+' L'+tip.join(' ')+' M'+firstWing.join(' ')+' L'+tip.join(' ')+' L'+secondWing.join(' ')
+  }));
+}
+
+function drawJourneyDot(group,point,radius,style='journey-guide-point') {
+  if (point) group.append(svg('circle',{cx:point[0],cy:point[1],r:radius,class:style}));
+}
+
+function drawJourneyGuides() {
+  const journey = journeysById.get(activeJourney?.id);
+  const index = activeJourney?.index;
+  if (!journey || !journeyAtStop(journey.stops[index])) return;
+  const {origin,next,branches} = journeyGuideTargets(journey,index);
+  if (!origin) return;
+  const current = mapPoint(...origin);
+  if (!current) return;
+  const group = svg('g',{class:'journey-guide','aria-hidden':'true'});
+  const branchGroup = svg('g',{class:'journey-guide-branch-path'});
+  const upcoming = svg('g',{class:'journey-guide-upcoming'});
+  const scale = mapPinScale();
+  for (const target of branches) {
+    const point = mapPoint(...target);
+    drawJourneyArrow(branchGroup,current,point,scale,true);
+    drawJourneyDot(branchGroup,point,5*scale,'journey-guide-point journey-guide-branch-point');
+  }
+  if (next && !sameJourneyPoint(origin,next)) {
+    const point = mapPoint(...next);
+    drawJourneyArrow(upcoming,current,point,scale);
+    drawJourneyDot(upcoming,point,5*scale);
+  }
+  group.append(branchGroup,upcoming);
+  const currentStyle = next && sameJourneyPoint(origin,next)
+    ? 'journey-guide-current journey-guide-upcoming' : 'journey-guide-current';
+  drawJourneyDot(group,current,10*scale,currentStyle);
+  byId('markers').append(group);
+}
+
+function renderJourneyPreview(journey) {
+  const preview = byId('journey-preview-map');
+  const projectStops = stops=>stops.map(journeyPoint).filter(Boolean).map(point=>flatMapPoint(...point));
+  const points = projectStops(journey.stops);
+  const branches = journey.stops.flatMap(stop=>journeyBranches(stop).map(branch=>
+    projectStops([stop,...branch.stops])));
+  const allPoints = [...points,...branches.flat()];
+  const land = svg('g',{class:'journey-preview-land'});
+  for (const outline of mapSvg.querySelectorAll('.land path')) land.append(outline.cloneNode(false));
+  preview.replaceChildren(land);
+  const extent = axis=>[
+    Math.min(...allPoints.map(point=>point[axis])),Math.max(...allPoints.map(point=>point[axis]))
+  ];
+  const [left,right] = extent(0), [top,bottom] = extent(1);
+  const width = Math.max(150,right-left+64);
+  const height = Math.max(110,bottom-top+64);
+  preview.setAttribute('viewBox',[(left+right-width)/2,(top+bottom-height)/2,width,height].join(' '));
+  const scale = Math.max(width,height)/360;
+  const branchGroup = svg('g',{class:'journey-guide-branch-path'});
+  for (const branch of branches) {
+    branch.forEach((point,index)=>{
+      drawJourneyArrow(branchGroup,branch[index-1],point,scale,true);
+      if (index) drawJourneyDot(branchGroup,point,4*scale,'journey-guide-point journey-guide-branch-point');
+    });
+  }
+  const main = svg('g',{});
+  points.forEach((point,index)=>drawJourneyArrow(main,points[index-1],point,scale));
+  points.forEach(point=>drawJourneyDot(main,point,5*scale));
+  preview.append(branchGroup,main);
+  byId('journey-preview-branch-key').hidden = !branches.length;
+}
+
+function showJourneyOverview(journey) {
+  byId('journey-picker').hidden = true;
+  byId('journey-preview').hidden = false;
+  byId('journey-preview-title').textContent = journey.title;
+  byId('journey-preview-intro').textContent = journey.intro || '';
+  const stops = byId('journey-preview-stops');
+  stops.replaceChildren();
+  for (const stop of journey.stops) {
+    const entry = journeyEntries.get(stop.entry);
+    const item = make('li',entry.name);
+    const branches = journeyBranches(stop);
+    if (branches.length) item.append(make('small',' · Branch: '+branches.map(branch=>branch.title).join(', '),'muted'));
+    stops.append(item);
+  }
+  renderJourneyPreview(journey);
+  const start = byId('journey-preview-start');
+  start.textContent = activeJourney?.id===journey.id ? 'Resume journey' : 'Start journey';
+  start.onclick = ()=>{
+    byId('guided-journeys').close();
+    if (activeJourney?.id===journey.id) {
+      goToJourneyStop(activeJourney.index);
+      byId('journey-title').focus();
+    } else startJourneyAt(journey,0);
+  };
+  const dialog = byId('guided-journeys');
+  dialog.scrollTop = 0;
+  if (!dialog.open) dialog.showModal();
+  byId('journey-preview-title').focus();
+}
+
 function renderJourney() {
   const panel = byId('journey-panel');
   panel.hidden = !activeJourney;
@@ -96313,7 +96493,7 @@ function renderJourney() {
   const journey = guidedJourneys.find(item=>item.id===id);
   const stop = journey.stops[index];
   const entry = entries.find(item=>item.id===stop.entry);
-  const atStop = !peopleView && !eraOverview && selected===stop.entry && currentYear()===stop.year;
+  const atStop = journeyAtStop(stop);
   byId('journey-title').textContent = journey.title;
   byId('journey-stop').textContent = (index+1)+' of '+journey.stops.length+' · '+entry.name;
   byId('journey-description').textContent = stop.text;
@@ -96322,6 +96502,12 @@ function renderJourney() {
   previous.textContent = index===0 && activeJourney.parent ? 'Back to branch point' : 'Previous stop';
   byId('journey-next').hidden = index===journey.stops.length-1;
   byId('journey-return').hidden = atStop;
+  const key = byId('journey-guide-key');
+  key.replaceChildren();
+  const {origin,next,branches:branchPoints} = journeyGuideTargets(journey,index);
+  if (atStop && next) key.append(make('span',sameJourneyPoint(origin,next) ? 'Next stop at this location' : 'Next stop'));
+  if (atStop && branchPoints.length) key.append(make('span','Available branches','journey-branch-key'));
+  key.hidden = !key.childElementCount;
   const branches = byId('journey-branches');
   branches.replaceChildren();
   branches.hidden = !stop.branches?.length;
@@ -96351,7 +96537,11 @@ function goToJourneyStop(index) {
   jumpToTimelineRecord(entry,stop.year);
   const frame = stop.frame || journey.frame;
   const focus = frame ? {label:'Show region',points:frame} : currentMapFocus();
-  if (focus) fitMapRecord(focus);
+  const {origin,next,branches} = journeyGuideTargets(journey,index);
+  const upcoming = [next,...branches].filter(point=>point && !sameJourneyPoint(origin,point));
+  if (focus && upcoming.length) {
+    fitMapRecord({label:'Show journey stops',points:[...focus.points,...upcoming]});
+  } else if (focus) fitMapRecord(focus);
   renderJourney();
 }
 
@@ -96389,32 +96579,31 @@ function renderJourneyPicker() {
   byId('journey-result-count').textContent = matches.length ? matches.length+(matches.length===1 ? ' journey' : ' journeys') : 'No journeys match your search.';
   for (const journey of matches) {
     const item = make('article','');
-    const start = make('button',activeJourney?.id===journey.id ? 'Resume journey' : 'Start journey');
-    start.type = 'button';
-    start.setAttribute('aria-label',start.textContent+' · '+journey.title);
-    start.addEventListener('click',()=>{
-      byId('guided-journeys').close();
-      if (activeJourney?.id===journey.id) {
-        goToJourneyStop(activeJourney.index);
-        byId('journey-title').focus();
-      } else startJourneyAt(journey,0);
-    });
+    const overview = make('button','Preview journey');
+    overview.type = 'button';
+    overview.setAttribute('aria-label','Preview '+journey.title);
+    overview.addEventListener('click',()=>showJourneyOverview(journey));
     const parent = journeyParentStops.get(journey.id);
     item.append(make('h3',journey.title));
     if (parent) item.append(make('p','Branch of '+parent.journey.title,'muted'));
     if (journey.intro) item.append(make('p',journey.intro));
-    item.append(make('p',journey.stops.length+' stops','muted'),start);
+    item.append(make('p',journey.stops.length+' stops','muted'),overview);
     list.append(item);
   }
 }
 
 function showJourneyPicker() {
+  byId('journey-preview').hidden = true;
+  byId('journey-picker').hidden = false;
   renderJourneyPicker();
-  byId('guided-journeys').showModal();
+  const dialog = byId('guided-journeys');
+  dialog.scrollTop = 0;
+  if (!dialog.open) dialog.showModal();
   byId('journey-query').focus();
 }
 
 byId('journeys-open').addEventListener('click',showJourneyPicker);
+byId('journey-preview-back').addEventListener('click',showJourneyPicker);
 byId('journey-query').addEventListener('input',renderJourneyPicker);
 byId('journey-sort').addEventListener('change',renderJourneyPicker);
 byId('journey-include-branches').addEventListener('change',renderJourneyPicker);
