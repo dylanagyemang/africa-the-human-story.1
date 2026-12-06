@@ -83151,8 +83151,8 @@ function buildAtlasSearchIndex() {
     }
   }
   const records = [];
-  function add(scope,title,detail,names,context,target) {
-    records.push({scope,title,detail,primary:normalizeAtlasSearch(title),
+  function add(scope,title,detail,names,context,target,eventId) {
+    records.push({scope,title,detail,eventId,primary:normalizeAtlasSearch(title),
       names:normalizeAtlasSearch(names.filter(Boolean).join(' ')),
       searchable:normalizeAtlasSearch([...names,...context].filter(Boolean).join(' ')),target});
   }
@@ -83162,7 +83162,7 @@ function buildAtlasSearchIndex() {
     const dates = entry.period || entry.milestoneDate || (entry.start===entry.end ? start : start + ' – ' + end);
     add('timeline',entry.name,['Timeline',dates,entry.region].filter(Boolean).join(' · '),
       [entry.name,entry.mapLabel], [entry.id,dates,start,end,entry.region,entry.summary,
-      ...Array.from(milestoneLabels.get(entry.id) || [])],{entry});
+      ...Array.from(milestoneLabels.get(entry.id) || [])],{entry},entry.id);
   }
   for (const person of people) {
     const names=[person.name,person.catalogLabel,...(person.aliases || [])];
@@ -83170,7 +83170,7 @@ function buildAtlasSearchIndex() {
       [person.id,person.intro,person.languageBranch,languageGroups[person.languageGroup],...(person.languages || [])],{person,index:0});
     for (const [index,chapter] of person.chapters.entries()) {
       add('people',chapter.label,['Peoples',person.name,chapter.date].filter(Boolean).join(' · '),
-        [chapter.label,chapter.mapLabel], [...names,chapter.place,chapter.date,chapter.summary],{person,index});
+        [chapter.label,chapter.mapLabel], [...names,chapter.place,chapter.date,chapter.summary],{person,index},chapter.atlasEntry);
     }
   }
   return records;
@@ -83180,12 +83180,18 @@ function findAtlasRecords(records, query, scope) {
   const term = normalizeAtlasSearch(query);
   if (!term) return [];
   const tokens = term.split(' ');
-  return records.filter(record=>(scope==='all' || scope===record.scope) &&
+  const ranked = records.filter(record=>(scope==='all' || scope===record.scope) &&
       tokens.every(token=>record.searchable.includes(token)))
     .map(record=>({record,rank:record.primary===term ? 0 : record.primary.startsWith(term) ? 1
       : record.names.includes(term) ? 2 : tokens.every(token=>record.names.includes(token)) ? 3 : 4}))
     .sort((a,b)=>a.rank-b.rank || a.record.title.localeCompare(b.record.title))
     .map(({record})=>record);
+  const distinct = new Map();
+  for (const record of ranked) {
+    const key = record.eventId || record;
+    if (!distinct.has(key) || record.scope==='timeline') distinct.set(key,record);
+  }
+  return [...distinct.values()];
 }
 
 let atlasSearchIndex;
