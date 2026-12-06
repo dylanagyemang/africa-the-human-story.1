@@ -37,12 +37,13 @@ small{color:var(--muted)}
     <h1 id="feedback-title">Atlas feedback</h1>
     <p class="intro">Suggest an improvement, report a problem, or share a correction. For historical corrections, include the record title and supporting sources if available.</p>
     <form action="https://formsubmit.co/africathehumanstory@gmail.com" method="post" aria-describedby="feedback-delivery">
-      <input type="hidden" name="_subject" value="Africa: The Human Story feedback">
+      <input type="hidden" name="_subject" value="Africa: The Human Story feedback" id="feedback-subject">
       <div class="field">
         <label for="feedback-topic">Topic</label>
         <select id="feedback-topic" name="topic">
           <option>Suggestion</option>
           <option value="Historical correction">Historical correction</option>
+          <option>Book or source request</option>
           <option>Technical problem</option>
           <option>Other feedback</option>
         </select>
@@ -53,7 +54,8 @@ small{color:var(--muted)}
       </div>
       <div class="field">
         <label for="feedback-message">Message</label>
-        <textarea id="feedback-message" name="message" rows="6" maxlength="5000" required></textarea>
+        <textarea id="feedback-message" name="message" rows="6" maxlength="5000" aria-describedby="source-request-help" required></textarea>
+        <small id="source-request-help" hidden>Include the book title and author if you know them, or the atlas topic you need a source for.</small>
       </div>
       <small id="feedback-delivery">FormSubmit processes this form and forwards submissions to the atlas team.</small>
       <button type="submit">Send feedback</button>
@@ -62,9 +64,20 @@ small{color:var(--muted)}
   </article>
 </main>
 <script>
-if (new URLSearchParams(location.search).get('topic') === 'correction') {
-  document.getElementById('feedback-topic').value = 'Historical correction';
+const feedbackTopic = document.getElementById('feedback-topic');
+const requestedTopic = new URLSearchParams(location.search).get('topic');
+if (requestedTopic === 'correction') feedbackTopic.value = 'Historical correction';
+if (requestedTopic === 'source-request') feedbackTopic.value = 'Book or source request';
+
+function updateFeedbackTopic() {
+  const requestingSource = feedbackTopic.value === 'Book or source request';
+  document.getElementById('source-request-help').hidden = !requestingSource;
+  document.getElementById('feedback-subject').value = requestingSource
+    ? 'Africa: The Human Story source request'
+    : 'Africa: The Human Story feedback';
 }
+feedbackTopic.addEventListener('change',updateFeedbackTopic);
+updateFeedbackTopic();
 </script>
 </body>
 </html>
