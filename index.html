@@ -349,6 +349,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 <label>View <select id="projection" aria-label="Map projection"><option value="flat">2D map</option><option value="globe">3D globe</option></select></label>
 <button id="zoom-in" type="button" aria-label="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out">−</button><button id="reset-map" type="button">Reset view</button>
 <button id="show-liberian-atlantic-route" type="button" hidden>Show full Atlantic route</button>
+<button id="show-maroon-atlantic-routes" type="button" hidden>Show Maroon Atlantic routes</button>
 <button id="fit-map-record" type="button" hidden>Fit route</button>
 <details class="map-layers" id="map-layers">
 <summary id="map-layers-summary">Layers</summary>
@@ -11615,7 +11616,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "region": "St. Mary and other parts of Jamaica",
       "period": "1760–1761 CE",
       "summary": "Gold Coast-born Tacky helped lead an uprising of enslaved people in St. Mary in 1760. Other risings followed across Jamaica. Akan-speaking and other Africans took part. Some treaty-bound Maroons assisted the colonial forces, underscoring the different positions of established Maroon towns and the enslaved insurgents.",
-      "researchCaution": "Coromantee was an Atlantic label associated with the Gold Coast. It cannot identify a person’s exact birthplace, Akan subgroup or ancestry. These uprisings were separate from the Second Maroon War of 1795–1796.",
+      "researchCaution": "Coromantee was an Atlantic label associated with the Gold Coast. It cannot identify a person’s exact birthplace, Akan subgroup or ancestry. These uprisings were separate from the Second Maroon War of 1795–1796. The arrow summarizes forced crossings from the Gold Coast to Jamaica before the uprising. Its endpoints are regional references. The event date marks the revolt and the line represents multiple voyages, with no specific port or family assigned.",
       "relatedTimeline": [
         {
           "entry": "antigua-court-plot",
@@ -11645,8 +11646,25 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         [
           "Kwasi Konadu, The Akan Diaspora in the Americas",
           "https://academic.oup.com/book/2136"
+        ],
+        [
+          "Vincent Brown, Tacky’s Revolt: The Story of an Atlantic Slave War (excerpt)",
+          "https://ageofrevolutions.com/2020/08/10/routes-of-reverberation-afterlives-of-tackys-revolt/"
         ]
-      ]
+      ],
+      "migration": {
+        "label": "Gold Coast → Jamaica · forced transport before the 1760 revolt",
+        "origin": "Gold Coast · approximate embarkation region",
+        "originCenter": [
+          -1,
+          5.27
+        ],
+        "destination": "Jamaica · island reference",
+        "destinationCenter": [
+          -76.89,
+          18.36
+        ]
+      }
     },
     {
       "id": "trelawny-maroons-deportation",
@@ -11672,7 +11690,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         "destinationCenter": [
           -63.57,
           44.65
-        ]
+        ],
+        "label": "Jamaica → Halifax · Trelawny Town deportation, 1796"
       },
       "relatedTimeline": [
         {
@@ -11684,6 +11703,11 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "entry": "freetown-maroons-1800",
           "year": 1800,
           "label": "See the Trelawny Town Maroons arrive in Freetown"
+        },
+        {
+          "entry": "tacky-revolt-jamaica",
+          "year": 1760,
+          "label": "See forced crossings from the Gold Coast to Jamaica"
         }
       ],
       "peopleMilestone": {
@@ -11704,6 +11728,10 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         [
           "Ruma Chopra, Almost Home",
           "https://yalebooks.yale.edu/book/9780300235227/almost-home/"
+        ],
+        [
+          "Ruma Chopra, Maroons and Mi’kmaq in Nova Scotia, 1796–1800",
+          "https://journals.lib.unb.ca/Acadiensis/en/article/view/25748"
         ]
       ]
     },
@@ -12819,7 +12847,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         8.49
       ],
       "region": "Halifax, Nova Scotia, to Freetown, Sierra Leone",
-      "summary": "Most of the Trelawny Town Maroons forcibly deported from Jamaica to Nova Scotia in 1796 sailed onward to Freetown in 1800. Their descendants contributed to Krio society. Akan-speaking West Africans shaped Jamaican Maroon traditions, but the surviving evidence does not establish the ancestry of each Trelawny Town family who settled in Sierra Leone.",
+      "summary": "Most of the Trelawny Town Maroons forcibly deported from Jamaica to Nova Scotia in 1796 sailed onward to Freetown in 1800. Their descendants contributed to Krio society. Akan-speaking West Africans shaped Jamaican Maroon traditions, but the surviving evidence does not establish the ancestry of each Trelawny Town family who settled in Sierra Leone. In 1800, newly arrived Maroons helped the Sierra Leone Company put down a revolt by Nova Scotian Black Loyalist settlers. Some Temne people supported the settlers. These were contingent political alliances in and around Freetown.",
       "researchCaution": "The route connects documented ports schematically. The Freetown settlers came from one Jamaican Maroon community, and Krio society formed through several distinct migrations.",
       "sourceLabel": "Parks Canada · Jamaican Maroons in Nova Scotia",
       "source": "https://parks.canada.ca/culture/designation/evenement-event/marrons-maroons",
@@ -12839,6 +12867,10 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         [
           "Kenneth Bilby, The Kromanti Dance of the Windward Maroons of Jamaica",
           "https://brill.com/downloadpdf/journals/nwig/55/1/article-p52_6.pdf"
+        ],
+        [
+          "International Review of Social History · Review of Almost Home",
+          "https://www.cambridge.org/core/journals/international-review-of-social-history/article/chopra-ruma-almost-home-maroons-between-slavery-and-freedom-in-jamaica-nova-scotia-and-sierra-leone-yale-university-press-new-haven-ct-etc2018-viii-313-pp-ill-maps-3500/0B7A58935054F48EA272B7A2FCF9ECB5"
         ]
       ],
       "migration": {
@@ -12851,7 +12883,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         "destinationCenter": [
           -13.23,
           8.49
-        ]
+        ],
+        "label": "Halifax → Freetown · Trelawny Town Maroon resettlement, 1800"
       },
       "peopleMilestone": {
         "year": 1800,
@@ -12859,7 +12892,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         "profiles": [
           "krio",
           "jamaican-maroons",
-          "akan"
+          "akan",
+          "nova-scotian-settlers"
         ],
         "impact": "The Trelawny Town Maroons brought a distinct Jamaican history to Freetown, where they became one of several communities that helped form Krio society."
       },
@@ -12873,6 +12907,22 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "entry": "freetown-krio-formation",
           "year": 1792,
           "label": "See the other communities that helped form Krio society"
+        },
+        {
+          "entry": "freetown-liberated-africans",
+          "year": 1808,
+          "label": "See the later settlement of Liberated Africans"
+        }
+      ],
+      "citations": [
+        {
+          "title": "Almost Home: Maroons between Slavery and Freedom in Jamaica, Nova Scotia, and Sierra Leone",
+          "author": "Ruma Chopra",
+          "publisher": "Yale University Press",
+          "year": 2018,
+          "locator": "Chapter 7, “Crisis”",
+          "url": "https://academic.oup.com/yale-scholarship-online/book/15882/chapter-abstract/170774781",
+          "supports": "Maroon arrival and involvement in suppressing the Nova Scotian settlers’ revolt."
         }
       ]
     },
@@ -16188,7 +16238,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         "year": 1792,
         "kind": "Resettlement and community formation",
         "profiles": [
-          "krio"
+          "krio",
+          "nova-scotian-settlers"
         ],
         "impact": "Black Loyalists, Jamaican Maroons and later Liberated Africans were among the communities that contributed to Krio society and language. Their arrivals took place in separate phases."
       },
@@ -16202,8 +16253,22 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         "destinationCenter": [
           -13.23,
           8.49
-        ]
-      }
+        ],
+        "label": "Halifax → Freetown · Nova Scotian Black Loyalist settlers, 1792",
+        "year": 1792
+      },
+      "relatedTimeline": [
+        {
+          "entry": "freetown-maroons-1800",
+          "year": 1800,
+          "label": "Compare the Trelawny Town Maroon arrival"
+        },
+        {
+          "entry": "freetown-liberated-africans",
+          "year": 1808,
+          "label": "See the later settlement of Liberated Africans"
+        }
+      ]
     },
     {
       "id": "monrovia-liberian-independence",
@@ -36341,16 +36406,10 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ["mozabite","mozabite-migration-algiers","Mozabite commercial migration to Algiers"],
       ["cyrene-greeks","thera-cyrene-settlement","Thera to Cyrene, founding tradition",["amazigh"]],
       ["soninke","diafunu-diara-settlement-tradition","Diafunu to Diara, settlement tradition"],
-      [
-        "krio",
-        "freetown-krio-formation",
-        "Halifax to Freetown · Black Loyalists, 1792"
-      ],
-      [
-        "krio",
-        "freetown-maroons-1800",
-        "Halifax to Freetown · Trelawny Town Maroons, 1800"
-      ],
+      ["nova-scotian-settlers","freetown-krio-formation","Halifax → Freetown · Nova Scotian Black Loyalist settlers, 1792",["krio"]],
+      ["jamaican-maroons","tacky-revolt-jamaica","Gold Coast → Jamaica · forced transport before the 1760 revolt",["akan"]],
+      ["jamaican-maroons","trelawny-maroons-deportation","Jamaica → Halifax · Trelawny Town deportation, 1796",["krio"]],
+      ["jamaican-maroons","freetown-maroons-1800","Halifax → Freetown · Trelawny Town Maroon resettlement, 1800",["krio"]],
       [
         "kanembu",
         "sayfawa-relocation",
@@ -54945,6 +55004,46 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "atlasYear": 1739
         },
         {
+          "id": "tacky-revolt-jamaica",
+          "date": "1760–1761 CE",
+          "label": "Tacky’s Revolt and the Coromantee War in Jamaica",
+          "place": "St. Mary and other parts of Jamaica",
+          "center": [
+            -1,
+            5.27
+          ],
+          "mapLabel": "Gold Coast region",
+          "summary": "Gold Coast-born Tacky helped lead an uprising of enslaved people in St. Mary in 1760. Other risings followed across Jamaica. Akan-speaking and other Africans took part. Some treaty-bound Maroons assisted the colonial forces, underscoring the different positions of established Maroon towns and the enslaved insurgents.",
+          "note": "Coromantee was an Atlantic label associated with the Gold Coast. It cannot identify a person’s exact birthplace, Akan subgroup or ancestry. These uprisings were separate from the Second Maroon War of 1795–1796. The arrow summarizes forced crossings from the Gold Coast to Jamaica before the uprising. Its endpoints are regional references. The event date marks the revolt and the line represents multiple voyages, with no specific port or family assigned.",
+          "sources": [
+            [
+              "Vincent Brown, Slave Revolt in Jamaica, 1760–1761",
+              "https://digitalhumanities.fas.harvard.edu/projects/slave-revolt-in-jamaica/"
+            ],
+            [
+              "Diana Paton, The Emergence of Caribbean Spiritual Politics",
+              "https://www.cambridge.org/core/books/cultural-politics-of-obeah/emergence-of-caribbean-spiritual-politics/FC51D36577DC37AC641288F0AC718D28"
+            ],
+            [
+              "Kwasi Konadu, The Akan Diaspora in the Americas",
+              "https://academic.oup.com/book/2136"
+            ],
+            [
+              "Vincent Brown, Tacky’s Revolt: The Story of an Atlantic Slave War (excerpt)",
+              "https://ageofrevolutions.com/2020/08/10/routes-of-reverberation-afterlives-of-tackys-revolt/"
+            ]
+          ],
+          "atlasEntry": "tacky-revolt-jamaica",
+          "atlasEra": "modern",
+          "atlasYear": 1760,
+          "destination": "Jamaica · island reference",
+          "destinationCenter": [
+            -76.89,
+            18.36
+          ],
+          "migrationLabel": "Gold Coast → Jamaica · forced transport before the 1760 revolt"
+        },
+        {
           "id": "trelawny-maroons-deportation",
           "date": "1796 CE",
           "label": "Trelawny Town Maroons are deported to Nova Scotia",
@@ -54955,7 +55054,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           ],
           "mapLabel": "Trelawny Town area, Jamaica",
           "summary": "After the Second Maroon War of 1795–1796, British authorities forcibly transported more than 500 Trelawny Town Maroons to Nova Scotia. In 1800, most left Halifax for Freetown, Sierra Leone.",
-          "note": "The arrow connects community and landing areas. The deportation concerned the Trelawny Town community. Other Jamaican Maroon towns had distinct histories.",
+          "note": "The arrow connects community and landing areas. The deportation concerned the Trelawny Town community. Other Jamaican Maroon towns had distinct histories. Colonial policy in Nova Scotia also affected Black Loyalist settlements and Indigenous Mi’kmaq communities in different ways.",
           "sources": [
             [
               "Parks Canada, The Jamaican Maroons in Nova Scotia",
@@ -54964,6 +55063,10 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
             [
               "Ruma Chopra, Almost Home",
               "https://yalebooks.yale.edu/book/9780300235227/almost-home/"
+            ],
+            [
+              "Ruma Chopra, Maroons and Mi’kmaq in Nova Scotia, 1796–1800",
+              "https://journals.lib.unb.ca/Acadiensis/en/article/view/25748"
             ]
           ],
           "atlasEntry": "trelawny-maroons-deportation",
@@ -54973,7 +55076,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "destinationCenter": [
             -63.57,
             44.65
-          ]
+          ],
+          "migrationLabel": "Jamaica → Halifax · Trelawny Town deportation, 1796"
         },
         {
           "id": "freetown-maroons-1800",
@@ -54985,7 +55089,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
             44.65
           ],
           "mapLabel": "Halifax",
-          "summary": "Most of the Trelawny Town Maroons forcibly deported from Jamaica to Nova Scotia in 1796 sailed onward to Freetown in 1800. Their descendants contributed to Krio society. Akan-speaking West Africans shaped Jamaican Maroon traditions, but the surviving evidence does not establish the ancestry of each Trelawny Town family who settled in Sierra Leone.",
+          "summary": "Most of the Trelawny Town Maroons forcibly deported from Jamaica to Nova Scotia in 1796 sailed onward to Freetown in 1800. Their descendants contributed to Krio society. Akan-speaking West Africans shaped Jamaican Maroon traditions, but the surviving evidence does not establish the ancestry of each Trelawny Town family who settled in Sierra Leone. In 1800, newly arrived Maroons helped the Sierra Leone Company put down a revolt by Nova Scotian Black Loyalist settlers. Some Temne people supported the settlers. These were contingent political alliances in and around Freetown.",
           "note": "The route connects documented ports schematically. The Freetown settlers came from one Jamaican Maroon community, and Krio society formed through several distinct migrations.",
           "sources": [
             [
@@ -55007,6 +55111,14 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
             [
               "Kenneth Bilby, The Kromanti Dance of the Windward Maroons of Jamaica",
               "https://brill.com/downloadpdf/journals/nwig/55/1/article-p52_6.pdf"
+            ],
+            [
+              "Ruma Chopra, Almost Home, chapter 7 · Crisis",
+              "https://academic.oup.com/yale-scholarship-online/book/15882/chapter-abstract/170774781"
+            ],
+            [
+              "International Review of Social History · Review of Almost Home",
+              "https://www.cambridge.org/core/journals/international-review-of-social-history/article/chopra-ruma-almost-home-maroons-between-slavery-and-freedom-in-jamaica-nova-scotia-and-sierra-leone-yale-university-press-new-haven-ct-etc2018-viii-313-pp-ill-maps-3500/0B7A58935054F48EA272B7A2FCF9ECB5"
             ]
           ],
           "atlasEntry": "freetown-maroons-1800",
@@ -55016,7 +55128,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "destinationCenter": [
             -13.23,
             8.49
-          ]
+          ],
+          "migrationLabel": "Halifax → Freetown · Trelawny Town Maroon resettlement, 1800"
         },
         {
           "id": "kromanti-maroon-heritage",
@@ -55045,6 +55158,47 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
               "UNESCO, Maroon Heritage of Moore Town",
               "https://ich.unesco.org/en/RL/maroon-heritage-of-moore-town-00053"
             ]
+          ]
+        }
+      ],
+      "context": [
+        {
+          "profile": "krio",
+          "label": "Trelawny Town Maroons in the formation of Krio society",
+          "text": "The Maroons who settled in Freetown in 1800 were one of several groups that contributed to Krio society. The earlier Nova Scotian settlers and later Liberated Africans arrived through distinct migrations.",
+          "sourceTitle": "Ruma Chopra, Almost Home, Introduction",
+          "source": "https://academic.oup.com/yale-scholarship-online/book/15882/chapter-abstract/170772923",
+          "eras": [
+            "modern"
+          ]
+        },
+        {
+          "profile": "akan",
+          "label": "Akan influence on Jamaican Kromanti heritage",
+          "text": "Akan influence is documented in Jamaican Maroon Kromanti ritual and speech. Jamaican Maroon communities had varied origins. The cultural evidence does not assign individual Trelawny Town families to a particular African homeland.",
+          "sourceTitle": "Parks Canada · Jamaican Maroons in Nova Scotia",
+          "source": "https://parks.canada.ca/culture/designation/evenement-event/marrons-maroons",
+          "eras": [
+            "modern"
+          ]
+        },
+        {
+          "profile": "nova-scotian-settlers",
+          "label": "Nova Scotian settlers and the Freetown revolt of 1800",
+          "text": "In 1800, newly arrived Maroons helped the Sierra Leone Company put down a revolt by Nova Scotian Black Loyalist settlers. Some Temne people supported the settlers. These were contingent political alliances in and around Freetown.",
+          "sourceTitle": "International Review of Social History · Review of Almost Home",
+          "source": "https://www.cambridge.org/core/journals/international-review-of-social-history/article/chopra-ruma-almost-home-maroons-between-slavery-and-freedom-in-jamaica-nova-scotia-and-sierra-leone-yale-university-press-new-haven-ct-etc2018-viii-313-pp-ill-maps-3500/0B7A58935054F48EA272B7A2FCF9ECB5",
+          "eras": [
+            "modern"
+          ]
+        },
+        {
+          "label": "Mi’kmaq and the colonial setting of the Nova Scotia exile",
+          "text": "Indigenous Mi’kmaq communities faced land loss and colonial pressure in Nova Scotia. Chopra compares how the colony tried to reshape Mi’kmaq and Maroon livelihoods under the same administration.",
+          "sourceTitle": "Ruma Chopra, Maroons and Mi’kmaq in Nova Scotia, 1796–1800",
+          "source": "https://journals.lib.unb.ca/Acadiensis/en/article/view/25748",
+          "eras": [
+            "modern"
           ]
         }
       ]
@@ -58224,7 +58378,9 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "krio",
-      "languages": ["Krio"],
+      "languages": [
+        "Krio"
+      ],
       "name": "Krio",
       "profileType": "Community",
       "regions": [
@@ -58275,7 +58431,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "destinationCenter": [
             -13.23,
             8.49
-          ]
+          ],
+          "migrationLabel": "Halifax → Freetown · Nova Scotian Black Loyalist settlers, 1792"
         },
         {
           "id": "trelawny-maroons-deportation",
@@ -58306,7 +58463,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "destinationCenter": [
             -63.57,
             44.65
-          ]
+          ],
+          "migrationLabel": "Jamaica → Halifax · Trelawny Town deportation, 1796"
         },
         {
           "id": "freetown-maroons-1800",
@@ -58349,7 +58507,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "destinationCenter": [
             -13.23,
             8.49
-          ]
+          ],
+          "migrationLabel": "Halifax → Freetown · Trelawny Town Maroon resettlement, 1800"
         },
         {
           "id": "freetown-liberated-africans",
@@ -58393,11 +58552,122 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ],
       "context": [
         {
+          "profile": "jamaican-maroons",
+          "label": "Trelawny Town Maroons arrive in Freetown in 1800",
+          "text": "After exile in Nova Scotia, most of the Trelawny Town Maroons resettled in Freetown. Their descendants became part of Krio society alongside other communities.",
+          "sourceTitle": "Parks Canada · Jamaican Maroons in Nova Scotia",
+          "source": "https://parks.canada.ca/culture/designation/evenement-event/marrons-maroons",
+          "eras": [
+            "modern"
+          ]
+        },
+        {
+          "profile": "nova-scotian-settlers",
+          "label": "Nova Scotian settlers arrive in 1792",
+          "text": "Black Loyalists arriving from Nova Scotia helped establish Freetown eight years before the Maroons arrived. The two migrations followed distinct histories.",
+          "sourceTitle": "Ruma Chopra, Almost Home, Introduction",
+          "source": "https://academic.oup.com/yale-scholarship-online/book/15882/chapter-abstract/170772923",
+          "eras": [
+            "modern"
+          ]
+        },
+        {
           "profile": "limba",
           "label": "Krio as a lingua franca in Limba country",
           "text": "Recordings from northern Sierra Leone document occasional Krio alongside Hulimba, and describe Krio’s growing use as a local lingua franca in the early 1960s.",
           "source": "https://www.oralliterature.org/collections/rfinnegan001.html",
           "sourceTitle": "World Oral Literature Project · Limba Stories and Songs",
+          "eras": [
+            "modern"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nova-scotian-settlers",
+      "name": "Nova Scotian settlers (Black Loyalists)",
+      "profileType": "Diaspora community",
+      "aliases": [
+        "Black Loyalists",
+        "Nova Scotian Black Loyalists",
+        "Nova Scotians in Freetown"
+      ],
+      "overviewCenter": [
+        -13.23,
+        8.49
+      ],
+      "regions": [
+        "west"
+      ],
+      "languageFamily": "unknown",
+      "languageGroup": "unknown",
+      "intro": "Black Loyalists who migrated from Nova Scotia in 1792 helped establish Freetown. Their descendants were among the communities that formed Krio society.",
+      "chapters": [
+        {
+          "id": "freetown-krio-formation",
+          "date": "1792 CE",
+          "label": "Black Loyalist settlers arrive in Freetown",
+          "place": "Halifax, Nova Scotia, to Freetown, Sierra Leone",
+          "center": [
+            -63.57,
+            44.65
+          ],
+          "mapLabel": "Halifax",
+          "summary": "Black Loyalist settlers left Nova Scotia for Sierra Leone in 1792 and helped establish Freetown.",
+          "note": "The arrow is schematic and represents the 1792 migration. Maroon families arrived from Halifax in a separate movement in 1800.",
+          "sources": [
+            [
+              "Ruma Chopra, Almost Home, Introduction",
+              "https://academic.oup.com/yale-scholarship-online/book/15882/chapter-abstract/170772923"
+            ],
+            [
+              "Parks Canada - Black migrations to Sierra Leone in 1792 and 1800",
+              "https://parks.canada.ca/culture/~/~/link.aspx?_id=AE30CF878F6A46078B50AC948964AABD&_z=z"
+            ]
+          ],
+          "atlasEntry": "freetown-krio-formation",
+          "atlasYear": 1792,
+          "atlasEra": "modern",
+          "destination": "Freetown",
+          "destinationCenter": [
+            -13.23,
+            8.49
+          ],
+          "migrationLabel": "Halifax → Freetown · Nova Scotian Black Loyalist settlers, 1792"
+        },
+        {
+          "id": "freetown-nova-scotian-revolt-1800",
+          "date": "1800 CE",
+          "label": "Nova Scotian settlers revolt in Freetown",
+          "place": "Freetown peninsula, Sierra Leone",
+          "center": [
+            -13.23,
+            8.49
+          ],
+          "mapLabel": "Freetown",
+          "summary": "In 1800, newly arrived Maroons helped the Sierra Leone Company put down a revolt by Nova Scotian Black Loyalist settlers. Some Temne people supported the settlers. These were contingent political alliances in and around Freetown.",
+          "sources": [
+            [
+              "Ruma Chopra, Almost Home, chapter 7 · Crisis",
+              "https://academic.oup.com/yale-scholarship-online/book/15882/chapter-abstract/170774781"
+            ],
+            [
+              "International Review of Social History · Review of Almost Home",
+              "https://www.cambridge.org/core/journals/international-review-of-social-history/article/chopra-ruma-almost-home-maroons-between-slavery-and-freedom-in-jamaica-nova-scotia-and-sierra-leone-yale-university-press-new-haven-ct-etc2018-viii-313-pp-ill-maps-3500/0B7A58935054F48EA272B7A2FCF9ECB5"
+            ]
+          ],
+          "atlasEntry": "freetown-maroons-1800",
+          "atlasEra": "modern",
+          "atlasYear": 1800
+        }
+      ],
+      "context": [
+        {
+          "profile": "krio",
+          "label": "Nova Scotian settlers in the formation of Krio society",
+          "text": "The 1792 settlers contributed to later Krio society in Freetown along with Jamaican Maroons, Liberated Africans, and other communities.",
+          "sourceTitle": "Ruma Chopra, Almost Home, Introduction",
+          "source": "https://academic.oup.com/yale-scholarship-online/book/15882/chapter-abstract/170772923",
           "eras": [
             "modern"
           ]
@@ -82783,12 +83053,12 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "label": "Tacky’s Revolt and the Coromantee War in Jamaica",
           "place": "St. Mary and other parts of Jamaica",
           "center": [
-            -76.89,
-            18.36
+            -1,
+            5.27
           ],
-          "mapLabel": "St. Mary, Jamaica",
+          "mapLabel": "Gold Coast region",
           "summary": "Gold Coast-born Tacky helped lead an uprising of enslaved people in St. Mary in 1760. Other risings followed across Jamaica. Akan-speaking and other Africans took part. Some treaty-bound Maroons assisted the colonial forces, underscoring the different positions of established Maroon towns and the enslaved insurgents.",
-          "note": "Coromantee was an Atlantic label associated with the Gold Coast. It cannot identify a person’s exact birthplace, Akan subgroup or ancestry. These uprisings were separate from the Second Maroon War of 1795–1796.",
+          "note": "Coromantee was an Atlantic label associated with the Gold Coast. It cannot identify a person’s exact birthplace, Akan subgroup or ancestry. These uprisings were separate from the Second Maroon War of 1795–1796. The arrow summarizes forced crossings from the Gold Coast to Jamaica before the uprising. Its endpoints are regional references. The event date marks the revolt and the line represents multiple voyages, with no specific port or family assigned.",
           "sources": [
             [
               "Vincent Brown, Slave Revolt in Jamaica, 1760–1761",
@@ -82801,11 +83071,21 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
             [
               "Kwasi Konadu, The Akan Diaspora in the Americas",
               "https://academic.oup.com/book/2136"
+            ],
+            [
+              "Vincent Brown, Tacky’s Revolt: The Story of an Atlantic Slave War (excerpt)",
+              "https://ageofrevolutions.com/2020/08/10/routes-of-reverberation-afterlives-of-tackys-revolt/"
             ]
           ],
           "atlasEntry": "tacky-revolt-jamaica",
           "atlasEra": "modern",
-          "atlasYear": 1760
+          "atlasYear": 1760,
+          "destination": "Jamaica · island reference",
+          "destinationCenter": [
+            -76.89,
+            18.36
+          ],
+          "migrationLabel": "Gold Coast → Jamaica · forced transport before the 1760 revolt"
         },
         {
           "id": "freetown-maroons-1800",
@@ -82848,7 +83128,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "destinationCenter": [
             -13.23,
             8.49
-          ]
+          ],
+          "migrationLabel": "Halifax → Freetown · Trelawny Town Maroon resettlement, 1800"
         },
         {
           "id": "kromanti-maroon-heritage",
@@ -91065,7 +91346,9 @@ function visibleMigrationRoutes(active) {
   const demographic = eraOverview && selectedMilestoneTopic() === 'Demographic change'
     ? new Set(themeStops('Demographic change').map(stop=>stop.entry))
     : new Set();
+  const [start,end] = timelineRange(currentYear());
   return active.filter(entry=>entry.migration &&
+    (entry.migration.year === undefined || (entry.migration.year>=start && entry.migration.year<=end)) &&
     (showAll || religious.has(entry) || demographic.has(entry.id) || (showPrehistoricRoutes() && entry.prehistoricEvidence) ||
       (!eraOverview && entry.id===selected)));
 }
@@ -93663,6 +93946,10 @@ function renderMapEntries() {
 }
 
 function drawMapEntries() {
+  const maroonContext = profile
+    ? profile.id==='jamaican-maroons' || maroonAtlanticEntries.has(profile.chapters[Number(slider.value)]?.atlasEntry)
+    : !peopleView && maroonAtlanticEntries.has(selected);
+  byId('show-maroon-atlantic-routes').hidden = !maroonContext;
   byId('show-liberian-atlantic-route').hidden = profile
     ? profile.id!=='americo-liberians' || (!profileOverview && profile.chapters[Number(slider.value)]?.id!=='americo-liberian-atlantic-migration')
     : peopleView || selected!=='americo-liberian-atlantic-migration';
@@ -93761,7 +94048,7 @@ function drawMapEntries() {
   const destination=chapter.destinationCenter && mapPoint(...chapter.destinationCenter);
   if (point&&destination) {
     if (!connection) {
-      drawMigrationArrow(markers,point,destination,chapter.label,chapter.migrationTentative,undefined,chapter.migrationWaypoints,chapter.migrationWaypointLabels);
+      drawMigrationArrow(markers,point,destination,chapter.migrationLabel || chapter.label,chapter.migrationTentative,undefined,chapter.migrationWaypoints,chapter.migrationWaypointLabels);
     }
     markers.append(svg('circle',{cx:destination[0],cy:destination[1],r:5,class:'story-dot'}));
     const label=svg('text',{class:'map-label',x:destination[0]+8,y:destination[1]+4});
@@ -94507,7 +94794,7 @@ function renderPeoplePolity(polity) {
 function drawPeopleOverviewLayers(markers, layers, selectedConnection = false) {
   for (const {kind,chapter,person,label} of layers) {
     const open = selectedConnection ? undefined : ()=>openProfile(person,person.chapters.indexOf(chapter));
-    const routeLabel = label || chapter.label;
+    const routeLabel = label || chapter.migrationLabel || chapter.label;
     if (kind === 'trade') {
       drawTradeRoute(markers,chapter,false,open);
       continue;
@@ -96730,6 +97017,20 @@ byId('fit-map-record').addEventListener('click',()=>{
 });
 baseSelect.addEventListener('change',scheduleMap);
 dimensionSelect.addEventListener('change',scheduleMap);
+const maroonAtlanticEntries = new Set([
+  'cudjoe-maroon-treaty','tacky-revolt-jamaica','trelawny-maroons-deportation',
+  'freetown-maroons-1800','freetown-krio-formation','freetown-liberated-africans','moore-town-maroon-heritage-2008'
+]);
+byId('show-maroon-atlantic-routes').addEventListener('click',()=>{
+  const maroons = people.find(person=>person.id==='jamaican-maroons');
+  if (profile!==maroons) openProfile(maroons);
+  profileOverview = true;
+  byId('people-migration-layer').checked = true;
+  render();
+  const points = maroons.chapters.filter(chapter=>chapter.destinationCenter)
+    .flatMap(chapter=>[chapter.center,chapter.destinationCenter]);
+  fitMapRecord({label:'Fit Atlantic routes',points});
+});
 byId('show-liberian-atlantic-route').addEventListener('click',()=>{
   dimensionSelect.value = 'globe';
   Object.assign(sphere,{lon:-42,lat:23,zoom:1.65});
