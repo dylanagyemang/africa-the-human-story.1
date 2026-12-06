@@ -9185,11 +9185,18 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "mapLabel": "Saadian Marrakesh",
       "region": "Southern Morocco and Marrakesh",
       "period": "c. 1510–1659 CE · rise to power and dynastic rule",
-      "summary": "The Saadians rose to power in southern Morocco, claimed sharifian descent from the Prophet Muhammad, and made Marrakesh their capital. Ahmad al-Mansur ruled from 1578 to 1603 and commissioned the El Badi Palace. His reign intensified Moroccan involvement in trans-Saharan politics and trade.",
+      "summary": "The Saadian Sultanate emerged in the Sous, took Marrakesh in the 1520s and first captured Fez in 1549. Ahmad al-Mansur ruled from 1578 to 1603, commissioned the El Badi Palace and sent the expedition that defeated Songhai in 1591. Saadian pashas governed garrison towns along the Middle Niger. After al-Mansur’s death, rival claimants divided power in Morocco, and the dynasty ended in 1659.",
       "researchCaution": "The opening date covers the rise of the ruling house. Control of Morocco consolidated over decades. Sharifian descent was a dynastic claim.",
+      "peopleMilestone": {
+        "year": 1578,
+        "kind": "Dynastic succession",
+        "profiles": ["saadians"],
+        "impact": "Ahmad al-Mansur succeeded his brother Abd al-Malik after the Battle of Wadi al-Makhazin, where Abd al-Malik and King Sebastian of Portugal both died."
+      },
       "sourceLabel": "The Metropolitan Museum of Art, Western North Africa, 1400–1600",
       "source": "https://www.metmuseum.org/toah/ht/08/afw.html",
       "additionalSources": [
+        ["UNESCO · General History of Africa, Volume V, Saadian rise", "https://unesdoc.unesco.org/in/rest/annotationSVC/DownloadWatermarkedAttachment/attach_import_f751f656-39b6-4613-a403-0e71c4509ecd?_=134396engo.pdf#page=123"],
         [
           "UNESCO, Medina of Marrakesh",
           "https://whc.unesco.org/document/153207#page=2"
@@ -28239,7 +28246,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "hafsid-tunis": [["amazigh","hafsid-tunis","Hafsid Amazigh dynasty in Ifriqiya","Ruling dynasty"]],
       "wattasid-fez": [["zanata","wattasid-fez","The Banu Wattas were a Zenata dynasty related to the Marinids","Ruling dynasty"]],
       "cyrene-classical": [["cyrene-greeks","cyrene-classical","Greek-speaking city in its Libyan regional context"]],
-      "saadian-morocco": [["saadians","saadian-morocco","The ruling house based at Marrakesh","Ruling dynasty"]],
+      "saadian-morocco": [["saadians","saadian-morocco","The ruling house based at Marrakesh","Ruling dynasty"],["songhai-people","saadian-songhay-conquest","The Saadian victory at Tondibi broke Songhai imperial control","Conquest"],["arma","saadian-garrison-settlement","Military settlement after the conquest contributed to the emergence of the Arma","Garrison settlement"]],
       "garama-fezzan": [["garamantes", "garama-fezzan-200"]],
       "egypt": [
         [
@@ -34047,7 +34054,9 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       {"entry":"yedina-lake-chad-communities","year":1500,"label":"Yedina island communities and Lake Chad powers"},
       {"entry":"bornu-sayfawa-succession","year":1430,"label":"Sayfawa succession wars and Bornu’s mobile court"},
       {"entry":"bornu","year":1472,"label":"Ali Gaji founds Birni Ngazargamu"},
-      {"entry":"saadian-morocco","label":"Saadian dynasty of Morocco","year":1578},
+      {"entry":"saadian-morocco","label":"Saadians capture Fez","year":1549},
+      {"entry":"saadian-morocco","label":"Ahmad al-Mansur takes power after Wadi al-Makhazin","year":1578},
+      {"entry":"saadian-morocco","label":"Saadian succession crisis after al-Mansur’s death","year":1603},
       {"entry":"saadian-songhay-conquest","label":"Saadian forces defeat Songhay at Tondibi","year":1591},
       {"entry":"ahmad-baba-timbuktu-exile","label":"Ahmad Baba and other Timbuktu scholars are deported","year":1594},
       {
@@ -45000,7 +45009,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "name": "Saadians",
       "profileType": "Ruling dynasty",
       "catalogLabel": "Saadians · Morocco and the Middle Niger",
-      "intro": "The Saadians were a Moroccan ruling house. These chapters follow their rule from Marrakesh, the invasion of Songhay and the forced exile of Timbuktu scholars.",
+      "intro": "The Saadians were a Moroccan ruling house that rose in the Sous and took Fez from the Wattasids. Explore their political influence from Marrakesh, their conquest of Songhay’s Middle Niger towns, the forced exile of Timbuktu scholars and the garrison communities from which the Arma emerged.",
       "overviewCenter": [
         -7.98,
         31.63
@@ -45030,7 +45039,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
             31.63
           ],
           "mapLabel": "Saadian Marrakesh",
-          "summary": "The Saadians rose to power in southern Morocco, claimed sharifian descent from the Prophet Muhammad, and made Marrakesh their capital. Ahmad al-Mansur ruled from 1578 to 1603 and commissioned the El Badi Palace. His reign intensified Moroccan involvement in trans-Saharan politics and trade.",
+          "summary": "The Saadian ruling house rose in the Sous, established its capital at Marrakesh and captured Fez from the Wattasids. Ahmad al-Mansur ruled from 1578 to 1603, commissioned the El Badi Palace and extended Saadian influence to the Middle Niger. Rival claimants divided power in Morocco after his death.",
           "note": "The opening date covers the rise of the ruling house. Control of Morocco consolidated over decades. Sharifian descent was a dynastic claim.",
           "sources": [
             [
@@ -75935,6 +75944,20 @@ const makuriaNile = [[30.2,20.25],[30.82,20.25],[30.95,18.73],[31.5,18.44],[32.6
 const songhayNiger = [[-5.7,14.15],[-5.3,15.66],[-4.85,16.63],[-3.6,17.15],[-1.4,17.44],[.77,16.89],[1.84,15.91],[1.07,14.94],[-.14,15.22],[-2,15.86],[-3.08,15.81],[-4.28,13.76],[-5.17,13.64]];
 // Stages anchor schematic reach. A phase can shift its center as well as its size.
 const phasedInfluence = [
+  {recordId:'saadian-morocco',name:'Saadian Sultanate',color:'#e6bc6f',frame:[-7.6,32.3],zoom:6,outlineCenter:[-7.6,32.3],
+    stages:[
+      [1510,.21,'rise in the Sous',[-8.7,30.1]],[1525,.44,'Marrakesh and the southern core',[-8.15,30.85]],
+      [1549,.89,'first capture of Fez',[-7.6,32.3]],[1554,1,'Fez retaken after the Wattasid return',[-7.6,32.3]],
+      [1578,1,'accession of Ahmad al-Mansur',[-7.6,32.3]],[1591,1,'conquest of the Middle Niger garrison towns',[-7.6,32.3]],
+      [1603,1,'succession crisis',[-7.6,32.3]],[1618,.76,'rival Moroccan courts and growing Arma autonomy',[-7.7,32]],
+      [1659,.27,'last Marrakesh holdout',[-7.98,31.63]]
+    ],
+    outline:[[-9.87,29.5],[-9.45,31.28],[-8.7,32.63],[-7.47,33.64],[-6.27,34.44],[-5.53,34.9],[-4.47,34.82],[-4.2,34.14],[-4.73,33.12],[-5.7,31.95],[-6.07,30.31],[-7.56,29.48],[-8.67,29.06]],
+    extension:{name:'Saadian garrisons · Middle Niger',center:[-2.7,16.2],stages:[[1591,1]],end:1617,
+      outline:[[-4.72,13.98],[-4.15,15.14],[-3.44,16.91],[-1.7,16.98],[.1,16.49],[.05,16.04],[-1.81,16.56],[-3.2,16.65],[-3.83,15.05],[-4.34,13.88]]},
+    sources:[['UNESCO · General History of Africa, Volume V, Saadian rise','https://unesdoc.unesco.org/in/rest/annotationSVC/DownloadWatermarkedAttachment/attach_import_f751f656-39b6-4613-a403-0e71c4509ecd?_=134396engo.pdf#page=123'],
+      ['John O. Hunwick · Timbuktu and the Songhay Empire','https://brill.com/display/book/9789004491137/front-5.pdf#page=21']],
+    areaNote:'Approximate Moroccan sphere. Coastal enclaves and local powers had their own histories, and authority fragmented among rival courts after 1603. Separate Middle Niger shading marks the corridor around Djenné, Timbuktu and Gao through the early pashalik. The Arma increasingly controlled appointments from 1618.'},
   {recordId:'senufo-kenedougou-sikasso',name:'Kingdom of Kénédougou',color:'#9ddab7',frame:[-5.66,11.32],zoom:8,
     stages:[[1870,.62,'Sikasso becomes the capital'],[1890,1,'wider influence under Tiéba']],
     outline:[[-6.48,11.65],[-6.34,12.15],[-5.76,12.48],[-5.17,12.38],[-4.65,11.84],[-4.68,11.16],[-5.05,10.15],[-5.71,9.65],[-6.13,10.26],[-6.43,11.03]],
@@ -76320,7 +76343,7 @@ function phasedPoliticalZones(model,year) {
   const [outlineLon,outlineLat] = model.outlineCenter ?? entry.center;
   const zones = [[model.name,model.color,model.outline.map(([px,py])=>[x+(px-outlineLon)*scale,y+(py-outlineLat)*scale])]];
   const extension = model.extension;
-  if (extension && year>=extension.stages[0][0]) {
+  if (extension && year>=extension.stages[0][0] && year<=(extension.end ?? Infinity)) {
     const [cx,cy] = extension.center;
     const reach = influenceAtYear(extension.stages,year);
     zones.push([extension.name,model.color,extension.outline.map(([px,py])=>[cx+(px-cx)*reach,cy+(py-cy)*reach])]);
