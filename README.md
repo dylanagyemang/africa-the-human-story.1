@@ -21,3 +21,5 @@ The `atlas-data` JSON block in `index.html` contains era definitions, historical
 Use an ISO date such as `YYYY-MM-DD` in `lastReviewed` only when an editorial review has been documented. Timeline entries, Peoples profiles and chapters, and catalog records can carry individual review dates. For detailed references, Timeline entries and Peoples profiles or chapters can add a `citations` array. Use `title` and any documented fields among `url`, `author`, `year`, `journal`, `publisher`, `edition`, `volume`, `issue`, `pages`, `locator`, `doi`, `isbn`, and `supports` (the claim supported). Omit unknown fields. Existing source links remain supported.
 
 Map boundaries and shaded relief are from [Natural Earth](https://www.naturalearthdata.com/).
+Host at https://rioocode.github.io/africa-the-human-story/
+
