@@ -274,10 +274,12 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 </div></aside>
 <section class="map with-relief" aria-label="Map of Africa">
 <div class="map-toolbar">
+<button id="back-map-view" type="button" disabled>Back to previous view</button>
 <label>Basemap <select id="basemap" aria-label="Basemap"><option value="standard">Standard</option><option value="satellite">Satellite</option><option value="terrain" selected>Terrain</option></select></label>
 <label>View <select id="projection" aria-label="Map projection"><option value="flat">2D map</option><option value="globe">3D globe</option></select></label>
 <button id="zoom-in" type="button" aria-label="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out">−</button><button id="reset-map" type="button">Reset view</button>
 <button id="show-liberian-atlantic-route" type="button" hidden>Show full Atlantic route</button>
+<button id="fit-map-record" type="button" hidden>Fit route</button>
 <details class="map-layers" id="map-layers">
 <summary id="map-layers-summary">Layers</summary>
 <div class="map-layer-controls">
@@ -75201,6 +75203,10 @@ function placeMapLabels() {
 function renderMapEntries() {
   drawMapEntries();
   placeMapLabels();
+  const focus = currentMapFocus();
+  const fit = byId('fit-map-record');
+  fit.hidden = !focus;
+  if (focus) fit.textContent = focus.label;
   const active = byId('map-layers').querySelectorAll('label:not([hidden]) input[type="checkbox"]:checked').length;
   byId('map-layers-summary').textContent = active ? 'Layers ('+active+')' : 'Layers';
   const political = byId('political-influence').checked && !byId('political-influence-option').hidden;
@@ -76848,6 +76854,144 @@ function moveMap(dx,dy) {
   }
   scheduleMap();
 }
+
+function currentMapFocus() {
+  const chapter = profile?.chapters[Number(slider.value)];
+  const record = chapter ?? selectedGeography ?? (!peopleOverview && entries.find(entry=>entry.id===selected));
+  if (!record?.center) return;
+  const migration = record.migration;
+  const route = record.historicalRiver || record.schematicCorridor || (migration
+    ? [migration.originCenter,...(migration.waypoints || []),migration.destinationCenter]
+    : chapter?.destinationCenter ? [record.center,...(record.migrationWaypoints || []),record.destinationCenter]
+    : record.tradeStops?.length ? [record.tradeOriginCenter ?? record.center,...record.tradeStops.map(stop=>stop.center)]
+    : null);
+  if (route?.length>1) return {label:'Fit route',points:route};
+  if (record.comparisonRegions?.length) return {label:'Show region',points:record.comparisonRegions.flatMap(region=>[
+    [region.center[0]-region.radius[0],region.center[1]-region.radius[1]],
+    [region.center[0]+region.radius[0],region.center[1]+region.radius[1]]
+  ])};
+  return {label:'Zoom to site',points:[record.center]};
+}
+
+function fitMapRecord({points,label}) {
+  const flatPoints = points.map(([lon,lat])=>[(lon+24)*8.2,(40-lat)*8.2]);
+  if (!globeMode && flatPoints.some(([x,y])=>x<0 || x>650 || y<0 || y>640)) {
+    dimensionSelect.value = 'globe';
+  }
+  const size = (points,index)=>[Math.min(...points.map(point=>point[index])),Math.max(...points.map(point=>point[index]))];
+  if (dimensionSelect.value==='globe') {
+    const [west,east] = size(points,0), [south,north] = size(points,1);
+    const span = Math.max((east-west)*Math.cos((south+north)/2*rad),north-south);
+    Object.assign(sphere,{lon:(west+east)/2,lat:Math.max(-80,Math.min(80,(south+north)/2)),
+      zoom:Math.max(1,Math.min(5,95/(span || 18)))});
+  } else {
+    const [left,right] = size(flatPoints,0), [top,bottom] = size(flatPoints,1);
+    flat.zoom = label==='Zoom to site' ? 4 : Math.max(1,Math.min(10,520/(right-left || 1),510/(bottom-top || 1)));
+    clampFlatCenter((left+right)/2,(top+bottom)/2);
+  }
+  scheduleMap();
+}
+
+const savedLayerIds = ['borders','waterways','trade-routes','paleogeography','political-influence',
+  'people-migration-layer','people-connection-layer','layer-markers-only','prehistoric-routes','hide-unrelated-peoples'];
+const savedFilterIds = ['people-region','people-browse','people-family','people-group','people-branch','people-polity','people-query'];
+
+function saveAtlasView() {
+  const controls = ids=>Object.fromEntries(ids.map(id=>[id,byId(id).value]));
+  return {era:era.id,position:slider.value,selected,geography:selectedGeography?.id,eraOverview,
+    chapter:eraChapter?.start,person:profile?.id,peopleOverview,profileOverview,timelinePane,
+    topic:byId('milestone-topic').value,atlasPosition,peopleMultiSelect,selectedPeople:[...selectedPeople],
+    flat:{...flat},sphere:{...sphere},controls:controls(['basemap','projection','political-opacity']),
+    filters:controls(savedFilterIds),layers:savedLayerIds.filter(id=>byId(id).checked),layerPanel:byId('map-layers').open,
+    politicalPolity:byId('people-political-polity').value,politicalYear:byId('people-political-year').value};
+}
+
+function restoreAtlasView(view) {
+  showEra(view.era);
+  Object.assign(flat,view.flat);
+  Object.assign(sphere,view.sphere);
+  for (const [id,value] of Object.entries(view.controls)) byId(id).value = value;
+  map.style.setProperty('--political-fill',Number(byId('political-opacity').value)/100);
+  for (const id of savedLayerIds) byId(id).checked = view.layers.includes(id);
+  map.classList.toggle('show-borders',byId('borders').checked);
+  byId('map-layers').open = view.layerPanel;
+  timelinePane = view.timelinePane;
+  eraChapter = eraChapters[era.id]?.find(chapter=>chapter.start===view.chapter);
+  peopleMultiSelect = view.peopleMultiSelect;
+  selectedPeople.clear();
+  for (const id of view.selectedPeople) selectedPeople.add(id);
+  byId('people-multi-select').setAttribute('aria-pressed',peopleMultiSelect);
+  renderPeopleSelectionCount();
+  if (view.person || view.peopleOverview) {
+    for (const [id,value] of Object.entries(view.filters)) {
+      byId(id).value = value;
+      if (id!=='people-query') updatePeopleFilters();
+    }
+    if (view.person) {
+      openProfile(people.find(person=>person.id===view.person),Number(view.position));
+      profileOverview = view.profileOverview;
+    } else {
+      openPeopleOverview();
+    }
+    atlasPosition = view.atlasPosition;
+    if (view.politicalPolity) {
+      const polity = byId('people-political-polity');
+      polity.value = view.politicalPolity;
+      peoplePoliticalLayers();
+      byId('people-political-year').value = view.politicalYear;
+    }
+  } else {
+    selected = view.selected;
+    selectedGeography = geographicFeatures.find(feature=>feature.id===view.geography);
+    eraOverview = view.eraOverview;
+    slider.value = view.position;
+    setTimelinePane(view.timelinePane);
+    byId('milestone-topic').value = view.topic;
+    renderTimelineMilestones();
+  }
+  render();
+  scheduleMap();
+}
+
+function atlasViewKey(view) {
+  return JSON.stringify([view.era,view.position,view.selected,view.geography,view.eraOverview,view.chapter,
+    view.person,view.peopleOverview,view.profileOverview,view.timelinePane,view.topic,view.filters,view.selectedPeople]);
+}
+
+function updateMapBackButton() {
+  byId('back-map-view').disabled = !(history.state?.atlasDepth>0);
+}
+
+function rememberAtlasNavigation(event) {
+  if (!era || !event.target.closest('button,.marker,.map-route-action,#atlas-home') ||
+      event.target.closest('#back-map-view')) return;
+  if (event.type==='keydown' && (!event.target.closest('svg .marker,svg .map-route-action') ||
+      !['Enter',' '].includes(event.key))) return;
+  const before = saveAtlasView();
+  const beforeUrl = location.href;
+  setTimeout(()=>{
+    const after = saveAtlasView();
+    if (atlasViewKey(before)===atlasViewKey(after)) return;
+    const depth = history.state?.atlasDepth ?? 0;
+    const afterUrl = location.href;
+    history.replaceState({atlasView:before,atlasDepth:depth},'',beforeUrl);
+    history.pushState({atlasView:after,atlasDepth:depth+1},'',afterUrl);
+    updateMapBackButton();
+  },0);
+}
+document.addEventListener('click',rememberAtlasNavigation,true);
+document.addEventListener('keydown',rememberAtlasNavigation,true);
+
+window.addEventListener('popstate',event=>{
+  if (event.state?.atlasView) restoreAtlasView(event.state.atlasView);
+  updateMapBackButton();
+});
+byId('back-map-view').addEventListener('click',()=>history.back());
+updateMapBackButton();
+byId('fit-map-record').addEventListener('click',()=>{
+  const focus = currentMapFocus();
+  if (focus) fitMapRecord(focus);
+});
 baseSelect.addEventListener('change',scheduleMap);
 dimensionSelect.addEventListener('change',scheduleMap);
 byId('show-liberian-atlantic-route').addEventListener('click',()=>{
