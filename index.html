@@ -321,6 +321,11 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
  .map-toolbar label{font-size:0}
  .map-toolbar label select{font-size:.85rem}
 }
+/* On tablets and phones the legend sits below the map instead of covering it. */
+@media(max-width:1060px){
+ .legend{position:static;width:auto;max-width:none;border-radius:0;border-top:1px solid var(--line);padding:.45rem .65rem}
+ .legend:empty{display:none}
+}
 </style>
 </head>
 <body>
