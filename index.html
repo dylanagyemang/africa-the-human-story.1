@@ -93858,7 +93858,13 @@ function appendLinkedPeople(container, entry, currentProfile) {
   container.append(section);
 }
 function nudge(direction) {
-  if (peopleOverview) return;
+  if (peopleOverview) {
+    if (groupEventList.length) {
+      const index = activeGroupEvent<0 ? (direction>0 ? 0 : groupEventList.length-1) : activeGroupEvent+direction;
+      selectGroupEvent(index,true);
+    }
+    return;
+  }
   if (profile) {
     openPeopleChapter(Math.max(+slider.min,Math.min(+slider.max,+slider.value + direction)));
     return;
@@ -95762,6 +95768,26 @@ function drawMapEntries() {
   if (byId('waterways').checked) drawMajorWaterways(markers);
   if (peopleOverview) {
     drawPeopleOverview(markers);
+    const event = groupEventList[activeGroupEvent];
+    const record = event?.chapter ?? event?.entry;
+    if (record?.center) {
+      if (record.tradeStops?.length) drawTradeRoute(markers,record);
+      const migration = record.migration;
+      const from = migration?.originCenter ?? record.center;
+      const to = migration?.destinationCenter ?? record.destinationCenter;
+      const start = mapPoint(...from);
+      const end = to && mapPoint(...to);
+      if (start && end) drawMigrationArrow(markers,start,end,event.label,
+        migration?.tentative ?? record.migrationTentative,undefined,migration?.waypoints ?? record.migrationWaypoints);
+      const center = mapPoint(...record.center);
+      if (center) {
+        const [x,y] = center;
+        markers.append(svg('circle',{class:'story-dot',cx:x,cy:y,r:6*mapPinScale()}));
+        const label = svg('text',{class:'map-label',x:x+9,y:y-8});
+        label.textContent = record.mapLabel || event.label;
+        markers.append(label);
+      }
+    }
     return;
   }
   if (profile && profileOverview) {
@@ -96235,6 +96261,7 @@ function togglePeopleSelection(person) {
 }
 
 function openPeopleOverview() {
+  activeGroupEvent = -1;
   if (!peopleView) atlasPosition = {era:era.id, year:currentYear(), selected, eraOverview, eraChapter};
   peopleView = true;
   peopleOverview = true;
@@ -96352,6 +96379,54 @@ function renderPeopleLayerList(legend, layers, showEvents) {
   byId('rail-help').textContent = layers.length ? 'Select a connection to open its dated chapter. Map layers combine different periods.' : 'No connections documented for the selected layers and filters.';
 }
 
+let groupEventList = [];
+let activeGroupEvent = -1;
+
+function selectGroupEvent(index, focusButton = false) {
+  if (!groupEventList[index]) return;
+  activeGroupEvent = index;
+  renderGroupEventSelection();
+  renderMapEntries();
+  zoomToSelection();
+  if (focusButton) byId('milestones').children[index]?.querySelector('button')?.scrollIntoView({block:'nearest'});
+}
+
+function renderGroupEventSelection() {
+  const event = groupEventList[activeGroupEvent];
+  const earlier = byId('earlier');
+  const later = byId('later');
+  earlier.textContent = 'Previous event';
+  later.textContent = 'Next event';
+  earlier.disabled = !groupEventList.length || activeGroupEvent===0;
+  later.disabled = !groupEventList.length || activeGroupEvent===groupEventList.length-1;
+  if (!event) return;
+  byId('year').value = event.date;
+  byId('map-date').textContent = event.label;
+  const buttons = byId('milestones').querySelectorAll('button');
+  buttons.forEach((button,index)=>{
+    if (index===activeGroupEvent) button.setAttribute('aria-current','true');
+    else button.removeAttribute('aria-current');
+  });
+  const {person,entry,chapter} = event;
+  const record = byId('record');
+  byId('active-heading').textContent = 'Group event';
+  record.replaceChildren(make('h3',event.label),make('p',event.date,'muted'),
+    make('p',(event.people ?? [person]).map(member=>member.name).join(', ')),
+    make('p',chapter?.summary || entry?.summary || ''));
+  const caution = chapter?.note || entry?.researchCaution;
+  if (caution) record.append(make('p',caution,'muted'));
+  if (chapter?.sources?.length) appendCitations(record,chapter.sources);
+  else if (entry?.source) appendCitations(record,[[entry.sourceLabel || 'Source',entry.source]]);
+  if (chapter) {
+    const open = make('button','Open full profile chapter','profile-link');
+    open.type = 'button';
+    open.addEventListener('click',()=>openProfile(person,event.index));
+    record.append(open);
+  }
+  const atlasEntry = entry ?? entries.find(item=>item.id===chapter?.atlasEntry);
+  if (atlasEntry && event.year!==undefined) appendTimelineLink(record,atlasEntry,event.year);
+}
+
 function renderPeopleGroupEvents(members) {
   const events = [];
   const timelineEvents = new Map();
@@ -96361,7 +96436,7 @@ function renderPeopleGroupEvents(members) {
       const entry = entries.find(item=>item.id===chapter.atlasEntry);
       const year = chapter.atlasYear ?? entry?.start;
       if (entry) linked.add(entry.id);
-      events.push({person,year,date:chapter.date,label:chapter.label,index});
+      events.push({person,year,date:chapter.date,label:chapter.label,index,chapter});
     }
     const milestones = entries.filter(entry=>entry.peopleMilestone?.profiles.includes(person.id))
       .map(entry=>({entry:entry.id,year:entry.peopleMilestone.year}));
@@ -96380,8 +96455,9 @@ function renderPeopleGroupEvents(members) {
     }
   }
   events.sort((a,b)=>(a.year ?? Infinity)-(b.year ?? Infinity) || comparePeopleLabels(a.person.name,b.person.name));
+  groupEventList = events;
   const list = byId('milestones');
-  for (const event of events) {
+  for (const [index,event] of events.entries()) {
     const row = make('li','');
     const button = make('button','');
     button.type = 'button';
@@ -96389,17 +96465,12 @@ function renderPeopleGroupEvents(members) {
     const title = shared ? event.entry.name : event.person.name + ' · ' + event.label;
     if (shared) button.title = event.people.map(person=>person.name).sort(comparePeopleLabels).join(', ');
     button.append(make('time',event.date),make('span',title));
-    button.addEventListener('click',()=>{
-      if (event.entry) {
-        showEra(timelineEra(event.entry,event.year).id);
-        jumpToTimelineRecord(event.entry,event.year);
-        zoomToSelection();
-      } else openProfile(event.person,event.index);
-    });
+    button.addEventListener('click',()=>selectGroupEvent(index));
     row.append(button);
     list.append(row);
   }
-  byId('rail-help').textContent = events.length ? 'Select an event to open its profile chapter or timeline entry.' : 'No events in the selected group.';
+  byId('rail-help').textContent = events.length ? 'Select an event, or use Previous and Next to browse this group.' : 'No events in the selected group.';
+  renderGroupEventSelection();
 }
 
 function sharedPeopleEvents(ids, focalIds = ids) {
@@ -96487,6 +96558,7 @@ function renderSharedPeopleEvents(events) {
 }
 
 function renderPeopleOverview() {
+  groupEventList = [];
   byId('hide-unrelated-peoples-option').hidden = !peopleMultiSelect || !selectedPeople.size;
   const region = byId('people-region');
   const branch = people.find(person=>person.id===byId('people-branch').value);
@@ -97554,9 +97626,17 @@ function peopleOverviewFocus() {
 }
 
 function currentMapFocus() {
-  if (peopleOverview || (profile && profileOverview)) return peopleOverviewFocus();
+  if (peopleOverview) {
+    const event = groupEventList[activeGroupEvent];
+    return event ? mapFocusForRecord(event.chapter ?? event.entry,event.chapter) : peopleOverviewFocus();
+  }
+  if (profile && profileOverview) return peopleOverviewFocus();
   const chapter = profile?.chapters[Number(slider.value)];
-  const record = chapter ?? selectedGeography ?? (!peopleOverview && entries.find(entry=>entry.id===selected));
+  const record = chapter ?? selectedGeography ?? entries.find(entry=>entry.id===selected);
+  return mapFocusForRecord(record,chapter);
+}
+
+function mapFocusForRecord(record,chapter) {
   if (!record?.center) return;
   const migration = record.migration;
   const route = record.historicalRiver || record.schematicCorridor || record.demographicRoute?.points || (migration
