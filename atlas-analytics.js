@@ -1,0 +1,74 @@
+(() => {
+  const measurementId = 'G-37K3YSN5LR';
+  const preferenceKey = 'africa-the-human-story:analytics';
+  const disabledKey = 'ga-disable-' + measurementId;
+  let preference;
+  try {
+    preference = localStorage.getItem(preferenceKey);
+  } catch {
+    return;
+  }
+
+  function startAnalytics() {
+    window[disabledKey] = false;
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      window.dataLayer.push(arguments);
+    }
+    gtag('js', new Date());
+    const page = new URL(location.pathname, location.origin);
+    page.pathname = page.pathname.replace(/\/index\.html$/, '/');
+    gtag('config', measurementId, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      cookie_path: '/africa-the-human-story/',
+      page_location: page.href,
+      page_referrer: document.referrer ? new URL(document.referrer).origin : ''
+    });
+
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+    document.head.append(tag);
+  }
+
+  if (preference === 'allow') startAnalytics();
+
+  window.addEventListener('storage', event => {
+    if (event.key === preferenceKey && event.newValue !== 'allow') window[disabledKey] = true;
+  });
+
+  if (window.self !== window.top) return;
+  const settings = document.getElementById('analytics-settings');
+  if (!settings && preference) return;
+
+  const panel = settings || document.createElement('aside');
+  if (!settings) {
+    panel.setAttribute('aria-label', 'Optional analytics');
+    panel.style.cssText = 'position:fixed;inset:auto 1rem 1rem auto;z-index:1000;max-width:min(23rem,calc(100% - 2rem));padding:.85rem 1rem;background:#11191c;color:#f0e9db;border:1px solid #566465;border-radius:.65rem;font:1rem/1.45 system-ui';
+    const description = document.createElement('p');
+    description.textContent = 'Allow optional Google Analytics page views?';
+    description.style.margin = '0 0 .6rem';
+    panel.append(description);
+    document.body.append(panel);
+  }
+
+  for (const [value, label] of [['allow', 'Allow analytics'], ['decline', 'Decline analytics']]) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+    button.style.cssText = 'margin:.15rem .4rem .15rem 0;padding:.4rem .65rem;color:#f0e9db;background:#18252b;border:1px solid #566465;border-radius:.35rem;cursor:pointer';
+    button.addEventListener('click', () => {
+      localStorage.setItem(preferenceKey, value);
+      if (value === 'decline') window[disabledKey] = true;
+      location.reload();
+    });
+    panel.append(button);
+  }
+
+  if (settings) {
+    const status = document.createElement('p');
+    status.textContent = preference === 'allow' ? 'Analytics is enabled in this browser.' : 'Analytics is off in this browser.';
+    panel.prepend(status);
+  }
+})();
