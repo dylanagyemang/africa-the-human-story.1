@@ -320,6 +320,12 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
  .map-toolbar{gap:.3rem;padding:.4rem}
  .map-toolbar label{font-size:0}
  .map-toolbar label select{font-size:.85rem}
+ /* Peoples filters: two columns of controls. Labels stay available to screen readers. */
+ #people-search{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem}
+ #people-search>label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ #people-search select,#people-search button{width:100%;min-width:0}
+ #people-search input,#people-directory,#people-selection-count{grid-column:1/-1}
+ #people-selection-count:empty{display:none}
 }
 /* On tablets and phones the legend sits below the map instead of covering it. */
 @media(max-width:1060px){
@@ -32165,7 +32171,29 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         32
       ],
       "region": "Lower and Upper Nile Valley, present-day Egypt",
-      "summary": "The Nile supported agriculture, transport, and settlement. This timeline spans early unification through the end of Ptolemaic rule, covering many dynasties and political changes.",
+      "summary": "Ancient Egypt was a kingdom of the lower Nile Valley and Delta, unified under a single king at the end of the fourth millennium BCE. Historians group its dynasties into the Old, Middle and New Kingdoms, separated by intermediate periods when rule was divided. Annual Nile floods watered the farmland, and the river carried people and goods between Upper and Lower Egypt. Kushite, Persian and Macedonian dynasties later ruled the country, and Roman annexation in 30 BCE ended Ptolemaic rule. The Egyptian language continued through these changes of rule and was later written in Demotic and Coptic.",
+      "period": "c. 3100–30 BCE · unification to Roman annexation",
+      "researchCaution": "Published chronologies place unification between about 3100 and 3000 BCE, and exact reign dates for the earlier periods remain debated. With political influence switched on, the shaded strip along the Nile is a schematic corridor of fixed width. It does not trace a documented boundary, and its southern end follows evidence for Egyptian control in Nubia.",
+      "evidenceClassification": "supported-reconstruction",
+      "reviewStatus": "Pending",
+      "editorialReviewNote": "The cited books are standard surveys proposed for checking this overview. Their text has not yet been consulted for this record, and the two-book cross-verification is pending.",
+      "citations": [
+       {
+        "title": "The Oxford History of Ancient Egypt",
+        "author": "Ian Shaw (editor)",
+        "publisher": "Oxford University Press",
+        "year": 2000,
+        "supports": "Dynastic periods, chronology and political history from unification to Roman annexation."
+       },
+       {
+        "title": "Ancient Egypt: Anatomy of a Civilization",
+        "author": "Barry J. Kemp",
+        "publisher": "Routledge",
+        "edition": "3",
+        "year": 2018,
+        "supports": "Early state formation, the Nile farming economy and settlement."
+       }
+      ],
       "sourceLabel": "University College London · Egyptian chronology",
       "source": "https://www.ucl.ac.uk/museums-static/digitalegypt/chronology/index.html",
       "era": "kingdoms",
@@ -70939,7 +70967,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
             27.3
           ],
           "mapLabel": "Egypt",
-          "summary": "The Nile supported agriculture, transport, and settlement. This timeline spans early unification through the end of Ptolemaic rule, covering many dynasties and political changes.",
+          "summary": "Ancient Egypt was a kingdom of the lower Nile Valley and Delta, unified under a single king at the end of the fourth millennium BCE. Historians group its dynasties into the Old, Middle and New Kingdoms, separated by intermediate periods when rule was divided. Annual Nile floods watered the farmland, and the river carried people and goods between Upper and Lower Egypt. Kushite, Persian and Macedonian dynasties later ruled the country, and Roman annexation in 30 BCE ended Ptolemaic rule. The Egyptian language continued through these changes of rule and was later written in Demotic and Coptic.",
           "note": "The dynasty timeline describes political rule. Local communities and languages had histories beyond each dynastic change.",
           "sources": [
             [
@@ -94891,9 +94919,11 @@ function placeMapLabels() {
   const clipped = rect=>rect.left<viewport.left || rect.right>viewport.right;
   const sideCost = (group,rect)=>(clipped(rect) ? 1000 : 0)+pinHits(group,rect);
   const labels = Array.from(byId('markers').querySelectorAll('.map-label'),label=>{
-    let rect = measure(label), flip = false;
+    let rect = measure(label), flip = false, shift;
     const group = label.parentNode;
     const pin = group.classList.contains('marker') && pins.get(group);
+    const priority = label.closest('[aria-pressed="true"],.story-site') ? 2
+      : label.closest('.political-site,[data-geography-study]') || label.classList.contains('comparison-region-label') ? 1 : 0;
     const cost = pin && rect.width ? sideCost(group,rect) : 0;
     if (cost) {
       const axis = pin.left+pin.right;
@@ -94903,9 +94933,14 @@ function placeMapLabels() {
         flip = true;
       }
     }
-    return {label,rect,flip,hits:rect.width ? pinHits(group,rect) : 0,
-      priority:label.closest('[aria-pressed="true"],.story-site') ? 2
-        : label.closest('.political-site,[data-geography-study]') || label.classList.contains('comparison-region-label') ? 1 : 0};
+    // A selected label too long for either side goes below its pin, moved sideways to fit.
+    if (priority===2 && pin && rect.width && clipped(rect)) {
+      const left = Math.max(viewport.left+2,Math.min(viewport.right-2-rect.width,(pin.left+pin.right-rect.width)/2));
+      const top = pin.bottom+2;
+      shift = [left-rect.left,top-rect.top];
+      rect = {left,right:left+rect.width,top,bottom:top+rect.height,width:rect.width,height:rect.height};
+    }
+    return {label,rect,flip,shift,priority,hits:rect.width ? pinHits(group,rect) : 0};
   });
   const oceanNames = Array.from(mapSvg.querySelectorAll('.water text'),measure).filter(rect=>rect.width);
   const flipAxes = new Map(labels.filter(item=>item.flip).map(({label})=>{
@@ -94930,6 +94965,12 @@ function placeMapLabels() {
     label.setAttribute('x',axis-Number(label.getAttribute('x')));
     label.setAttribute('text-anchor',label.getAttribute('text-anchor')==='end' ? 'start' : 'end');
     const {rect} = labels.find(item=>item.label===label);
+    mapBoxes.set(label,{x:(rect.left-ctm.e)/ctm.a,y:(rect.top-ctm.f)/ctm.d,width:rect.width/ctm.a,height:rect.height/ctm.d});
+  }
+  for (const {label,rect,shift} of labels) {
+    if (!shift) continue;
+    label.setAttribute('x',Number(label.getAttribute('x'))+shift[0]/ctm.a);
+    label.setAttribute('y',Number(label.getAttribute('y'))+shift[1]/ctm.d);
     mapBoxes.set(label,{x:(rect.left-ctm.e)/ctm.a,y:(rect.top-ctm.f)/ctm.d,width:rect.width/ctm.a,height:rect.height/ctm.d});
   }
   for (const [label,show] of shown) label.toggleAttribute('data-label-hidden',!show);
@@ -96585,32 +96626,62 @@ function loadTexture(name) {
   textures.set(name,promise);
   return promise;
 }
-function drawSphere(texture) {
-  const {width,height} = canvas;
-  const img = globeContext.createImageData(width,height);
-  const radius = sphereRadius();
-  const lon = sphere.lon*rad, lat = sphere.lat*rad;
-  const sinLat = Math.sin(lat), cosLat = Math.cos(lat);
+// The globe is painted pixel by pixel. Each pixel's place on the sphere depends only on the
+// globe's size, so it is worked out once per size and reused while the globe turns.
+let sphereGeometry, globeMovedAt = -Infinity, globeSettle;
+const globeLowRes = document.createElement('canvas');
+function sphereGeometryFor(width,height,radius) {
+  if (sphereGeometry?.width===width && sphereGeometry.height===height && sphereGeometry.radius===radius) return sphereGeometry;
+  const pixels = [], nxs = [], nys = [], zs = [];
   for (let y=0;y<height;y++) {
     const ny = (height/2-y)/radius;
     for (let x=0;x<width;x++) {
       const nx = (x-width/2)/radius;
       const sum = nx*nx+ny*ny;
       if (sum > 1) continue;
-      const z = Math.sqrt(1-sum);
-      const phi = Math.asin(Math.max(-1,Math.min(1,ny*cosLat+z*sinLat)));
-      const lambda = lon+Math.atan2(nx,z*cosLat-ny*sinLat);
-      const tx = ((Math.floor((lambda/(2*Math.PI)+.5)*texture.width)%texture.width)+texture.width)%texture.width;
-      const ty = Math.min(texture.height-1,Math.floor((.5-phi/Math.PI)*texture.height));
-      const src = (ty*texture.width+tx)*4, dst = (y*width+x)*4;
-      const shade = .64+.36*z;
-      img.data[dst]=texture.data[src]*shade;
-      img.data[dst+1]=texture.data[src+1]*shade;
-      img.data[dst+2]=texture.data[src+2]*shade;
-      img.data[dst+3]=255;
+      pixels.push(y*width+x); nxs.push(nx); nys.push(ny); zs.push(Math.sqrt(1-sum));
     }
   }
-  globeContext.putImageData(img,0,0);
+  const image = new ImageData(width,height);
+  sphereGeometry = {width,height,radius,image,out:new Uint32Array(image.data.buffer),
+    pixels:Int32Array.from(pixels),nx:Float64Array.from(nxs),ny:Float64Array.from(nys),z:Float64Array.from(zs)};
+  return sphereGeometry;
+}
+function drawSphere(texture) {
+  const {width,height} = canvas;
+  // Paint at half resolution while the globe is moving, then once more at full resolution.
+  const moving = performance.now()-globeMovedAt < 180;
+  if (moving) {
+    clearTimeout(globeSettle);
+    globeSettle = setTimeout(scheduleMap,200);
+  }
+  const step = moving ? 2 : 1;
+  const geometry = sphereGeometryFor(Math.ceil(width/step),Math.ceil(height/step),sphereRadius()/step);
+  const {pixels,nx,ny,z,out} = geometry;
+  const source = texture.pixels ??= new Uint32Array(texture.data.buffer);
+  const tw = texture.width, th = texture.height;
+  const lon = sphere.lon*rad, lat = sphere.lat*rad;
+  const sinLat = Math.sin(lat), cosLat = Math.cos(lat);
+  for (let i=0;i<pixels.length;i++) {
+    const phi = Math.asin(Math.max(-1,Math.min(1,ny[i]*cosLat+z[i]*sinLat)));
+    const lambda = lon+Math.atan2(nx[i],z[i]*cosLat-ny[i]*sinLat);
+    let tx = Math.floor((lambda/(2*Math.PI)+.5)*tw)%tw;
+    if (tx<0) tx += tw;
+    const ty = Math.min(th-1,Math.floor((.5-phi/Math.PI)*th));
+    const color = source[ty*tw+tx], shade = .64+.36*z[i];
+    // Pixels are stored as little-endian RGBA words.
+    out[pixels[i]] = 0xff000000 | (((color>>>16 & 255)*shade+.5) << 16) |
+      (((color>>>8 & 255)*shade+.5) << 8) | ((color & 255)*shade+.5);
+  }
+  if (step===1) {
+    globeContext.putImageData(geometry.image,0,0);
+  } else {
+    globeLowRes.width = geometry.width;
+    globeLowRes.height = geometry.height;
+    globeLowRes.getContext('2d').putImageData(geometry.image,0,0);
+    globeContext.clearRect(0,0,width,height);
+    globeContext.drawImage(globeLowRes,0,0,width,height);
+  }
   if (!byId('borders').checked) return;
   globeContext.strokeStyle='#dfddc185';
   globeContext.lineWidth=1;
@@ -96686,6 +96757,7 @@ function zoomMap(factor,anchor) {
   const camera=globeMode?sphere:flat;
   const previous=camera.zoom;
   camera.zoom=Math.max(1,Math.min(globeMode?6:12,previous*factor));
+  if (globeMode) globeMovedAt = performance.now();
   if (!globeMode) {
     const delta=1/previous-1/flat.zoom;
     clampFlatCenter(flat.x+(anchor?.[0] ?? 0)*delta,flat.y+(anchor?.[1] ?? 0)*delta);
@@ -96694,6 +96766,7 @@ function zoomMap(factor,anchor) {
 }
 function moveMap(dx,dy) {
   if (globeMode) {
+    globeMovedAt = performance.now();
     sphere.lon-=dx*.23/sphere.zoom;
     sphere.lat=Math.max(-80,Math.min(80,sphere.lat+dy*.23/sphere.zoom));
   } else if (flat.zoom>1) {
