@@ -1,4 +1,4 @@
-# Africa: The Human Story
+# Africa: The Human Story™
 
 An interactive historical atlas of African peoples, civilizations, and archaeological sites. Modern borders are off by default and available for geographic orientation.
 
@@ -23,3 +23,11 @@ Use an ISO date such as `YYYY-MM-DD` in `lastReviewed` only when an editorial re
 Map boundaries and shaded relief are from [Natural Earth](https://www.naturalearthdata.com/).
 Host at https://rioocode.github.io/africa-the-human-story/
 
+
+## Founder and intellectual property
+
+Founded and created by Rita Dukuray.
+
+Africa: The Human Story™. All rights reserved in original project materials by their respective copyright owners. No general license for reproduction, redistribution or commercial reuse is granted, except where expressly authorized or permitted by law or applicable platform terms. Third-party materials retain their applicable rights and licenses.
+
+See [RIGHTS.md](RIGHTS.md) for the project rights and contribution policy.
