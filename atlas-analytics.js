@@ -43,12 +43,16 @@
   if (!settings && preference) return;
 
   const panel = settings || document.createElement('aside');
+  // On phones the prompt is a compact bar so it covers less of the map.
+  const compact = !settings && matchMedia('(max-width: 650px)').matches;
   if (!settings) {
     panel.setAttribute('aria-label', 'Optional analytics');
-    panel.style.cssText = 'position:fixed;inset:auto 1rem 1rem auto;z-index:1000;max-width:min(23rem,calc(100% - 2rem));padding:.85rem 1rem;background:#11191c;color:#f0e9db;border:1px solid #566465;border-radius:.65rem;font:1rem/1.45 system-ui';
+    panel.style.cssText = compact
+      ? 'position:fixed;inset:auto .5rem .5rem .5rem;z-index:1000;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .4rem;padding:.45rem .6rem;background:#11191c;color:#f0e9db;border:1px solid #566465;border-radius:.55rem;font:.85rem/1.35 system-ui'
+      : 'position:fixed;inset:auto 1rem 1rem auto;z-index:1000;max-width:min(23rem,calc(100% - 2rem));padding:.85rem 1rem;background:#11191c;color:#f0e9db;border:1px solid #566465;border-radius:.65rem;font:1rem/1.45 system-ui';
     const description = document.createElement('p');
     description.textContent = 'Allow optional Google Analytics page views?';
-    description.style.margin = '0 0 .6rem';
+    description.style.margin = compact ? '0' : '0 0 .6rem';
     panel.append(description);
     document.body.append(panel);
   }
@@ -57,7 +61,8 @@
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = label;
-    button.style.cssText = 'margin:.15rem .4rem .15rem 0;padding:.4rem .65rem;color:#f0e9db;background:#18252b;border:1px solid #566465;border-radius:.35rem;cursor:pointer';
+    button.style.cssText = (compact ? 'margin:0;padding:.3rem .55rem;font:inherit;' : 'margin:.15rem .4rem .15rem 0;padding:.4rem .65rem;') +
+      'color:#f0e9db;background:#18252b;border:1px solid #566465;border-radius:.35rem;cursor:pointer';
     button.addEventListener('click', () => {
       localStorage.setItem(preferenceKey, value);
       if (value === 'decline') window[disabledKey] = true;
