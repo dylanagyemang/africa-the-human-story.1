@@ -287,6 +287,39 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 .profile-chapter-picker{max-width:100%;width:100%;margin:.25rem 0}
 .profile-section h4{margin:.55rem 0;color:var(--gold)}
 @media(pointer:coarse){#batch-catalog :is(button,input,select),.profile-tabs button,.profile-trail button,.profile-chapter-picker{min-height:44px}}
+/* Compact layout: bring the map higher and let it fill the available height. */
+.mast{padding:.6rem 0 .5rem}
+.era{min-height:3.2rem;padding:.42rem .5rem}
+.timeline{display:grid;padding:.5rem 1rem .6rem}
+.timeline input{margin:.3rem 0 .1rem}
+.timeline .extents{grid-row:4;grid-column:1}
+.timeline .controls{grid-row:4;grid-column:1;justify-self:center;margin:0}
+.chapter-track button{background:#18252b;color:var(--muted);border-top:3px solid #566465;border-left:1px solid #0b1114;overflow:hidden;text-overflow:ellipsis;padding:.22rem .35rem;font-size:.72rem}
+.chapter-track button:hover{background:#22323a;color:var(--ink)}
+.chapter-track button[aria-pressed=true]{border-top-color:var(--gold);background:#302817}
+.chapter-track button.compact .chapter-name{display:none}
+#back-map-view:disabled{display:none}
+/* Dragging the map pans it: never start a text selection on map labels. */
+.map svg{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.map-layers{flex-basis:auto}
+@media(min-width:651px){.map svg{height:auto;aspect-ratio:650/640;max-height:clamp(380px,calc(100vh - 8.5rem),880px)}}
+.active{display:grid;max-height:12rem}
+.active button{text-align:left}
+@media(max-width:650px){
+ .mast{gap:.45rem;padding:.5rem 0 .4rem}
+ .brand{font-size:1.4rem}
+ .view-controls{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+ .view-controls>*{flex:none;padding:.4rem .6rem}
+ .eras{display:flex;overflow-x:auto;scrollbar-width:none}
+ .era{flex:none;min-height:0;padding:.45rem .75rem}
+ .era small:last-child{display:none}
+ .timeline .extents{grid-row:auto}
+ .timeline .controls{grid-row:auto;margin-top:.35rem;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;justify-self:stretch;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+ .controls button{flex:none;padding:.35rem .55rem}
+ .map-toolbar{gap:.3rem;padding:.4rem}
+ .map-toolbar label{font-size:0}
+ .map-toolbar label select{font-size:.85rem}
+}
 </style>
 </head>
 <body>
@@ -92408,7 +92441,8 @@ function renderEraChapters() {
   for (const [index,{label,start,end}] of chapters.entries()) {
     const last = era.id==='modern' && end===era.end ? 'Present' : formatYear(end);
     const caption = label + ' · ' + formatYear(start) + '–' + last;
-    const button = make('button',numerals[index]);
+    const button = make('button','');
+    button.append(make('span',numerals[index]),make('span',' · '+label,'chapter-name'));
     button.type = 'button';
     button.dataset.chapter = start;
     button.title = caption;
@@ -92416,7 +92450,15 @@ function renderEraChapters() {
     button.addEventListener('click',()=>selectTimelineChapter(String(start)));
     track.append(button);
   }
+  requestAnimationFrame(fitChapterNames);
 }
+// Show a chapter's name beside its numeral only where the segment is wide enough.
+function fitChapterNames() {
+  for (const button of byId('chapter-track').children) {
+    button.classList.toggle('compact',button.clientWidth<120);
+  }
+}
+new ResizeObserver(fitChapterNames).observe(byId('chapter-track'));
 
 function selectedMilestoneTopic() {
   return timelinePane==='milestones' ? byId('milestone-topic').value : '';
@@ -92454,6 +92496,7 @@ function renderTimelineMilestones() {
     button.append(make('time',date), document.createTextNode(stop.label));
     button.addEventListener('click',()=>{
       jumpToTimelineRecord(entry,stop.year);
+      zoomToSelection();
       const publication = batchPublications.get(stop.entry);
       if (publication) showBatchPublication(publication);
     });
@@ -92492,6 +92535,12 @@ function showEra(id) {
   byId('political-influence-option').hidden = !['kingdoms','modern'].includes(era.id);
   byId('prehistoric-routes-option').hidden = era.id!=='farmers';
   for (const button of byId('eras').children) button.setAttribute('aria-pressed', button.dataset.era === id);
+  // On narrow screens the era bar scrolls sideways: keep the selected era in view.
+  const eraBar = byId('eras'), eraButton = eraBar.querySelector('[aria-pressed="true"]');
+  if (eraButton && eraBar.scrollWidth>eraBar.clientWidth) {
+    const bar = eraBar.getBoundingClientRect(), box = eraButton.getBoundingClientRect();
+    eraBar.scrollBy({left:box.left-bar.left-(bar.width-box.width)/2,behavior:'smooth'});
+  }
   slider.min = toPosition(era.start);
   slider.max = toPosition(era.end);
   byId('first-year').textContent = formatYear(era.start, era.id === 'hunter' ? 'BCE' : undefined);
@@ -92814,7 +92863,10 @@ function render() {
     button.type = 'button';
     button.dataset.entry = entry.id;
     button.setAttribute('aria-pressed',entry.id === selected);
-    button.addEventListener('click', () => selectEntry(entry.id));
+    button.addEventListener('click', () => {
+      selectEntry(entry.id);
+      zoomToSelection();
+    });
     byId('active').append(button);
   }
   if (focusedId) {
@@ -94707,27 +94759,100 @@ function drawPoliticalInfluence(markers,sites,snapshot) {
   }
 }
 
+function setMapLabelScale() {
+  // Cancel the flat viewBox magnification for labels. Globe zoom leaves SVG text size fixed.
+  // On small screens the whole map is scaled down: keep 16px labels at least 12px on screen.
+  const fitted = Math.min(mapSvg.clientWidth/650,mapSvg.clientHeight/640) || 1;
+  const scale = String((globeMode ? 1 : 1/flat.zoom)*Math.max(1,.75/fitted));
+  if (mapSvg.style.getPropertyValue('--map-label-scale')!==scale) mapSvg.style.setProperty('--map-label-scale',scale);
+}
+// Label and pin boxes in map units. Markers are rebuilt on every redraw, so a pan can reuse
+// these boxes instead of measuring every label again.
+let mapBoxes = new WeakMap(), mapBoxScale;
 function placeMapLabels() {
+  setMapLabelScale();
   const zoom = globeMode ? sphere.zoom : flat.zoom;
   map.classList.toggle('show-local-labels',zoom>=2);
+  // Measure everything before changing any label: measuring after each change forces a
+  // fresh layout per label, which made panning slow in the busier eras.
   const viewport = mapSvg.getBoundingClientRect();
   const limit = Math.floor((viewport.width<600 ? 5 : 9)*Math.max(1,zoom));
-  const labels = Array.from(byId('markers').querySelectorAll('.map-label'),label=>({
-    label,rect:label.getBoundingClientRect(),
-    priority:label.closest('[aria-pressed="true"],.story-site') ? 2
-      : label.closest('.political-site,[data-geography-study]') || label.classList.contains('comparison-region-label') ? 1 : 0
+  const ctm = mapSvg.getScreenCTM();
+  const scaleKey = [ctm.a,ctm.d,mapSvg.style.getPropertyValue('--map-label-scale'),
+    map.classList.contains('show-local-labels'),globeMode].join(' ');
+  if (scaleKey!==mapBoxScale) {
+    mapBoxes = new WeakMap();
+    mapBoxScale = scaleKey;
+  }
+  const measure = element=>{
+    let box = mapBoxes.get(element);
+    if (!box) {
+      const rect = element.getBoundingClientRect();
+      box = {x:(rect.left-ctm.e)/ctm.a,y:(rect.top-ctm.f)/ctm.d,width:rect.width/ctm.a,height:rect.height/ctm.d};
+      mapBoxes.set(element,box);
+    }
+    const left = ctm.e+box.x*ctm.a, top = ctm.f+box.y*ctm.d;
+    return {left,top,right:left+box.width*ctm.a,bottom:top+box.height*ctm.d,width:box.width*ctm.a,height:box.height*ctm.d};
+  };
+  const pins = new Map();
+  for (const pin of byId('markers').querySelectorAll('.marker .pin')) {
+    const group = pin.closest('.marker');
+    if (!pins.has(group)) pins.set(group,measure(pin));
+  }
+  const pinHits = (group,rect)=>{
+    let hits = 0;
+    for (const [other,pin] of pins) {
+      if (other!==group && rect.left<pin.right && rect.right>pin.left && rect.top<pin.bottom && rect.bottom>pin.top) hits++;
+    }
+    return hits;
+  };
+  // Move a marker label to the other side of its pin when that keeps it inside the map
+  // or covers fewer neighbouring pins. A flipped label mirrors its box around the pin.
+  const clipped = rect=>rect.left<viewport.left || rect.right>viewport.right;
+  const sideCost = (group,rect)=>(clipped(rect) ? 1000 : 0)+pinHits(group,rect);
+  const labels = Array.from(byId('markers').querySelectorAll('.map-label'),label=>{
+    let rect = measure(label), flip = false;
+    const group = label.parentNode;
+    const pin = group.classList.contains('marker') && pins.get(group);
+    const cost = pin && rect.width ? sideCost(group,rect) : 0;
+    if (cost) {
+      const axis = pin.left+pin.right;
+      const flipped = {left:axis-rect.right,right:axis-rect.left,top:rect.top,bottom:rect.bottom,width:rect.width,height:rect.height};
+      if (!clipped(flipped) && sideCost(group,flipped)<cost) {
+        rect = flipped;
+        flip = true;
+      }
+    }
+    return {label,rect,flip,hits:rect.width ? pinHits(group,rect) : 0,
+      priority:label.closest('[aria-pressed="true"],.story-site') ? 2
+        : label.closest('.political-site,[data-geography-study]') || label.classList.contains('comparison-region-label') ? 1 : 0};
+  });
+  const oceanNames = Array.from(mapSvg.querySelectorAll('.water text'),measure).filter(rect=>rect.width);
+  const flipAxes = new Map(labels.filter(item=>item.flip).map(({label})=>{
+    const box = label.parentNode.querySelector('.pin').getBBox();
+    return [label,2*(box.x+box.width/2)];
   }));
-  labels.sort((a,b)=>b.priority-a.priority);
+  // Within each priority, prefer labels that leave neighbouring pins uncovered.
+  labels.sort((a,b)=>b.priority-a.priority || a.hits-b.hits);
   const placed = [];
+  const shown = new Map();
   for (const {label,rect,priority} of labels) {
     const inView = rect.width>0 && rect.height>0 && rect.right>viewport.left &&
       rect.left<viewport.right && rect.bottom>viewport.top && rect.top<viewport.bottom;
-    const overlaps = placed.some(other=>rect.left<other.right+4 && rect.right+4>other.left &&
+    const fullyInView = rect.left>=viewport.left && rect.right<=viewport.right && rect.top>=viewport.top && rect.bottom<=viewport.bottom;
+    const overlaps = placed.concat(oceanNames).some(other=>rect.left<other.right+4 && rect.right+4>other.left &&
       rect.top<other.bottom+3 && rect.bottom+3>other.top);
-    const show = inView && (priority===2 || (placed.length<limit && !overlaps));
-    label.toggleAttribute('data-label-hidden',!show);
+    const show = inView && (priority===2 || (fullyInView && placed.length<limit && !overlaps));
+    shown.set(label,show);
     if (show) placed.push(rect);
   }
+  for (const [label,axis] of flipAxes) {
+    label.setAttribute('x',axis-Number(label.getAttribute('x')));
+    label.setAttribute('text-anchor',label.getAttribute('text-anchor')==='end' ? 'start' : 'end');
+    const {rect} = labels.find(item=>item.label===label);
+    mapBoxes.set(label,{x:(rect.left-ctm.e)/ctm.a,y:(rect.top-ctm.f)/ctm.d,width:rect.width/ctm.a,height:rect.height/ctm.d});
+  }
+  for (const [label,show] of shown) label.toggleAttribute('data-label-hidden',!show);
 }
 
 function renderMapEntries() {
@@ -95399,6 +95524,7 @@ function renderPeopleGroupEvents(members) {
       if (event.entry) {
         showEra(timelineEra(event.entry,event.year).id);
         jumpToTimelineRecord(event.entry,event.year);
+        zoomToSelection();
       } else openProfile(event.person,event.index);
     });
     row.append(button);
@@ -96421,17 +96547,21 @@ function drawSphere(texture) {
   }
   globeContext.stroke();
 }
-async function refreshMap() {
+async function refreshMap(panOnly = false) {
   const base = baseSelect.value;
   globeMode = dimensionSelect.value === 'globe';
   map.dataset.base = base;
   map.classList.toggle('globe-mode',globeMode);
   const zoom = globeMode ? sphere.zoom : flat.zoom;
   map.classList.toggle('zoomed',zoom>=1.45);
-  // Cancel the flat viewBox magnification for labels. Globe zoom leaves SVG text size fixed.
-  mapSvg.style.setProperty('--map-label-scale',globeMode ? 1 : 1/zoom);
+  setMapLabelScale();
   mapSvg.style.setProperty('--map-pin-scale',mapPinScale());
   mapSvg.setAttribute('viewBox',globeMode?'0 0 650 640':`${flat.x-325/zoom} ${flat.y-320/zoom} ${650/zoom} ${640/zoom}`);
+  // Panning the flat map only shifts the viewBox: markers keep their positions and sizes.
+  if (panOnly && !globeMode) {
+    placeMapLabels();
+    return;
+  }
   renderMapEntries();
   if (!globeMode || loadingTexture) return;
   loadingTexture=true;
@@ -96445,9 +96575,16 @@ async function refreshMap() {
     if (globeMode && base!==baseSelect.value) scheduleMap();
   }
 }
-function scheduleMap() {
+let mapNeedsDraw = false;
+function scheduleMap(panOnly = false) {
+  if (!panOnly) mapNeedsDraw = true;
   if (frame) return;
-  frame=requestAnimationFrame(() => { frame=0; refreshMap(); });
+  frame=requestAnimationFrame(() => {
+    frame=0;
+    const panOnlyFrame = !mapNeedsDraw;
+    mapNeedsDraw = false;
+    refreshMap(panOnlyFrame);
+  });
 }
 function clampFlatCenter(x=flat.x,y=flat.y) {
   const padX=325/flat.zoom, padY=320/flat.zoom;
@@ -96482,7 +96619,7 @@ function moveMap(dx,dy) {
   } else if (flat.zoom>1) {
     clampFlatCenter(flat.x-dx/flat.zoom,flat.y-dy/flat.zoom);
   }
-  scheduleMap();
+  scheduleMap(!globeMode);
 }
 
 function currentMapFocus() {
@@ -96503,6 +96640,11 @@ function currentMapFocus() {
   return {label:'Zoom to site',points:[record.center]};
 }
 
+// Side-panel selections frame the chosen record the same way as the Zoom to site button.
+function zoomToSelection() {
+  const focus = currentMapFocus();
+  if (focus) fitMapRecord(focus);
+}
 function fitMapRecord({points,label}) {
   const flatPoints = points.map(point=>flatMapPoint(...point));
   if (!globeMode && flatPoints.some(([x,y])=>x<0 || x>650 || y<0 || y>640)) {
