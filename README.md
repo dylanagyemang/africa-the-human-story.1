@@ -4,13 +4,17 @@ An interactive historical atlas of African peoples, civilizations, and archaeolo
 
 ## Explore the atlas
 
-Download or clone this repository, then open [index.html](index.html) in a web browser. The atlas runs as a standalone webpage with no installation or build step.
+Download or clone this repository and open [index.html](index.html) in a web browser. The atlas runs as a standalone webpage with no installation or build step.
 
-- **Timeline** spans six eras. Drag the slider to explore mapped records and use the **Milestones** tab to filter by topic.
-- **Peoples** includes historical communities and prehistoric archaeological profiles. Use the directory to open a profile or select several peoples on the map.
-- **Books & references** includes a bibliography, recommended Holocene reading, and sources drawn from Timeline and Peoples. Open a source’s **Atlas topics** to find linked records or profiles.
+The atlas database contains 1,066 timeline entries, 272 Peoples profiles, and 404 book catalog records. Search for a place, people, or topic to get started. Try the seasonal lake settlements at Nabta Playa, the Dufuna dugout canoe, early Egyptian writing at Abydos, or Ghana's independence.
 
-Coverage is uneven. West Africa has the most detailed political and trade histories, while parts of Central Africa, the western Indian Ocean and several histories of decolonization have fewer records. Dates and map locations are approximate where indicated. A source link records supporting material, while cross-verification requires checking the claim against two independent published academic books.
+- **Timeline** spans six eras, from Human Origins to Africa & the Modern World. Choose an era and drag the horizontal timeline to see records at the selected date. Use **Milestones** to filter by topic.
+- **Peoples** covers historical communities and prehistoric archaeological profiles. Open a profile from the directory or select multiple peoples to compare their locations on the map.
+- **Map** offers Standard, Satellite, and Terrain basemaps and a choice of a 2D map or a 3D globe. Use the color-coded legend to identify regions and **Layers** to show details such as modern borders, waterways, trade routes, and historical geography.
+- **Guided journeys** connect related records through a series of stops, with branches for exploring linked topics.
+- **Books & references** includes the book catalog, recommended Holocene reading, and sources linked to Timeline and Peoples. Open a source's **Atlas topics** to find related records and profiles.
+
+Coverage varies by region and era. Dates and mapped locations are approximate where indicated, and the map offers a separate layer for preliminary archaeological records. Cross-verifying a claim requires checking it against two independent published academic books.
 
 Read [About the Atlas](about.html) for the editorial methodology and how to submit corrections.
 

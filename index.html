@@ -339,6 +339,9 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
  .map-toolbar{gap:.3rem;padding:.4rem}
  .map-toolbar label{font-size:0}
  .map-toolbar label select{font-size:.85rem}
+ /* The layer panel's labels are the only names for its checkboxes: keep them visible. */
+ .map-toolbar .map-layer-controls label{font-size:.85rem}
+ .map-layer-controls{gap:.5rem .9rem}
  /* Peoples filters: two columns of controls. Labels stay available to screen readers. */
  #people-search{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem}
  #people-search>label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -735,6 +738,310 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     }
   ],
   "entries": [
+    {
+      "id": "mossi-sack-timbuktu",
+      "name": "Mossi forces sack Timbuktu",
+      "start": 1430,
+      "end": 1430,
+      "period": "c. 1430 CE in one reconstruction; other dates proposed",
+      "center": [
+        -3,
+        16.77
+      ],
+      "region": "Timbuktu, Mali",
+      "summary": "Mossi forces plundered Timbuktu during the era of Mali influence on the Niger Bend. Nehemia Levtzion places the sack around 1430. Michel Izard discusses the conventional date of c. 1337 and a separate raid at Benka shortly before the Tuareg takeover of Timbuktu in 1433-1434.",
+      "researchCaution": "The timeline pin uses the fifteenth-century reconstruction. The chronicles and later reconstructions leave the year and the attackers' relationship to the later kingdom of Yatenga uncertain.",
+      "era": "kingdoms",
+      "kind": "event",
+      "mapLabel": "Mossi forces sack Timbuktu",
+      "peopleContext": [
+        "mossi"
+      ],
+      "sourceLabel": "Nehemia Levtzion, The Cambridge History of Africa, vol. 3, p. 425",
+      "source": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=439",
+      "additionalSources": [
+        [
+          "Michel Izard, General History of Africa, vol. IV, Niger Bend and Volta basin",
+          "https://pronacampo.mec.gov.br/images/pdf/hga_IV_africa_do_seculo_XII_ao_XVI.pdf#page=260"
+        ]
+      ],
+      "reviewStatus": "Pending",
+      "editorialReviewNote": "Source passages consulted for this journey. Editorial review is pending.",
+      "relatedTimeline": [
+        {
+          "entry": "tuareg-take-timbuktu",
+          "year": 1433
+        }
+      ]
+    },
+    {
+      "id": "songhai-takes-timbuktu",
+      "name": "Sunni Ali takes Timbuktu",
+      "start": 1468,
+      "end": 1468,
+      "center": [
+        -3,
+        16.77
+      ],
+      "region": "Timbuktu, Mali",
+      "summary": "Sunni Ali took Timbuktu from Tuareg control as Songhai expanded along the Middle Niger. The city had previously passed from Mali to the Tuareg. Songhai and Mossi forces continued to contest the southern approaches to the Niger Bend.",
+      "peopleContext": [
+        "mossi",
+        "songhai-people",
+        "tuareg"
+      ],
+      "era": "kingdoms",
+      "kind": "event",
+      "mapLabel": "Sunni Ali takes Timbuktu",
+      "period": "1468 CE",
+      "sourceLabel": "Nehemia Levtzion, The Cambridge History of Africa, vol. 3, p. 425",
+      "source": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=439",
+      "additionalSources": [
+        [
+          "OpenStax, World History, Volume 2, The Songhai Empire",
+          "https://openstax.org/books/world-history-volume-2/pages/3-2-the-songhai-empire"
+        ]
+      ],
+      "reviewStatus": "Pending",
+      "editorialReviewNote": "Source passages consulted for this journey. Editorial review is pending.",
+      "relatedTimeline": [
+        {
+          "entry": "songhai",
+          "year": 1468
+        },
+        {
+          "entry": "tuareg-take-timbuktu",
+          "year": 1433
+        }
+      ]
+    },
+    {
+      "id": "mossi-walata-1480",
+      "name": "Mossi forces take Walata",
+      "start": 1480,
+      "end": 1480,
+      "center": [
+        -7.0333,
+        17.3
+      ],
+      "region": "Walata (Oualata), Mauritania",
+      "summary": "After attacking Sama in the late 1470s, Mossi forces besieged and entered the caravan town of Walata in 1480. They withdrew, and defenders recovered prisoners taken in the attack.",
+      "researchCaution": "The marker shows the town of Walata. The route taken by the army is uncertain.",
+      "era": "kingdoms",
+      "kind": "event",
+      "mapLabel": "Mossi forces take Walata",
+      "period": "1480 CE",
+      "peopleContext": [
+        "mossi",
+        "songhai-people"
+      ],
+      "sourceLabel": "Nehemia Levtzion, The Cambridge History of Africa, vol. 3, p. 425",
+      "source": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=439",
+      "additionalSources": [
+        [
+          "Michel Izard, General History of Africa, vol. IV, Niger Bend and Volta basin",
+          "https://pronacampo.mec.gov.br/images/pdf/hga_IV_africa_do_seculo_XII_ao_XVI.pdf#page=260"
+        ],
+        [
+          "UNESCO World Heritage Centre, location of Oualata",
+          "https://whc.unesco.org/en/list/750/maps/"
+        ]
+      ],
+      "reviewStatus": "Pending",
+      "editorialReviewNote": "Source passages consulted for this journey. Editorial review is pending.",
+      "relatedTimeline": [
+        {
+          "entry": "songhai-mossi-kobi",
+          "year": 1483
+        }
+      ]
+    },
+    {
+      "id": "songhai-mossi-kobi",
+      "name": "Sunni Ali defeats Mossi forces near Lake Debo",
+      "start": 1483,
+      "end": 1484,
+      "center": [
+        -4.15,
+        15.02
+      ],
+      "region": "Middle Niger near Lake Debo, Mali (regional reference)",
+      "summary": "Songhai forces under Sunni Ali defeated the Mossi in the battle known as Kobi or Djiniki-Tooi. The Mossi retreated and Songhai troops pursued them into Mossi country. The defeat checked Mossi advances toward the Niger Bend, while Mossi polities retained their own rulers.",
+      "researchCaution": "Published accounts place the encounter south of Lake Debo. The marker represents the wider area, and the battle site is uncertain.",
+      "era": "kingdoms",
+      "kind": "event",
+      "mapLabel": "Sunni Ali defeats Mossi forces near Lake Debo",
+      "period": "1483-1484 CE",
+      "peopleContext": [
+        "mossi",
+        "songhai-people"
+      ],
+      "sourceLabel": "Nehemia Levtzion, The Cambridge History of Africa, vol. 3, p. 425",
+      "source": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=439",
+      "additionalSources": [
+        [
+          "Michel Izard, General History of Africa, vol. IV, Niger Bend and Volta basin",
+          "https://pronacampo.mec.gov.br/images/pdf/hga_IV_africa_do_seculo_XII_ao_XVI.pdf#page=260"
+        ]
+      ],
+      "reviewStatus": "Pending",
+      "editorialReviewNote": "Source passages consulted for this journey. Editorial review is pending.",
+      "relatedTimeline": [
+        {
+          "entry": "mossi-walata-1480",
+          "year": 1480
+        },
+        {
+          "entry": "askia-mossi-campaign",
+          "year": 1498
+        }
+      ]
+    },
+    {
+      "id": "askia-mossi-campaign",
+      "name": "Askia Muhammad campaigns against the Mossi",
+      "start": 1497,
+      "end": 1498,
+      "center": [
+        -2.42,
+        13.58
+      ],
+      "region": "Northern Mossi country (Yatenga regional reference)",
+      "summary": "Askia Muhammad framed his offensive in Islamic terms and defeated forces led by the Mossi ruler named Naasira in historical accounts. The campaign devastated his capital and resulted in captives. Later Askias mounted further campaigns, and Mossi kingdoms continued under their own rulers.",
+      "researchCaution": "The marker represents northern Mossi country. The record leaves the location of Naasira's capital uncertain and supplies no evidence of general conversion or permanent Songhai rule over the Mossi kingdoms.",
+      "era": "kingdoms",
+      "kind": "event",
+      "mapLabel": "Askia Muhammad campaigns against the Mossi",
+      "period": "1497-1498 CE",
+      "peopleContext": [
+        "mossi",
+        "songhai-people"
+      ],
+      "sourceLabel": "Michel Izard, General History of Africa, vol. IV, Niger Bend and Volta basin",
+      "source": "https://pronacampo.mec.gov.br/images/pdf/hga_IV_africa_do_seculo_XII_ao_XVI.pdf#page=260",
+      "additionalSources": [
+        [
+          "OpenStax, World History, Volume 2, The Songhai Empire",
+          "https://openstax.org/books/world-history-volume-2/pages/3-2-the-songhai-empire"
+        ]
+      ],
+      "reviewStatus": "Pending",
+      "editorialReviewNote": "Source passages consulted for this journey. Editorial review is pending.",
+      "relatedTimeline": [
+        {
+          "entry": "songhai-askia-islam",
+          "year": 1498
+        },
+        {
+          "entry": "saadian-songhay-conquest",
+          "year": 1591
+        }
+      ]
+    },
+    {
+      "id": "yatenga-naaba-kango",
+      "name": "Yatenga prospers under Naaba Kango",
+      "start": 1757,
+      "end": 1787,
+      "center": [
+        -2.42,
+        13.58
+      ],
+      "region": "Yatenga region near Ouahigouya, Burkina Faso",
+      "summary": "Under Naaba Kango, Yatenga became a major power in the Volta basin. Its diplomatic and commercial ties expanded, and it went to war with Segu.",
+      "era": "modern",
+      "kind": "event",
+      "mapLabel": "Yatenga prospers under Naaba Kango",
+      "period": "1757-1787 CE",
+      "peopleContext": [
+        "mossi"
+      ],
+      "sourceLabel": "Michel Izard, Yatenga foreign relations in the nineteenth century",
+      "source": "https://www.persee.fr/doc/cea_0008-0055_1982_num_22_87_3383",
+      "additionalSources": [],
+      "reviewStatus": "Pending",
+      "editorialReviewNote": "Source passages consulted for this journey. Editorial review is pending.",
+      "relatedTimeline": [
+        {
+          "entry": "mossi-wogodogo-muslim-court",
+          "year": 1790
+        }
+      ]
+    },
+    {
+      "id": "yatenga-french-protectorate",
+      "name": "France establishes a protectorate over Yatenga",
+      "start": 1895,
+      "end": 1895,
+      "center": [
+        -2.42,
+        13.58
+      ],
+      "region": "Yatenga region near Ouahigouya, Burkina Faso",
+      "summary": "A protectorate agreement in May 1895 placed Yatenga under French authority. The kingdom retained a ruler under colonial oversight, while its ability to act independently was curtailed.",
+      "era": "modern",
+      "kind": "event",
+      "mapLabel": "France establishes a protectorate over Yatenga",
+      "period": "1895 CE",
+      "peopleContext": [
+        "mossi"
+      ],
+      "sourceLabel": "McFarland and Rupley, Historical Dictionary of Burkina Faso, chronology",
+      "source": "https://sahistory.org.za/sites/default/files/archive-files/daniel_miles_mcfarland_historical_dictionary_of_book4you.pdf#page=40",
+      "additionalSources": [
+        [
+          "Population and migration in the White and Red Volta valleys",
+          "https://horizon.documentation.ird.fr/exl-doc/pleins_textes/pleins_textes_6/divers1/01998.pdf#page=24"
+        ],
+        [
+          "Logiques identitaires, logiques territoriales, account of the Yatenga treaty",
+          "https://horizon.documentation.ird.fr/exl-doc/pleins_textes/pleins_textes_7/autrepart/010021949.pdf#page=202"
+        ]
+      ],
+      "reviewStatus": "Pending",
+      "editorialReviewNote": "Source passages consulted for this journey. Editorial review is pending.",
+      "relatedTimeline": [
+        {
+          "entry": "french-occupation-ouagadougou",
+          "year": 1896
+        }
+      ]
+    },
+    {
+      "id": "french-occupation-ouagadougou",
+      "name": "French forces occupy Ouagadougou",
+      "start": 1896,
+      "end": 1897,
+      "center": [
+        -1.52,
+        12.37
+      ],
+      "region": "Ouagadougou (Wogodogo), Burkina Faso",
+      "summary": "French forces entered Ouagadougou in September 1896. A protectorate followed in 1897 under a successor to Moogo Naaba Wobgho. The royal office endured under French authority as the kingdom lost its independent rule.",
+      "era": "modern",
+      "kind": "event",
+      "mapLabel": "French forces occupy Ouagadougou",
+      "period": "1896-1897 CE",
+      "peopleContext": [
+        "mossi"
+      ],
+      "sourceLabel": "McFarland and Rupley, Historical Dictionary of Burkina Faso, chronology",
+      "source": "https://sahistory.org.za/sites/default/files/archive-files/daniel_miles_mcfarland_historical_dictionary_of_book4you.pdf#page=40",
+      "additionalSources": [
+        [
+          "Lendemain de conquete a Ouagadougou",
+          "https://difusion.ulb.ac.be/vufind/Record/ULB-DIPOT%3Aoai%3Adipot.ulb.ac.be%3A2013/159300/TOC"
+        ]
+      ],
+      "reviewStatus": "Pending",
+      "editorialReviewNote": "Source passages consulted for this journey. Editorial review is pending.",
+      "relatedTimeline": [
+        {
+          "entry": "yatenga-french-protectorate",
+          "year": 1895
+        }
+      ]
+    },
     {
       "id": "koya-temne-kingdom",
       "name": "Kingdom of Koya (Koya Temne)",
@@ -42577,6 +42884,14 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ["modern",1763,"berbice-enslaved-uprising-1763","Berbice uprising led by Coffij and Accarra"]
     ],
     "Political contacts": [
+      ["kingdoms",1430,"mossi-sack-timbuktu","Mossi forces sack Timbuktu"],
+      ["kingdoms",1468,"songhai-takes-timbuktu","Sunni Ali takes Timbuktu"],
+      ["kingdoms",1480,"mossi-walata-1480","Mossi forces take Walata"],
+      ["kingdoms",1483,"songhai-mossi-kobi","Sunni Ali defeats Mossi forces near Lake Debo"],
+      ["kingdoms",1497,"askia-mossi-campaign","Askia Muhammad campaigns against the Mossi"],
+      ["modern",1757,"yatenga-naaba-kango","Yatenga prospers under Naaba Kango"],
+      ["modern",1895,"yatenga-french-protectorate","France establishes a protectorate over Yatenga"],
+      ["modern",1896,"french-occupation-ouagadougou","French forces occupy Ouagadougou"],
       [
         "kingdoms",
         1576,
@@ -61999,7 +62314,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         "west"
       ],
       "languageFamily": "gur",
-      "languageGroup": "unknown",
+      "languageGroup": "sisala",
       "overviewCenter": [
         -2.37,
         10.99
@@ -100109,6 +100424,8 @@ const languageFamilies = {
   ]
 };
 const languageGroups = {
+  "gur": "Gur",
+  "sisala": "Sisala",
   "gullah": "Gullah",
   "malagasy": "Malagasy",
   "great-lakes-bantu": "Great Lakes Bantu",
@@ -103506,7 +103823,7 @@ function peopleInLanguageFilter(person) {
   const group = byId('people-group').value;
   const branch = byId('people-branch').value;
   return peopleInLanguageFamily(person,family)
-    && (!group || person.languageGroup === group)
+    && (!group || (group === "gur" ? person.languageFamily === "gur" : person.languageGroup === group))
     && (!branch || peopleInBranch(person,branch));
 }
 
@@ -103691,7 +104008,9 @@ function updatePeopleFilters() {
     .sort((a,b)=>comparePeopleLabels(languageFamilies[a][0],languageFamilies[b][0])),key=>languageFamilies[key][0]);
   const family = byId('people-family').value;
   const available = regional.filter(person=>peopleInLanguageFamily(person,family));
-  const groups = [...new Set(available.map(p=>p.languageGroup))].sort((a,b)=>comparePeopleLabels(languageGroups[a],languageGroups[b]));
+  const groups = [...new Set(available.map(person=>person.languageGroup))];
+  if (available.some(person=>person.languageFamily === 'gur')) groups.push('gur');
+  groups.sort((a,b)=>comparePeopleLabels(languageGroups[a],languageGroups[b]));
   populateFilter('people-group','All groups',groups,key=>languageGroups[key]);
   const group = byId('people-group').value;
   const members = available.filter(person=>person.languageGroup===group);
@@ -104270,9 +104589,11 @@ function renderPeopleOverview() {
   const showGroupEvents = byId('people-browse').value === 'language' && (group || family);
   const members = showGroupEvents ? people.filter(person=>peopleInOverview(person,region.value,polity)) : [];
   if (showGroupEvents) {
+    const historyGroup = group || family;
     const history = !branch && members.find(person=>person.name===languageGroups[group]);
-    if (history) renderPeopleGroupHistory(history,members.filter(person=>person!==history));
-    else byId('active-heading').textContent = label;
+    const gurHistory = !branch && renderGurGroupHistory(historyGroup,members);
+    if (!gurHistory && history) renderPeopleGroupHistory(history,members.filter(person=>person!==history));
+    else if (!gurHistory) byId('active-heading').textContent = label;
     appendPeopleMilestones(byId('record'),new Set(members.map(person=>person.id)));
   }
   if (prehistoric) byId('record').append(make('p','Fossil species and archaeological communities are grouped here for browsing. Evidence for a particular relationship to later peoples appears in the relevant profile.'));
@@ -104287,7 +104608,57 @@ function renderPeopleOverview() {
   renderMapEntries();
 }
 
-function renderPeopleGroupHistory(history, members) {
+const gurGroupHistories = {
+  gur: {
+    intro: 'Gur (also called Voltaic) is a language grouping used for communities across the West African savanna. The atlas brings together histories of distinct communities and polities, including Dagbon, Gulmu, Borgu and Bassar country. The wider classification of Gur varies across linguistic studies. These chapters document local histories, and language relationships alone cannot establish a shared political origin or a migration route.',
+    source: ['Konstantin Pozdniakov ? The Numeral System of Proto-Niger-Congo', 'https://tile.loc.gov/storage-services/master/gdc/gdcebookspublic/20/20/71/51/48/2020715148/2020715148.pdf#page=200'],
+    chapters: [
+      ['bassar','bassar-iron-industry'],
+      ['gulmance','gulmu-nungu'],
+      ['tiefo','tiefo-juula-language-contact'],
+      ['baatombu','baatombu-borgu-trade'],
+      ['sisala','gwollu-defensive-walls'],
+      ['talensi','talensi-tonnaab-pilgrimage']
+    ]
+  },
+  gurma: {
+    intro: 'The atlas brings together Konkomba and Gulmance profiles under Gurma. The histories here follow Konkomba communities in the Oti region and Gulmance communities in Gulmu. Accounts of Gulmu describe chiefly and royal institutions, with debate over how much authority centered on Nungu. The chapters distinguish political authority, land custodianship and local religious practice.',
+    source: ['Reconnecting the Forest, Savanna, and Sahel in West Africa', 'https://link.springer.com/article/10.1007/s10814-024-09201-w'],
+    chapters: [
+      ['gulmance','gulmu-diaba-lompo'],
+      ['konkomba','konkomba-oti-dagbon'],
+      ['gulmance','gulmu-nungu'],
+      ['gulmance','gulmu-muslim-clerical-contacts'],
+      ['gulmance','gulmance-local-islam-adoption']
+    ]
+  },
+  'mole-dagbani': {
+    profileId:'mole-dagbani-peoples',
+    source:['Martin Staniland: The Lions of Dagbon', 'https://www.cambridge.org/core/books/lions-of-dagbon/632F3A561E8E35826A29CE53FEFF108D']
+  },
+  bassar: {profileId:'bassar'},
+  baatonum: {profileId:'baatombu'},
+  tyefo: {profileId:'tiefo'},
+  sisala: {profileId:'sisala'}
+};
+
+function renderGurGroupHistory(group, members) {
+  const history = Object.hasOwn(gurGroupHistories,group) ? gurGroupHistories[group] : null;
+  if (!history || !members.length) return false;
+  const overview = members.find(person=>person.id===history.profileId);
+  const chapters = overview
+    ? overview.chapters.map(chapter=>[overview,chapter])
+    : (history.chapters || []).flatMap(([personId,chapterId])=>{
+      const person = members.find(member=>member.id===personId);
+      const chapter = person?.chapters.find(item=>item.id===chapterId);
+      return chapter ? [[person,chapter]] : [];
+    });
+  renderPeopleGroupHistory(overview || {name:languageGroups[group],intro:history.intro},
+    members,chapters,history.source);
+  return true;
+}
+
+function renderPeopleGroupHistory(history, members, chapters = history.chapters.map(chapter=>[history,chapter]), source) {
   const heading = byId('active-heading');
   heading.textContent = history.name + ' group history';
   heading.tabIndex = -1;
@@ -104297,7 +104668,14 @@ function renderPeopleGroupHistory(history, members) {
     const names = members.map(person=>person.name).sort(comparePeopleLabels);
     record.append(make('p','Profiles in this group · ' + names.join(', '),'muted'));
   }
-  for (const [index,chapter] of history.chapters.entries()) {
+  if (source) {
+    const link = make('a',source[0]);
+    link.href = source[1];
+    const citation = make('p','Overview reference · ');
+    citation.append(link);
+    record.append(citation);
+  }
+  for (const [index,[person,chapter]] of chapters.entries()) {
     const section = make('details','');
     section.open = index===0;
     section.append(
@@ -104306,13 +104684,13 @@ function renderPeopleGroupHistory(history, members) {
     );
     const open = make('button','Open full chapter','profile-link');
     open.type = 'button';
-    open.addEventListener('click',()=>openProfile(history,index));
+    open.addEventListener('click',()=>openProfile(person,person.chapters.indexOf(chapter)));
     section.append(open);
     const entry = entries.find(item=>item.id===chapter.atlasEntry);
     if (entry) appendTimelineLink(section,entry,chapter.atlasYear,chapter.atlasLabel);
     record.append(section);
   }
-  appendRelatedPeople(record,[history,...members]);
+  appendRelatedPeople(record,[...new Set([...chapters.map(([person])=>person),...members])]);
 }
 
 function renderPeoplePolity(polity) {
@@ -104536,13 +104914,6 @@ function renderPeopleSearch() {
       overview.type='button';
       overview.setAttribute('aria-label',label+' overview');
       overview.addEventListener('click',()=>{
-        if (group==='gur') {
-          byId('people-family').value=group;
-          updatePeopleFilters();
-          openPeopleOverview();
-          byId('people-family').focus();
-          return;
-        }
         showPeopleGroup(group);
         byId('people-group').focus();
       });
@@ -104566,7 +104937,22 @@ function renderPeopleSearch() {
     const groupLabel = languageGroups[byId('people-group').value];
     const displayed = groupLabel ? [...matches].sort((a,b)=>compareGroupProfiles(a,b,groupLabel)) : matches;
     const group = byId('people-group').value;
-    if (['amazigh','maghrebi-arabic','chadic'].includes(group) && !term) {
+    if ((group === 'gur' || (!group && byId('people-family').value === 'gur')) && !term && !peopleMultiSelect) {
+      const subgroups = [...new Set(matches.map(person=>person.languageGroup))];
+      subgroups.sort((a,b)=>comparePeopleLabels(languageGroups[a],languageGroups[b]));
+      for (const subgroup of subgroups) {
+        const row = make('div','','people-directory-group');
+        const overview = make('button',languageGroups[subgroup]+' group history');
+        overview.type = 'button';
+        overview.addEventListener('click',()=>{
+          showPeopleGroup(subgroup);
+          byId('active-heading').focus();
+        });
+        row.append(overview);
+        for (const person of matches.filter(member=>member.languageGroup===subgroup)) appendPerson(person,row);
+        results.append(row);
+      }
+    } else if (['amazigh','maghrebi-arabic','chadic'].includes(group) && !term) {
       const branches = new Map();
       for (const person of displayed) {
         if (!person.languageBranch) {
@@ -105434,6 +105820,79 @@ function fitMapRecord({points,label,padSouthernCoast = false}) {
 }
 
 const guidedJourneys = [
+  {
+    "id": "rise-and-fall-mossi-kingdoms",
+    "title": "Rise and fall of the Mossi kingdoms",
+    "intro": "Follow Tenkodogo, Yatenga and Wogodogo from their founding traditions through conflicts with Mali and Songhai, continued self-rule after the Saadian invasion of 1591, and the loss of political independence under French colonial rule.",
+    "layers": [],
+    "stops": [
+      {
+        "entry": "mossi-tenkodogo",
+        "year": 1400,
+        "text": "Begin with the founding traditions at Tenkodogo. These traditions link several ruling lineages whose kingdoms developed different centers of power."
+      },
+      {
+        "entry": "mossi-sack-timbuktu",
+        "year": 1430,
+        "text": "Mossi forces sacked Timbuktu during its Mali period. This stop uses the proposed date of c. 1430. Another reconstruction places the sack about a century earlier."
+      },
+      {
+        "entry": "mossi-yatenga",
+        "year": 1450,
+        "text": "Yatenga emerged as a northern Mossi kingdom in its own right. The labels used in medieval chronicles are broader than the kingdom names recorded later."
+      },
+      {
+        "entry": "songhai-takes-timbuktu",
+        "year": 1468,
+        "text": "Timbuktu passed from Tuareg control to Sunni Ali. Songhai now held the city that Mossi forces had raided in the Mali era."
+      },
+      {
+        "entry": "mossi-walata-1480",
+        "year": 1480,
+        "text": "Mossi forces attacked Walata, a separate caravan town west of Timbuktu. They entered the town and withdrew after the siege."
+      },
+      {
+        "entry": "songhai-mossi-kobi",
+        "year": 1483,
+        "text": "Sunni Ali defeated the Mossi and pursued them south. The victory checked expansion toward the Niger Bend while Mossi rulers retained political autonomy."
+      },
+      {
+        "entry": "askia-mossi-campaign",
+        "year": 1498,
+        "text": "Askia Muhammad invoked Islam in a successful campaign against the Mossi. Mossi royal authority remained tied to Indigenous religious institutions, and rulers continued to exercise local authority after the defeat."
+      },
+      {
+        "entry": "saadian-songhay-conquest",
+        "year": 1591,
+        "text": "The Saadian victory at Tondibi broke Songhai imperial power on the Middle Niger. Mossi kingdoms continued to govern themselves through the upheaval."
+      },
+      {
+        "entry": "dendi-kingdom",
+        "year": 1592,
+        "text": "Songhai political authority survived in Dendi after the loss of Gao and Timbuktu."
+      },
+      {
+        "entry": "yatenga-naaba-kango",
+        "year": 1775,
+        "text": "Nearly two centuries after Tondibi, Yatenga was a regional power under Naaba Kango, extending its commercial ties while competing with Segu."
+      },
+      {
+        "entry": "mossi-wogodogo-muslim-court",
+        "year": 1790,
+        "text": "At Wogodogo, rulers later patronized Muslim scholars. Religious influence also developed through court relationships and trade."
+      },
+      {
+        "entry": "yatenga-french-protectorate",
+        "year": 1895,
+        "text": "Yatenga came under French protection and lost its independent standing."
+      },
+      {
+        "entry": "french-occupation-ouagadougou",
+        "year": 1896,
+        "text": "French occupation and the ensuing protectorate ended Wogodogo's independent rule. The office of Moogo Naaba continued under colonial authority."
+      }
+    ]
+  },
   {
     "id": "atlantic-resistance-to-slavery",
     "title": "Resistance to Atlantic slavery: revolts, refuge, and diplomacy",
