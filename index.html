@@ -243,6 +243,26 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 #timeline-compare-kingdom{max-width:16rem}
 #timeline-compare-results .compare-note{grid-column:1/-1;margin:0}
 #timeline-compare-results .compare-wide{grid-column:1/-1}
+/* Date comparison on the map: political outline change and marker groups. */
+.map-comparison-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .5rem;color:var(--gold);background:#10191e;border-bottom:1px solid var(--line);padding:.4rem .55rem;font-size:.85rem}
+.map-comparison-bar[hidden]{display:none}
+.map-comparison-layers{display:flex;flex-wrap:wrap;gap:.2rem .7rem;color:var(--ink)}
+.map-comparison-layers label{display:flex;align-items:center;gap:.25rem;white-space:nowrap}
+.map-comparison-layers input{accent-color:var(--gold)}
+.map-comparison-layers span{color:var(--muted)}
+.map-comparison-bar button{font:inherit;color:var(--ink);background:#18252b;border:1px solid #566465;border-radius:.35rem;padding:.25rem .5rem;cursor:pointer}
+.map.date-comparison .map-date{display:none}
+.compare-retained{fill:var(--political-color);fill-opacity:.3;stroke:none}
+.compare-expanded{fill:#8fd694;fill-opacity:.45;stroke:#8fd694;stroke-width:1.5;stroke-opacity:.9;vector-effect:non-scaling-stroke}
+.compare-contracted{fill:url(#compare-hatch);stroke:#ef8a77;stroke-width:1.5;stroke-opacity:.9;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}
+.compare-one-date{fill:var(--political-color);fill-opacity:.12;stroke:var(--political-color);stroke-width:1.5;stroke-dasharray:2 4;vector-effect:non-scaling-stroke}
+.compare-edge{fill:none;stroke:var(--political-color);stroke-width:1.2;stroke-opacity:.85;vector-effect:non-scaling-stroke;pointer-events:none}
+.compare-edge.first{stroke-dasharray:5 4}
+.legend .compare-swatch{display:inline-block;width:.9rem;height:.6rem;margin-right:.3rem;vertical-align:-.05rem;border:1px solid currentColor}
+.legend .compare-swatch.retained{background:#ffd28455;color:#ffd284}
+.legend .compare-swatch.expanded{background:#8fd69477;color:#8fd694}
+.legend .compare-swatch.contracted{background:repeating-linear-gradient(45deg,#ef8a77 0 2px,transparent 2px 5px);color:#ef8a77;border-style:dashed}
+.legend .compare-swatch.one-date{background:transparent;color:#ffd284;border-style:dotted}
 .atlas-search-close,#batch-catalog form{float:right}
 #atlas-search-form,.batch-filters{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.5rem;margin-top:1rem}
 :is(#atlas-search,#batch-catalog) :is(input,select,button){font:inherit;color:var(--ink);background:#18252b;border:1px solid #566465;border-radius:.35rem;padding:.45rem .55rem}
@@ -445,6 +465,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 </details>
 <span id="destination" hidden></span></div>
 <div class="map-date" id="map-date" aria-hidden="true"></div>
+<div class="map-comparison-bar" id="map-comparison-bar" role="status" hidden><span id="map-comparison-label"></span><span class="map-comparison-layers"><label><input type="checkbox" id="compare-layer-rivers"> Rivers &amp; lakes</label><label><input type="checkbox" id="compare-layer-migration"> Migration routes <span id="compare-migration-count"></span></label><label><input type="checkbox" id="compare-layer-trade"> Trade routes <span id="compare-trade-count"></span></label></span><button type="button" id="map-comparison-back">Back to comparison</button><button type="button" id="map-comparison-exit">Exit comparison</button></div>
 <span id="map-status" role="status"></span>
 <div id="map-marker-tooltip" class="map-marker-tooltip" aria-hidden="true" hidden></div>
 <svg viewBox="0 0 650 640" tabindex="0" role="group" aria-label="Historical atlas of Africa" aria-describedby="map-desc">
@@ -625,6 +646,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       <select id="timeline-compare-kingdom"><option value="">All kingdoms</option></select>
     </label>
     <button type="submit">Compare</button>
+    <button type="button" id="timeline-compare-map">Show on map</button>
   </form>
   <p id="timeline-compare-status" role="status" class="muted"></p>
   <div id="timeline-compare-results"></div>
@@ -100777,8 +100799,8 @@ function drawMajorLakes(markers,year) {
   }
 }
 
-function drawMajorWaterways(markers) {
-  drawMajorLakes(markers,waterwayReferenceYear());
+function drawMajorWaterways(markers,year = waterwayReferenceYear()) {
+  drawMajorLakes(markers,year);
   for (const line of majorWaterways) {
     let points=[];
     const appendSegment=() => {
@@ -100924,6 +100946,10 @@ function drawLegend(active) {
   const legend=byId('legend');
   const politicalLegendOpen = legend.querySelector('.political-legend-details')?.open;
   legend.replaceChildren();
+  if (dateComparisonActive()) {
+    drawDateComparisonLegend(legend);
+    return;
+  }
   if (active.some(entry=>entry.historicalRiver && showsHistoricalRiver(entry))) {
     legend.append(make('small','Dashed blue line · approximate former river course'));
   }
@@ -101072,6 +101098,12 @@ function svg(tag, attributes) {
   return node;
 }
 function selectEntry(id) {
+  // While a date comparison is on the map, a compared record opens in the side
+  // panel and the comparison stays in place.
+  if (dateComparisonActive() && dateComparison.items.some(item=>item.entry.id===id)) {
+    showComparisonRecord(id);
+    return;
+  }
   selectedGeography = undefined;
   selected = id;
   const entry = entries.find(entry=>entry.id===id);
@@ -102358,6 +102390,8 @@ function renderTimelineComparison() {
   const date = year=>formatYear(year,'BCE');
   const records = n=>n.toLocaleString() + (n===1 ? ' record' : ' records');
   results.replaceChildren();
+  lastComparison = null;
+  byId('timeline-compare-map').disabled = true;
   if (!inAtlas(start) || !inAtlas(end)) {
     const first = Math.min(...eras.map(item=>item.start));
     const last = Math.max(...eras.map(item=>item.end));
@@ -102431,6 +102465,13 @@ function renderTimelineComparison() {
     const between = matches.filter(match=>!match.atStart && !match.atEnd);
     if (between.length) addResults('Only between the two dates',between,match=>match.year,true);
   }
+  // Keep what the map needs to draw this comparison.
+  const group = match=>range || single ? 'range' : match.atStart && match.atEnd ? 'both' :
+    match.atStart ? 'start' : match.atEnd ? 'end' : 'between';
+  lastComparison = {start,end,range,single,regionFilter,kingdom:kingdom || null,
+    items:[...matches.map(match=>({entry:match.entry,group:group(match),outline:false})),
+      ...(kingdomOutlines.length ? outlineMatches : []).map(match=>({entry:match.entry,group:group(match),outline:true}))]};
+  byId('timeline-compare-map').disabled = false;
   if (!kingdom) return;
   const outlineNote = !kingdomOutlines.length
     ? kingdomSnapshots(kingdom.id).length
@@ -102492,6 +102533,230 @@ byId('timeline-compare-form').addEventListener('change',renderTimelineComparison
 byId('timeline-compare-form').addEventListener('submit',event=>{
   event.preventDefault();
   renderTimelineComparison();
+});
+
+// ---- Date comparison on the map ----
+// The map shows a comparison until the reader moves to another year, record, era or view.
+var lastComparison = null;
+var dateComparison = null;
+const comparisonGroupColors = {start:'#7fb2e5',both:'#f3ead7',end:'#f0a04b',between:'#a9b2b5'};
+function comparisonViewKey() {
+  return [era.id,currentYear(),eraOverview,peopleView,Boolean(profile),selected].join('|');
+}
+function dateComparisonActive() {
+  if (dateComparison && dateComparison.view!==comparisonViewKey()) dateComparison = null;
+  return Boolean(dateComparison);
+}
+// Mapped outlines of each polity at the two compared years. A polity is included
+// when at least one of its outlines covers either year; schematic corridors are not.
+function comparisonPolityShapes({start,end,kingdom,regionFilter}) {
+  const byPolity = new Map();
+  for (const snapshot of politicalSnapshots) {
+    if (snapshot.overviewOnly || !(snapshot.zones || snapshot.model || snapshot.influence)) continue;
+    const key = snapshot.recordId ?? snapshot.id;
+    if (kingdom && key!==kingdom.id) continue;
+    if (!byPolity.has(key)) byPolity.set(key,[]);
+    byPolity.get(key).push(snapshot);
+  }
+  const zonesAt = (snapshots,year)=>snapshots.filter(snapshot=>snapshot.start<=year && year<=snapshot.end)
+    .flatMap(snapshot=>politicalSnapshotAtYear(snapshot,year).zones || []);
+  const shapes = [];
+  for (const [key,snapshots] of byPolity) {
+    const record = entries.find(entry=>entry.id===key);
+    if (regionFilter && !(record?.center && comparisonRegion(record.center)===regionFilter)) continue;
+    const first = zonesAt(snapshots,start), second = zonesAt(snapshots,end);
+    if (!first.length && !second.length) continue;
+    shapes.push({key,name:record?.name ?? snapshots[0].label,color:(second[0] ?? first[0])[1],first,second});
+  }
+  return shapes;
+}
+// Routes and former river courses from the compared records, so they respect the
+// period, region and kingdom of the comparison. A migration with its own dated
+// movement must fall within the compared years.
+function comparisonLayers({start,end,items}) {
+  const records = [...new Map(items.map(item=>[item.entry.id,item.entry])).values()];
+  return {
+    trade:records.filter(entry=>entry.tradeStops?.length),
+    migration:records.filter(entry=>entry.migration && (entry.migration.year===undefined || (entry.migration.year>=start && entry.migration.year<=end))),
+    formerRivers:records.filter(entry=>entry.historicalRiver)
+  };
+}
+function drawDateComparison(markers) {
+  const comparison = dateComparison;
+  const date = year=>formatYear(year,'BCE');
+  const scale = globeMode ? 1 : 1/flat.zoom;
+  const defs = svg('defs',{});
+  const hatch = svg('pattern',{id:'compare-hatch',patternUnits:'userSpaceOnUse',width:6*scale,height:6*scale,patternTransform:'rotate(45)'});
+  hatch.append(svg('rect',{width:6*scale,height:6*scale,fill:'#ef8a77','fill-opacity':.1}),
+    svg('line',{x1:0,y1:0,x2:0,y2:6*scale,stroke:'#ef8a77','stroke-width':2.2*scale,'stroke-opacity':.8}));
+  defs.append(hatch);
+  markers.append(defs);
+  const layers = comparisonLayers(comparison);
+  if (byId('compare-layer-rivers').checked) {
+    drawMajorWaterways(markers,comparison.end);
+    for (const entry of layers.formerRivers) drawHistoricalRiver(markers,entry);
+  }
+  // Each ring becomes its own path so overlapping rings combine as a union.
+  const ringPaths = zones=>zones.flatMap(([,,points])=>{
+    const projected = points.map(([lon,lat])=>mapPoint(lon,lat));
+    return projected.some(point=>!point) ? [] : ['M'+projected.map(point=>point.join(',')).join('L')+'Z'];
+  });
+  const titled = (element,text)=>{ const title = svg('title',{}); title.textContent = text; element.append(title); return element; };
+  const shapes = comparisonPolityShapes(comparison);
+  shapes.forEach((shape,index)=>{
+    const group = svg('g',{class:'compare-polity'});
+    group.style.setProperty('--political-color',shape.color);
+    const first = ringPaths(shape.first), second = ringPaths(shape.second);
+    const id = 'compare-'+index;
+    if (first.length && second.length) {
+      const clip = svg('clipPath',{id:id+'-first'});
+      for (const d of first) clip.append(svg('path',{d}));
+      const notFirst = svg('mask',{id:id+'-not-first',maskUnits:'userSpaceOnUse',x:-5000,y:-5000,width:12000,height:12000});
+      const notSecond = svg('mask',{id:id+'-not-second',maskUnits:'userSpaceOnUse',x:-5000,y:-5000,width:12000,height:12000});
+      for (const mask of [notFirst,notSecond]) mask.append(svg('rect',{x:-5000,y:-5000,width:12000,height:12000,fill:'#fff'}));
+      for (const d of first) notFirst.append(svg('path',{d,fill:'#000'}));
+      for (const d of second) notSecond.append(svg('path',{d,fill:'#000'}));
+      defs.append(clip,notFirst,notSecond);
+      const same = first.join()===second.join();
+      for (const d of second) group.append(titled(svg('path',{d,class:'compare-retained','clip-path':`url(#${id}-first)`}),
+        shape.name+': mapped at '+(comparison.single ? date(comparison.start) : 'both dates')+' (approximate outline)'));
+      if (!same) {
+        for (const d of second) group.append(titled(svg('path',{d,class:'compare-expanded',mask:`url(#${id}-not-first)`}),
+          shape.name+': mapped area added by '+date(comparison.end)+' (approximate outline)'));
+        for (const d of first) group.append(titled(svg('path',{d,class:'compare-contracted',mask:`url(#${id}-not-second)`}),
+          shape.name+': mapped area no longer included by '+date(comparison.end)+' (approximate outline)'));
+        for (const d of first) group.append(svg('path',{d,class:'compare-edge first'}));
+        for (const d of second) group.append(svg('path',{d,class:'compare-edge'}));
+      }
+    } else {
+      // An outline at only one date is not evidence of growth or decline.
+      const [paths,year] = first.length ? [first,comparison.start] : [second,comparison.end];
+      for (const d of paths) group.append(titled(svg('path',{d,class:'compare-one-date'}),
+        shape.name+': mapped at '+date(year)+' only. No outline is mapped at the other date.'));
+    }
+    markers.append(group);
+  });
+  if (byId('compare-layer-trade').checked) {
+    for (const route of layers.trade) drawTradeRoute(markers,route,false,()=>selectEntry(route.id));
+  }
+  if (byId('compare-layer-migration').checked) {
+    for (const route of layers.migration) drawTimelineMigration(markers,route,false);
+  }
+  const order = {between:0,range:1,start:2,end:3,both:4};
+  const focus = comparison.items.find(item=>item.entry.id===comparison.focus);
+  const drawOrder = [...comparison.items].filter(item=>item!==focus)
+    .sort((a,b)=>(a.outline-b.outline) || order[a.group]-order[b.group]);
+  if (focus) drawOrder.push(focus);
+  // drawMarker highlights and labels the selected record: within the comparison
+  // that is the record opened from it, not the timeline selection.
+  const timelineSelection = selected;
+  selected = comparison.focus;
+  try {
+  for (const item of drawOrder) {
+    if (!item.entry.center) continue;
+    const before = markers.lastElementChild;
+    drawMarker(item.entry,item.outline ? .5 : item.group==='between' ? .6 : 1);
+    const marker = markers.lastElementChild;
+    if (marker===before) continue;
+    // Group colours override kind colours (such as trade) so the legend stays accurate.
+    if (comparisonGroupColors[item.group]) marker.style.setProperty('color',comparisonGroupColors[item.group],'important');
+    marker.dataset.comparison = item.group + (item.outline ? ' outline' : '');
+  }
+  } finally {
+    selected = timelineSelection;
+  }
+}
+function showComparisonRecord(id) {
+  const entry = entries.find(item=>item.id===id);
+  if (!entry) return;
+  dateComparison.focus = id;
+  showRecord(entry);
+  scheduleMap();
+}
+function drawDateComparisonLegend(legend) {
+  const comparison = dateComparison;
+  const date = year=>formatYear(year,'BCE');
+  const key = (swatch,text)=>{ const item = make('small',text); item.prepend(swatch); legend.append(item); };
+  const dot = color=>{ const element = make('i','','legend-dot'); element.style.background = color; return element; };
+  if (!comparison.range && !comparison.single) {
+    key(dot(comparisonGroupColors.start),date(comparison.start)+' only');
+    key(dot(comparisonGroupColors.both),'Both dates');
+    key(dot(comparisonGroupColors.end),date(comparison.end)+' only');
+    if (comparison.items.some(item=>item.group==='between')) key(dot(comparisonGroupColors.between),'Only between the dates (faded)');
+  } else legend.append(make('small','Marker colours show region'));
+  const layers = comparisonLayers(comparison);
+  if (byId('compare-layer-rivers').checked) {
+    const rivers = make('small','Major rivers and lakes · modern reference courses; reservoirs shown only if filled by '+date(comparison.end));
+    rivers.prepend(make('i','','legend-line'));
+    legend.append(rivers);
+    if (layers.formerRivers.length) legend.append(make('small','Dashed blue line · approximate former river course'));
+  }
+  if (byId('compare-layer-trade').checked) {
+    const trade = make('small',layers.trade.length ? 'Trade routes from the compared records (schematic)' : 'No trade routes in the compared records');
+    if (layers.trade.length) trade.prepend(make('i','','trade-legend'));
+    legend.append(trade);
+  }
+  if (byId('compare-layer-migration').checked) {
+    legend.append(make('small',layers.migration.length ? 'Migration routes from the compared records (schematic)' : 'No migration routes in the compared records'));
+    if (layers.migration.some(entry=>entry.migration.tentative)) legend.append(make('small','Dotted arrow: proposed movement'));
+  }
+  if (comparison.items.some(item=>item.outline)) legend.append(make('small','Faded markers inside the outline: location only, not linked to '+comparison.kingdom.name));
+  if (!comparison.shapeCount) {
+    legend.append(make('small','No mapped political outlines at these dates'));
+    return;
+  }
+  const swatch = name=>make('i','','compare-swatch '+name);
+  key(swatch('retained'),comparison.single ? 'Mapped political outline' : 'Mapped at both dates');
+  if (comparison.changed) {
+    key(swatch('expanded'),'Added by '+date(comparison.end));
+    key(swatch('contracted'),'No longer included by '+date(comparison.end));
+    legend.append(make('small','Dashed edge: outline at '+date(comparison.start)+' · solid edge: outline at '+date(comparison.end)));
+  }
+  if (comparison.oneDate) key(swatch('one-date'),'Mapped at one date only (no outline at the other date)');
+  legend.append(make('small','Outlines are approximate. Shading compares mapped outlines, not surveyed frontiers, population or language.'));
+}
+function showDateComparisonOnMap() {
+  if (!lastComparison) return;
+  timelineComparison.close();
+  dateComparison = {...lastComparison,view:comparisonViewKey(),focus:null};
+  const date = year=>formatYear(year,'BCE');
+  byId('map-comparison-label').textContent = 'Comparing ' + (dateComparison.single ? date(dateComparison.start) :
+    date(dateComparison.start) + (dateComparison.range ? ' to ' : ' and ') + date(dateComparison.end)) +
+    [dateComparison.kingdom?.name,dateComparison.regionFilter].filter(Boolean).map(text=>' · '+text).join('');
+  // Summarise the outlines for the legend, which is drawn before the map.
+  const shapes = comparisonPolityShapes(dateComparison);
+  dateComparison.shapeCount = shapes.length;
+  dateComparison.changed = shapes.some(shape=>shape.first.length && shape.second.length && JSON.stringify(shape.first)!==JSON.stringify(shape.second));
+  dateComparison.oneDate = shapes.some(shape=>!shape.first.length || !shape.second.length);
+  const layers = comparisonLayers(dateComparison);
+  byId('compare-trade-count').textContent = '('+layers.trade.length+')';
+  byId('compare-migration-count').textContent = '('+layers.migration.length+')';
+  drawLegend([]);
+  // Frame the compared records and outlines.
+  const points = dateComparison.items.map(item=>item.entry.center).filter(Boolean);
+  for (const shape of shapes) {
+    for (const [,,ring] of [...shape.first,...shape.second]) points.push(...ring);
+  }
+  if (points.length) fitMapRecord({points,label:'Fit comparison'});
+  else scheduleMap();
+}
+function exitDateComparison() {
+  dateComparison = null;
+  render();
+  scheduleMap();
+}
+byId('timeline-compare-map').addEventListener('click',showDateComparisonOnMap);
+byId('map-comparison-exit').addEventListener('click',exitDateComparison);
+for (const id of ['compare-layer-rivers','compare-layer-migration','compare-layer-trade']) {
+  byId(id).addEventListener('change',()=>{
+    if (!dateComparisonActive()) return;
+    drawLegend([]);
+    scheduleMap();
+  });
+}
+byId('map-comparison-back').addEventListener('click',()=>{
+  fillComparisonFilters();
+  timelineComparison.showModal();
 });
 
 function earlierPeopleLocations(chapters, index) {
@@ -103841,7 +104106,7 @@ function renderMapEntries() {
   const hasOutline = Boolean(byId('markers').querySelector('.political-area'));
   byId('political-opacity-option').hidden = !political || !hasOutline;
   const status = byId('map-layer-status');
-  status.hidden = !political || hasOutline;
+  status.hidden = !political || hasOutline || dateComparisonActive();
   status.textContent = status.hidden ? '' : 'No political outlines in this view.';
 }
 
@@ -103859,6 +104124,13 @@ function drawMapEntries() {
   markers.style.removeProperty('--people-color');
   if (profile) markers.style.setProperty('--people-color',peopleColor(profile));
   markers.replaceChildren();
+  const comparing = dateComparisonActive();
+  map.classList.toggle('date-comparison',comparing);
+  byId('map-comparison-bar').hidden = !comparing;
+  if (comparing) {
+    drawDateComparison(markers);
+    return;
+  }
   const politicalAreas = politicalAreasAtYear();
   for (const [snapshot,opacity] of politicalAreas) drawPoliticalArea(markers,snapshot,opacity);
   if (byId('waterways').checked) drawMajorWaterways(markers);
