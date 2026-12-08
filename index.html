@@ -238,6 +238,11 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 #timeline-compare-results ul{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
 #timeline-compare-results li button{display:block;width:100%;text-align:left}
 #timeline-compare-results small{display:block;margin-top:.2rem}
+#timeline-compare-results summary{cursor:pointer}
+#timeline-compare-results summary h3{display:inline}
+#timeline-compare-kingdom{max-width:16rem}
+#timeline-compare-results .compare-note{grid-column:1/-1;margin:0}
+#timeline-compare-results .compare-wide{grid-column:1/-1}
 .atlas-search-close,#batch-catalog form{float:right}
 #atlas-search-form,.batch-filters{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.5rem;margin-top:1rem}
 :is(#atlas-search,#batch-catalog) :is(input,select,button){font:inherit;color:var(--ink);background:#18252b;border:1px solid #566465;border-radius:.35rem;padding:.45rem .55rem}
@@ -601,17 +606,23 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     <label for="timeline-compare-mode">View
       <select id="timeline-compare-mode"><option value="dates">Two dates</option><option value="range">Date range</option></select>
     </label>
-    <label for="timeline-compare-start">First year
+    <label for="timeline-compare-start"><span id="timeline-compare-start-label">First year</span>
       <input id="timeline-compare-start" type="number" min="1" step="1" required>
     </label>
-    <label for="timeline-compare-start-era">First year era
+    <label for="timeline-compare-start-era"><span id="timeline-compare-start-era-label">First year era</span>
       <select id="timeline-compare-start-era"><option>BCE</option><option>CE</option></select>
     </label>
-    <label for="timeline-compare-end">Second year
+    <label for="timeline-compare-end"><span id="timeline-compare-end-label">Second year</span>
       <input id="timeline-compare-end" type="number" min="1" step="1" required>
     </label>
-    <label for="timeline-compare-end-era">Second year era
+    <label for="timeline-compare-end-era"><span id="timeline-compare-end-era-label">Second year era</span>
       <select id="timeline-compare-end-era"><option>BCE</option><option>CE</option></select>
+    </label>
+    <label for="timeline-compare-region">Region
+      <select id="timeline-compare-region"><option value="">All regions</option></select>
+    </label>
+    <label for="timeline-compare-kingdom">Kingdom or polity
+      <select id="timeline-compare-kingdom"><option value="">All kingdoms</option></select>
     </label>
     <button type="submit">Compare</button>
   </form>
@@ -9212,6 +9223,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "elephantine-aramaic-documents",
+      "linkedPolities": ["egypt-first-persian-period"],
       "name": "Aramaic papyri from Elephantine",
       "era": "kingdoms",
       "kind": "event",
@@ -9249,6 +9261,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "rosetta-decree-scripts",
+      "linkedPolities": ["egypt"],
       "name": "The Rosetta decree in hieroglyphs, Demotic and Greek",
       "era": "kingdoms",
       "kind": "event",
@@ -17665,6 +17678,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "old-kingdom-elephantine",
+      "linkedPolities": ["egypt"],
       "name": "Elephantine · Old Kingdom frontier",
       "start": -2350,
       "end": -2200,
@@ -17695,6 +17709,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "sai-new-kingdom-town",
+      "linkedPolities": ["egypt"],
       "name": "Sai Island and New Kingdom administration",
       "mapLabel": "Sai Island",
       "era": "kingdoms",
@@ -17725,6 +17740,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "thutmose-iii-gebel-barkal",
+      "linkedPolities": ["egypt"],
       "name": "Thutmose III and the New Kingdom at Gebel Barkal",
       "mapLabel": "Gebel Barkal",
       "start": -1479,
@@ -17765,6 +17781,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "semna-middle-kingdom-forts",
+      "linkedPolities": ["egypt"],
       "evidenceClassification": "direct-evidence",
       "name": "Semna and the Middle Kingdom frontier",
       "mapLabel": "Semna forts",
@@ -25609,6 +25626,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "narmer-early-egypt",
+      "linkedPolities": ["egypt"],
       "reviewStatus": "Pending",
       "name": "Narmer · emergence of dynastic Egypt",
       "era": "farmers",
@@ -27316,6 +27334,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "mersa-gawasis-punt-harbor",
+      "linkedPolities": ["egypt"],
       "name": "Mersa Gawasis harbor and Middle Kingdom voyages to Punt",
       "era": "kingdoms",
       "kind": "trade",
@@ -28688,6 +28707,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "punt-hatshepsut-expedition",
+      "linkedPolities": ["egypt"],
       "name": "Hatshepsut’s expedition to Punt",
       "era": "kingdoms",
       "kind": "site",
@@ -30787,6 +30807,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "djoser-step-pyramid",
+      "linkedPolities": ["egypt"],
       "peopleContext": ["nile-valley"],
       "name": "Step Pyramid of Djoser at Saqqara",
       "start": -2750,
@@ -30810,6 +30831,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "giza-pyramid-complexes",
+      "linkedPolities": ["egypt"],
       "peopleContext": ["nile-valley"],
       "name": "Great Pyramid and royal pyramid complexes at Giza",
       "start": -2589,
@@ -30856,6 +30878,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "al-azhar-mosque",
+      "linkedPolities": ["fatimid-conquest-egypt"],
       "peopleContext": ["nile-valley"],
       "name": "Al-Azhar Mosque in Fatimid Cairo",
       "start": 970,
@@ -33550,6 +33573,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "mansa-musa-mamluk-audience",
+      "linkedPolities": ["mali"],
       "name": "Mansa Musa meets the Mamluk sultan",
       "mapLabel": "Mansa Musa meets the Mamluk sultan",
       "era": "kingdoms",
@@ -33610,6 +33634,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "mansa-musa-cairo-return-loans",
+      "linkedPolities": ["mali"],
       "name": "Mansa Musa borrows in Cairo on the return journey",
       "mapLabel": "Mansa Musa borrows in Cairo on the return journey",
       "era": "kingdoms",
@@ -33670,6 +33695,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "mansa-musa-cairo-gold-market",
+      "linkedPolities": ["mali"],
       "name": "Mansa Musa’s hajj and Cairo’s gold market",
       "mapLabel": "Mansa Musa’s hajj and Cairo’s gold market",
       "era": "kingdoms",
@@ -102246,28 +102272,140 @@ function comparisonRecords(records, atlasEras, start, end) {
   }).sort((a,b)=>a.year-b.year || a.entry.name.localeCompare(b.entry.name));
 }
 
+// Kingdoms and polities for the comparison filter: those with a mapped outline or
+// with documented political contacts, named from their own atlas record.
+let comparisonKingdomList;
+function comparisonKingdoms() {
+  if (comparisonKingdomList) return comparisonKingdomList;
+  const records = new Map(entries.map(entry=>[entry.id,entry]));
+  const ids = new Set();
+  for (const snapshot of politicalSnapshots) if (!snapshot.overviewOnly) ids.add(snapshot.recordId ?? snapshot.id);
+  for (const entry of entries) for (const id of [...(entry.polityContact?.polities || []),...(entry.linkedPolities || [])]) ids.add(id);
+  comparisonKingdomList = [...ids].filter(id=>records.has(id)).map(id=>({id,name:records.get(id).name}))
+    .sort((a,b)=>a.name.localeCompare(b.name));
+  return comparisonKingdomList;
+}
+function kingdomSnapshots(id) {
+  return politicalSnapshots.filter(snapshot=>!snapshot.overviewOnly && (snapshot.recordId ?? snapshot.id)===id);
+}
+// Records the atlas itself links to a kingdom: its own record, the centres its
+// outlines mark as its own, events that list it as a political contact, and records
+// whose linkedPolities name it. A linkedPolities link is added only where the record's
+// own summary names the polity, its ruler or its institutions; location alone is not enough.
+function kingdomLinkedRecords(id) {
+  const linked = new Set([id]);
+  for (const snapshot of kingdomSnapshots(id)) {
+    for (const [site,,independent] of snapshot.sites || []) if (!independent) linked.add(site);
+  }
+  for (const entry of entries) {
+    if (entry.polityContact?.polities.includes(id) || entry.linkedPolities?.includes(id)) linked.add(entry.id);
+  }
+  return linked;
+}
+function pointInRing([x,y], ring) {
+  let inside = false;
+  for (let i = 0, j = ring.length-1; i<ring.length; j = i++) {
+    const [xi,yi] = ring[i], [xj,yj] = ring[j];
+    if ((yi>y)!==(yj>y) && x<(xj-xi)*(y-yi)/(yj-yi)+xi) inside = !inside;
+  }
+  return inside;
+}
+// Whether a record lies inside a kingdom's approximate outline at any tested year
+// within the given intervals. Outlines that change shape are tested at their stage years.
+function insideKingdomOutline(entry, snapshots, intervals) {
+  if (!entry.center) return false;
+  return snapshots.some(snapshot=>intervals.some(([first,last])=>{
+    const from = Math.max(first,snapshot.start,entry.start);
+    const to = Math.min(last,snapshot.end,entry.end);
+    if (from>to) return false;
+    const stages = snapshot.model?.stages ?? politicalInfluencePhases[snapshot.influence]?.stages ?? [];
+    const years = new Set([from,to,snapshot.year,...stages.map(([year])=>year)]);
+    return [...years].filter(year=>year>=from && year<=to).some(year=>
+      (politicalSnapshotAtYear(snapshot,year).zones || []).some(([,,points])=>pointInRing(entry.center,points)));
+  }));
+}
+// The comparison uses the Peoples tab's five regions, which fold the map legend's
+// Nile Valley into North Africa. The map legend itself keeps its six regions.
+function comparisonRegion(center) {
+  const region = mapRegion(center);
+  return region==='Nile Valley' ? 'North Africa' : region;
+}
+function fillComparisonFilters() {
+  const region = byId('timeline-compare-region');
+  if (region.options.length>1) return;
+  for (const option of byId('people-region').options) {
+    if (option.value!=='all') region.append(new Option(option.text,option.text));
+  }
+  const kingdom = byId('timeline-compare-kingdom');
+  for (const {id,name} of comparisonKingdoms()) kingdom.append(new Option(name,id));
+}
+
 const timelineComparison = byId('timeline-compare');
 function renderTimelineComparison() {
   const results = byId('timeline-compare-results');
   const status = byId('timeline-compare-status');
   const readYear = field=>Number(byId('timeline-compare-'+field).value) *
     (byId('timeline-compare-'+field+'-era').value==='BCE' ? -1 : 1);
-  const [start,end] = [readYear('start'),readYear('end')].sort((a,b)=>a-b);
+  const range = byId('timeline-compare-mode').value==='range';
+  const fieldNames = range
+    ? {start:'From',['start-era']:'From era',end:'To',['end-era']:'To era'}
+    : {start:'First year',['start-era']:'First year era',end:'Second year',['end-era']:'Second year era'};
+  for (const [field,text] of Object.entries(fieldNames)) byId('timeline-compare-'+field+'-label').textContent = text;
+  const entered = [readYear('start'),readYear('end')];
+  const reordered = entered[0]>entered[1];
+  const [start,end] = [...entered].sort((a,b)=>a-b);
   const inAtlas = year=>Number.isInteger(year) && year!==0 && eras.some(item=>item.start<=year && year<=item.end);
   const date = year=>formatYear(year,'BCE');
+  const records = n=>n.toLocaleString() + (n===1 ? ' record' : ' records');
   results.replaceChildren();
   if (!inAtlas(start) || !inAtlas(end)) {
-    status.textContent = 'Enter two years within the atlas timeline.';
+    const first = Math.min(...eras.map(item=>item.start));
+    const last = Math.max(...eras.map(item=>item.end));
+    status.textContent = 'Enter two years between ' + date(first) + ' and ' + date(last) + '. There is no year 0.';
     return;
   }
-  const records = comparisonRecords(entries,eras,start,end);
-  const range = byId('timeline-compare-mode').value==='range';
-  status.textContent = records.length.toLocaleString() + (records.length===1 ? ' record' : ' records') +
-    (range ? ' in the range ' : ' overlapping ') + date(start) + ' to ' + date(end) + '.';
-  function addResults(title,matches,yearFor) {
+  const regionFilter = byId('timeline-compare-region').value;
+  const kingdomId = byId('timeline-compare-kingdom').value;
+  const kingdom = kingdomId && comparisonKingdoms().find(item=>item.id===kingdomId);
+  let matches = comparisonRecords(entries,eras,start,end);
+  if (regionFilter) matches = matches.filter(match=>match.entry.center && comparisonRegion(match.entry.center)===regionFilter);
+  // With a kingdom chosen, linked records and records that only fall inside its
+  // mapped outline are kept apart: location alone does not show membership.
+  let outlineMatches = [];
+  const kingdomOutlines = kingdom ? kingdomSnapshots(kingdom.id).filter(snapshot=>snapshot.zones || snapshot.model || snapshot.influence) : [];
+  if (kingdom) {
+    const linked = kingdomLinkedRecords(kingdom.id);
+    const intervals = match=>{
+      if (range || (!match.atStart && !match.atEnd)) return [[start,end]];
+      return [match.atStart && [start,start],match.atEnd && [end,end]].filter(Boolean);
+    };
+    outlineMatches = matches.filter(match=>!linked.has(match.entry.id) && insideKingdomOutline(match.entry,kingdomOutlines,intervals(match)));
+    matches = matches.filter(match=>linked.has(match.entry.id));
+  }
+  const scope = [regionFilter,kingdom && 'linked to ' + kingdom.name].filter(Boolean).map(text=>' · ' + text).join('');
+  const note = (reordered ? ' The dates were put in order, earliest first.' : '') + comparisonDateSource;
+  // Identical dates (such as a single-year record) compare one year, not two.
+  const single = start===end;
+  if (single) status.textContent = records(matches.length) + ' in ' + date(start) + scope + '.' + note;
+  else if (range) status.textContent = records(matches.length) + ' in the range ' + date(start) + ' to ' + date(end) + scope + '.' + note;
+  else {
+    const atEither = matches.filter(match=>match.atStart || match.atEnd).length;
+    status.textContent = records(atEither) + ' at ' + date(start) + ' or ' + date(end) + scope + '.' + note;
+  }
+  if (kingdom) results.append(make('p','Linked records are the kingdom’s own record, the centres its mapped outlines name, events the atlas lists as its political contacts, and records whose summaries name the kingdom, its rulers or its institutions.','muted compare-note'));
+  function addResults(title,matches,yearFor,collapsed = false,when) {
     const section = make('section','');
-    section.append(make('h3',title));
-    if (!matches.length) section.append(make('p','No records.','muted'));
+    const heading = make('h3',title + ' (' + matches.length.toLocaleString() + ')');
+    // A collapsed section keeps its list inside a disclosure, opened from the heading.
+    let body = section;
+    if (collapsed) {
+      body = make('details','');
+      const summary = make('summary','');
+      summary.append(heading);
+      body.append(summary);
+      section.append(body);
+    } else section.append(heading);
+    if (!matches.length) body.append(make('p','No records.','muted'));
     else {
       const list = make('ul','');
       for (const match of matches) {
@@ -102276,38 +102414,81 @@ function renderTimelineComparison() {
         const row = make('li','');
         appendTimelineLink(row,entry,year,entry.name);
         const button = row.querySelector('button');
-        button.append(make('small',[entry.period || date(year),entry.region].filter(Boolean).join(' · '),'muted'));
+        button.append(make('small',[when?.(match),entry.period || date(year),entry.region].filter(Boolean).join(' · '),'muted'));
         button.addEventListener('click',()=>timelineComparison.close(),{capture:true});
         list.append(row);
       }
-      section.append(list);
+      body.append(list);
     }
     results.append(section);
   }
-  if (range) addResults('Records in this range',records,match=>match.year);
+  if (single) addResults('Records in ' + date(start),matches,match=>match.year);
+  else if (range) addResults('Records in this range',matches,match=>match.year);
   else {
-    addResults(date(start)+' only',records.filter(match=>match.atStart && !match.atEnd),()=>start);
-    addResults('Both dates',records.filter(match=>match.atStart && match.atEnd),()=>start);
-    addResults(date(end)+' only',records.filter(match=>match.atEnd && !match.atStart),()=>end);
-    const between = records.filter(match=>!match.atStart && !match.atEnd);
-    if (between.length) addResults('Between the two dates',between,match=>match.year);
+    addResults(date(start)+' only',matches.filter(match=>match.atStart && !match.atEnd),()=>start);
+    addResults('Both dates',matches.filter(match=>match.atStart && match.atEnd),()=>start);
+    addResults(date(end)+' only',matches.filter(match=>match.atEnd && !match.atStart),()=>end);
+    const between = matches.filter(match=>!match.atStart && !match.atEnd);
+    if (between.length) addResults('Only between the two dates',between,match=>match.year,true);
   }
+  if (!kingdom) return;
+  const outlineNote = !kingdomOutlines.length
+    ? kingdomSnapshots(kingdom.id).length
+      ? 'The map shows ' + kingdom.name + ' with a schematic marker or corridor, not an outline, so no records are matched by location.'
+      : kingdom.name + ' has no mapped outline, so no records are matched by location.'
+    : !kingdomOutlines.some(snapshot=>snapshot.start<=end && start<=snapshot.end)
+      ? 'No mapped outline of ' + kingdom.name + ' covers these dates.'
+      : 'These records lie inside the approximate mapped outline of ' + kingdom.name + ' at the compared ' + (range && !single ? 'dates' : 'date') +
+        '. Location alone does not show that a place or people belonged to the kingdom, was ruled by it, or shared its language or religion.';
+  results.append(make('p',outlineNote,'muted compare-note'));
+  if (!kingdomOutlines.length) return;
+  const presence = match=>range || single ? '' : match.atStart && match.atEnd ? 'Both dates' :
+    match.atStart ? date(start) : match.atEnd ? date(end) : 'Between the dates';
+  addResults('Inside the mapped outline only',outlineMatches,match=>match.atStart || range ? match.year : match.atEnd ? end : match.year,false,presence);
+  results.lastElementChild.classList.add('compare-wide');
 }
 
+// The dates default to the start and end of the current era. They reset when the
+// dialog opens in a different era; reopening in the same era keeps the last comparison.
+let comparisonEra = null;
 byId('timeline-compare-open').addEventListener('click',()=>{
-  if (!byId('timeline-compare-start').value) {
-    const year = peopleView ? atlasPosition?.year ?? era.initial : currentYear();
-    const next = Math.min(era.end,year+era.increment);
-    const years = next===year ? [Math.max(era.start,year-era.increment),year] : [year,next];
-    for (const [index,field] of ['start','end'].entries()) {
-      const value = years[index] || 1;
+  if (comparisonEra!==era.id || !byId('timeline-compare-start').value) {
+    comparisonEra = era.id;
+    for (const [field,value] of [['start',era.start],['end',era.end]]) {
       byId('timeline-compare-'+field).value = Math.abs(value);
       byId('timeline-compare-'+field+'-era').value = value<0 ? 'BCE' : 'CE';
     }
+    // A kingdom chosen in another era rarely fits this one.
+    byId('timeline-compare-kingdom').value = '';
+    const name = document.createElement('textarea');
+    name.innerHTML = era.name;
+    comparisonDateSource = ' Dates set to the ' + name.value + ' era.';
   }
+  fillComparisonFilters();
   renderTimelineComparison();
   timelineComparison.showModal();
 });
+// Picking a kingdom sets the dates to the span of its atlas record. The note
+// names the record's own dating, which is often approximate, until a date is edited.
+let comparisonDateSource = '';
+byId('timeline-compare-kingdom').addEventListener('change',()=>{
+  const record = entries.find(entry=>entry.id===byId('timeline-compare-kingdom').value);
+  if (!record || !Number.isInteger(record.start) || !Number.isInteger(record.end) || !record.start || !record.end) {
+    comparisonDateSource = '';
+    return;
+  }
+  for (const [field,value] of [['start',record.start],['end',record.end]]) {
+    byId('timeline-compare-'+field).value = Math.abs(value);
+    byId('timeline-compare-'+field+'-era').value = value<0 ? 'BCE' : 'CE';
+  }
+  comparisonDateSource = ' Dates set from the atlas record for ' + record.name + (record.period ? ' (' + record.period + ')' : '') + '.';
+});
+for (const field of ['start','start-era','end','end-era']) {
+  byId('timeline-compare-'+field).addEventListener('input',()=>{ comparisonDateSource = ''; });
+}
+// Results follow the form as it changes; the Compare button still works.
+byId('timeline-compare-form').addEventListener('input',renderTimelineComparison);
+byId('timeline-compare-form').addEventListener('change',renderTimelineComparison);
 byId('timeline-compare-form').addEventListener('submit',event=>{
   event.preventDefault();
   renderTimelineComparison();
