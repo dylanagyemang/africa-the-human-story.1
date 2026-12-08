@@ -240,7 +240,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 #timeline-compare-results small{display:block;margin-top:.2rem}
 #timeline-compare-results summary{cursor:pointer}
 #timeline-compare-results summary h3{display:inline}
-#timeline-compare-kingdom{max-width:16rem}
+#timeline-compare-kingdom{max-width:min(20rem,80vw)}
+#timeline-compare-form #timeline-compare-kingdom-search{width:min(13rem,60vw)}
 #timeline-compare-results .compare-note{grid-column:1/-1;margin:0}
 #timeline-compare-results .compare-wide{grid-column:1/-1}
 /* Date comparison on the map: political outline change and marker groups. */
@@ -258,6 +259,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 .compare-one-date{fill:var(--political-color);fill-opacity:.12;stroke:var(--political-color);stroke-width:1.5;stroke-dasharray:2 4;vector-effect:non-scaling-stroke}
 .compare-edge{fill:none;stroke:var(--political-color);stroke-width:1.2;stroke-opacity:.85;vector-effect:non-scaling-stroke;pointer-events:none}
 .compare-edge.first{stroke-dasharray:5 4}
+.compare-peak{fill:none;stroke:#fff3d0;stroke-width:1.6;stroke-dasharray:1 4;stroke-linecap:round;stroke-opacity:.95;vector-effect:non-scaling-stroke}
+.legend .compare-swatch.peak{background:transparent;color:#fff3d0;border-style:dotted}
 .legend .compare-swatch{display:inline-block;width:.9rem;height:.6rem;margin-right:.3rem;vertical-align:-.05rem;border:1px solid currentColor}
 .legend .compare-swatch.retained{background:#ffd28455;color:#ffd284}
 .legend .compare-swatch.expanded{background:#8fd69477;color:#8fd694}
@@ -644,6 +647,9 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     </label>
     <label for="timeline-compare-kingdom">Kingdom or polity
       <select id="timeline-compare-kingdom"><option value="">All kingdoms</option></select>
+    </label>
+    <label for="timeline-compare-kingdom-search">Search kingdoms
+      <input id="timeline-compare-kingdom-search" type="search" placeholder="Type to narrow the list" autocomplete="off">
     </label>
     <button type="submit">Compare</button>
     <button type="button" id="timeline-compare-map">Show on map</button>
@@ -102304,6 +102310,37 @@ function comparisonRecords(records, atlasEras, start, end) {
   }).sort((a,b)=>a.year-b.year || a.entry.name.localeCompare(b.entry.name));
 }
 
+// Event, phase and frontier records that belong to the same state are offered as
+// one polity. Predecessors, successors, foreign rule and separate kingdoms stay
+// apart: political rule is kept distinct.
+const comparisonKingdomGroups = [
+  {id:'egypt',name:'Ancient Egypt',members:['egypt','old-kingdom-elephantine','semna-middle-kingdom-forts','thutmose-iii-gebel-barkal','egypt-amyrtaeus-independence']},
+  {id:'kush',name:'Kingdom of Kush',members:['kush','kush-napata-meroe-400','meroitic-frontier']},
+  {id:'kaabu',name:'Kaabu',members:['kaabu','kaabu-kansala-fall']},
+  {id:'wassoulou',name:'Wassoulou Empire',members:['wassoulou','wassoulou-dabakala-phase']},
+  {id:'fatimid-caliphate',name:'Fatimid Caliphate',members:['fatimid-kutama-ifriqiya','fatimid-conquest-egypt']},
+  {id:'hausa-kano',name:'Kano',members:['hausa-kano','kano-pre-sokoto']},
+  {id:'garama-fezzan',name:'Garamantes',members:['garamantes-early-wadi-al-ajal','garama-fezzan']},
+  // Umbrellas for records that are events, sites or trade within a polity. Each
+  // description restates only what the grouped atlas records say. The Bulala, who
+  // took Kanem as the Sayfawa moved west, are a separate dynasty and stay apart.
+  {id:'kanem-bornu',name:'Kanem–Bornu (Sayfawa dynasty)',members:['kanem','sayfawa-kanem-bornu-relocation','bornu-sayfawa-succession','bornu'],
+    description:'The Sayfawa dynasty ruled Kanem, a state northeast of Lake Chad. Under pressure from Bulala rivals, the court withdrew west to Bornu in the late fourteenth century. Decades of disputed succession followed before Ali Gaji established the fortified capital of Birni Ngazargamu around 1472.'},
+  {id:'ile-ife',name:'Ilé-Ifẹ̀',members:['classic-ife-city','ile-ife-court-casting','ife-igbo-olokun-glass'],
+    description:'Yoruba royal and ritual centre that grew into a major medieval city. Its atlas records cover urban growth with potsherd pavements, court casting in brass and copper, and glassmaking at Igbo Olokun.'},
+  {id:'waalo',name:'Waalo',members:['waalo-lower-senegal-exchange','waalo-trarza-marriage-1833'],
+    description:'Wolof-speaking polity on the lower Senegal River, near the river mouth and Saint-Louis. Its merchants linked inland and Atlantic exchange. In 1833 Njeumbeut Mbodj of Waalo married the emir of Trarza, which changed the political balance and prompted French military intervention.'},
+  {id:'akyem-akwamu-1730',name:'Akyem states (Abuakwa, Kotoku and Bosome)',members:['akyem-akwamu-1730'],
+    description:'Akyem Abuakwa and Kotoku became major powers after the defeat of Akwamu in 1730. Abuakwa, Kotoku and Bosome have distinct histories within the later Akyem umbrella.'},
+  {id:'begho',name:'Begho (trading town)',members:['begho','begho-muslim-quarters','begho-textile-exchange'],
+    description:'A trading town in the Bono region, not itself a kingdom. Its early Nyarko quarter was associated with Bono settlement, its Kramo quarters with Mande-speaking Muslim merchants, and it was a centre of textile production by about 1700.'}
+];
+// Listed as political contacts in the data, but their own records identify no state.
+const comparisonNonPolities = new Set(['bura-asinda-sikka','ghadames-caravan-oasis','mzab-valley-ksour']);
+const comparisonGroupOf = new Map(comparisonKingdomGroups.flatMap(group=>group.members.map(id=>[id,group.id])));
+function kingdomMembers(id) {
+  return comparisonKingdomGroups.find(group=>group.id===id)?.members ?? [id];
+}
 // Kingdoms and polities for the comparison filter: those with a mapped outline or
 // with documented political contacts, named from their own atlas record.
 let comparisonKingdomList;
@@ -102313,24 +102350,39 @@ function comparisonKingdoms() {
   const ids = new Set();
   for (const snapshot of politicalSnapshots) if (!snapshot.overviewOnly) ids.add(snapshot.recordId ?? snapshot.id);
   for (const entry of entries) for (const id of [...(entry.polityContact?.polities || []),...(entry.linkedPolities || [])]) ids.add(id);
-  comparisonKingdomList = [...ids].filter(id=>records.has(id)).map(id=>({id,name:records.get(id).name}))
-    .sort((a,b)=>a.name.localeCompare(b.name));
+  const options = new Map();
+  for (const id of ids) {
+    if (!records.has(id) || comparisonNonPolities.has(id)) continue;
+    const group = comparisonKingdomGroups.find(item=>item.id===comparisonGroupOf.get(id));
+    if (group) options.set(group.id,{id:group.id,name:group.name});
+    else options.set(id,{id,name:records.get(id).name});
+  }
+  // The span of the records behind each option, shown beside its name.
+  for (const option of options.values()) {
+    const spans = kingdomMembers(option.id).map(member=>records.get(member)).filter(Boolean);
+    option.start = Math.min(...spans.map(record=>record.start));
+    option.end = Math.max(...spans.map(record=>record.end));
+    option.dates = formatYear(option.start,'BCE')+' – '+formatYear(option.end,'BCE');
+  }
+  comparisonKingdomList = [...options.values()].sort((a,b)=>a.name.localeCompare(b.name));
   return comparisonKingdomList;
 }
 function kingdomSnapshots(id) {
-  return politicalSnapshots.filter(snapshot=>!snapshot.overviewOnly && (snapshot.recordId ?? snapshot.id)===id);
+  const members = kingdomMembers(id);
+  return politicalSnapshots.filter(snapshot=>!snapshot.overviewOnly && members.includes(snapshot.recordId ?? snapshot.id));
 }
 // Records the atlas itself links to a kingdom: its own record, the centres its
 // outlines mark as its own, events that list it as a political contact, and records
 // whose linkedPolities name it. A linkedPolities link is added only where the record's
 // own summary names the polity, its ruler or its institutions; location alone is not enough.
 function kingdomLinkedRecords(id) {
-  const linked = new Set([id]);
+  const members = kingdomMembers(id);
+  const linked = new Set(members);
   for (const snapshot of kingdomSnapshots(id)) {
     for (const [site,,independent] of snapshot.sites || []) if (!independent) linked.add(site);
   }
   for (const entry of entries) {
-    if (entry.polityContact?.polities.includes(id) || entry.linkedPolities?.includes(id)) linked.add(entry.id);
+    if (members.some(member=>entry.polityContact?.polities.includes(member) || entry.linkedPolities?.includes(member))) linked.add(entry.id);
   }
   return linked;
 }
@@ -102368,8 +102420,7 @@ function fillComparisonFilters() {
   for (const option of byId('people-region').options) {
     if (option.value!=='all') region.append(new Option(option.text,option.text));
   }
-  const kingdom = byId('timeline-compare-kingdom');
-  for (const {id,name} of comparisonKingdoms()) kingdom.append(new Option(name,id));
+  fillKingdomOptions();
 }
 
 const timelineComparison = byId('timeline-compare');
@@ -102425,6 +102476,15 @@ function renderTimelineComparison() {
   else {
     const atEither = matches.filter(match=>match.atStart || match.atEnd).length;
     status.textContent = records(atEither) + ' at ' + date(start) + ' or ' + date(end) + scope + '.' + note;
+  }
+  const kingdomGroup = kingdom && comparisonKingdomGroups.find(item=>item.id===kingdom.id);
+  if (kingdomGroup) {
+    // A grouped polity names its records and their span, and any description.
+    const about = make('p','','compare-note compare-about');
+    about.append(make('strong',kingdomGroup.name),' · atlas records '+kingdom.dates+'. ');
+    if (kingdomGroup.description) about.append(kingdomGroup.description+' ');
+    about.append(make('span','Grouped records: '+kingdomGroup.members.map(id=>entries.find(entry=>entry.id===id)?.name).filter(Boolean).join('; ')+'.','muted'));
+    results.append(about);
   }
   if (kingdom) results.append(make('p','Linked records are the kingdom’s own record, the centres its mapped outlines name, events the atlas lists as its political contacts, and records whose summaries name the kingdom, its rulers or its institutions.','muted compare-note'));
   function addResults(title,matches,yearFor,collapsed = false,when) {
@@ -102501,6 +102561,8 @@ byId('timeline-compare-open').addEventListener('click',()=>{
     }
     // A kingdom chosen in another era rarely fits this one.
     byId('timeline-compare-kingdom').value = '';
+    byId('timeline-compare-kingdom-search').value = '';
+    if (byId('timeline-compare-kingdom').options.length>1) fillKingdomOptions();
     const name = document.createElement('textarea');
     name.innerHTML = era.name;
     comparisonDateSource = ' Dates set to the ' + name.value + ' era.';
@@ -102513,20 +102575,61 @@ byId('timeline-compare-open').addEventListener('click',()=>{
 // names the record's own dating, which is often approximate, until a date is edited.
 let comparisonDateSource = '';
 byId('timeline-compare-kingdom').addEventListener('change',()=>{
-  const record = entries.find(entry=>entry.id===byId('timeline-compare-kingdom').value);
-  if (!record || !Number.isInteger(record.start) || !Number.isInteger(record.end) || !record.start || !record.end) {
+  const id = byId('timeline-compare-kingdom').value;
+  // A grouped polity spans all of its records.
+  const records = kingdomMembers(id).map(member=>entries.find(entry=>entry.id===member))
+    .filter(record=>record && Number.isInteger(record.start) && Number.isInteger(record.end) && record.start && record.end);
+  if (!id || !records.length) {
     comparisonDateSource = '';
     return;
   }
-  for (const [field,value] of [['start',record.start],['end',record.end]]) {
+  const start = Math.min(...records.map(record=>record.start)), end = Math.max(...records.map(record=>record.end));
+  for (const [field,value] of [['start',start],['end',end]]) {
     byId('timeline-compare-'+field).value = Math.abs(value);
     byId('timeline-compare-'+field+'-era').value = value<0 ? 'BCE' : 'CE';
   }
-  comparisonDateSource = ' Dates set from the atlas record for ' + record.name + (record.period ? ' (' + record.period + ')' : '') + '.';
+  comparisonDateSource = records.length===1
+    ? ' Dates set from the atlas record for ' + records[0].name + (records[0].period ? ' (' + records[0].period + ')' : '') + '.'
+    : ' Dates set from the ' + records.length + ' atlas records grouped as ' + comparisonKingdoms().find(item=>item.id===id).name + '.';
 });
 for (const field of ['start','start-era','end','end-era']) {
   byId('timeline-compare-'+field).addEventListener('input',()=>{ comparisonDateSource = ''; });
 }
+// The search box narrows the kingdom menu. Matching ignores case, accents and hyphens,
+// so "ile ife" finds Ilé-Ifẹ̀. The chosen kingdom stays in the menu while filtered.
+// Options are rebuilt rather than hidden, since some mobile pickers show hidden options.
+const searchText = text=>text.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[-–·()]/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
+function kingdomMatches(text) {
+  const query = searchText(text);
+  return comparisonKingdoms().filter(item=>!query || searchText(item.name).includes(query));
+}
+function fillKingdomOptions() {
+  const select = byId('timeline-compare-kingdom');
+  const chosen = select.value;
+  const matches = kingdomMatches(byId('timeline-compare-kingdom-search').value);
+  const shown = chosen && !matches.some(item=>item.id===chosen)
+    ? [comparisonKingdoms().find(item=>item.id===chosen),...matches] : matches;
+  select.replaceChildren(new Option('All kingdoms',''),...shown.map(item=>new Option(item.name+' · '+item.dates,item.id)));
+  select.value = chosen;
+}
+function chooseComparisonKingdom(id) {
+  const select = byId('timeline-compare-kingdom');
+  if (select.value===id) return;
+  select.value = id;
+  select.dispatchEvent(new Event('change',{bubbles:true}));
+}
+const kingdomSearch = byId('timeline-compare-kingdom-search');
+// The search box filters only; it does not change the comparison by itself.
+kingdomSearch.addEventListener('input',event=>{
+  event.stopPropagation();
+  fillKingdomOptions();
+});
+kingdomSearch.addEventListener('keydown',event=>{
+  if (event.key!=='Enter') return;
+  event.preventDefault();
+  const matches = kingdomMatches(kingdomSearch.value);
+  if (kingdomSearch.value.trim() && matches.length===1) chooseComparisonKingdom(matches[0].id);
+});
 // Results follow the form as it changes; the Compare button still works.
 byId('timeline-compare-form').addEventListener('input',renderTimelineComparison);
 byId('timeline-compare-form').addEventListener('change',renderTimelineComparison);
@@ -102549,24 +102652,56 @@ function dateComparisonActive() {
 }
 // Mapped outlines of each polity at the two compared years. A polity is included
 // when at least one of its outlines covers either year; schematic corridors are not.
-function comparisonPolityShapes({start,end,kingdom,regionFilter}) {
+function comparisonPolityShapes({start,end,range,kingdom,regionFilter}) {
   const byPolity = new Map();
   for (const snapshot of politicalSnapshots) {
     if (snapshot.overviewOnly || !(snapshot.zones || snapshot.model || snapshot.influence)) continue;
-    const key = snapshot.recordId ?? snapshot.id;
+    const own = snapshot.recordId ?? snapshot.id;
+    const key = comparisonGroupOf.get(own) ?? own;
     if (kingdom && key!==kingdom.id) continue;
     if (!byPolity.has(key)) byPolity.set(key,[]);
     byPolity.get(key).push(snapshot);
   }
   const zonesAt = (snapshots,year)=>snapshots.filter(snapshot=>snapshot.start<=year && year<=snapshot.end)
     .flatMap(snapshot=>politicalSnapshotAtYear(snapshot,year).zones || []);
+  // Approximate area in square degrees, adjusted for latitude, to find the largest extent.
+  const area = zones=>zones.reduce((total,[,,points])=>total+Math.abs(points.reduce((sum,[x,y],i)=>{
+    const [nx,ny] = points[(i+1)%points.length];
+    return sum+x*ny-nx*y;
+  },0))*Math.cos(points[0][1]*Math.PI/180)/2,0);
   const shapes = [];
   for (const [key,snapshots] of byPolity) {
-    const record = entries.find(entry=>entry.id===key);
+    const record = entries.find(entry=>entry.id===key) ?? entries.find(entry=>entry.id===kingdomMembers(key)[0]);
     if (regionFilter && !(record?.center && comparisonRegion(record.center)===regionFilter)) continue;
-    const first = zonesAt(snapshots,start), second = zonesAt(snapshots,end);
+    // Two dates compare exactly those years. A date range compares the earliest and
+    // latest outlines mapped within it, since a kingdom's outlines may not reach its ends.
+    const covering = snapshots.filter(snapshot=>snapshot.start<=end && start<=snapshot.end);
+    let firstYear = start, secondYear = end;
+    if (range && covering.length) {
+      firstYear = Math.max(start,Math.min(...covering.map(snapshot=>snapshot.start)));
+      secondYear = Math.min(end,Math.max(...covering.map(snapshot=>snapshot.end)));
+    }
+    const first = zonesAt(snapshots,firstYear), second = zonesAt(snapshots,secondYear);
     if (!first.length && !second.length) continue;
-    shapes.push({key,name:record?.name ?? snapshots[0].label,color:(second[0] ?? first[0])[1],first,second});
+    // The largest mapped extent between the two years, when it exceeds both ends.
+    let peak = null;
+    if (first.length && second.length && firstYear<secondYear) {
+      const years = new Set();
+      for (const snapshot of covering) {
+        const stages = snapshot.model?.stages ?? politicalInfluencePhases[snapshot.influence]?.stages ?? [];
+        for (const year of [snapshot.start,snapshot.end,snapshot.year,...stages.map(([year])=>year)]) {
+          if (year>firstYear && year<secondYear) years.add(year);
+        }
+      }
+      const largest = Math.max(area(first),area(second));
+      for (const year of years) {
+        const zones = zonesAt(snapshots,year);
+        const size = area(zones);
+        if (size>largest*1.05 && size>(peak?.size ?? 0)) peak = {year,zones,size};
+      }
+    }
+    shapes.push({key,name:comparisonKingdomGroups.find(group=>group.id===key)?.name ?? record?.name ?? snapshots[0].label,color:(second[0] ?? first[0])[1],first,second,firstYear,secondYear,peak,
+      coverage:snapshots.length ? [Math.min(...snapshots.map(snapshot=>snapshot.start)),Math.max(...snapshots.map(snapshot=>snapshot.end))] : null});
   }
   return shapes;
 }
@@ -102619,20 +102754,25 @@ function drawDateComparison(markers) {
       defs.append(clip,notFirst,notSecond);
       const same = first.join()===second.join();
       for (const d of second) group.append(titled(svg('path',{d,class:'compare-retained','clip-path':`url(#${id}-first)`}),
-        shape.name+': mapped at '+(comparison.single ? date(comparison.start) : 'both dates')+' (approximate outline)'));
+        shape.name+': mapped at '+(shape.firstYear===shape.secondYear ? date(shape.firstYear) : date(shape.firstYear)+' and '+date(shape.secondYear))+' (approximate outline)'));
       if (!same) {
         for (const d of second) group.append(titled(svg('path',{d,class:'compare-expanded',mask:`url(#${id}-not-first)`}),
-          shape.name+': mapped area added by '+date(comparison.end)+' (approximate outline)'));
+          shape.name+': mapped area added by '+date(shape.secondYear)+' (approximate outline)'));
         for (const d of first) group.append(titled(svg('path',{d,class:'compare-contracted',mask:`url(#${id}-not-second)`}),
-          shape.name+': mapped area no longer included by '+date(comparison.end)+' (approximate outline)'));
+          shape.name+': mapped area no longer included by '+date(shape.secondYear)+' (approximate outline)'));
         for (const d of first) group.append(svg('path',{d,class:'compare-edge first'}));
         for (const d of second) group.append(svg('path',{d,class:'compare-edge'}));
       }
     } else {
       // An outline at only one date is not evidence of growth or decline.
-      const [paths,year] = first.length ? [first,comparison.start] : [second,comparison.end];
+      const [paths,year] = first.length ? [first,shape.firstYear] : [second,shape.secondYear];
       for (const d of paths) group.append(titled(svg('path',{d,class:'compare-one-date'}),
         shape.name+': mapped at '+date(year)+' only. No outline is mapped at the other date.'));
+    }
+    // A larger outline in between shows a rise and fall that the two ends alone would hide.
+    if (shape.peak) {
+      for (const d of ringPaths(shape.peak.zones)) group.append(titled(svg('path',{d,class:'compare-peak'}),
+        shape.name+': largest mapped extent between the dates, c. '+date(shape.peak.year)+' (approximate outline)'));
     }
     markers.append(group);
   });
@@ -102702,15 +102842,30 @@ function drawDateComparisonLegend(legend) {
   }
   if (comparison.items.some(item=>item.outline)) legend.append(make('small','Faded markers inside the outline: location only, not linked to '+comparison.kingdom.name));
   if (!comparison.shapeCount) {
-    legend.append(make('small','No mapped political outlines at these dates'));
+    // Say which years a chosen kingdom's outlines cover when none matches the dates.
+    const mapped = comparison.kingdom && kingdomSnapshots(comparison.kingdom.id).filter(snapshot=>snapshot.zones || snapshot.model || snapshot.influence);
+    legend.append(make('small',mapped?.length
+      ? 'No outline of '+comparison.kingdom.name+' is mapped at '+(comparison.range ? 'any date in this range' : date(comparison.start)+' or '+date(comparison.end))+
+        '. Its outlines cover '+date(Math.min(...mapped.map(snapshot=>snapshot.start)))+' to '+date(Math.max(...mapped.map(snapshot=>snapshot.end)))+
+        (comparison.range ? '.' : '. Use Date range to compare its mapped outlines.')
+      : 'No mapped political outlines at these dates'));
     return;
   }
   const swatch = name=>make('i','','compare-swatch '+name);
-  key(swatch('retained'),comparison.single ? 'Mapped political outline' : 'Mapped at both dates');
+  // With one kingdom the legend names its years; with several, each kingdom has its own.
+  const single = comparison.shapes.length===1 ? comparison.shapes[0] : null;
+  const later = single ? date(single.secondYear) : comparison.range ? 'the latest mapped outline' : date(comparison.end);
+  const earlier = single ? date(single.firstYear) : comparison.range ? 'the earliest mapped outline' : date(comparison.start);
+  key(swatch('retained'),comparison.single ? 'Mapped political outline' : 'Mapped at both '+(single && single.firstYear!==single.secondYear ? earlier+' and '+later : 'dates'));
   if (comparison.changed) {
-    key(swatch('expanded'),'Added by '+date(comparison.end));
-    key(swatch('contracted'),'No longer included by '+date(comparison.end));
-    legend.append(make('small','Dashed edge: outline at '+date(comparison.start)+' · solid edge: outline at '+date(comparison.end)));
+    key(swatch('expanded'),'Added by '+later);
+    key(swatch('contracted'),'No longer included by '+later);
+    legend.append(make('small','Dashed edge: outline at '+earlier+' · solid edge: outline at '+later));
+  }
+  if (comparison.peak) key(swatch('peak'),'Largest mapped extent in between'+(single?.peak ? ', c. '+date(single.peak.year) : ''));
+  if (single && comparison.range && (single.firstYear!==comparison.start || single.secondYear!==comparison.end)) {
+    legend.append(make('small',single.name+' is mapped from '+date(single.coverage[0])+' to '+date(single.coverage[1])+
+      ', so its earliest and latest mapped outlines in the range are compared.'));
   }
   if (comparison.oneDate) key(swatch('one-date'),'Mapped at one date only (no outline at the other date)');
   legend.append(make('small','Outlines are approximate. Shading compares mapped outlines, not surveyed frontiers, population or language.'));
@@ -102728,6 +102883,8 @@ function showDateComparisonOnMap() {
   dateComparison.shapeCount = shapes.length;
   dateComparison.changed = shapes.some(shape=>shape.first.length && shape.second.length && JSON.stringify(shape.first)!==JSON.stringify(shape.second));
   dateComparison.oneDate = shapes.some(shape=>!shape.first.length || !shape.second.length);
+  dateComparison.peak = shapes.some(shape=>shape.peak);
+  dateComparison.shapes = shapes;
   const layers = comparisonLayers(dateComparison);
   byId('compare-trade-count').textContent = '('+layers.trade.length+')';
   byId('compare-migration-count').textContent = '('+layers.migration.length+')';
@@ -102735,7 +102892,7 @@ function showDateComparisonOnMap() {
   // Frame the compared records and outlines.
   const points = dateComparison.items.map(item=>item.entry.center).filter(Boolean);
   for (const shape of shapes) {
-    for (const [,,ring] of [...shape.first,...shape.second]) points.push(...ring);
+    for (const [,,ring] of [...shape.first,...shape.second,...(shape.peak?.zones ?? [])]) points.push(...ring);
   }
   if (points.length) fitMapRecord({points,label:'Fit comparison'});
   else scheduleMap();
