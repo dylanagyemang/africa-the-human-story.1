@@ -106444,17 +106444,26 @@ const guidedJourneys = [
       {
         "entry": "mossi-sack-timbuktu",
         "year": 1430,
-        "text": "Mossi forces sacked Timbuktu during its Mali period. This stop uses the proposed date of c. 1430. Another reconstruction places the sack about a century earlier."
+        "text": "Mossi forces sacked Timbuktu during its Mali period. This stop uses the proposed date of c. 1430. Another reconstruction places the sack about a century earlier. Branch into the Mali journey to see the empire's hold on the Middle Niger contract in the same decades.",
+        "crossovers": [
+          "mali-rise-and-fall"
+        ]
       },
       {
         "entry": "mossi-yatenga",
         "year": 1450,
-        "text": "Yatenga emerged as a northern Mossi kingdom in its own right. The labels used in medieval chronicles are broader than the kingdom names recorded later."
+        "text": "Yatenga emerged as a northern Mossi kingdom in its own right. The labels used in medieval chronicles are broader than the kingdom names recorded later. Branch to follow cavalry and the Mossi horse trade.",
+        "branches": [
+          "horses-mossi"
+        ]
       },
       {
         "entry": "songhai-takes-timbuktu",
         "year": 1468,
-        "text": "Timbuktu passed from Tuareg control to Sunni Ali. Songhai now held the city that Mossi forces had raided in the Mali era."
+        "text": "Timbuktu passed from Tuareg control to Sunni Ali. Songhai now held the city that Mossi forces had raided in the Mali era. Branch into the Wagadu, Mali and Songhai journey to compare Songhai's expansion from Gao.",
+        "crossovers": [
+          "wagadu-mali-songhai"
+        ]
       },
       {
         "entry": "mossi-walata-1480",
@@ -106469,12 +106478,18 @@ const guidedJourneys = [
       {
         "entry": "askia-mossi-campaign",
         "year": 1498,
-        "text": "Askia Muhammad invoked Islam in a successful campaign against the Mossi. Mossi royal authority remained tied to Indigenous religious institutions, and rulers continued to exercise local authority after the defeat."
+        "text": "Askia Muhammad invoked Islam in a successful campaign against the Mossi. Mossi royal authority remained tied to Indigenous religious institutions, and rulers continued to exercise local authority after the defeat. Branch into the Islam in Africa journey for Askia Muhammad's consultations with al-Maghili at Gao.",
+        "crossovers": [
+          "islam-in-africa"
+        ]
       },
       {
         "entry": "saadian-songhay-conquest",
         "year": 1591,
-        "text": "The Saadian victory at Tondibi broke Songhai imperial power on the Middle Niger. Mossi kingdoms continued to govern themselves through the upheaval."
+        "text": "The Saadian victory at Tondibi broke Songhai imperial power on the Middle Niger. Mossi kingdoms continued to govern themselves through the upheaval. Branch into the Wagadu, Mali and Songhai journey to see Tondibi from the Songhai side.",
+        "crossovers": [
+          "wagadu-mali-songhai"
+        ]
       },
       {
         "entry": "dendi-kingdom",
@@ -106484,12 +106499,18 @@ const guidedJourneys = [
       {
         "entry": "yatenga-naaba-kango",
         "year": 1775,
-        "text": "Nearly two centuries after Tondibi, Yatenga was a regional power under Naaba Kango, extending its commercial ties while competing with Segu."
+        "text": "Nearly two centuries after Tondibi, Yatenga was a regional power under Naaba Kango, extending its commercial ties while competing with Segu. Branch to follow the trade routes that reached Mossi and Gulmu markets.",
+        "branches": [
+          "mossi-gurma-trade"
+        ]
       },
       {
         "entry": "mossi-wogodogo-muslim-court",
         "year": 1790,
-        "text": "At Wogodogo, rulers later patronized Muslim scholars. Religious influence also developed through court relationships and trade."
+        "text": "At Wogodogo, rulers later patronized Muslim scholars. Religious influence also developed through court relationships and trade. Branch to compare Islam in Dagbon, the Moogo and Gulmu.",
+        "branches": [
+          "islam-volta-kingdoms"
+        ]
       },
       {
         "entry": "yatenga-french-protectorate",
@@ -107499,6 +107520,17 @@ const guidedJourneys = [
     ]
   },
   {
+    id:'mossi-gurma-trade',title:'Trade routes of the Mossi and Gulmu kingdoms',branchOnly:true,layers:['trade-routes'],
+    stops:[
+      {entry:'trade-kong-djenne',year:1800,text:'Juula merchants linked Kong with Bobo-Dioulasso and Djenné. Merchant communities and Muslim scholars kept ties across markets and courts in the Volta Basin, including in Mossi country.'},
+      {entry:'hausa-salaga-caravan-diaspora',year:1800,text:'At Salaga, Hausa merchants traded with Gonja brokers and with Asante, Juula and Yarse merchants. Yarse clerics also held a formal place at the Wogodogo court.'},
+      {entry:'wassoulou-mossi-horse-trade',year:1885,text:'Samori’s state obtained horses through exchange with Sahelian and Mossi markets. The trade included the sale or exchange of enslaved people.'},
+      {entry:'mossi-yatenga-court-horse-trade',year:1888,text:'Merchants brought Yatenga horses to Ouagadougou. Binger’s account describes prices quoted in enslaved people.'},
+      {entry:'mossi-yatenga-kong-horse-trade',year:1888,text:'Binger linked horses reaching the states of Kong with supplies passing through Mossi country, especially Yatenga.'},
+      {entry:'garri-atacora-fada-trade',year:2015,text:'A modern route for comparison: garri from Tanguiéta in northern Benin reached Fada N’Gourma, the Nungu seat of the Gulmu kingdom. The atlas does not yet map a documented precolonial trade route for Gulmu.'}
+    ]
+  },
+  {
     id:'horses-oyo-benin-borgu',title:'Oyo, Edo Benin, and Borgu',branchOnly:true,layers:['political-influence','trade-routes'],
     stops:[
       {entry:'trade-kano-oyo',year:1510,text:'Begin with a trading corridor that connected Hausa markets with Oyo. Later sources document Oyo’s dependence on supplies of horses from northern markets.'},
@@ -107652,7 +107684,7 @@ const guidedJourneys = [
       {entry:'gao-ancien-muslim-gravestone-1210',year:1210,text:'A Muslim gravestone near Gao Ancien appears to bear a local Songhay name. It offers evidence of adoption beyond the better-documented court.'},
       {entry:'mansa-musa-cairo-gold-market',year:1324,text:'During the hajj, Mansa Musa and his entourage spent and gave away gold in Cairo. Al-Umari later reported that gold fell in value against silver.'},
       {entry:'mansa-musa-timbuktu-patronage',year:1325,branches:['islam-mande','islam-hausa'],text:'Mansa Musa’s patronage after the hajj connected Mali with scholars and supported mosque construction. Follow the Mande branch for Juula teaching networks, or trace their links to Hausaland.'},
-      {entry:'al-maghili-askia-legal-counsel',year:1498,branches:['islam-hausa'],text:'At Gao, Askia Muhammad sought written advice on Islamic government from al-Maghili, a Maghrebi scholar who also taught at Kano.'},
+      {entry:'al-maghili-askia-legal-counsel',year:1498,branches:['islam-hausa'],crossovers:['rise-and-fall-mossi-kingdoms'],text:'At Gao, Askia Muhammad sought written advice on Islamic government from al-Maghili, a Maghrebi scholar who also taught at Kano. The Mossi branch joins at Askia Muhammad’s campaign against the Mossi.'},
       {entry:'timbuktu-scholarly-networks',year:1500,branches:['islam-hausa'],text:'At Timbuktu, teachers and students used Arabic manuscripts to transmit law and religious learning. The Hausa branch follows a later example of Arabic script adapted to African languages.'},
       {entry:'dendi-kingdom',year:1595,branches:['religious-persecution-and-refuge'],text:'After the Saadian conquest, Askia Nuh and his supporters regrouped downstream in Dendi. The movement was resistance to conquest between rival Muslim powers.'},
       {entry:'temne-fuuta-jaloo-upheaval',year:1725,branches:['temne-futa-jallon-to-the-rokel'],text:'The rise of the Fuuta Jaloo imamate displaced some Susu and Yalunka communities. Follow the Temne branch for coastal trade, religious instruction, and later political change.'}
@@ -107940,7 +107972,7 @@ const guidedJourneys = [
       {entry:'mali-gao-takrur-authority',year:1325,text:'At its widest, Mali’s sphere reached Gao on the Middle Niger and Takrur on the Senegal. Local rulers remained, and the terms of their subordination varied.'},
       {entry:'ibn-battuta-mali-court',year:1352,text:'Under Mansa Sulayman, Ibn Battuta visited the capital and left the fullest eyewitness description of Mali’s court.'},
       {entry:'mali-succession-struggles',year:1360,text:'After Sulayman’s death, contested reigns and powerful ministers weakened the centre of the empire.'},
-      {entry:'tuareg-take-timbuktu',year:1433,text:'Tuareg forces took Timbuktu, and Mali’s authority on the Middle Niger contracted.'},
+      {entry:'tuareg-take-timbuktu',year:1433,crossovers:['rise-and-fall-mossi-kingdoms'],text:'Tuareg forces took Timbuktu, and Mali’s authority on the Middle Niger contracted. Branch to the Mossi journey, which joins at the Mossi sack of Timbuktu.'},
       {entry:'songhai',year:1468,text:'Songhai expanded from Gao. Sunni Ali took Timbuktu in 1468 and Djenné in 1473, and Songhai became the leading power on the Middle Niger.'},
       {entry:'portuguese-embassies-mali',year:1534,text:'Portuguese envoys still sought out the mansa, travelling inland from the Senegambian rivers. Mali continued as a state in the west.'},
       {entry:'songhay-occupy-mali-capital',year:1545,text:'A Songhay army briefly occupied Mali’s capital, showing how far power had shifted down the Niger.'},
@@ -107958,7 +107990,7 @@ const guidedJourneys = [
       {entry:'sosso-wagadu-expansion',year:1220,text:'Sosso extended its influence into former Wagadu territories as authority in the western Sahel fragmented.'},
       {entry:'mali',year:1240,branches:['sunjata'],text:'The early Mali Empire grew from the Manden core after Sunjata’s coalition defeated Sosso.'},
       {entry:'mali',year:1325,branches:['mansa-musa'],text:'Compare the much wider sphere mapped for Mansa Musa’s era. Tributary ties extended beyond the Manden heartland and varied by place.'},
-      {entry:'songhai',year:1468,text:'Songhai expanded from Gao and took Timbuktu as Mali’s authority contracted. The two states still overlapped in time.'},
+      {entry:'songhai',year:1468,crossovers:['rise-and-fall-mossi-kingdoms'],text:'Songhai expanded from Gao and took Timbuktu as Mali’s authority contracted. The two states still overlapped in time. Branch to the Mossi journey to follow Songhai’s wars with the Mossi kingdoms.'},
       {entry:'mali',year:1525,text:'Compare Mali’s later western heartland with Songhai’s wider reach. Mali retained a political core after losing much of its former influence.'},
       {entry:'saadian-songhay-conquest',year:1591,text:'The Saadian victory at Tondibi broke Songhai’s imperial control of the Middle Niger. Songhay political authority continued in Dendi.'},
       {entry:'dendi-kingdom',year:1595,text:'End at Dendi to see one successor polity after the loss of the former imperial centres.'}
@@ -108070,8 +108102,25 @@ function journeyPoint(stop) {
   return journeyEntries.get(stop?.entry)?.center;
 }
 
+// A stop's crossovers lead into other full journeys at the point where the two
+// coincide. Unlike branches, they do not make this journey the other one's parent.
+function journeyBranchIds(stop) {
+  return [...(stop.branches ?? []),...(stop.crossovers ?? [])];
+}
 function journeyBranches(stop) {
-  return (stop.branches ?? []).map(id=>journeysById.get(id)).filter(Boolean);
+  return journeyBranchIds(stop).map(id=>journeysById.get(id)).filter(Boolean);
+}
+// Where a branch begins. Branches start at their first stop. A crossover joins at the
+// same record if both journeys include it, otherwise at the stop closest in time.
+function journeyBranchStart(branch,stop) {
+  if (!stop?.crossovers?.includes(branch.id)) return 0;
+  const shared = branch.stops.findIndex(item=>item.entry===stop.entry);
+  if (shared>=0) return shared;
+  let nearest = 0;
+  branch.stops.forEach((item,index)=>{
+    if (Math.abs(item.year-stop.year)<Math.abs(branch.stops[nearest].year-stop.year)) nearest = index;
+  });
+  return nearest;
 }
 
 function sameJourneyPoint(first,second) {
@@ -108085,7 +108134,7 @@ function journeyGuideTargets(journey,index) {
   return {
     origin,next,
     branches:journeyBranches(stop).map(branch=>
-      branch.stops.map(journeyPoint).find(point=>point && !sameJourneyPoint(origin,point))
+      branch.stops.slice(journeyBranchStart(branch,stop)).map(journeyPoint).find(point=>point && !sameJourneyPoint(origin,point))
     ).filter(Boolean)
   };
 }
@@ -108334,7 +108383,7 @@ function renderJourneyPreview(journey) {
   const projectStops = stops=>stops.map(journeyPoint).filter(Boolean).map(point=>flatMapPoint(...point));
   const points = projectStops(journey.stops);
   const branches = journey.stops.flatMap(stop=>journeyBranches(stop).map(branch=>
-    projectStops([stop,...branch.stops])));
+    projectStops([stop,...branch.stops.slice(journeyBranchStart(branch,stop))])));
   const allPoints = [...points,...branches.flat()];
   const land = svg('g',{class:'journey-preview-land'});
   if (allPoints.some(([x,y])=>x<0 || x>650 || y<0 || y>640)) {
@@ -108401,7 +108450,7 @@ function journeyBranchReturn(state) {
   if (linked) return {id:linked.journey.id,index:linked.index,layerSettings:state.layerSettings};
   const journey = journeysById.get(state.id);
   for (let index=state.index-1; index>=0; index--) {
-    if (journey.stops[index].branches?.length) return {...state,index};
+    if (journeyBranchIds(journey.stops[index]).length) return {...state,index};
   }
   if (state.index>0) return {...state,index:0};
 }
@@ -108440,15 +108489,16 @@ function renderJourney() {
   key.hidden = !key.childElementCount;
   const branches = byId('journey-branches');
   branches.replaceChildren();
-  branches.hidden = !stop.branches?.length;
-  for (const branchId of stop.branches ?? []) {
+  branches.hidden = !journeyBranchIds(stop).length;
+  for (const branchId of journeyBranchIds(stop)) {
     const branch = guidedJourneys.find(item=>item.id===branchId);
-    const button = make('button','Follow '+branch.title);
+    const start = journeyBranchStart(branch,stop);
+    const button = make('button','Follow '+branch.title+(start ? ' (joins at '+(branch.stops[start].year<0 ? formatYear(branch.stops[start].year,'BCE') : branch.stops[start].year)+')' : ''));
     button.type = 'button';
     button.addEventListener('click',()=>{
       const parent = activeJourney;
-      activeJourney = {id:branchId,index:0,layerSettings:parent.layerSettings,parent};
-      goToJourneyStop(0);
+      activeJourney = {id:branchId,index:start,layerSettings:parent.layerSettings,parent};
+      goToJourneyStop(start);
       byId('journey-title').focus();
     });
     branches.append(button);
