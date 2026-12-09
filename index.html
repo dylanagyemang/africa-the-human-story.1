@@ -109639,12 +109639,28 @@ function placeMapLabels() {
     const group = pin.closest('.marker');
     if (!pins.has(group)) pins.set(group,measure(pin));
   }
-  const pinHits = (group,rect)=>{
-    let hits = 0;
-    for (const [other,pin] of pins) {
-      if (other!==group && rect.left<pin.right && rect.right>pin.left && rect.top<pin.bottom && rect.bottom>pin.top) hits++;
+  // Bucket pins in a screen grid so each label is tested only against nearby pins.
+  // Testing every label against every pin took most of each pan frame in the busier eras.
+  const cell = 64, pinGrid = new Map();
+  const cells = (rect,visit)=>{
+    for (let cx=Math.floor(rect.left/cell); cx<=Math.floor(rect.right/cell); cx++) {
+      for (let cy=Math.floor(rect.top/cell); cy<=Math.floor(rect.bottom/cell); cy++) visit(cx*65536+cy);
     }
-    return hits;
+  };
+  for (const [group,pin] of pins) {
+    cells(pin,key=>{
+      if (!pinGrid.has(key)) pinGrid.set(key,[]);
+      pinGrid.get(key).push([group,pin]);
+    });
+  }
+  const pinHits = (group,rect)=>{
+    const seen = new Set();
+    cells(rect,key=>{
+      for (const [other,pin] of pinGrid.get(key) ?? []) {
+        if (other!==group && rect.left<pin.right && rect.right>pin.left && rect.top<pin.bottom && rect.bottom>pin.top) seen.add(other);
+      }
+    });
+    return seen.size;
   };
   // Move a marker label to the other side of its pin when that keeps it inside the map
   // or covers fewer neighbouring pins. A flipped label mirrors its box around the pin.
@@ -111679,9 +111695,10 @@ async function refreshMap(panOnly = false) {
   mapSvg.setAttribute('viewBox',globeMode?'0 0 650 640':`${flat.x-325/zoom} ${flat.y-320/zoom} ${650/zoom} ${640/zoom}`);
   // Panning the flat map only shifts the viewBox: markers keep their positions and sizes.
   if (panOnly && !globeMode) {
-    placeMapLabels();
+    placeMapLabelsWhilePanning();
     return;
   }
+  clearTimeout(panLabelTimer);
   renderMapEntries();
   if (!globeMode || loadingTexture) return;
   loadingTexture=true;
@@ -111694,6 +111711,18 @@ async function refreshMap(panOnly = false) {
     loadingTexture=false;
     if (globeMode && base!==baseSelect.value) scheduleMap();
   }
+}
+// Labels travel with the map while it pans. Choosing which labels to show forces a layout,
+// so during a drag it runs at most every 150 ms and once more when the map stops.
+let panLabelTimer, panLabelsPlacedAt = 0;
+function placeMapLabelsWhilePanning() {
+  clearTimeout(panLabelTimer);
+  const place = ()=>{
+    panLabelsPlacedAt = performance.now();
+    placeMapLabels();
+  };
+  if (performance.now()-panLabelsPlacedAt>=150) place();
+  panLabelTimer = setTimeout(place,160);
 }
 let mapNeedsDraw = false;
 function scheduleMap(panOnly = false) {
