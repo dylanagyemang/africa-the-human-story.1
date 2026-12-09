@@ -156,6 +156,9 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 .map[data-base=standard] .land{fill:none}
 .map.globe-mode .flat-layer,.map.globe-mode .land,.map.globe-mode .water{display:none}
 .map-world-context{display:none;fill:#29494b;pointer-events:none}
+/* Beyond Africa the map shows the world outlines on every basemap. Clip the satellite image to
+   Africa, like the terrain image, so its rectangle does not cut across those outlines. */
+.map.extended-flat:not(.globe-mode) .satellite-layer{clip-path:url(#land-mask)}
 .map.extended-flat:not(.globe-mode) .map-world-context{display:block}
 .map.show-borders .map-world-context{stroke:#746b53;stroke-width:.7}
 .legend{display:flex;flex-wrap:wrap;gap:.35rem .65rem}
@@ -111594,11 +111597,16 @@ function mapPoint(lon,lat) {
 
 function showFlatWorldContext() {
   if (mapSvg.querySelector('.map-world-context')) return;
-  const clip = svg('clipPath',{id:'map-world-context-clip'});
-  clip.append(svg('path',{d:'M-1300,-430H1700V1080H-1300Z M0,0H650V640H0Z','clip-rule':'evenodd'}));
-  const land = svg('g',{class:'map-world-context','clip-path':'url(#map-world-context-clip)','aria-hidden':'true'});
+  // Hide the world outlines only where the Africa base map draws land. Cutting out the whole
+  // Africa map rectangle left Arabia, the Levant and Sinai blank inside it.
+  const mask = svg('mask',{id:'map-world-context-mask',maskUnits:'userSpaceOnUse',x:-1300,y:-430,width:3000,height:1510});
+  mask.append(svg('rect',{x:-1300,y:-430,width:3000,height:1510,fill:'#fff'}));
+  for (const path of mapSvg.querySelectorAll('#land-mask path')) {
+    mask.append(svg('path',{d:path.getAttribute('d'),fill:'#000',stroke:'#000','stroke-width':1.5}));
+  }
+  const land = svg('g',{class:'map-world-context',mask:'url(#map-world-context-mask)','aria-hidden':'true'});
   for (const d of journeyWorldOutlines) land.append(svg('path',{d,'fill-rule':'evenodd'}));
-  mapSvg.prepend(clip,land);
+  mapSvg.prepend(mask,land);
 }
 function loadTexture(name) {
   if (textures.has(name)) return textures.get(name);
