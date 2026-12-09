@@ -384,6 +384,41 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
  #people-search input,#people-directory,#people-selection-count{grid-column:1/-1}
  #people-selection-count:empty{display:none}
 }
+/* Phones: the record details and the timeline list share a bottom sheet over the page.
+   --sheet-peek is the collapsed height, measured from the sheet header by script. */
+.mobile-sheet{display:none}
+@media(max-width:650px){
+ body.has-mobile-sheet{padding-bottom:var(--sheet-peek,6.5rem)}
+ .mobile-sheet{display:flex;flex-direction:column;position:fixed;left:0;right:0;bottom:0;z-index:40;height:88vh;height:88dvh;
+  background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:1rem 1rem 0 0;box-shadow:0 -.5rem 1.5rem #000a;
+  transform:translateY(calc(100% - var(--sheet-peek,6.5rem)));transition:transform .25s ease}
+ .mobile-sheet[data-state=half]{transform:translateY(calc(100% - 50vh));transform:translateY(calc(100% - 50dvh))}
+ .mobile-sheet[data-state=full]{transform:none}
+ .mobile-sheet.dragging{transition:none}
+ .sheet-head{flex:none;padding:.35rem .75rem .5rem;touch-action:none;cursor:grab}
+ #sheet-handle{display:grid;justify-items:center;gap:.3rem;width:100%;padding:.15rem 0 .35rem;color:var(--ink);background:none;border:0;font:inherit;cursor:inherit}
+ .sheet-grip{width:2.6rem;height:.3rem;border-radius:1rem;background:#7a8584}
+ #sheet-title{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:1.05rem Georgia,serif;color:var(--gold)}
+ .sheet-tabs{display:flex;gap:.4rem}
+ .sheet-tabs button{flex:1;min-height:40px;color:var(--ink);background:#18252b;border:1px solid #566465;border-radius:.45rem;font:inherit}
+ .sheet-tabs button[aria-selected=true]{border-color:var(--gold);color:var(--gold)}
+ .sheet-body{flex:1;overflow:auto;overscroll-behavior:contain;border-top:1px solid var(--line)}
+ .sheet-body>.detail,.sheet-body>.rail{border:0;border-radius:0;background:none;padding:.75rem}
+ .mobile-sheet[data-pane=details] .sheet-body>.rail,.mobile-sheet[data-pane=timeline] .sheet-body>.detail{display:none}
+ /* The map fills the first screen down to the collapsed sheet. --phone-map-top is the
+    map's distance from the top of the page, measured by script. */
+ body.has-mobile-sheet .mast{flex-wrap:nowrap;gap:.6rem}
+ body.has-mobile-sheet .brand{flex:none}
+ body.has-mobile-sheet .view-controls{flex:1;width:auto;min-width:0}
+ body.has-mobile-sheet .map-toolbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+ body.has-mobile-sheet .map-toolbar>*{flex:none}
+ body.has-mobile-sheet .map-toolbar:has(.map-layers[open]){flex-wrap:wrap;overflow-x:visible;-webkit-mask-image:none;mask-image:none}
+ body.has-mobile-sheet .map-toolbar .map-layers[open]{flex:1 1 100%}
+ body.has-mobile-sheet .map svg{min-height:220px;
+  height:calc(100vh - var(--sheet-peek,6.5rem) - var(--phone-map-top,460px));
+  height:calc(100svh - var(--sheet-peek,6.5rem) - var(--phone-map-top,460px))}
+}
+@media(max-width:650px) and (prefers-reduced-motion:reduce){.mobile-sheet{transition:none}}
 /* On tablets and phones the legend sits below the map instead of covering it. */
 @media(max-width:1060px){
  .legend{position:static;width:auto;max-width:none;border-radius:0;border-top:1px solid var(--line);padding:.45rem .65rem}
@@ -595,6 +630,16 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 </section>
 <section class="detail" aria-labelledby="active-heading"><h2 id="active-heading">On the map</h2><div class="active" id="active"></div><div class="record" id="record" aria-live="polite"></div></section>
 </main>
+<section id="mobile-sheet" class="mobile-sheet" aria-label="Record details and timeline" data-state="peek" data-pane="details" hidden>
+<div class="sheet-head" id="sheet-head">
+<button id="sheet-handle" type="button" aria-expanded="false" aria-controls="sheet-body"><span class="sheet-grip" aria-hidden="true"></span><span id="sheet-title">On the map</span></button>
+<div class="sheet-tabs" role="tablist" aria-label="Sheet views">
+<button id="sheet-tab-details" type="button" role="tab" data-pane="details" aria-selected="true" aria-controls="sheet-body">Details</button>
+<button id="sheet-tab-timeline" type="button" role="tab" data-pane="timeline" aria-selected="false" aria-controls="sheet-body" tabindex="-1">Timeline</button>
+</div>
+</div>
+<div id="sheet-body" class="sheet-body"></div>
+</section>
 <footer>Dates and core regions are approximate. Present-day borders provide context. Map data and terrain by <a href="https://www.naturalearthdata.com/">Natural Earth</a>. Satellite imagery by <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/">NASA Earth Observatory</a>.</footer>
 <dialog id="guided-journeys" aria-labelledby="guided-journeys-title">
   <form method="dialog"><button type="submit">Close</button></form>
@@ -111767,6 +111812,172 @@ byId('political-period').addEventListener('change',event=>{
 });
 const map = document.querySelector('.map');
 const mapSvg = map.querySelector('svg');
+
+// Mobile bottom sheet. On phones the details panel and the timeline list move into a sheet
+// fixed to the bottom of the screen, and move back when the screen widens. Elements keep
+// their ids, so the rest of the atlas updates them wherever they are.
+const mobileSheet = (()=>{
+  const sheet = byId('mobile-sheet'), head = byId('sheet-head'), handle = byId('sheet-handle'), body = byId('sheet-body');
+  const panels = [document.querySelector('.detail'),document.querySelector('.rail')];
+  const homes = panels.map(panel=>{
+    const marker = document.createComment('mobile sheet: original place of '+panel.className);
+    panel.before(marker);
+    return marker;
+  });
+  const phone = matchMedia('(max-width:650px)');
+  const states = ['peek','half','full'];
+  const offsets = ()=>{
+    const height = sheet.offsetHeight;
+    return {peek:height-head.offsetHeight,half:Math.max(0,height-innerHeight*.5),full:0};
+  };
+  function setState(state) {
+    sheet.dataset.state = state;
+    handle.setAttribute('aria-expanded',String(state!=='peek'));
+    body.inert = state==='peek';
+  }
+  function setPane(pane) {
+    sheet.dataset.pane = pane;
+    for (const tab of head.querySelectorAll('[role=tab]')) {
+      const chosen = tab.dataset.pane===pane;
+      tab.setAttribute('aria-selected',String(chosen));
+      tab.tabIndex = chosen ? 0 : -1;
+    }
+    body.scrollTop = 0;
+  }
+  function measure() {
+    document.documentElement.style.setProperty('--sheet-peek',head.offsetHeight+'px');
+  }
+  function place() {
+    queueMicrotask(()=>fitMap());
+    if (phone.matches) {
+      body.append(...panels);
+      sheet.hidden = false;
+      document.body.classList.add('has-mobile-sheet');
+      setState(sheet.dataset.state || 'peek');
+      measure();
+    } else {
+      panels.forEach((panel,index)=>homes[index].after(panel));
+      sheet.hidden = true;
+      document.body.classList.remove('has-mobile-sheet');
+      body.inert = false;
+    }
+  }
+  phone.addEventListener('change',place);
+  new ResizeObserver(measure).observe(head);
+  place();
+
+  // Size the map to reach the collapsed sheet. Everything above the map is watched,
+  // because the toolbar, Peoples filters and time controls change height as they are used.
+  let mapTop;
+  function fitMap() {
+    if (!phone.matches) {
+      document.documentElement.style.removeProperty('--phone-map-top');
+      mapTop = undefined;
+      return;
+    }
+    const top = Math.round(mapSvg.getBoundingClientRect().top+scrollY);
+    if (top===mapTop) return;
+    mapTop = top;
+    document.documentElement.style.setProperty('--phone-map-top',top+'px');
+    scheduleMap();
+  }
+  const aboveMap = new ResizeObserver(fitMap);
+  for (const selector of ['.mast','.atlas-tutorial','#people-search','#eras','.timeline','.map-toolbar']) {
+    const element = document.querySelector(selector);
+    if (element) aboveMap.observe(element);
+  }
+  addEventListener('resize',fitMap);
+
+  // The header shows the selected record's title.
+  const title = byId('sheet-title');
+  const updateTitle = ()=>{
+    title.textContent = byId('record').querySelector('h2,h3')?.textContent || 'On the map';
+  };
+  new MutationObserver(updateTitle).observe(byId('record'),{childList:true});
+  updateTitle();
+
+  // The header has touch-action:none for dragging, and browsers do not always turn a tap
+  // there into a click. A tap is handled on pointerup; click remains for the keyboard.
+  let lastTap = 0;
+  function activate(target) {
+    const tab = target.closest('[role=tab]');
+    if (tab) {
+      setPane(tab.dataset.pane);
+      if (sheet.dataset.state==='peek') setState('half');
+      return true;
+    }
+    if (target.closest('#sheet-handle')) {
+      setState(states[(states.indexOf(sheet.dataset.state)+1)%states.length]);
+      return true;
+    }
+    return false;
+  }
+  head.addEventListener('click',event=>{
+    if (dragMoved || performance.now()-lastTap<700) return;
+    activate(event.target);
+  });
+  head.querySelector('[role=tablist]').addEventListener('keydown',event=>{
+    if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    const next = sheet.dataset.pane==='details' ? 'timeline' : 'details';
+    setPane(next);
+    head.querySelector('[data-pane="'+next+'"]').focus();
+  });
+  sheet.addEventListener('keydown',event=>{
+    if (event.key!=='Escape' || sheet.dataset.state==='peek') return;
+    setState('peek');
+    handle.focus();
+  });
+
+  // Drag the header between the three heights. Movement under 6px counts as a tap.
+  let drag, dragMoved = false;
+  head.addEventListener('pointerdown',event=>{
+    if (event.button) return;
+    dragMoved = false;
+    drag = {id:event.pointerId,y:event.clientY,start:offsets()[sheet.dataset.state]};
+  });
+  head.addEventListener('pointermove',event=>{
+    if (drag?.id!==event.pointerId) return;
+    const dy = event.clientY-drag.y;
+    if (!dragMoved && Math.abs(dy)<6) return;
+    if (!dragMoved) {
+      dragMoved = true;
+      sheet.classList.add('dragging');
+      head.setPointerCapture(event.pointerId);
+    }
+    const {peek} = offsets();
+    sheet.style.transform = 'translateY('+Math.max(0,Math.min(peek,drag.start+dy))+'px)';
+  });
+  const endDrag = event=>{
+    if (drag?.id!==event.pointerId) return;
+    if (dragMoved) {
+      const position = new DOMMatrix(getComputedStyle(sheet).transform).m42;
+      const snaps = offsets();
+      const nearest = states.reduce((best,state)=>Math.abs(snaps[state]-position)<Math.abs(snaps[best]-position) ? state : best,'peek');
+      sheet.classList.remove('dragging');
+      sheet.style.transform = '';
+      setState(nearest);
+      // A drag ends with a click on the header: ignore it, then accept taps again.
+      setTimeout(()=>{ dragMoved = false; },0);
+    } else if (event.type==='pointerup' && activate(event.target)) {
+      lastTap = performance.now();
+    }
+    drag = null;
+  };
+  head.addEventListener('pointerup',endDrag);
+  head.addEventListener('pointercancel',endDrag);
+
+  // Tapping a map marker raises the sheet to show its details. Choosing a timeline item
+  // lowers it again so the map is visible.
+  mapSvg.addEventListener('click',event=>{
+    if (sheet.hidden || !event.target.closest('.marker[role=button]')) return;
+    setPane('details');
+    if (sheet.dataset.state==='peek') setState('half');
+  });
+  byId('milestones').addEventListener('click',event=>{
+    if (!sheet.hidden && event.target.closest('button')) setState('peek');
+  });
+  return {setState,setPane};
+})();
 const markerTooltip = byId('map-marker-tooltip');
 let tooltipMarker;
 
