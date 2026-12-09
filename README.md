@@ -6,7 +6,7 @@ An interactive historical atlas of African peoples, civilizations, and archaeolo
 
 Download or clone this repository and open [index.html](index.html) in a web browser. The atlas runs as a standalone webpage with no installation or build step.
 
-The atlas database contains 1,066 timeline entries, 272 Peoples profiles, and 404 book catalog records. Search for a place, people, or topic to get started. Try the seasonal lake settlements at Nabta Playa, the Dufuna dugout canoe, early Egyptian writing at Abydos, or Ghana's independence.
+The atlas database contains 1,066 timeline entries, 272 Peoples profiles, and 404 book catalog records. Search for a place, people, or topic to get started. Try the seasonal lake settlements at Nabta Playa, the Dufuna dugout canoe, early Ajami script writing at Bentyia, or the Akan Atlantic journeys.
 
 - **Timeline** spans six eras, from Human Origins to Africa & the Modern World. Choose an era and drag the horizontal timeline to see records at the selected date. Use **Milestones** to filter by topic.
 - **Peoples** covers historical communities and prehistoric archaeological profiles. Open a profile from the directory or select multiple peoples to compare their locations on the map.
