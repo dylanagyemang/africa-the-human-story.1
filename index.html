@@ -53,6 +53,9 @@ h2,h3{font:1.35rem/1.13 Georgia,serif;margin:0}
 .marker[data-entry=egypt]{color:#a8d58a}.marker[data-entry=kush]{color:#e9aa62}.marker[data-entry=kerma]{color:#dd8c8d}.marker[data-entry=mali]{color:#b6a2eb}
 .region{fill:currentColor;fill-opacity:.38;stroke:currentColor;stroke-width:1.5;pointer-events:none}
 .pin{fill:currentColor;stroke:#14232b;stroke-width:calc(2px * var(--map-pin-scale, 1))}
+/* Pins keep their drawn size in map units. While a zoom is in progress, this factor keeps
+   them at their final screen size until the markers are redrawn. */
+.pin,.people-overview-pin,.trade-stop,.story-dot{transform-box:fill-box;transform-origin:center;transform:scale(var(--pin-zoom-correction,1))}
 .era-overview-leader{stroke:currentColor;stroke-width:1;vector-effect:non-scaling-stroke;pointer-events:none}
 .marker:hover .region,.marker[aria-pressed=true] .region,.marker:focus-visible .region{fill-opacity:.67;stroke-width:2.5}
 .marker:focus-visible .pin,.marker[aria-pressed=true] .pin{stroke:#fff3d0;stroke-width:calc(3px * var(--map-pin-scale, 1))}
@@ -108490,9 +108493,19 @@ function drawTimelineMigration(markers, entry, showLabels = true, visibleMarker 
 function overviewMarkerPositions(active, spread = map.classList.contains('zoomed'), project = entry=>mapPoint(...entry.center)) {
   const positions = new Map();
   if (!spread) return positions;
-  const placed = [];
+  // Placed markers are bucketed in cells one gap wide, so a candidate is tested only
+  // against markers in its own and adjacent cells: nothing farther away can be within a gap.
   const gap = 11*mapPinScale();
-  const available = ([x,y])=>placed.every(([px,py])=>Math.hypot(x-px,y-py)>=gap);
+  const placed = new Map();
+  const cellKey = (cx,cy)=>cx*65536+cy;
+  const available = ([x,y])=>{
+    if (!(gap>0)) return true;
+    const cx = Math.floor(x/gap), cy = Math.floor(y/gap);
+    for (let i=cx-1;i<=cx+1;i++) for (let j=cy-1;j<=cy+1;j++) {
+      for (const [px,py] of placed.get(cellKey(i,j)) ?? []) if (Math.hypot(x-px,y-py)<gap) return false;
+    }
+    return true;
+  };
   for (const entry of active) {
     const point = project(entry);
     if (!point) continue;
@@ -108509,7 +108522,11 @@ function overviewMarkerPositions(active, spread = map.classList.contains('zoomed
       }
     }
     positions.set(entry.id,position);
-    placed.push(position);
+    if (gap>0) {
+      const key = cellKey(Math.floor(position[0]/gap),Math.floor(position[1]/gap));
+      if (!placed.has(key)) placed.set(key,[]);
+      placed.get(key).push(position);
+    }
   }
   return positions;
 }
@@ -111695,10 +111712,15 @@ async function refreshMap(panOnly = false) {
   mapSvg.setAttribute('viewBox',globeMode?'0 0 650 640':`${flat.x-325/zoom} ${flat.y-320/zoom} ${650/zoom} ${640/zoom}`);
   // Panning the flat map only shifts the viewBox: markers keep their positions and sizes.
   if (panOnly && !globeMode) {
+    const correction = String(drawnPinScale ? mapPinScale()/drawnPinScale : 1);
+    if (mapSvg.style.getPropertyValue('--pin-zoom-correction')!==correction) mapSvg.style.setProperty('--pin-zoom-correction',correction);
     placeMapLabelsWhilePanning();
     return;
   }
   clearTimeout(panLabelTimer);
+  clearTimeout(zoomSettleTimer);
+  drawnPinScale = mapPinScale();
+  mapSvg.style.removeProperty('--pin-zoom-correction');
   renderMapEntries();
   if (!globeMode || loadingTexture) return;
   loadingTexture=true;
@@ -111756,6 +111778,7 @@ function framePoliticalPilot(snapshot) {
   }
   scheduleMap();
 }
+let zoomSettleTimer, drawnPinScale;
 function zoomMap(factor,anchor) {
   const camera=globeMode?sphere:flat;
   const previous=camera.zoom;
@@ -111764,6 +111787,13 @@ function zoomMap(factor,anchor) {
   if (!globeMode) {
     const delta=1/previous-1/flat.zoom;
     clampFlatCenter(flat.x+(anchor?.[0] ?? 0)*delta,flat.y+(anchor?.[1] ?? 0)*delta);
+    // While a flat zoom is in progress, rescale the existing map like a pan and redraw
+    // markers once the wheel or pinch pauses. Rebuilding every marker on each zoom step
+    // lagged in the busier eras.
+    clearTimeout(zoomSettleTimer);
+    zoomSettleTimer = setTimeout(()=>scheduleMap(),170);
+    scheduleMap(true);
+    return;
   }
   scheduleMap();
 }
