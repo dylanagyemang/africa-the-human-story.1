@@ -137,6 +137,13 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 .map-layers{flex-basis:100%;min-width:0}
 .map-layers summary{cursor:pointer;width:max-content;color:var(--ink);padding:.35rem .45rem;background:#18252b;border:1px solid #566465;border-radius:.35rem}
 .map-layer-controls{display:flex;flex-wrap:wrap;gap:.45rem .75rem;align-items:center;padding:.5rem 0 .15rem}
+.layer-group{display:flex;flex-wrap:wrap;gap:.4rem .75rem;align-items:center;flex:1 1 15rem;min-width:0;margin:0;padding:.3rem .55rem .5rem;border:1px solid #33433f;border-radius:.35rem}
+.layer-group legend{padding:0 .3rem;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+/* A group whose options all belong to another view disappears with them. */
+.layer-group:not(:has(> label:not([hidden]))){display:none}
+/* Snapshot, polity, year and shading controls take a full row; long snapshot names shrink with the select. */
+.layer-group>label:has(select),.layer-group>label:has(input[type=range]){flex:1 1 100%;min-width:0;white-space:nowrap}
+.layer-group>label select{flex:1 1 0;min-width:0;max-width:100%;text-overflow:ellipsis}
 .map-layer-status{color:var(--muted);font-size:.8rem}
 @media(pointer:coarse){.map-layers summary{min-height:44px;align-content:center}}
 .map-toolbar select,.map-toolbar button,#people-search input,#people-search select,#people-search button,#people-results button,#books input,#books button{font:inherit;color:var(--ink);background:#18252b;border:1px solid #566465;border-radius:.35rem;padding:.28rem .42rem}
@@ -170,9 +177,11 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 .demographic-route.campaign{stroke:#ff9e80}
 .demographic-route.administration{stroke:#d7b8ff;stroke-dasharray:2 5}
 .demographic-route.contact{stroke:#7de8bc;stroke-dasharray:7 5}
+.demographic-route.ancestry{stroke:#f2c46d;stroke-dasharray:1 7}
 .religion-route-key.campaign{border-color:#ff9e80;border-top-style:solid}
 .religion-route-key.contact{border-color:#7de8bc}
 .religion-route-key.administration{border-color:#d7b8ff;border-top-style:dotted}
+.religion-route-key.ancestry{border-color:#f2c46d;border-top-style:dotted}
 .migration-link{stroke:var(--gold);stroke-width:2;stroke-dasharray:4 5}
 .migration-link.migration-tentative{stroke-dasharray:1 6;opacity:.65}
 .trade-route{stroke:#d7addf;stroke-width:2;stroke-dasharray:8 4;pointer-events:none}
@@ -526,19 +535,29 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 <details class="map-layers" id="map-layers">
 <summary id="map-layers-summary">Layers</summary>
 <div class="map-layer-controls">
-<label id="prehistoric-routes-option" hidden><input id="prehistoric-routes" type="checkbox" checked> Prehistoric connections</label>
-<label id="layer-markers-option"><input id="layer-markers-only" type="checkbox"> Layer markers only</label>
-<label id="hide-unrelated-peoples-option" hidden><input id="hide-unrelated-peoples" type="checkbox"> Hide unrelated peoples</label>
+<fieldset class="layer-group"><legend>Geography</legend>
+<label><input type="checkbox" id="borders"> Modern borders</label><label><input type="checkbox" id="waterways"> Major African rivers and lakes (modern reference)</label><label><input type="checkbox" id="paleogeography"> Historical geography</label>
+</fieldset>
+<fieldset class="layer-group"><legend>History &amp; movement</legend>
 <label id="political-influence-option" hidden><input id="political-influence" type="checkbox"> Political influence</label>
 <label id="political-period-option" hidden>Political snapshots <select id="political-period">
   <option value="">Choose a snapshot</option>
 </select></label>
 <label id="people-political-polity-option" hidden>Linked polity <select id="people-political-polity"></select></label>
 <label id="people-political-year-option" hidden>Influence year <input id="people-political-year" type="range" step="1"> <output id="people-political-date" for="people-political-year"></output></label>
-<label><input type="checkbox" id="borders"> Modern borders</label><label><input type="checkbox" id="waterways"> Major African rivers and lakes (modern reference)</label><label><input type="checkbox" id="trade-routes"> Trade routes</label><label id="people-migration-option" hidden><input id="people-migration-layer" type="checkbox"> Migration routes</label>
-<label id="people-connection-option" hidden><input id="people-connection-layer" type="checkbox"> Descent &amp; integration</label><label><input type="checkbox" id="paleogeography"> Historical geography</label>
 <label id="political-opacity-option" hidden>Political shading <input id="political-opacity" type="range" min="15" max="150" value="100"></label>
+<label><input type="checkbox" id="trade-routes"> Trade routes</label><label id="people-migration-option" hidden><input id="people-migration-layer" type="checkbox"> Migration routes</label>
+<label id="people-connection-option" hidden><input id="people-connection-layer" type="checkbox"> Descent &amp; integration</label>
+<label id="people-influence-option" hidden><input id="people-influence-layer" type="checkbox"> Campaigns &amp; religious influence</label>
+<label id="prehistoric-routes-option" hidden><input id="prehistoric-routes" type="checkbox" checked> Prehistoric connections</label>
+</fieldset>
+<fieldset class="layer-group" id="archaeology-layer-group"><legend>Archaeology</legend>
 <label id="batch-layer-option"><input id="batch-layer" type="checkbox"> Preliminary archaeological records (selected date)</label>
+</fieldset>
+<fieldset class="layer-group"><legend>Display</legend>
+<label id="layer-markers-option"><input id="layer-markers-only" type="checkbox"> Layer markers only</label>
+<label id="hide-unrelated-peoples-option" hidden><input id="hide-unrelated-peoples" type="checkbox"> Hide unrelated peoples</label>
+</fieldset>
 <span id="map-layer-status" class="map-layer-status" role="status" hidden></span>
 </div>
 </details>
@@ -31661,6 +31680,34 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "taforalt-iberomaurusian",
+      "demographicRoute": {
+        "kind": "ancestry",
+        "undirected": true,
+        "label": "Shared ancestry between Taforalt and Natufian-related Levantine populations, by about 13,000 BCE. The line joins the two regions over land; the route, direction and date of gene flow are unknown.",
+        "points": [
+          [
+            -2.41,
+            34.81
+          ],
+          [
+            10.1,
+            33.9
+          ],
+          [
+            20,
+            30.6
+          ],
+          [
+            31,
+            30.6
+          ],
+          [
+            35,
+            32.67
+          ]
+        ],
+        "source": "https://doi.org/10.1126/science.aar8380"
+      },
       "peopleContext": ["amazigh"],
       "name": "Taforalt · Iberomaurusian occupations and burials",
       "era": "hunter",
@@ -31675,7 +31722,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "period": "c. 20,000–10,700 BCE · selected occupation layers",
       "dateSystem": "BCE",
       "summary": "The cave preserves backed bladelets, ornaments, dense deposits of land-snail shells and burials. Isotope analysis indicates a substantial contribution of wild plants to diet. Ancient genomes come from a subset of the burials. Seven sampled individuals date to roughly 13,150–11,950 BCE. The 2018 analysis found affinities with ancient Levantine populations and modeled about a third of their ancestry with proxies related to populations south of the Sahara. Later comparisons with Takarkori emphasize deeply differentiated ancient North African ancestry.",
-      "researchCaution": "The milestone falls within the younger cemetery phase. The occupation sequence, burials and sequenced individuals have distinct date ranges. The ancestry findings do not establish descent to a particular modern people. These proxy populations do not identify the ancient sources, a direct migration from present-day West or East African groups, or a dated route.",
+      "researchCaution": "The milestone falls within the younger cemetery phase. The occupation sequence, burials and sequenced individuals have distinct date ranges. The ancestry findings do not establish descent to a particular modern people. These proxy populations do not identify the ancient sources, a direct migration from present-day West or East African groups, or a dated route. The dotted line to the Levant shows shared ancestry only. Van de Loosdrecht and colleagues found affinities with Natufian-related Levantine populations, while the Takarkori genomes point to deeply rooted North African ancestry, so the direction of gene flow is debated.",
       "sourceLabel": "Barton and colleagues · Dating the Iberomaurusian deposits at Taforalt",
       "source": "https://www.sciencedirect.com/science/article/pii/S0047248413001383",
       "evidenceLabel": "Moubtahij and colleagues · Plant foods in the Taforalt diet",
@@ -31721,6 +31768,22 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "mlambalasi-late-pleistocene",
+      "demographicRoute": {
+        "kind": "ancestry",
+        "undirected": true,
+        "label": "Shared ancestry among Late Pleistocene foragers in eastern and south-central Africa. The line has no direction and does not trace a route.",
+        "points": [
+          [
+            35.15,
+            -7.67
+          ],
+          [
+            33.61,
+            -11.86
+          ]
+        ],
+        "source": "https://www.doi.org/10.1038/s41586-022-04430-9"
+      },
       "evidenceClassification": "direct-evidence",
       "additionalSources": [["Lipson et al. (2022), Ancient DNA and deep population structure in sub-Saharan African foragers","https://pmc.ncbi.nlm.nih.gov/articles/PMC8907066/"]],
       "relatedTimeline": [{"entry":"kisese-ii-forager-ancient-dna","year":-5150,"label":"Compare the later Kisese II genome"}],
@@ -31738,7 +31801,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "period": "c. 18,000–15,000 BCE",
       "dateSystem": "BCE",
       "summary": "The rockshelter yielded Later Stone Age material, including stone tools and ostrich eggshell beads. Genome-wide data were recovered from a female individual whose burial context was dated indirectly to about 20,000–17,000 years ago.",
-      "researchCaution": "The genomic comparisons concern population relationships among ancient foragers. The age is based on associated evidence, and the individual’s language and named identity are unknown.",
+      "researchCaution": "The genomic comparisons concern population relationships among ancient foragers. The age is based on associated evidence, and the individual’s language and named identity are unknown. The dotted line to the other site shows shared ancestry only. Lipson and colleagues model ancestry in this region as a mixture of three deeply divergent populations, probably reflecting interactions roughly 80,000–20,000 years ago, followed by stable structure with limited long-range gene flow.",
       "sourceLabel": "Lipson and colleagues · Ancient DNA and deep population structure in sub-Saharan African foragers",
       "source": "https://doi.org/10.1038/s41586-022-04430-9",
       "mapLabel": "Mlambalasi",
@@ -31746,6 +31809,22 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "hora-one-late-pleistocene",
+      "demographicRoute": {
+        "kind": "ancestry",
+        "undirected": true,
+        "label": "Shared ancestry among Late Pleistocene foragers in eastern and south-central Africa. The line has no direction and does not trace a route.",
+        "points": [
+          [
+            33.61,
+            -11.86
+          ],
+          [
+            35.15,
+            -7.67
+          ]
+        ],
+        "source": "https://www.doi.org/10.1038/s41586-022-04430-9"
+      },
       "evidenceClassification": "direct-evidence",
       "additionalSources": [
         [
@@ -31778,7 +31857,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "period": "c. 15,000–12,000 BCE",
       "dateSystem": "BCE",
       "summary": "Genome-wide data from two Late Pleistocene individuals at Hora 1 contributed to research on connections among ancient eastern and south-central African foragers. The shelter also preserves younger burials.",
-      "researchCaution": "Ancient genomes support deep connections among eastern and south-central African foragers, followed by increasingly regional population structure. Shared ancestry does not fix the direction, route or timing of individual migrations, or identify the Hora individuals with a present-day community.",
+      "researchCaution": "Ancient genomes support deep connections among eastern and south-central African foragers, followed by increasingly regional population structure. Shared ancestry does not fix the direction, route or timing of individual migrations, or identify the Hora individuals with a present-day community. The dotted line to the other site shows shared ancestry only. Lipson and colleagues model ancestry in this region as a mixture of three deeply divergent populations, probably reflecting interactions roughly 80,000–20,000 years ago, followed by stable structure with limited long-range gene flow.",
       "sourceLabel": "Lipson and colleagues · Ancient DNA and deep population structure in sub-Saharan African foragers",
       "source": "https://doi.org/10.1038/s41586-022-04430-9",
       "evidenceLabel": "Archaeological and faunal research at Hora 1",
@@ -36596,6 +36675,41 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "sufetula-647-exarch-gregory",
+      "demographicRoute": {
+        "kind": "campaign",
+        "label": "Army sent from Egypt to Sufetula, 647. Monès names the origin and the battle site only; the coastal path is schematic.",
+        "points": [
+          [
+            31.23,
+            30
+          ],
+          [
+            29.92,
+            31.2
+          ],
+          [
+            23.96,
+            32.08
+          ],
+          [
+            20.07,
+            32.12
+          ],
+          [
+            15.09,
+            31.21
+          ],
+          [
+            13.19,
+            32.88
+          ],
+          [
+            9.12,
+            35.24
+          ]
+        ],
+        "source": "https://bokundoli.org/wp-content/uploads/2021/12/T3-12.pdf#page=9"
+      },
       "reviewStatus": "Pending",
       "name": "Arab victory over the exarch Gregory near Sufetula",
       "era": "kingdoms",
@@ -36669,6 +36783,96 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         ],
         "impact": "Kusayla and the Awraba adopted Islam through an alliance with the Arab governor Abu al-Muhajir."
       }
+    },
+    {
+      "id": "uqba-atlantic-expedition-681",
+      "reviewStatus": "Pending",
+      "name": "ʿUqba ibn Nafiʿ’s expedition to the Atlantic",
+      "era": "kingdoms",
+      "kind": "event",
+      "start": 680,
+      "end": 683,
+      "center": [
+        -9.24,
+        32.3
+      ],
+      "region": "From Kairouan across the Maghreb to the Atlantic near Safi, Morocco",
+      "mapLabel": "ʿUqba reaches the Atlantic",
+      "period": "c. 680–683 CE",
+      "milestoneDate": "c. 680–683 CE",
+      "summary": "Reappointed governor of Ifriqiya after 680, ʿUqba ibn Nafiʿ restored Kairouan, left a garrison of 6,000 there and set out with 15,000 horsemen and several thousand of Kusayla’s Berbers. He went through the Aurès instead of the coastal plain, attacked Baghaya and defeated a large Berber and Byzantine force near Tahert. Against Abu al-Muhajir’s advice he invaded the Tlemcen region, home of the Awraba and Kusayla, already Muslim allies. He crossed the Moulouya and the Taza pass to Tangier, then turned south against the Masmuda, the Draa valley, the Tafilalt and Aghmat, and reached the Atlantic near Safi. On the march back, Kusayla’s forces killed him near Tahudha in 683.",
+      "researchCaution": "Preliminary: from one published synthesis and not yet cross-verified against a second independent book. Monès draws on Arabic chronicles that include legendary scenes, such as ʿUqba riding into the ocean. The route joins the places Monès names; the paths between them, and the positions of Baghaya and Tahudha, are approximate. This was a raid, not lasting rule over the far Maghreb.",
+      "sourceLabel": "Hussain Monès · La conquête de l’Afrique du Nord et la résistance berbère, UNESCO Histoire générale de l’Afrique III (French ed.), pp. 261–263",
+      "source": "https://bokundoli.org/wp-content/uploads/2021/12/T3-12.pdf#page=11",
+      "demographicRoute": {
+        "kind": "campaign",
+        "label": "ʿUqba’s expedition, c. 680–683, through the places Monès names. Paths between them are schematic.",
+        "points": [
+          [
+            10.1,
+            35.68
+          ],
+          [
+            7.12,
+            35.55
+          ],
+          [
+            1.32,
+            35.37
+          ],
+          [
+            -1.32,
+            34.88
+          ],
+          [
+            -4.01,
+            34.21
+          ],
+          [
+            -5.81,
+            35.77
+          ],
+          [
+            -5.84,
+            30.33
+          ],
+          [
+            -4.3,
+            31.3
+          ],
+          [
+            -7.8,
+            31.42
+          ],
+          [
+            -9.24,
+            32.3
+          ],
+          [
+            -1.32,
+            34.88
+          ],
+          [
+            5.89,
+            34.75
+          ]
+        ],
+        "source": "https://bokundoli.org/wp-content/uploads/2021/12/T3-12.pdf#page=11"
+      },
+      "peopleContext": [
+        "amazigh",
+        "sanhaja"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "kairouan-islam",
+          "year": 670
+        },
+        {
+          "entry": "tahudha-kusayla-683",
+          "year": 683
+        }
+      ]
     },
     {
       "id": "tahudha-kusayla-683",
@@ -36759,6 +36963,21 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "al-kahina-aures-resistance",
+      "demographicRoute": {
+        "kind": "campaign",
+        "label": "Hassan ibn al-Nuʿman’s advance from Kairouan to the Miskiyana river, 696. After his defeat he withdrew to Barqa. The river’s position is approximate.",
+        "points": [
+          [
+            10.1,
+            35.68
+          ],
+          [
+            7.66,
+            35.63
+          ]
+        ],
+        "source": "https://bokundoli.org/wp-content/uploads/2021/12/T3-12.pdf#page=15"
+      },
       "reviewStatus": "Pending",
       "name": "Al-Kahina’s resistance in the Aurès",
       "era": "kingdoms",
@@ -36966,6 +37185,21 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "khota-khota-jumbe",
+      "demographicRoute": {
+        "kind": "contact",
+        "label": "Zanzibar-linked Arab and Swahili trade reaching Khota Khota. The source does not give the route; the line is schematic.",
+        "points": [
+          [
+            39.19,
+            -6.16
+          ],
+          [
+            34.3,
+            -12.93
+          ]
+        ],
+        "source": "https://bokundoli.org/wp-content/uploads/2021/12/T6-11.pdf#page=9"
+      },
       "reviewStatus": "Pending",
       "name": "Jumbe’s Muslim trading community at Khota Khota",
       "era": "modern",
@@ -37004,6 +37238,33 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "tippu-tip-kasongo-1875",
+      "demographicRoute": {
+        "kind": "contact",
+        "label": "Swahili trade corridor from Zanzibar and Bagamoyo through Unyanyembe and Ujiji toward Kasongo. Vellut names the corridor, not Tippu Tip’s own itinerary.",
+        "points": [
+          [
+            39.19,
+            -6.16
+          ],
+          [
+            38.9,
+            -6.44
+          ],
+          [
+            32.8,
+            -5.02
+          ],
+          [
+            29.68,
+            -4.91
+          ],
+          [
+            26.66,
+            -4.45
+          ]
+        ],
+        "source": "https://bokundoli.org/wp-content/uploads/2021/12/T6-15.pdf#page=13"
+      },
       "reviewStatus": "Pending",
       "name": "Tippu Tip’s trading state at Kasongo",
       "era": "modern",
@@ -42083,6 +42344,29 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     },
     {
       "id": "almoravid-awdaghust-1054",
+      "demographicRoute": {
+        "kind": "campaign",
+        "label": "Almoravid campaigns of 1054–1055: the Draa valley, then Sijilmasa, then south to Awdaghost. The starting point in the Lamtuna country and the paths are schematic.",
+        "points": [
+          [
+            -13,
+            20.5
+          ],
+          [
+            -5.84,
+            30.33
+          ],
+          [
+            -4.27,
+            31.28
+          ],
+          [
+            -10.41,
+            17.42
+          ]
+        ],
+        "source": "https://bokundoli.org/wp-content/uploads/2021/12/T3-16.pdf#page=13"
+      },
       "name": "Almoravid capture of Awdaghost",
       "era": "kingdoms",
       "kind": "site",
@@ -42097,7 +42381,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       "mapLabel": "Awdaghost",
       "region": "Awdaghost, present-day Mauritania",
       "summary": "The Sanhaja-led Almoravid movement seized the caravan town of Awdaghost. According to al-Bakri, the town had acknowledged Wagadu’s ruler.",
-      "researchCaution": "The capture of Awdaghost is documented. A separate tradition placing an Almoravid conquest of Wagadu’s capital in 1076 is disputed.",
+      "researchCaution": "The capture of Awdaghost is documented. A separate tradition placing an Almoravid conquest of Wagadu’s capital in 1076 is disputed. Hrbek and Devisse (UNESCO General History of Africa III, French ed., p. 377) order the campaigns: first the Zanata lands of the Draa valley, then Sijilmasa, then Awdaghost.",
       "sourceLabel": "Nehemia Levtzion · Ancient Ghana and Mali, p. 45",
       "source": "https://sahistory.org.za/sites/default/files/archive-files3/nehemia_levtzion_ancient_ghana_and_malibook4you.pdf#page=58",
       "evidenceLabel": "David C. Conrad and Humphrey J. Fisher · The Conquest That Never Was, Part I",
@@ -46588,7 +46872,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ["prehistoric-southern-africa","south-east-africa-l0-late-model","Proposed southern-to-eastern African movement",["prehistoric-east-africa"]],
       ["prehistoric-east-africa","horn-arabia-dispersal-hypothesis","Possible crossing from the Horn to southern Arabia",["early-homo-sapiens"]],
       ["temne","temne-yoni-banta","Reported Temne refuge from Yoni toward Banta",[]],
-      ["london-black-poor-settlers","granville-town-black-poor","London to Granville Town",[]],
+      ["london-black-poor-settlers","granville-town-black-poor","London to Granville Town",["krio"]],
       ["morisco-exiles","morisco-refuge-morocco","Morisco exile and settlement in Morocco",["maghrebi-arabic-communities"]],
       ["morisco-exiles","morisco-refuge-tunisia","Morisco exile and settlement in Tunisia",["tunis-arabic-communities"]],
       ["temne","temne-futa-jallon-rokel","Temne oral tradition · Futa Jallon to the Rokel",[]],
@@ -46699,7 +46983,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
         "Kel Fadey · seasonal movement toward Ighazer pastures",
         []
       ],
-      ["hausa", "hausa-borgu-caravan-diaspora", "Hausa merchant settlement through Borgu"],
+      ["hausa","hausa-borgu-caravan-diaspora","Hausa merchant settlement through Borgu",["wangara-juula"]],
       ["hausa", "hausa-salaga-caravan-diaspora", "Hausa caravans and settlement in Salaga", ["gonja", "asante", "wangara-juula"]],
       ["hausa", "hausa-kumasi-zongo-diaspora", "Hausa networks through Kintampo to Kumasi", ["gonja", "asante", "wangara-juula"]],
       ["hausa", "hausa-ader-coastal-migration", "Ader migration toward coastal Ghana"],
@@ -46768,7 +47052,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ["nova-scotian-settlers","freetown-krio-formation","Halifax → Freetown · Nova Scotian Black Loyalist settlers, 1792",["krio"]],
       ["jamaican-maroons","tacky-revolt-jamaica","Gold Coast → Jamaica · forced transport before the 1760 revolt",["akan"]],
       ["jamaican-maroons","trelawny-maroons-deportation","Jamaica → Halifax · Trelawny Town deportation, 1796",["krio"]],
-      ["jamaican-maroons","freetown-maroons-1800","Halifax → Freetown · Trelawny Town Maroon resettlement, 1800",["krio"]],
+      ["jamaican-maroons","freetown-maroons-1800","Halifax → Freetown · Trelawny Town Maroon resettlement, 1800",["krio","akan"]],
       [
         "kanembu",
         "sayfawa-relocation",
@@ -46889,7 +47173,47 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       [
         "soninke",
         "france"
-      ]
+      ],
+      ["maghrebi-arabic-communities","tlemcen-rural-urban-dialect-contact","Rural migration reshapes speech in Tlemcen",["tlemcen-arabic-communities"]],
+      ["sahrawi","sahrawi-displacement-tindouf","Sahrawi displacement to the Tindouf area",["maghrebi-arabic-communities"]],
+      ["banu-hassan","banu-hassan-western-sahara","Banu Hassan move south into the western Sahara",["maghrebi-arabic-communities"]],
+      ["haratin","western-sudan-morocco-forced-movement","Captives from the western Sudan trafficked into Morocco",[]],
+      ["dagaaba","dagara-black-volta-settlement","Dagara settlement expands across the Black Volta",["waala","mole-dagbani-peoples"]],
+      ["early-homo-dispersal","dmanisi-early-homo","Dmanisi · early Homo outside Africa",[]],
+      ["songhai-people","ahmad-baba-timbuktu-exile","Ahmad Baba and other Timbuktu scholars are deported",["saadians"]],
+      ["senufo","senufo-expansion-north-sikasso-bougouni","Senufo expansion toward Sikasso and Bougouni",[]],
+      ["senufo","senufo-expansion-south-bouake","Senufo expansion toward the Bouaké region",[]],
+      ["senufo","diarrasouba-nafana-odienne","Diarrasouba kingdom at Odienné",[]],
+      ["early-homo-sapiens","al-wusta-early-sapiens","Al Wusta · Homo sapiens in interior Arabia",[]],
+      ["early-homo-sapiens","later-sapiens-out-of-africa","Later Homo sapiens expansion out of Africa",[]],
+      ["prehistoric-north-africa","skhirat-rouazi-dna","Skhirat-Rouazi · ancestry in a Neolithic cemetery",[]],
+      ["central-forest-early-communities","west-coastal-bantu-plantain-vocabulary","Plantain cultivation in early West-Coastal Bantu communities",[]],
+      ["early-great-lakes-communities","turkana-first-herders","Lake Turkana · cattle, sheep and goats in early herding",[]],
+      ["amazigh","maghreb-arabic-rural","Arabic spreads in the rural Maghreb",[]],
+      ["mande","mande-begho-fourteenth-century","Possible Mande merchant movement toward Begho",["wangara-juula"]],
+      ["wolof","mouride-peanut-basin-migration","Mouride farming settlements expand east into Saloum",[]],
+      ["yoruba-oyo","oyo-new-capital","The monarchy at New Ọ̀yọ́",[]],
+      ["early-homo-dispersal","early-homo-shangchen-dispersal","Early hominins reach the Chinese Loess Plateau",[]],
+      ["early-homo-dispersal","homo-erectus-sangiran-java","Homo erectus reaches Java",[]],
+      ["early-homo-dispersal","neanderthal-range-east","Neanderthals in central Asia and Siberia",[]],
+      ["early-homo-dispersal","neandersovan-out-of-africa","Common ancestors of Neanderthals and Denisovans leave Africa",[]],
+      ["early-homo-dispersal","sima-de-los-huesos-neanderthal-lineage","Sima de los Huesos · Neanderthal and Denisovan lineages diverge",[]],
+      ["akwamu","akwamu-relocation-akwamufie","Akwamu rulers move east of the Volta",["peki-ewe"]],
+      ["ga","ga-akwamu-accra-conquest","Akwamu conquest of the Ga state",["ga-mashie"]],
+      ["fulbe","denianke-fulani-invasion","Koly Tengella and the Denianke Fulani invasion",["haalpulaar"]],
+      ["early-homo-sapiens","early-sapiens-gene-flow-neanderthals","Early Homo sapiens gene flow into Neanderthals",[]],
+      ["early-homo-sapiens","denisovan-papuan-introgression","Homo sapiens meet several Denisovan groups",[]],
+      ["central-forest-early-communities","bantu-rainforest-dispersal","Early Bantu dispersal through the Congo rainforest",[]],
+      ["central-forest-early-communities","bantu-atlantic-margin-dispersal","Southern Cameroon and the Atlantic forest margin",[]],
+      ["central-forest-early-communities","bantu-kwilu-kasai-settlement","Kwilu-Kasai settlement and West-Coastal Bantu",[]],
+      ["central-forest-early-communities","bantu-eastern-great-lakes-corridor","Eastern Bantu expansion toward the Great Lakes",["early-great-lakes-communities"]],
+      ["early-southeastern-african-farmers","matola-early-coastal-farmers","Matola | early farming and pottery in southern Mozambique",[]],
+      ["aksumites","first-hijra-aksum","Early Muslim refugees cross to the Aksumite kingdom",[]],
+      ["hausa","fulbe-hausa-country","Fulɓe settlement in Hausa country",[]],
+      ["kanuri","alawoma-kanem-resettlement","Idris Alawoma’s Kanem campaigns and the resettlement of Kanem groups",["kanembu","bulala"]],
+      ["kanuri","borno-late-eighteenth-century-movements","Borno’s late-eighteenth-century crisis and population movements",["fulbe"]],
+      ["fon-dahomey","allada-abomey-migration","Migrants from Allada found the Abomey kingdom",[]],
+      ["edo","benin-niger-kingdom-migrations","Migrants from Benin found kingdoms on the Niger",[]]
     ],
     "connection": [
       ["gola","gola-forest-trade-and-alliances","Gola trade, marriage alliances and refuge",["vai","dei"]],
@@ -47265,7 +47589,11 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
           "efutu",
           "awutu"
         ]
-      ]
+      ],
+      ["prehistoric-north-africa","taforalt-iberomaurusian","Taforalt and the Levant · shared ancestry, no direction",[]],
+      ["prehistoric-east-africa","mlambalasi-late-pleistocene","Mlambalasi and Hora 1 · shared Late Pleistocene forager ancestry",[]],
+      ["prehistoric-central-africa","shum-laka-later-dna","Later Shum Laka burials · affinities resembling the earlier samples",["baka","aka-biaka"]],
+      ["gullah-geechee","amelia-dawley-mende-funeral-song-1933","Mende funeral song · research connection",["mende"]]
     ]
   },
   "peopleByPolity": {
@@ -53196,6 +53524,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
       ]
     ],
     "Religion": [
+      ["kingdoms",681,"uqba-atlantic-expedition-681","ʿUqba’s expedition to the Atlantic"],
       ["kingdoms",678,"kusayla-awraba-islam-678","Kusayla and the Awraba adopt Islam"],
       ["kingdoms",1039,"ibn-yasin-sanhaja-reform","Ibn Yasin’s reform among the Sanhaja"],
       ["modern",1750,"kunta-qadiriyya-al-mukhtar","Al-Mukhtar al-Kunti and the Qadiriyya"],
@@ -109483,6 +109812,18 @@ function nearestGeographyStudy() {
 }
 
 function appendLayerLegend(legend, active = []) {
+  const influenceKinds = new Set(visibleInfluenceRoutes(active).map(entry=>entry.demographicRoute.kind));
+  for (const [kind,label] of [['campaign','Military campaign'],['contact','Contact, commerce, pilgrimage or scholarship'],['administration','Administrative influence']]) {
+    if (!influenceKinds.has(kind) || legend.querySelector('.religion-route-key.'+kind)) continue;
+    const key = make('small',label + ' (schematic)');
+    key.prepend(make('i','','trade-legend religion-route-key '+kind));
+    legend.append(key);
+  }
+  if (visibleAncestryLinks(active).length) {
+    const key = make('small','Shared ancestry from ancient DNA · schematic link, no direction (Migration routes layer)');
+    key.prepend(make('i','','trade-legend religion-route-key ancestry'));
+    legend.append(key);
+  }
   if (byId('waterways').checked) {
     const note=make('small','Major African rivers and lakes · modern reference courses and shorelines. Reservoirs appear only in Era 6 after filling.');
     note.prepend(make('i','','legend-line'));
@@ -109545,6 +109886,16 @@ function visibleMigrationRoutes(active) {
       (!eraOverview && entry.id===selected)));
 }
 
+function visibleInfluenceRoutes(active) {
+  if (!byId('people-influence-layer').checked) return [];
+  return active.filter(entry=>['campaign','contact','administration'].includes(entry.demographicRoute?.kind));
+}
+
+function visibleAncestryLinks(active) {
+  if (!byId('people-migration-layer').checked) return [];
+  return active.filter(entry=>entry.demographicRoute?.kind==='ancestry');
+}
+
 function showPrehistoricRoutes() {
   return era.id==='farmers' && byId('prehistoric-routes').checked;
 }
@@ -109568,7 +109919,7 @@ function timelineLayerMarkers(active,footprints = [],politicalAreas = politicalA
   const political = visiblePoliticalSnapshot();
   const footprintIds = new Set(footprints.flatMap(zone=>zone[4]));
   const politicalIds = new Set(politicalAreas.flatMap(([snapshot])=>snapshot.sites.map(([id])=>id)));
-  const migrationEntries = new Set(visibleMigrationRoutes(active));
+  const migrationEntries = new Set([...visibleMigrationRoutes(active),...visibleAncestryLinks(active),...visibleInfluenceRoutes(active)]);
   for (const [id] of political?.sites ?? []) politicalIds.add(id);
   if (!byId('layer-markers-only').checked || !(trade || migration || migrationEntries.size || geography || prehistoric || politicalIds.size || footprintIds.size)) return active;
   return active.filter(entry=>(trade && entry.tradeStops) || migrationEntries.has(entry)
@@ -109675,7 +110026,7 @@ function drawLegend(active) {
   if (active.some(entry=>entry.id===selected && entry.culturalConnection)) legend.append(make('small','Dotted arrow · research connection between song traditions'));
   const demographicRoute = active.find(entry=>entry.id===selected)?.demographicRoute;
   if (demographicRoute) {
-    const note = make('small','Schematic arrow · ' + demographicRoute.label + ' ');
+    const note = make('small',(demographicRoute.undirected ? 'Schematic link, no direction · ' : 'Schematic arrow · ') + demographicRoute.label + ' ');
     const source = make('a','Source');
     source.href = demographicRoute.source;
     note.append(source);
@@ -110595,6 +110946,7 @@ function setView(isPeople) {
   byId('people-search').hidden = !isPeople;
   byId('people-migration-option').hidden = isPeople && !peopleOverview;
   byId('people-connection-option').hidden = !peopleOverview;
+  byId('people-influence-option').hidden = isPeople && !peopleOverview;
   byId('timeline-tabs').hidden = isPeople;
   byId('milestone-filter').hidden = isPeople || timelinePane !== 'milestones';
   const panel = byId('timeline-milestone-panel');
@@ -110816,6 +111168,7 @@ function renderProfile() {
   byId('trade-routes').disabled = !profileOverview;
   byId('people-migration-option').hidden = !profileOverview;
   byId('people-connection-option').hidden = !profileOverview;
+  byId('people-influence-option').hidden = !profileOverview;
   byId('milestones').querySelectorAll('button').forEach((button,i) =>
     button.setAttribute('aria-current',!profileOverview && i===index));
   if (profileOverview) {
@@ -110844,7 +111197,7 @@ function renderProfile() {
     legend.replaceChildren(make('small','● Approximate chapter locations'));
     appendPeopleLanguageKey(legend,[profile]);
     appendPeoplePoliticalLegend(legend);
-    for (const [layer,label] of [['trade-routes','Trade corridors'],['people-migration-layer','Migration routes'],['people-connection-layer','Descent & integration connections']]) {
+    for (const [layer,label] of [['trade-routes','Trade corridors'],['people-migration-layer','Migration routes'],['people-connection-layer','Descent & integration connections'],['people-influence-layer','Campaigns & religious influence']]) {
       if (byId(layer).checked) legend.append(make('small',label+' · schematic'));
     }
     return;
@@ -111753,7 +112106,7 @@ function drawDemographicRoute(markers, entry, open) {
       continue;
     }
     if (segment.length > 1) {
-      if (index === points.length) {
+      if (index === points.length && !route.undirected) {
         const [x,y] = segment.at(-1);
         const [fromX,fromY] = segment.at(-2);
         const distance = Math.hypot(x-fromX,y-fromY);
@@ -111765,7 +112118,7 @@ function drawDemographicRoute(markers, entry, open) {
         class:'demographic-route outlined-route ' + route.kind,
         'aria-hidden':'true'
       });
-      if (index === points.length) line.setAttribute('marker-end','url(#demographic-arrow-' + route.kind + ')');
+      if (index === points.length && !route.undirected) line.setAttribute('marker-end','url(#demographic-arrow-' + route.kind + ')');
       action ??= mapRouteAction(markers,entry.name,open);
       appendRouteStroke(action,line);
     }
@@ -113251,6 +113604,10 @@ function drawMapEntries() {
       for (const entry of religionOverviewEntries(active)) {
         if (entry.demographicRoute) drawDemographicRoute(markers,entry,()=>selectEntry(entry.id));
       }
+      const religiousRoutes = new Set(religionOverviewEntries(active));
+      for (const entry of [...visibleAncestryLinks(active),...visibleInfluenceRoutes(active)]) {
+        if (!religiousRoutes.has(entry)) drawDemographicRoute(markers,entry,()=>selectEntry(entry.id));
+      }
       const featured = mapEntries.find(entry=>entry.id===selected);
       const otherEntries = mapEntries.filter(entry=>entry.id!==selected);
       const positions = overviewMarkerPositions(featured ? [featured,...otherEntries] : otherEntries);
@@ -113266,6 +113623,9 @@ function drawMapEntries() {
     for (const route of visibleMigrationRoutes(active)) drawTimelineMigration(markers,route,route===selectedEntry,route===visibleSelection);
     if (selectedEntry?.culturalConnection) drawTimelineMigration(markers,selectedEntry,true,selectedEntry===visibleSelection,selectedEntry.culturalConnection);
     if (selectedEntry?.demographicRoute) drawDemographicRoute(markers,selectedEntry);
+    for (const entry of [...visibleAncestryLinks(active),...visibleInfluenceRoutes(active)]) {
+      if (entry!==selectedEntry) drawDemographicRoute(markers,entry,()=>selectEntry(entry.id));
+    }
     const order=[...mapEntries.filter(entry=>entry.id!==selected),...mapEntries.filter(entry=>entry.id===selected)];
     for (const entry of timelineLayerMarkers(legacyMarkers(active, year))) {
       drawMarker(entry, 0.32 * (1 - (year - entry.end) / legacyDisplayYears) * topicOpacity(entry), true);
@@ -113766,6 +114126,19 @@ function peopleOverviewLayers(region, polity) {
       if (route) seen.set(key,route);
     }
   }
+  if (byId('people-influence-layer').checked) {
+    const seen = new Map();
+    for (const person of visible) for (const chapter of person.chapters) {
+      const record = peopleInfluenceEntry(chapter);
+      if (!record) continue;
+      if (seen.has(record.id)) {
+        if (overlapsPolity(chapter)) seen.get(record.id).related.push(person.id);
+        continue;
+      }
+      const route = add('influence',person,chapter,record.name);
+      if (route) seen.set(record.id,route);
+    }
+  }
   for (const [kind,links] of Object.entries(peopleMapConnections)) {
     if (!byId('people-'+kind+'-layer').checked) continue;
     for (const [id,chapterId,label,related=[]] of links) {
@@ -113779,18 +114152,28 @@ function peopleOverviewLayers(region, polity) {
 }
 
 function renderPeopleLayerList(legend, layers, showEvents) {
-  const flags = ['trade','migration','connection'].filter(kind=>byId(kind==='trade' ? 'trade-routes' : 'people-'+kind+'-layer').checked);
+  const flags = ['trade','migration','connection','influence'].filter(kind=>byId(kind==='trade' ? 'trade-routes' : 'people-'+kind+'-layer').checked);
   if (!flags.length) return;
-  const names = {trade:'Trade corridors',migration:'Migration and settlement',connection:'Descent traditions and community integration'};
+  const names = {trade:'Trade corridors',migration:'Migration and settlement',connection:'Descent traditions and community integration',influence:'Campaigns & religious influence'};
   const milestones = byId('milestones');
   for (const kind of flags) {
     const routes = layers.filter(layer=>layer.kind===kind);
     if (!routes.length) continue;
+    if (kind==='influence') {
+      const kinds = new Set(routes.map(layer=>peopleInfluenceEntry(layer.chapter)?.demographicRoute.kind));
+      for (const [routeKind,label] of Object.entries(influenceRouteLabels)) {
+        if (!kinds.has(routeKind)) continue;
+        const key = make('small',label + ' (schematic)');
+        key.prepend(make('i','','trade-legend religion-route-key '+routeKind));
+        legend.append(key);
+      }
+      continue;
+    }
     const key = make('small',names[kind]);
     key.prepend(make('i','','trade-legend people-route-key '+kind));
     legend.append(key);
   }
-  if (layers.some(layer=>layer.kind==='migration' && layer.chapter.migrationTentative)) legend.append(make('small','Dotted arrow: proposed movement'));
+  if (layers.some(layer=>layer.kind==='migration' && peopleMigrationRoute(layer.chapter)?.tentative)) legend.append(make('small','Dotted arrow: proposed movement'));
   if (layers.some(layer=>layer.chapter.tradeExchange)) appendExchangeLegend(legend);
   if (layers.some(layer=>layer.chapter.tradeHypothesis || layer.chapter.tradeRouteUncertain)) {
     const key = make('small',layers.some(layer=>layer.chapter.tradeRouteUncertain) ? 'Proposed dispersal route' : 'Possible crop dispersal');
@@ -114222,6 +114605,41 @@ function renderPeoplePolity(polity) {
   appendTimelineLink(record,entry,stop?.year ?? entry.start);
 }
 
+function peopleMigrationRoute(chapter) {
+  if (chapter.destinationCenter) return {from:chapter.center,to:chapter.destinationCenter,waypoints:chapter.migrationWaypoints,
+    waypointLabels:chapter.migrationWaypointLabels,tentative:chapter.migrationTentative};
+  // Some chapters sit at the destination of a timeline event whose route is recorded on the event itself.
+  const migration = entries.find(entry=>entry.id===chapter.atlasEntry)?.migration;
+  if (!migration?.originCenter || !migration.destinationCenter) return;
+  return {from:migration.originCenter,to:migration.destinationCenter,waypoints:migration.waypoints,
+    waypointLabels:migration.waypointLabels,tentative:migration.tentative};
+}
+
+function peopleConnectionRoute(chapter) {
+  // A connection chapter without its own destination can still use a link recorded on its timeline event.
+  if (chapter.destinationCenter) return;
+  const record = entries.find(entry=>entry.id===chapter.atlasEntry);
+  if (record?.demographicRoute?.kind==='ancestry') return record.demographicRoute.points;
+  const link = record?.culturalConnection;
+  if (link?.originCenter && link.destinationCenter) return [link.originCenter,link.destinationCenter];
+}
+
+const influenceRouteLabels = {
+  campaign:'Military campaign',
+  contact:'Contact, commerce, pilgrimage or scholarship',
+  administration:'Administrative influence'
+};
+
+function peopleInfluenceEntry(chapter) {
+  // Campaign, contact and administration arrows stay separate from migration, descent and language change.
+  const record = entries.find(entry=>entry.id===chapter.atlasEntry);
+  return record?.demographicRoute && influenceRouteLabels[record.demographicRoute.kind] ? record : undefined;
+}
+
+function mappedPeopleMigration(person, chapter) {
+  return peopleMapConnections.migration.some(([id,chapterId,,related=[]])=>chapterId===chapter.id && (id===person.id || related.includes(person.id)));
+}
+
 function drawPeopleOverviewLayers(markers, layers, selectedConnection = false) {
   for (const {kind,chapter,person,label} of layers) {
     const open = selectedConnection ? undefined : ()=>openProfile(person,person.chapters.indexOf(chapter));
@@ -114230,11 +114648,29 @@ function drawPeopleOverviewLayers(markers, layers, selectedConnection = false) {
       drawTradeRoute(markers,chapter,false,open);
       continue;
     }
+    if (kind === 'influence') {
+      const record = peopleInfluenceEntry(chapter);
+      if (record) drawDemographicRoute(markers,record,open);
+      continue;
+    }
+    if (kind === 'migration') {
+      const route = peopleMigrationRoute(chapter);
+      const from = route && mapPoint(...route.from);
+      const to = route && mapPoint(...route.to);
+      if (from && to) drawMigrationArrow(markers,from,to,routeLabel,route.tentative,open,route.waypoints,route.waypointLabels);
+      continue;
+    }
     const start = mapPoint(...chapter.center);
     if (!start) continue;
     const routeClass = 'people-overview-route people-connection outlined-route'
       + (selectedConnection ? ' people-connection-selected' : '');
     if (!chapter.destinationCenter) {
+      const linked = kind==='connection' && peopleConnectionRoute(chapter)?.map(point=>mapPoint(...point));
+      if (linked && linked.every(Boolean)) {
+        const line = svg('polyline',{class:routeClass,points:linked.map(point=>point.join(',')).join(' '),fill:'none','aria-hidden':'true'});
+        appendRouteStroke(mapRouteAction(markers,routeLabel,open),line);
+        continue;
+      }
       if (kind==='connection') {
         const ring = svg('circle',{class:routeClass,cx:start[0],cy:start[1],r:(selectedConnection ? 16 : 13)/(globeMode ? 1 : flat.zoom),'aria-hidden':'true'});
         appendRouteStroke(mapRouteAction(markers,routeLabel,open),ring);
@@ -114243,15 +114679,11 @@ function drawPeopleOverviewLayers(markers, layers, selectedConnection = false) {
     }
     const end = mapPoint(...chapter.destinationCenter);
     if (!end) continue;
-    if (kind==='migration') {
-      drawMigrationArrow(markers,start,end,routeLabel,chapter.migrationTentative,open,chapter.migrationWaypoints,chapter.migrationWaypointLabels);
-    } else {
-      const direction = chapter.connectionDirection;
-      const [from,to] = direction==='reverse' ? [end,start] : [start,end];
-      const line = svg('line',{class:routeClass,x1:from[0],y1:from[1],x2:to[0],y2:to[1],'aria-hidden':'true'});
-      if (direction) line.setAttribute('marker-end','url(#connection-arrow)');
-      appendRouteStroke(mapRouteAction(markers,routeLabel,open),line);
-    }
+    const direction = chapter.connectionDirection;
+    const [from,to] = direction==='reverse' ? [end,start] : [start,end];
+    const line = svg('line',{class:routeClass,x1:from[0],y1:from[1],x2:to[0],y2:to[1],'aria-hidden':'true'});
+    if (direction) line.setAttribute('marker-end','url(#connection-arrow)');
+    appendRouteStroke(mapRouteAction(markers,routeLabel,open),line);
   }
 }
 
@@ -114261,7 +114693,17 @@ function individualPeopleOverviewLayers(person) {
     const connection = isPeopleConnection(person,chapter);
     if (byId('trade-routes').checked && chapter.tradeStops?.length) layers.push({kind:'trade',chapter,person});
     if (connection && byId('people-connection-layer').checked) layers.push({kind:'connection',chapter,person});
-    if (!connection && chapter.destinationCenter && byId('people-migration-layer').checked) layers.push({kind:'migration',chapter,person});
+    if (!connection && byId('people-migration-layer').checked &&
+      (chapter.destinationCenter || (mappedPeopleMigration(person,chapter) && peopleMigrationRoute(chapter)))) layers.push({kind:'migration',chapter,person});
+  }
+  if (byId('people-influence-layer').checked) {
+    const seen = new Set();
+    for (const chapter of person.chapters) {
+      const record = peopleInfluenceEntry(chapter);
+      if (!record || seen.has(record.id)) continue;
+      seen.add(record.id);
+      layers.push({kind:'influence',chapter,person,label:record.name,related:[]});
+    }
   }
   if (byId('people-connection-layer').checked) {
     for (const [id,chapterId,label,related=[]] of peopleMapConnections.connection) {
@@ -114295,7 +114737,7 @@ function drawIndividualPeopleOverview(markers,person) {
 }
 
 function peopleLayerMarkers(profiles, layers) {
-  if (!byId('layer-markers-only').checked || !['trade-routes','people-migration-layer','people-connection-layer'].some(id=>byId(id).checked)) return profiles;
+  if (!byId('layer-markers-only').checked || !['trade-routes','people-migration-layer','people-connection-layer','people-influence-layer'].some(id=>byId(id).checked)) return profiles;
   const ids = new Set(layers.flatMap(layer=>[layer.person.id,...layer.related]));
   return profiles.filter(person=>ids.has(person.id));
 }
@@ -114884,7 +115326,7 @@ byId('people-multi-select').addEventListener('click',event=>{
   openPeopleOverview();
   renderPeopleSelectionCount();
 });
-for (const kind of ['migration','connection']) byId('people-'+kind+'-layer').addEventListener('change',render);
+for (const kind of ['migration','connection','influence']) byId('people-'+kind+'-layer').addEventListener('change',render);
 byId('books-open').addEventListener('click',()=>{renderBooks();byId('books').showModal();});
 for (const era of eras) {
   const option=make('option',era.name+' ('+era.range+')');
@@ -115434,6 +115876,13 @@ function peopleOverviewFocus() {
   for (const {kind,chapter} of layers) {
     if (kind==='trade') {
       points.push(chapter.tradeOriginCenter ?? chapter.center,...chapter.tradeStops.map(stop=>stop.center));
+    } else if (kind==='influence' && peopleInfluenceEntry(chapter)) {
+      points.push(...peopleInfluenceEntry(chapter).demographicRoute.points.filter(Boolean));
+    } else if (kind==='connection' && peopleConnectionRoute(chapter)) {
+      points.push(chapter.center,...peopleConnectionRoute(chapter));
+    } else if (kind==='migration' && peopleMigrationRoute(chapter)) {
+      const route = peopleMigrationRoute(chapter);
+      points.push(route.from,...(route.waypoints || []),route.to);
     } else {
       points.push(chapter.center,...(chapter.migrationWaypoints || []));
       if (chapter.destinationCenter) points.push(chapter.destinationCenter);
@@ -115544,7 +115993,7 @@ const guidedJourneys = [
     "id": "rise-and-fall-mossi-kingdoms",
     "title": "Rise and fall of the Mossi kingdoms",
     "intro": "Follow Tenkodogo, Yatenga and Wogodogo from their founding traditions through conflicts with Mali and Songhai, continued self-rule after the Saadian invasion of 1591, and the loss of political independence under French colonial rule.",
-    "layers": [],
+    "layers": ["people-influence-layer"],
     "stops": [
       {
         "entry": "mossi-tenkodogo",
@@ -116886,7 +117335,7 @@ const guidedJourneys = [
   {
     id:'islam-in-africa',title:'Islam in Africa · Early encounters and westward networks',
     intro:'Trace early refuge across the Red Sea, the growth of Muslim institutions in North Africa, and the routes through which Islam reached the western Sahel. Choose branches for different communities along the way.',
-    layers:['trade-routes','people-migration-layer'],
+    layers:['trade-routes','people-migration-layer','people-influence-layer'],
     stops:[
       {entry:'first-hijra-aksum',year:615,branches:['islam-horn','islam-swahili'],text:'Begin with refuge in the Christian Aksumite kingdom. The Horn and Swahili branches follow later Muslim communities in distinct highland and coastal settings.'},
       {entry:'egypt-early-islam',year:642,branches:['islam-fatimid-egypt'],text:'Move to Egypt, where conquest established Muslim rule. Religious change among local communities unfolded over generations. The Egypt branch follows the later Fatimid conquest and the building of Al-Azhar.'},
@@ -116904,11 +117353,12 @@ const guidedJourneys = [
     ]
   },
   {
-    id:'islam-amazigh',title:'Amazigh communities',branchOnly:true,layers:['trade-routes','political-influence'],
+    id:'islam-amazigh',title:'Amazigh communities',branchOnly:true,layers:['trade-routes','political-influence','people-influence-layer'],
     stops:[
       {entry:'sufetula-647-exarch-gregory',year:647,text:'Begin at Sufetula, where an Arab army killed the Byzantine exarch Gregory, whose forces included Berber soldiers. Many Byzantines then left Africa, although the Arab army withdrew to Egypt.'},
       {entry:'kairouan-islam',year:670,text:'The expansion of Muslim rule brought new institutions into a Maghreb inhabited by diverse Amazigh communities.'},
       {entry:'kusayla-awraba-islam-678',year:678,text:'Near Tlemcen, Kusayla and the Awraba adopted Islam as allies of the governor Abu al-Muhajir. Alliance and conversion went together.'},
+      {entry:'uqba-atlantic-expedition-681',year:681,frame:[[-11,29],[12,37]],text:'Reappointed governor, ʿUqba ibn Nafiʿ led a raid across the Maghreb to the Atlantic near Safi. He attacked Kusayla’s Awraba homeland on the way, although they were already Muslim allies.'},
       {entry:'tahudha-kusayla-683',year:683,text:'After ʿUqba slighted him, Kusayla defeated and killed ʿUqba near Biskra, then ruled Ifriqiya from Kairouan as a Muslim Berber leader. He rejected a distant caliph’s rule, not Islam.'},
       {entry:'awraba-move-to-walila',year:690,text:'After Kusayla’s death, the Awraba moved west from the Tlemcen region to the area around Walila (Volubilis).'},
       {entry:'al-kahina-aures-resistance',year:696,text:'In the Aurès, al-Kahina led Zanata resistance and defeated Hassan ibn al-Nuʿman. After her death in 701, her sons and thousands of fighters joined the Arab army and adopted Islam.'},
@@ -116936,7 +117386,7 @@ const guidedJourneys = [
   },
   {
     id:'islam-kanem-bornu',title:'Islam in Kanem–Bornu and around Lake Chad',branchOnly:true,
-    layers:['trade-routes','people-migration-layer','political-influence'],
+    layers:['trade-routes','people-migration-layer','political-influence','people-influence-layer'],
     stops:[
       {entry:'trade-fezzan-kanem',year:1050,text:'Follow the caravan corridor from the Mediterranean through Fezzan and Kawar to Lake Chad. Commerce brought Kanem into contact with Muslim communities north of the desert.'},
       {entry:'kanem-muslim-court',year:1090,text:'Traditions associate Hummay and the early Sayfawa with Muslim rule at Kanem’s court. The chronology of the earliest rulers is uncertain.'},
@@ -116960,7 +117410,7 @@ const guidedJourneys = [
     ]
   },
   {
-    id:'islam-fatimid-egypt',title:'Fatimid Egypt and Al-Azhar',branchOnly:true,layers:[],
+    id:'islam-fatimid-egypt',title:'Fatimid Egypt and Al-Azhar',branchOnly:true,layers:['people-influence-layer'],
     stops:[
       {entry:'fatimid-kutama-ifriqiya',year:909,text:'Start in Ifriqiya, where Kutama support helped establish the Fatimid Caliphate.'},
       {entry:'fatimid-conquest-egypt',year:969,text:'The Fatimid conquest led to the founding of Cairo and the establishment of new Ismaʿili institutions.'},
@@ -116968,7 +117418,7 @@ const guidedJourneys = [
     ]
   },
   {
-    id:'islam-swahili',title:'Muslim communities on the Swahili coast',branchOnly:true,layers:['trade-routes'],
+    id:'islam-swahili',title:'Muslim communities on the Swahili coast',branchOnly:true,layers:['trade-routes','people-influence-layer'],
     stops:[
       {entry:'shanga-early-mosques',year:800,text:'At Shanga, successive mosque buildings document early Muslim worship in an African port linked to Indian Ocean trade.'},
       {entry:'kilwa-great-mosque',year:1050,text:'Kilwa’s Great Mosque shows how religious institutions and monumental architecture grew in a Swahili trading port.'},
@@ -116979,14 +117429,14 @@ const guidedJourneys = [
     ]
   },
   {
-    id:'islam-soninke',title:'Soninke and Wagadu',branchOnly:true,layers:['trade-routes','political-influence'],
+    id:'islam-soninke',title:'Soninke and Wagadu',branchOnly:true,layers:['trade-routes','political-influence','people-influence-layer'],
     stops:[
       {entry:'western-sahel-islam-contact',year:800,text:'Written sources describe Ibadi merchant connections between the central Maghreb and towns in the western Sahel.'},
       {entry:'wagadu-muslim-merchants',year:1068,branches:['islam-mande'],text:'Al-Bakri described a Muslim trading town and Muslims serving at Wagadu’s court, where local religious traditions continued. Follow the Mande branch to compare with later patronage and teaching networks.'}
     ]
   },
   {
-    id:'islam-mande',title:'Mande and Wangara / Juula',branchOnly:true,layers:['trade-routes','people-migration-layer'],
+    id:'islam-mande',title:'Mande and Wangara / Juula',branchOnly:true,layers:['trade-routes','people-migration-layer','people-influence-layer'],
     stops:[
       {entry:'malal-ruler-islam',year:1068,text:'Al-Bakri records the conversion of an unnamed ruler of Malal, an early Mande example that predates imperial Mali.'},
       {entry:'koy-komboro-conversion',year:1285,text:'Djenné’s founding tradition ties Koy Komboro’s conversion to the building of the original Friday mosque.'},
@@ -117008,7 +117458,7 @@ const guidedJourneys = [
     ]
   },
   {
-    id:'islam-wolof-seereer',title:'Wolof and Seereer communities',branchOnly:true,layers:['political-influence','people-migration-layer'],
+    id:'islam-wolof-seereer',title:'Wolof and Seereer communities',branchOnly:true,layers:['political-influence','people-migration-layer','people-influence-layer'],
     stops:[
       {entry:'takrur-islam',year:1040,text:'Takrur provides an early regional reference. The conversion of its ruler gives no single date for wider adoption in Senegambia.'},
       {entry:'seereer-takrur-southward-traditions',year:1100,text:'Some Seereer traditions connect southward movement from the Senegal Valley to religious pressure in Takrur. The line represents a broad direction, and the early scale of movement is uncertain.'},
@@ -117021,7 +117471,7 @@ const guidedJourneys = [
     ]
   },
   {
-    id:'islam-fulbe',title:'Fulani / Fulɓe communities',branchOnly:true,layers:['people-migration-layer','political-influence'],
+    id:'islam-fulbe',title:'Fulani / Fulɓe communities',branchOnly:true,layers:['people-migration-layer','political-influence','people-influence-layer'],
     stops:[
       {entry:'fuuta-tooro-muslim-networks',year:1600,text:'Explore Muslim learning and adoption in the Senegal Valley before the eighteenth-century reform states.'},
       {entry:'nasir-al-din-senegambia',year:1673,text:'Nasir al-Din’s movement brought clerical reform into regional politics before the later Torodbe movement.'},
@@ -117033,7 +117483,7 @@ const guidedJourneys = [
     ]
   },
   {
-    id:'islam-hausa',title:'Hausa communities',branchOnly:true,layers:['trade-routes','political-influence'],
+    id:'islam-hausa',title:'Hausa communities',branchOnly:true,layers:['trade-routes','political-influence','people-influence-layer'],
     stops:[
       {entry:'kano-muslim-networks',year:1470,text:'Kano’s chronicles associate Wangara scholars with Islam at court. They differ on the timing of the arrivals.'},
       {entry:'zaria-katsina-islamic-statecraft',year:1475,text:'Compare how Zaria and Katsina incorporated Islam into court life. Their royal traditions differ in detail and chronology.'},
@@ -117092,7 +117542,7 @@ const guidedJourneys = [
   {
     id:'asante-expansion', title:'The rise and fall of the Asante Empire',
     intro:'Follow Asante from Denkyira’s overlordship through imperial expansion, coastal diplomacy, British conquest and restoration of the confederacy under colonial rule.',
-    layers:['political-influence'],frame:[[-4.6,4.5],[1.1,10.5]],
+    layers:['political-influence','people-influence-layer'],frame:[[-4.6,4.5],[1.1,10.5]],
     stops:[
       {"entry":"asante-under-denkyira","year":1690,"text":"Start with Denkyira’s overlordship. Osei Tutu built a coalition among communities that would form the Asante union."},
       {"entry":"asante-consolidation","year":1701,"text":"Victory over Denkyira marked the rise of the Kumasi-centred Asante union. The Golden Stool became its central symbol."},
@@ -117210,7 +117660,7 @@ const guidedJourneys = [
   {
     id:'mansa-musa',title:'Mansa Musa · Mali, the hajj, and its legacy',
     intro:'Follow Musa from his accession in Mali through Cairo to Mecca, then trace his return, his patronage in Timbuktu, and his later depiction in the Catalan Atlas.',
-    layers:['political-influence'],
+    layers:['political-influence','people-influence-layer'],
     stops:[
       {entry:'mansa-musa-accession',year:1312,branches:['manden-vai-atlantic-accounts'],text:'Musa became mansa around 1312. Follow the branch to compare his account of his predecessor’s departure into the Atlantic with Vai traditions about reaching the coast for salt.'},
       {entry:'mali-pilgrimage',year:1324,text:'Trace the pilgrimage from Mali through Cairo to Mecca. The mapped route connects reference points along the journey.'},
@@ -117237,7 +117687,7 @@ const guidedJourneys = [
   {
     id:'mali-rise-and-fall',title:'The rise and fall of the Mali Empire',
     intro:'Follow Mali from the Manden chiefdoms and Sunjata’s victory to its fourteenth-century height, then trace succession struggles, the loss of the Middle Niger to Tuareg and Songhai, and the empire’s division after 1599.',
-    layers:['political-influence'],frame:[[-18,8],[2,23]],
+    layers:['political-influence','people-influence-layer'],frame:[[-18,8],[2,23]],
     stops:[
       {entry:'manden-chiefdoms',year:1190,branches:['sunjata'],text:'Begin in Manden, where chiefdoms along the Upper Niger formed the setting for Mali’s rise. Branch to follow Sunjata’s story in detail.'},
       {entry:'sunjata-battle-kirina',year:1235,text:'Sunjata’s coalition defeated Sosso. Kirina is the best-known location in oral accounts, and c. 1235 is the conventional date.'},
@@ -117259,7 +117709,7 @@ const guidedJourneys = [
   {
     id:'wagadu-mali-songhai', title:'Wagadu, Mali, and Songhai',
     intro:'Compare three Sahelian empires, their trade connections, and the periods when their influence overlapped.',
-    layers:['political-influence'],frame:[[-18,8],[6,23]],
+    layers:['political-influence','people-influence-layer'],frame:[[-18,8],[6,23]],
     stops:[
       {entry:'ghana',year:1000,text:'Begin with Wagadu, also called the Ghana Empire. Its rulers benefited from commerce between the western Sahel and the Sahara.'},
       {entry:'almoravid-awdaghust-1054',year:1054,text:'The Almoravid capture of Awdaghost changed control of an important caravan town. Wagadu continued after this setback.'},
@@ -117309,7 +117759,7 @@ const guidedJourneys = [
     ]
   }
 ];
-const journeyLayerIds = ['paleogeography','trade-routes','people-migration-layer','political-influence'];
+const journeyLayerIds = ['paleogeography','trade-routes','people-migration-layer','political-influence','people-influence-layer'];
 let activeJourney;
 const journeysById = new Map(guidedJourneys.map(journey=>[journey.id,journey]));
 const journeyStopsByEntry = new Map();
@@ -117883,7 +118333,7 @@ byId('journey-end').addEventListener('click',()=>{
 });
 
 const savedLayerIds = ['borders','waterways','trade-routes','paleogeography','political-influence',
-  'people-migration-layer','people-connection-layer','layer-markers-only','prehistoric-routes','hide-unrelated-peoples'];
+  'people-migration-layer','people-connection-layer','people-influence-layer','layer-markers-only','prehistoric-routes','hide-unrelated-peoples'];
 const savedFilterIds = ['people-region','people-browse','people-family','people-group','people-branch','people-polity','people-query'];
 
 function saveAtlasView() {
