@@ -307,6 +307,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 .journey-controls button,#guided-journeys button{font:inherit;color:var(--ink);background:#18252b;border:1px solid #566465;border-radius:.35rem;padding:.35rem .55rem}
 #guided-journeys{width:min(92vw,38rem);max-height:85vh;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:.75rem;padding:1rem}
 #guided-journeys::backdrop{background:#000a}
+.dialog-x{position:fixed;z-index:1;display:grid;place-items:center;width:2.4rem;height:2.4rem;padding:0;border:1px solid #566465;border-radius:50%;background:#090e11;color:#f0e9db;font-size:1.45rem;line-height:1;cursor:pointer;box-shadow:0 2px 10px #0008}
+.dialog-x:hover,.dialog-x:focus-visible{border-color:var(--gold);color:var(--gold)}
 #guided-journeys form{float:right}
 .journey-filters{clear:both;margin:.65rem 0}
 .journey-filters input,.journey-filters select{font:inherit;color:var(--ink);background:#18252b;border:1px solid #566465;border-radius:.35rem;padding:.35rem .55rem}
@@ -327,6 +329,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 .journey-guide-current{fill:none;stroke:var(--gold);stroke-width:2;vector-effect:non-scaling-stroke}
 #journey-preview-stops{padding-inline-start:1.45rem}
 #journey-preview-stops li{margin:.25rem 0}
+#journey-preview-stops li.journey-preview-current{color:var(--gold);font-weight:600}
 .journey-key{display:flex;flex-wrap:wrap;gap:.35rem .8rem;color:var(--muted);font-size:.86rem}
 .journey-key span::before{display:inline-block;width:1.1rem;margin-inline-end:.35rem;vertical-align:middle;border-top:2px solid var(--gold);content:""}
 .journey-key .journey-branch-key::before{border-color:#6bd6c3;border-top-style:dashed}
@@ -491,6 +494,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
     <button id="journey-next" type="button">Next stop</button>
     <button id="journey-parent" type="button" hidden>Back to branch point</button>
     <button id="journey-return" type="button" hidden>Return to stop</button>
+    <button id="journey-overview" type="button" aria-haspopup="dialog">Journey overview</button>
     <button id="journey-end" type="button">End journey</button>
   </div>
   <p id="journey-guide-key" class="journey-key" hidden></p>
@@ -123765,7 +123769,7 @@ const guidedJourneys = [
       {entry:'lakatoni-anja-foraging',year:500,text:'Begin at a northern rockshelter where stone tools and faunal remains document foraging. The age of the oldest layers remains debated.'},
       {entry:'unguja-ukuu-houses-and-trade',year:800,text:'At Unguja Ukuu, household sites and workshops show an established island settlement tied to overseas trade.'},
       {entry:'sima-anjouan-coastal-crops',year:850,text:'At Sima, plant remains from a village include crops of both Asian and African origin.'},
-      {entry:'musa-western-indian-ocean-islands',year:900,branches:['asian-crops-humid-corridor'],text:'Compare the wider island evidence. Crop finds show connections across the region, with several routes still possible.'},
+      {entry:'musa-western-indian-ocean-islands',year:900,crossovers:['asian-crops-humid-corridor'],text:'Compare the wider island evidence. Crop finds show connections across the region, with several routes still possible.'},
       {entry:'mahilaka-crops',year:1100,text:'Rice and other Asian crops at Mahilaka document what residents cultivated or consumed.'},
       {entry:'mahilaka-indian-ocean-port',year:1150,text:'Local pottery and imported objects show how the port’s residents participated in wider trade.'},
       {entry:'malagasy-population-formation',year:1200,text:'Compare the material record with genetic evidence of African and Asian ancestry. The dates represent broad processes of settlement and population formation.'},
@@ -123789,12 +123793,12 @@ const guidedJourneys = [
       {entry:"water-yam-dioscorea-alata",year:-1050,text:"The water-yam may belong to the same early package. Blench points to its many local cultivars; earlier botanists thought the Portuguese brought it. The question remains open."},
       {entry:"nkang-musa-phytoliths",year:-700,text:"At Nkang in southern Cameroon, phytoliths from pits dated to the first millennium BCE were identified as banana. The identification is still regarded as preliminary, and similar sites nearby produced pearl millet but no bananas."},
       {entry:"musa-mainland-dispersal",year:-700,text:"Follow one proposed mainland corridor from the East African coast through the Great Lakes and the Congo Basin to the West African forest belt. The dashed line is a hypothesis, not a documented route."},
-      {entry:"west-coastal-bantu-plantain-vocabulary",year:-550,branches:["bantu-expansion"],text:"Reconstructed West-Coastal Bantu vocabulary includes words for plantain, suggesting that plantains were part of farming south of the rainforest by about 550 BCE. Branch to follow the Bantu expansion."},
+      {entry:"west-coastal-bantu-plantain-vocabulary",year:-550,crossovers:["bantu-expansion"],text:"Reconstructed West-Coastal Bantu vocabulary includes words for plantain, suggesting that plantains were part of farming south of the rainforest by about 550 BCE. Branch to follow the Bantu expansion."},
       {entry:"ogoni-eastern-delta-plantain-taro",year:300,text:"In the Niger Delta, words for plantain and taro cross language boundaries only a little, unlike the freely borrowed names of later American crops. Williamson linked these crops to Ogoni speakers entering the eastern delta more than 1,500 years ago."},
-      {entry:"humid-crops-two-corridors",year:400,branches:["saharan-trade","asian-goods-saharan-sahelian"],text:"Two networks met in medieval West Africa. Camel caravans carried durable goods such as cowries and glass beads across the Sahara, but there is no sign that they carried humid-zone crops. Branch to follow the trans-Saharan routes, or the Asian goods that crossed them."},
+      {entry:"humid-crops-two-corridors",year:400,crossovers:["saharan-trade","asian-goods-saharan-sahelian"],text:"Two networks met in medieval West Africa. Camel caravans carried durable goods such as cowries and glass beads across the Sahara, but there is no sign that they carried humid-zone crops. Branch to follow the trans-Saharan routes, or the Asian goods that crossed them."},
       {entry:"taro-nile-or-forest-debate",year:400,text:"Taro is the exception that keeps the debate open. Some scholars derive it via the Nile valley; Williamson and Blench argue for an ancient forest crop whose name does not come from Arabic."},
       {entry:"ghana-musa-residue",year:800,text:"Far to the north, ancient DNA from Koma Land terracottas in northern Ghana was tentatively assigned to banana or plantain, from objects dated between the ninth and fourteenth centuries. How the plant reached there is unknown."},
-      {entry:"musa-western-indian-ocean-islands",year:900,branches:["madagascar-indian-ocean"],text:"Meanwhile, bananas and other Asian crops were grown on the western Indian Ocean islands. Branch to follow the Madagascar and Indian Ocean journey."},
+      {entry:"musa-western-indian-ocean-islands",year:900,crossovers:["madagascar-indian-ocean"],text:"Meanwhile, bananas and other Asian crops were grown on the western Indian Ocean islands. Branch to follow the Madagascar and Indian Ocean journey."},
       {entry:"taro-indian-ocean-dispersal",year:900,text:"Taro also moved along Indian Ocean routes from South Asia through Yemen to East Africa, a separate dispersal from any early West African introduction."},
       {entry:"mahilaka-crops",year:1100,text:"At the Malagasy port of Mahilaka, plant remains document Asian crops grown or eaten by residents."},
       {entry:"taro-mali-kafi",year:1352,text:"In Mali, Ibn Battuta described a food plant called kâfi, which some scholars identify as taro. If so, the crop had reached the Sahel by the fourteenth century, by a route that is not known."},
@@ -123819,7 +123823,7 @@ const guidedJourneys = [
       {entry:"durbi-takusheyi-cowries",year:1300,text:"Further east, high-status graves in the Katsina–Daura region hold cowries alongside imported glass and metalwork."},
       {entry:"trade-cowries-maldives-to-sijilmasa",year:1340,text:"Ibn Battuta describes cowries collected in the Maldives and sold on through Yemen, the Red Sea, Cairo and Sijilmasa to caravans heading south."},
       {entry:"trade-mali-gao-cowries",year:1340,text:"In Mali and Gao he saw the shells used as money, with a recorded exchange rate against the gold dinar."},
-      {entry:"taro-mali-kafi",year:1352,branches:["asian-crops-humid-corridor"],text:"An Asian crop may also have reached the Sahel. Ibn Battuta’s kâfi in Mali has been identified as taro; Blench argues that taro near Lake Chad came later with Arab traders. Branch to compare the humid-zone crop corridor."},
+      {entry:"taro-mali-kafi",year:1352,crossovers:["asian-crops-humid-corridor"],text:"An Asian crop may also have reached the Sahel. Ibn Battuta’s kâfi in Mali has been identified as taro; Blench argues that taro near Lake Chad came later with Arab traders. Branch to compare the humid-zone crop corridor."},
       {entry:"trade-portuguese-atlantic-cowries",year:1522,text:"End as the sea route opens. From the sixteenth century Portuguese ships brought cowries directly to the West African coast, bypassing the Sahara."}
     ]
   },
@@ -124743,7 +124747,7 @@ const guidedJourneys = [
       {entry:'trade-wagadu-caravans',year:1050,text:'Follow the Awdaghost–Sijilmasa route, one of the western corridors linking the Sahel and the Maghreb.'},
       {entry:'trade-tadmakka-ouargla-kairouan',year:1075,text:'Compare a central corridor linking Tadmakka with Ouargla and Kairouan. Caravans used routes that shifted over time.'},
       {entry:'trade-fezzan-kanem',year:1250,text:'Farther east, trade linked Tripoli and the Fezzan with Kanem near Lake Chad, creating another corridor across the desert.'},
-      {entry:'trade-timbuktu-caravans',year:1450,text:'End with the Taghaza–Timbuktu–Djenné corridor. Salt moved south into Sahelian and Niger Valley markets. Branch to compare the crop corridor through the humid forest belt, which did not depend on caravans, or the Asian goods that did cross the desert.',branches:['asian-crops-humid-corridor','asian-goods-saharan-sahelian']}
+      {entry:'trade-timbuktu-caravans',year:1450,text:'End with the Taghaza–Timbuktu–Djenné corridor. Salt moved south into Sahelian and Niger Valley markets. Branch to compare the crop corridor through the humid forest belt, which did not depend on caravans, or the Asian goods that did cross the desert.',crossovers:['asian-crops-humid-corridor','asian-goods-saharan-sahelian']}
     ]
   }
 ];
@@ -125125,6 +125129,11 @@ function renderJourneyPreview(journey) {
   const main = svg('g',{});
   points.forEach((point,index)=>drawJourneyArrow(main,points[index-1],point,scale));
   points.forEach(point=>drawJourneyDot(main,point,5*scale));
+  // Ring the stop the reader is on when the overview is opened from a running journey.
+  if (activeJourney?.id===journey.id) {
+    const current = journeyPoint(journey.stops[activeJourney.index]);
+    if (current) drawJourneyDot(main,flatMapPoint(...current),9*scale,'journey-guide-current');
+  }
   preview.append(branchGroup,main);
   byId('journey-preview-branch-key').hidden = !branches.length;
 }
@@ -125136,13 +125145,18 @@ function showJourneyOverview(journey) {
   byId('journey-preview-intro').textContent = journey.intro || '';
   const stops = byId('journey-preview-stops');
   stops.replaceChildren();
-  for (const stop of journey.stops) {
+  journey.stops.forEach((stop,index)=>{
     const entry = journeyEntries.get(stop.entry);
     const item = make('li',entry.name);
     const branches = journeyBranches(stop);
     if (branches.length) item.append(make('small',' · Branch: '+branches.map(branch=>branch.title).join(', '),'muted'));
+    if (activeJourney?.id===journey.id && activeJourney.index===index) {
+      item.className = 'journey-preview-current';
+      item.setAttribute('aria-current','step');
+      item.append(make('small',' · Current stop'));
+    }
     stops.append(item);
-  }
+  });
   renderJourneyPreview(journey);
   const start = byId('journey-preview-start');
   start.textContent = activeJourney?.id===journey.id ? 'Resume journey' : 'Start journey';
@@ -125298,6 +125312,10 @@ function showJourneyPicker() {
 
 byId('journeys-open').addEventListener('click',showJourneyPicker);
 byId('journey-preview-back').addEventListener('click',showJourneyPicker);
+byId('journey-overview').addEventListener('click',()=>{
+  const journey = activeJourney && journeysById.get(activeJourney.id);
+  if (journey) showJourneyOverview(journey);
+});
 byId('journey-query').addEventListener('input',renderJourneyPicker);
 byId('journey-sort').addEventListener('change',renderJourneyPicker);
 byId('journey-include-branches').addEventListener('change',renderJourneyPicker);
@@ -125845,6 +125863,34 @@ openAtlasFromLocation();
     if (!frame.hasAttribute('src')) frame.src = event.currentTarget.href;
     dialog.showModal();
   });
+})();
+</script>
+<script>
+// A round close button just outside the top-right corner of every pop-up window.
+// It is fixed to the viewport, so it stays in reach while the window scrolls.
+(() => {
+  const gap = 8, size = 38;
+  for (const dialog of document.querySelectorAll('dialog')) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'dialog-x';
+    button.textContent = '×';
+    button.setAttribute('aria-label','Close window');
+    button.addEventListener('click',()=>dialog.close());
+    dialog.append(button);
+    const place = () => {
+      if (!dialog.open) return;
+      const box = dialog.getBoundingClientRect();
+      // Beside the corner on wide screens, above it on narrow ones, inside it as a last resort.
+      const beside = box.right+gap+size <= innerWidth-gap;
+      const above = !beside && box.top >= size+2*gap;
+      button.style.left = (beside ? box.right+gap : box.right-size-(above ? 0 : gap))+'px';
+      button.style.top = (beside ? box.top : above ? box.top-size-gap : box.top+gap)+'px';
+    };
+    new MutationObserver(place).observe(dialog,{attributes:true,attributeFilter:['open']});
+    new ResizeObserver(place).observe(dialog);
+    addEventListener('resize',place);
+  }
 })();
 </script>
 </body>
