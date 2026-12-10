@@ -435,7 +435,28 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
  .rail .milestones{flex:1 1 0;min-height:8rem;max-height:none}
  .detail .active{flex:none}
 }
+/* Legible small text: legends used <small> inside .75rem text, which rendered at 10px. */
+.era small{font-size:.8rem}
+.legend,.political-legend-content{font-size:.8rem}
+.legend small,.political-legend-content small{font-size:inherit}
+.chapter-track button{font-size:.78rem}
+/* Numbered clusters stand in for pins that would sit on top of each other. */
+.marker[data-clustered]{display:none}
+.pin-cluster{cursor:pointer}
+.pin-cluster circle{fill:#1b2a30;stroke:#f1ca78;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.pin-cluster:hover circle,.pin-cluster:focus-visible circle{fill:#30291c}
+.pin-cluster text{font-family:system-ui,sans-serif;font-weight:600;fill:#fff3dc;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+/* Related Peoples profiles: one card per profile with details, plain links in a row. */
+.record .linked-people,.linked-people{list-style:none;margin:.55rem 0 0;padding:0;display:grid;gap:.45rem}
+.linked-people li{display:grid;justify-items:start;gap:.25rem;padding:.5rem .6rem;border:1px solid var(--line);border-radius:.5rem;background:#141f23}
+.linked-people .profile-link,.linked-people-plain .profile-link{margin:0}
+.linked-people small{display:block;color:var(--muted);font-size:.8rem;line-height:1.3}
+.record .linked-people p{margin:0;font-size:.9rem}
+.linked-people-plain{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.55rem}
 .overview-card .journey-controls{display:flex;flex-wrap:wrap;gap:.35rem}
+.active button small{display:block;color:var(--gold);font-size:.78rem;margin-bottom:.1rem}
+#cluster-clear{margin:.5rem 0 0}
+.active.cluster-list{max-height:min(24rem,45vh)}
 .overview-card .journey-controls button{text-align:left}
 </style>
 </head>
@@ -641,7 +662,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 </svg>
 <div class="legend" id="legend"></div>
 </section>
-<section class="detail" aria-labelledby="active-heading"><h2 id="active-heading">On the map</h2><div class="active" id="active"></div><div class="record" id="record" aria-live="polite"></div></section>
+<section class="detail" aria-labelledby="active-heading"><h2 id="active-heading">On the map</h2><button id="cluster-clear" class="profile-link" type="button" hidden>Show all sites</button><div class="active" id="active"></div><div class="record" id="record" aria-live="polite"></div></section>
 </main>
 <section id="mobile-sheet" class="mobile-sheet" aria-label="Record details and timeline" data-state="peek" data-pane="details" hidden>
 <div class="sheet-head" id="sheet-head">
@@ -108738,6 +108759,15 @@ function drawLegend(active) {
 }
 
 let selected = 'egypt';
+// Sites of a map cluster the reader opened: listed in the side panel, oldest first,
+// until the reader shows all sites again or moves to another era, chapter or date.
+let clusterFocus;
+function clearClusterFocus() { clusterFocus = undefined; }
+function clusterSiteYear(entry) {
+  const first = Math.max(entry.start,era.start), last = Math.min(entry.end,era.end);
+  const stop = landmarks[era.id]?.find(item=>item.entry===entry.id && item.year>=first && item.year<=last);
+  return stop?.year ?? Math.max(first,Math.min(last,entry.start));
+}
 let selectedGeography;
 let eraOverview = true;
 const eraChapters = {
@@ -108935,6 +108965,7 @@ function setTimelinePane(pane) {
 }
 
 function showEra(id) {
+  clearClusterFocus();
   selectedGeography = undefined;
   profile = null;
   peopleView = false;
@@ -109250,7 +109281,13 @@ function render() {
   const label = eraOverview ? (eraChapter?.label ?? 'Era overview') : start !== end
     ? formatYear(start,dateSystem) + ' – ' + formatYear(end,dateSystem)
     : (current?.start === current?.end && current?.milestoneDate) || formatYear(year,dateSystem);
-  byId('active-heading').textContent = eraOverview ? (eraChapter ? 'Sites in this chapter' : 'Sites in this era') : 'On the map';
+  if (clusterFocus && clusterFocus.era!==undefined && clusterFocus.era!==era.id) clusterFocus = undefined;
+  if (clusterFocus) clusterFocus.era = era.id;
+  byId('active-heading').textContent = clusterFocus
+    ? clusterFocus.entries.length + ' sites, oldest first'
+    : eraOverview ? (eraChapter ? 'Sites in this chapter' : 'Sites in this era') : 'On the map';
+  byId('cluster-clear').hidden = !clusterFocus;
+  byId('active').classList.toggle('cluster-list',Boolean(clusterFocus));
   byId('era-overview').textContent = eraChapter ? 'Show chapter overview' : 'Show era overview';
   byId('entire-era').hidden = !eraChapter;
   const overviewButton = byId('era-overview');
@@ -109272,15 +109309,23 @@ function render() {
   byId('markers').replaceChildren();
   byId('active').replaceChildren();
   renderMapEntries();
-  for (const entry of active) {
-    const button = make('button',entry.name);
+  for (const entry of clusterFocus?.entries ?? active) {
+    const button = make('button',clusterFocus ? '' : entry.name);
     button.type = 'button';
     button.dataset.entry = entry.id;
     button.setAttribute('aria-pressed',!eraOverview && entry.id === selected);
-    button.addEventListener('click', () => {
-      selectEntry(entry.id);
-      zoomToSelection();
-    });
+    if (clusterFocus) {
+      button.append(make('small',entry.period || formatYear(clusterSiteYear(entry),entry.dateSystem)),entry.name);
+      button.addEventListener('click',()=>{
+        jumpToTimelineRecord(entry,clusterSiteYear(entry));
+        zoomToSelection();
+      });
+    } else {
+      button.addEventListener('click', () => {
+        selectEntry(entry.id);
+        zoomToSelection();
+      });
+    }
     byId('active').append(button);
   }
   if (focusedId) {
@@ -109468,6 +109513,7 @@ function appendLinkedPeople(container, entry, currentProfile) {
   if (!links.length) section.append(make('p',currentProfile
     ? 'No other Peoples profile is linked to this event.'
     : 'No Peoples profile is linked to this record yet.','muted'));
+  const detailed = make('ul','','linked-people'), plain = make('div','','linked-people-plain');
   for (const {person,chapter,member,connections,context,contextLabel,ancestry} of links) {
     const button = make('button',person.name,'profile-link');
     button.type='button';
@@ -109481,20 +109527,23 @@ function appendLinkedPeople(container, entry, currentProfile) {
     });
     const kinds = [...new Set(connections.map(event=>event.polityContact.kind))];
     if (!member?.[3] && !kinds.length && !context && !ancestry) {
-      section.append(button);
+      plain.append(button);
       continue;
     }
-    const item = make('div','');
+    const item = make('li','');
     item.append(button);
     if (member?.[3]) item.append(make('small',[member[3],member[4]].filter(Boolean).join(' · '),'muted'),make('p',member[2]));
     if (ancestry) item.append(make('small','Possible ancestry and genetic evidence','muted'));
     if (context) item.append(make('small',contextLabel ? 'Context · ' + contextLabel : 'Regional or archaeological context','muted'));
-    if (kinds.length) item.append(make('p',kinds.join(' · '),'muted'));
-    section.append(item);
+    if (kinds.length) item.append(make('small',kinds.join(' · '),'muted'));
+    detailed.append(item);
   }
+  if (detailed.children.length) section.append(detailed);
+  if (plain.children.length) section.append(plain);
   container.append(section);
 }
 function nudge(direction) {
+  clearClusterFocus();
   if (peopleOverview) {
     if (groupEventList.length) {
       const index = activeGroupEvent<0 ? (direction>0 ? 0 : groupEventList.length-1) : activeGroupEvent+direction;
@@ -109520,6 +109569,7 @@ for (const [index,item] of eras.entries()) {
   byId('eras').append(button);
 }
 slider.addEventListener('input',()=>{
+  clearClusterFocus();
   if (profile) profileOverview = false;
   if (!peopleView) {
     eraOverview = false;
@@ -109543,7 +109593,10 @@ byId('era-overview').addEventListener('click',()=>{
   if (profile) {
     profileOverview = !profileOverview;
     if (profileOverview && profile.id === 'hausa') byId('people-migration-layer').checked = true;
-  } else eraOverview = true;
+  } else {
+    eraOverview = true;
+    clearClusterFocus();
+  }
   render();
   if (profileOverview && profile) zoomToSelection();
 });
@@ -109574,6 +109627,7 @@ byId('next-timeline-chapter').addEventListener('click',()=>{
 });
 
 function selectTimelineChapter(value) {
+  clearClusterFocus();
   eraChapter = (eraChapters[era.id] ?? []).find(chapter=>String(chapter.start)===value);
   selectedGeography = undefined;
   timelineScrubbing = false;
@@ -109584,6 +109638,7 @@ function selectTimelineChapter(value) {
 }
 byId('entire-era').addEventListener('click',()=>selectTimelineChapter(''));
 function setView(isPeople) {
+  if (isPeople) clearClusterFocus();
   byId('batch-layer-option').hidden = isPeople;
   byId('hide-unrelated-peoples-option').hidden = !isPeople || !peopleOverview || !peopleMultiSelect || !selectedPeople.size;
   byId('layer-markers-option').hidden = isPeople && !peopleOverview;
@@ -111981,6 +112036,68 @@ function setMapLabelScale() {
   const scale = String((globeMode ? 1 : 1/flat.zoom)*Math.max(1,.75/fitted));
   if (mapSvg.style.getPropertyValue('--map-label-scale')!==scale) mapSvg.style.setProperty('--map-label-scale',scale);
 }
+// Pins whose centres fall within a few pixels of each other are replaced by one numbered
+// cluster; selecting it zooms to those sites. The selected site, journey sites and political
+// markers are never clustered, and clustering stops at close zoom so sites at the same
+// place cannot stay grouped. Clustered groups are removed from `pins`.
+function clusterMapPins(pins,zoom) {
+  const layer = byId('markers');
+  layer.querySelectorAll('.pin-cluster').forEach(node=>node.remove());
+  for (const group of layer.querySelectorAll('[data-clustered]')) group.removeAttribute('data-clustered');
+  const boxes = [];
+  if (peopleView || profile || zoom>=(globeMode ? 4 : 6)) return boxes;
+  const radius = 15, minimum = 3;
+  const groups = [];
+  for (const [group,box] of pins) {
+    if (!box.width || !group.matches('.marker[data-entry]:not(.political-site):not(.story-site):not([aria-pressed="true"]):not([data-geography-study])')) continue;
+    const x = (box.left+box.right)/2, y = (box.top+box.bottom)/2;
+    let cluster = groups.find(item=>Math.hypot(item.x-x,item.y-y)<radius);
+    if (!cluster) groups.push(cluster = {x,y,sumX:0,sumY:0,members:[]});
+    cluster.members.push(group);
+    cluster.sumX += x;
+    cluster.sumY += y;
+    cluster.x = cluster.sumX/cluster.members.length;
+    cluster.y = cluster.sumY/cluster.members.length;
+  }
+  const matrix = layer.getScreenCTM()?.inverse();
+  if (!matrix) return boxes;
+  const unit = Math.hypot(matrix.a,matrix.b);
+  for (const cluster of groups) {
+    if (cluster.members.length<minimum) continue;
+    const ids = cluster.members.map(group=>group.dataset.entry);
+    const point = new DOMPoint(cluster.x,cluster.y).matrixTransform(matrix);
+    const count = cluster.members.length;
+    const size = count>99 ? 14 : count>9 ? 12 : 10;
+    boxes.push({left:cluster.x-size,right:cluster.x+size,top:cluster.y-size,bottom:cluster.y+size});
+    const node = svg('g',{class:'pin-cluster',tabindex:0,role:'button',
+      'aria-label':count + ' sites close together. Select to zoom in.'});
+    const title = svg('title',{});
+    title.textContent = count + ' sites · select to zoom in';
+    node.append(title,svg('circle',{cx:point.x,cy:point.y,r:size*unit}));
+    const text = svg('text',{x:point.x,y:point.y,'font-size':11*unit});
+    text.textContent = count;
+    node.append(text);
+    const open = ()=>{
+      const members = ids.map(id=>entries.find(entry=>entry.id===id)).filter(Boolean);
+      clusterFocus = {entries:members.sort((a,b)=>clusterSiteYear(a)-clusterSiteYear(b) ||
+        a.start-b.start || a.name.localeCompare(b.name))};
+      render();
+      fitMapRecord({label:'Zoom to sites',points:members.map(entry=>entry.center)});
+      byId('active-heading').scrollIntoView({block:'nearest'});
+    };
+    node.addEventListener('click',open);
+    node.addEventListener('keydown',event=>{
+      if (event.key==='Enter' || event.key===' ') { event.preventDefault(); open(); }
+    });
+    // Drawn beneath the markers so the selected site and its label stay on top.
+    layer.prepend(node);
+    for (const group of cluster.members) {
+      group.setAttribute('data-clustered','');
+      pins.delete(group);
+    }
+  }
+  return boxes;
+}
 // Label and pin boxes in map units. Markers are rebuilt on every redraw, so a pan can reuse
 // these boxes instead of measuring every label again.
 let mapBoxes = new WeakMap(), mapBoxScale;
@@ -112014,6 +112131,7 @@ function placeMapLabels() {
     const group = pin.closest('.marker');
     if (!pins.has(group)) pins.set(group,measure(pin));
   }
+  const clusterBoxes = clusterMapPins(pins,zoom);
   // Bucket pins in a screen grid so each label is tested only against nearby pins.
   // Testing every label against every pin took most of each pan frame in the busier eras.
   const cell = 64, pinGrid = new Map();
@@ -112042,8 +112160,9 @@ function placeMapLabels() {
   const clipped = rect=>rect.left<viewport.left || rect.right>viewport.right;
   const sideCost = (group,rect)=>(clipped(rect) ? 1000 : 0)+pinHits(group,rect);
   const labels = Array.from(byId('markers').querySelectorAll('.map-label'),label=>{
-    let rect = measure(label), flip = false, shift;
     const group = label.parentNode;
+    if (group.hasAttribute('data-clustered')) return {label,rect:{left:0,right:0,top:0,bottom:0,width:0,height:0},priority:0,hits:0};
+    let rect = measure(label), flip = false, shift;
     const pin = group.classList.contains('marker') && pins.get(group);
     const priority = label.closest('[aria-pressed="true"],.story-site') ? 2
       : label.closest('.political-site,[data-geography-study]') || label.classList.contains('comparison-region-label') ? 1 : 0;
@@ -112065,7 +112184,8 @@ function placeMapLabels() {
     }
     return {label,rect,flip,shift,priority,hits:rect.width ? pinHits(group,rect) : 0};
   });
-  const oceanNames = Array.from(mapSvg.querySelectorAll('.water text'),measure).filter(rect=>rect.width);
+  // Ocean names and cluster circles are obstacles for labels.
+  const oceanNames = Array.from(mapSvg.querySelectorAll('.water text'),measure).filter(rect=>rect.width).concat(clusterBoxes);
   const flipAxes = new Map(labels.filter(item=>item.flip).map(({label})=>{
     const box = label.parentNode.querySelector('.pin').getBBox();
     return [label,2*(box.x+box.width/2)];
@@ -112074,13 +112194,14 @@ function placeMapLabels() {
   labels.sort((a,b)=>b.priority-a.priority || a.hits-b.hits);
   const placed = [];
   const shown = new Map();
-  for (const {label,rect,priority} of labels) {
+  for (const {label,rect,priority,hits} of labels) {
     const inView = rect.width>0 && rect.height>0 && rect.right>viewport.left &&
       rect.left<viewport.right && rect.bottom>viewport.top && rect.top<viewport.bottom;
     const fullyInView = rect.left>=viewport.left && rect.right<=viewport.right && rect.top>=viewport.top && rect.bottom<=viewport.bottom;
     const overlaps = placed.concat(oceanNames).some(other=>rect.left<other.right+4 && rect.right+4>other.left &&
       rect.top<other.bottom+3 && rect.bottom+3>other.top);
-    const show = inView && (priority===2 || (fullyInView && placed.length<limit && !overlaps));
+    // An ordinary label that would cover another site's pin stays hidden.
+    const show = inView && (priority===2 || (fullyInView && placed.length<limit && !overlaps && (priority>0 || !hits)));
     shown.set(label,show);
     if (show) placed.push(rect);
   }
@@ -113847,7 +113968,12 @@ byId('people-view').addEventListener('click',() => { if (!peopleView) openPeople
 byId('atlas-view').addEventListener('click',() => {
   if (peopleView) restoreAtlas();
 });
-byId('random-date').addEventListener('click',showRandomDate);
+byId('random-date').addEventListener('click',()=>{ clearClusterFocus(); showRandomDate(); });
+byId('cluster-clear').addEventListener('click',()=>{
+  clearClusterFocus();
+  render();
+  byId('active-heading').focus?.();
+});
 byId('atlas-home').addEventListener('click',event => {
   if (event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
@@ -116274,6 +116400,7 @@ for (const journey of guidedJourneys) {
 }
 
 function startJourneyAt(journey,index) {
+  clearClusterFocus();
   const layerSettings = activeJourney?.layerSettings || journeyLayerIds.filter(id=>byId(id).checked);
   const trail = [{journey,index}];
   for (let parent=journeyParentStops.get(journey.id); parent; parent=journeyParentStops.get(parent.journey.id)) {
@@ -117026,7 +117153,7 @@ mapSvg.addEventListener('pointerdown',event=>{
     drag={x:event.clientX,y:event.clientY,id:event.pointerId,pending:true};
     return;
   }
-  if (event.button!==0 || event.target.closest('.marker,.map-route-action,.batch-pin')) return;
+  if (event.button!==0 || event.target.closest('.marker,.pin-cluster,.map-route-action,.batch-pin')) return;
   drag={x:event.clientX,y:event.clientY,id:event.pointerId};
   mapSvg.setPointerCapture(event.pointerId);
 });
