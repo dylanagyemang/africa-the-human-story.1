@@ -424,6 +424,19 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
  .legend{position:static;width:auto;max-width:none;border-radius:0;border-top:1px solid var(--line);padding:.45rem .65rem}
  .legend:empty{display:none}
 }
+/* Desktop: the map row fills the window below the timeline. The side panels scroll
+   inside themselves so a long record does not stretch the map. --panel-row is set
+   from script, from the window height and the row's position on the page. */
+@media(min-width:1061px){
+ .sized-panels .atlas{grid-template-rows:auto var(--panel-row)}
+ .sized-panels .map svg{height:var(--map-svg-h);aspect-ratio:auto;max-height:none}
+ .rail,.detail{display:flex;flex-direction:column;min-height:0;overflow:auto;scrollbar-color:#746b53 #11191c}
+ #timeline-milestone-panel{display:flex;flex-direction:column;flex:1 1 0;min-height:10rem}
+ .rail .milestones{flex:1 1 0;min-height:8rem;max-height:none}
+ .detail .active{flex:none}
+}
+.overview-card .journey-controls{display:flex;flex-wrap:wrap;gap:.35rem}
+.overview-card .journey-controls button{text-align:left}
 </style>
 </head>
 <body>
@@ -438,7 +451,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 <input id="timeline" type="range" step="1">
 <div id="chapter-track" class="chapter-track" role="group" aria-label="Timeline chapters" hidden></div>
 <div class="extents"><span id="first-year"></span><span id="last-year"></span></div>
-<div class="controls"><button id="earlier" type="button"></button><button id="later" type="button"></button><button id="next-timeline-event" type="button">Next event</button><button id="next-timeline-chapter" type="button" hidden>Next chapter</button><button id="era-overview" type="button">Show era overview</button><button id="entire-era" type="button" hidden>Entire era</button><button id="timeline-compare-open" type="button" aria-haspopup="dialog">Compare dates</button></div>
+<div class="controls"><button id="earlier" type="button"></button><button id="later" type="button"></button><button id="next-timeline-event" type="button">Next event</button><button id="next-timeline-chapter" type="button" hidden>Next chapter</button><button id="era-overview" type="button">Show era overview</button><button id="entire-era" type="button" hidden>Entire era</button><button id="timeline-compare-open" type="button" aria-haspopup="dialog">Compare dates</button><button id="random-date" type="button">Random date</button></div>
 <section id="journey-panel" aria-labelledby="journey-title" hidden>
   <h2 id="journey-title" tabindex="-1"></h2>
   <p id="journey-stop" role="status"></p>
@@ -108976,7 +108989,7 @@ function drawMarker(entry, opacity = 1, legacy = false, overviewPoint) {
   if (!point) return;
   const [x,y] = overviewPoint || point;
   const scale = mapPinScale();
-  const group = svg('g',{class:eraOverview ? 'marker era-overview-marker' : 'marker',tabindex:0,role:'button','aria-label':entry.name,'aria-pressed':entry.id === selected,'data-entry':entry.id,'data-kind':entry.kind || 'region'});
+  const group = svg('g',{class:eraOverview ? 'marker era-overview-marker' : 'marker',tabindex:0,role:'button','aria-label':entry.name,'aria-pressed':!eraOverview && entry.id === selected,'data-entry':entry.id,'data-kind':entry.kind || 'region'});
   group.setAttribute('opacity',opacity);
   if (legacy) {
     for (const attribute of ['tabindex','role','aria-label','aria-pressed','data-entry']) group.removeAttribute(attribute);
@@ -109240,7 +109253,10 @@ function render() {
   byId('active-heading').textContent = eraOverview ? (eraChapter ? 'Sites in this chapter' : 'Sites in this era') : 'On the map';
   byId('era-overview').textContent = eraChapter ? 'Show chapter overview' : 'Show era overview';
   byId('entire-era').hidden = !eraChapter;
-  byId('era-overview').disabled = eraOverview;
+  const overviewButton = byId('era-overview');
+  if (eraOverview && document.activeElement===overviewButton) slider.focus();
+  overviewButton.hidden = eraOverview;
+  overviewButton.disabled = false;
   byId('year').value = eraOverview && eraChapter ? formatYear(start) + ' – ' +
     (era.id==='modern' && end===era.end ? 'Present' : formatYear(end)) : label;
   byId('map-date').textContent = label;
@@ -109260,7 +109276,7 @@ function render() {
     const button = make('button',entry.name);
     button.type = 'button';
     button.dataset.entry = entry.id;
-    button.setAttribute('aria-pressed',entry.id === selected);
+    button.setAttribute('aria-pressed',!eraOverview && entry.id === selected);
     button.addEventListener('click', () => {
       selectEntry(entry.id);
       zoomToSelection();
@@ -109277,6 +109293,10 @@ function render() {
   }
   drawLegend(active);
   const geographicFeature = byId('paleogeography').checked && selectedGeography;
+  if (eraOverview && !geographicFeature) {
+    showOverviewCard(active,start,end);
+    return;
+  }
   showRecord(geographicFeature || current);
   if (geographicFeature) {
     for (const [id,year] of geographicFeature.timeline || []) {
@@ -109317,6 +109337,59 @@ function render() {
     });
     byId('record').append(locate);
   }
+}
+
+// Overview card: what the era or chapter covers, and where to begin.
+function overviewJourneys(start,end) {
+  try {
+    return guidedJourneys.filter(journey=>{
+      if (journeyParentStops.has(journey.id)) return false;
+      const stop = journey.stops[0];
+      const entry = entries.find(record=>record.id===stop?.entry);
+      return entry && stop.year>=start && stop.year<=end && timelineEra(entry,stop.year)===era;
+    });
+  } catch { return []; }
+}
+function showOverviewCard(active,start,end) {
+  const record = byId('record');
+  record.replaceChildren();
+  const card = make('section','','overview-card');
+  const scope = eraChapter ? 'chapter' : 'era';
+  const range = eraChapter
+    ? formatYear(start) + ' – ' + (era.id==='modern' && end===era.end ? 'Present' : formatYear(end))
+    : era.range;
+  card.append(make('h3',eraChapter?.label ?? era.name),make('p',eraChapter ? era.name + ' · ' + range : range,'muted'));
+  card.append(make('p',active.length
+    ? active.length.toLocaleString('en') + (active.length===1 ? ' site' : ' sites') + ' from across this ' + scope +
+      ' are on the map. Select a marker, or a site in the list above, to read its record.'
+    : 'No sites are mapped for this ' + scope + ' yet.'));
+  const first = nextTimelineEvent();
+  if (first) {
+    const begin = make('button','Start at the earliest event','profile-link');
+    begin.type = 'button';
+    begin.addEventListener('click',()=>nextTimelineEvent()?.click());
+    card.append(begin);
+  }
+  const journeys = overviewJourneys(start,end);
+  if (journeys.length) {
+    const shown = 5;
+    card.append(make('h4',journeys.length===1 ? 'Guided journey that begins here' : 'Guided journeys that begin here (' + journeys.length + ')'));
+    const links = make('div','','journey-controls');
+    for (const journey of journeys.slice(0,shown)) {
+      const button = make('button',journey.title);
+      button.type = 'button';
+      button.addEventListener('click',()=>startJourneyAt(journey,0));
+      links.append(button);
+    }
+    if (journeys.length>shown) {
+      const more = make('button','All guided journeys');
+      more.type = 'button';
+      more.addEventListener('click',showJourneyPicker);
+      links.append(more);
+    }
+    card.append(links);
+  }
+  record.append(card);
 }
 
 function contactsForPolity(entry) {
@@ -109545,6 +109618,7 @@ function setView(isPeople) {
   if (isPeople) panel.setAttribute('aria-labelledby','milestone-title');
   slider.disabled = peopleOverview;
   byId('era-overview').hidden = isPeople && (!profile || profile.chapters.length<2);
+  byId('random-date').hidden = isPeople;
   byId('milestone-title').textContent = isPeople ? profile?.name || 'People by region' : 'Timeline';
   byId('rail-help').textContent = isPeople ? profile?.intro || '' : 'Jump to a year or site.';
   byId('active-heading').textContent = isPeople ? 'People profile' : 'On the map';
@@ -113772,8 +113846,8 @@ byId('book-era').addEventListener('change',renderBooks);
 byId('people-view').addEventListener('click',() => { if (!peopleView) openPeopleOverview(); });
 byId('atlas-view').addEventListener('click',() => {
   if (peopleView) restoreAtlas();
-  else showRandomDate();
 });
+byId('random-date').addEventListener('click',showRandomDate);
 byId('atlas-home').addEventListener('click',event => {
   if (event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
@@ -116843,6 +116917,33 @@ byId('fit-map-record').addEventListener('click',()=>{
   const focus = currentMapFocus();
   if (focus) fitMapRecord(focus);
 });
+// Desktop map row: never shorter than the map's natural square-ish size, and taller
+// when the window has room below the timeline.
+function sizePanelRow() {
+  const root = document.documentElement;
+  if (innerWidth<1061) {
+    if (root.classList.contains('sized-panels')) { root.classList.remove('sized-panels'); scheduleMap(); }
+    return;
+  }
+  const mapBox = map.getBoundingClientRect();
+  // Toolbar and any bar above the map drawing, plus the panel borders.
+  const extras = Math.round(mapSvg.getBoundingClientRect().top - mapBox.top + map.clientTop);
+  const natural = Math.min(mapSvg.clientWidth*640/650,Math.max(380,Math.min(innerHeight-136,880))) + extras;
+  const height = Math.round(Math.max(natural,Math.min(1150,innerHeight - (mapBox.top + scrollY) - 16)));
+  const row = height + 'px', drawing = (height - extras) + 'px';
+  if (root.classList.contains('sized-panels') && root.style.getPropertyValue('--panel-row')===row &&
+      root.style.getPropertyValue('--map-svg-h')===drawing) return;
+  root.style.setProperty('--panel-row',row);
+  root.style.setProperty('--map-svg-h',drawing);
+  root.classList.add('sized-panels');
+  scheduleMap();
+}
+window.addEventListener('resize',sizePanelRow);
+const panelRowObserver = new ResizeObserver(sizePanelRow);
+for (const element of [document.querySelector('.timeline'),document.querySelector('.map-toolbar'),byId('map-comparison-bar')]) {
+  panelRowObserver.observe(element);
+}
+sizePanelRow();
 baseSelect.addEventListener('change',scheduleMap);
 dimensionSelect.addEventListener('change',()=>{
   const focus = currentMapFocus();
