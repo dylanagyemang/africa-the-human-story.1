@@ -113778,7 +113778,7 @@ byId('atlas-home').addEventListener('click',event => {
   if (event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   history.replaceState(history.state,'',event.currentTarget.href);
-  showRandomDate();
+  showHomeEra();
 });
 byId('borders').addEventListener('change', event => {
   document.querySelector('.map').classList.toggle('show-borders',event.target.checked);
@@ -116976,6 +116976,11 @@ mapSvg.addEventListener('keydown',event=>{
   moveMap(...offsets[event.key]);
 });
 
+// Home screen: the first era, shown as an era overview.
+function showHomeEra() {
+  showEra(eras[0].id);
+}
+
 function showRandomDate() {
   const target = eras[Math.floor(Math.random()*eras.length)];
   const dates = landmarks[target.id].filter(({year,entry}) =>
@@ -117015,10 +117020,10 @@ function openAtlasFromLocation() {
   }
   const navigation = performance.getEntriesByType('navigation')[0];
   if (url.hash || (navigation?.type!=='reload' && document.referrer)) {
-    showEra('kingdoms');
+    showHomeEra();
     return;
   }
-  showRandomDate();
+  showHomeEra();
 }
 
 const batch = JSON.parse(byId('batch-001-data').textContent);
