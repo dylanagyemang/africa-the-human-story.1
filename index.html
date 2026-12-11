@@ -47,6 +47,17 @@ h2,h3{font:1.35rem/1.13 Georgia,serif;margin:0}
 #milestone-filter:not([hidden]){display:grid;gap:.25rem;margin-top:.45rem}
 .map{position:relative;overflow:hidden;background:radial-gradient(ellipse at 53% 38%,#1a3a40,#0a1d28 72%)}
 .map svg{width:100%;height:clamp(420px,63vh,730px);display:block}
+/* While the flat map is dragged or zoomed, the drawn map moves as one composited image and is
+   redrawn when the gesture stops. Content beyond the edges stays drawn so a drag does not
+   reveal blank strips. */
+.map.map-gesture .map-canvas>svg{overflow:visible;will-change:transform;transform-origin:50% 50%}
+/* The map area clips the moved map, so map content drawn beyond the edges during a drag
+   cannot cover the toolbar or the panels above it. */
+.map-canvas{overflow:hidden}
+/* The map keeps a drag offset until its next redraw, so a focus outline on the map itself
+   would move into view as a stray rectangle. The map panel shows the keyboard focus instead. */
+.map-canvas>svg:focus,.map-canvas>svg:focus-visible{outline:none}
+.map:has(>.map-canvas>svg:focus-visible){outline:2px solid var(--gold);outline-offset:-2px}
 .land{fill:url(#land-tone);stroke:#c0ad81;stroke-opacity:.5;stroke-width:1;stroke-linejoin:round}
 .with-relief .land{fill:none;stroke-opacity:.49}
 .water{font:calc(12px * var(--map-label-scale, 1)) Georgia,serif;letter-spacing:.14em;fill:#94aeb3}
@@ -663,7 +674,7 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
 <div class="rail-tip" id="rail-tip" role="tooltip" hidden></div><div class="map-popup" id="map-popup" role="dialog" aria-labelledby="map-popup-title" hidden><button class="map-popup-close" id="map-popup-close" type="button" aria-label="Close popup">×</button><h3 id="map-popup-title"></h3><p class="map-popup-date" id="map-popup-date"></p><p class="map-popup-summary" id="map-popup-summary"></p><div class="map-popup-actions"><button class="map-popup-open" id="map-popup-zoom" type="button" hidden>Zoom in</button><button class="map-popup-open" id="map-popup-open" type="button">Open full record</button></div></div><div class="map-orientation" id="map-orientation"><canvas class="map-inset" id="map-inset" width="260" height="256" aria-label="Overview of Africa. Select a place to move the map there." hidden></canvas><div class="map-scale" id="map-scale" aria-hidden="true" hidden><span id="map-scale-label"></span><div class="map-scale-bar" id="map-scale-bar"></div></div></div>
 <span id="map-status" role="status"></span>
 <div id="map-marker-tooltip" class="map-marker-tooltip" aria-hidden="true" hidden></div>
-<svg viewBox="0 0 650 640" tabindex="0" role="group" aria-label="Historical atlas of Africa" aria-describedby="map-desc">
+<div class="map-canvas"><svg viewBox="0 0 650 640" tabindex="0" role="group" aria-label="Historical atlas of Africa" aria-describedby="map-desc">
 <desc id="map-desc">Colored markers show approximate regions or documented sites at the selected time. Optional overlays show modern rivers and sourced studies of past landscapes and climate. Dashed outlines indicate approximate study areas.</desc>
 <defs><linearGradient id="land-tone" x1="0" y1="24.6" x2="0" y2="615" gradientUnits="userSpaceOnUse"><stop stop-color="#a68856"/><stop offset=".42" stop-color="#766946"/><stop offset=".66" stop-color="#3c5e3e"/><stop offset="1" stop-color="#6d6341"/></linearGradient><marker id="demographic-arrow-campaign" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#ff9e80" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-administration" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#d7b8ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-contact" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#7de8bc" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="trade-arrow" viewBox="-1 -1 12 12" refX="15" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#d7addf" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#f5c0ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="connection-arrow" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#9af3e3" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker></defs>
 <g class="flat-layer"><defs><clipPath id="land-mask"><path d="M474.8,335.8L476.2,336.7L505.9,353.4L506.5,358.2L518.3,366.3L514.5,376.4L515.0,381.1L520.2,384.1L520.4,386.2L518.2,391.2L518.7,393.7L518.1,397.6L521.0,402.7L524.4,410.8L527.4,412.6L520.9,417.3L511.9,420.5L507.0,420.4L504.1,422.9L498.4,423.1L496.2,424.1L486.3,421.8L480.2,422.5L477.9,411.3L475.1,407.5L473.5,405.2L465.4,403.7L460.8,401.2L455.6,399.8L452.3,398.5L448.9,396.4L444.4,386.1L439.7,381.5L438.1,376.7L438.9,372.4L437.4,364.9L440.8,364.5L443.8,361.5L446.9,357.3L449.0,355.5L448.9,352.9L447.1,351.0L446.6,347.8L449.0,346.8L449.5,341.9L446.2,337.3L449.1,336.3L458.1,336.4L474.8,335.8Z"/>
@@ -775,7 +786,7 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
 </g>
 <g class="water" aria-hidden="true"><text x="22" y="402">ATLANTIC</text><text x="22" y="420">OCEAN</text><text x="520" y="373">INDIAN</text><text x="520" y="391">OCEAN</text></g>
 <g id="markers"></g>
-</svg>
+</svg></div>
 <div class="legend" id="legend"></div>
 <button class="legend-toggle" id="legend-toggle" type="button" aria-controls="legend" aria-expanded="true" hidden>Hide legend</button>
 </section>
@@ -41505,6 +41516,360 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
       ]
     },
     {
+      "id": "sunjata-campaigns-after-kirina",
+      "reviewStatus": "Pending",
+      "name": "Sunjata’s campaigns after Kirina",
+      "era": "kingdoms",
+      "kind": "event",
+      "start": 1235,
+      "end": 1255,
+      "center": [
+        -9.49,
+        13.05
+      ],
+      "region": "Kita and Diafunu, western Mali (approximate)",
+      "mapLabel": "Sunjata’s campaigns after Kirina",
+      "period": "c. 1235–1255 CE (traditional)",
+      "milestoneDate": "c. 1235–1255 CE",
+      "summary": "After the victory at Kirina, Niane writes, Sunjata Keita himself defeated the kings of Diaghan (Diafunu) and Kita, who had been allies of Sumaoro Kanté of Sosso. His general Fakoli Koroma subdued the southern lands bordering the forest and conquered the upper Senegal valley. In this way, Niane concludes, Sunjata rebuilt the unity of the western Sudan, and his son and generals went on to annex Gao and Takrur. Levtzion likewise writes that the commanders of Sunjata’s army conquered territories in all directions after Kirina, “though we are not certain how far they reached.”",
+      "researchCaution": "The general expansion after Kirina is cross-verified: Niane (UNESCO IV, p. 157) and Levtzion (Cambridge History of Africa 3, p. 378) both describe it. The named campaigns against Diafunu and Kita, and Fakoli’s conquests, come from Manden oral traditions reported by Niane alone. The dates are conventional. Fakoli’s campaigns toward the forest are not drawn, because the source names no places. The route is schematic.",
+      "evidenceClassification": "historical-tradition",
+      "sourceLabel": "Djibril Tamsir Niane · Le Mali et la deuxième expansion manden, UNESCO Histoire générale de l’Afrique IV (French ed.), p. 157",
+      "source": "https://bokundoli.org/wp-content/uploads/2021/12/T4-10.pdf#page=17",
+      "additionalSources": [
+        [
+          "Nehemia Levtzion · The western Maghrib and Sudan, The Cambridge History of Africa, vol. 3, p. 378",
+          "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=392"
+        ]
+      ],
+      "demographicRoute": {
+        "kind": "campaign",
+        "label": "Sunjata’s campaigns from the Kirina area against Kita and Diafunu, as told in Manden tradition. The path is schematic.",
+        "points": [
+          [
+            -8.15,
+            12.31
+          ],
+          [
+            -9.49,
+            13.05
+          ],
+          [
+            -10.48,
+            15.13
+          ]
+        ],
+        "source": "https://bokundoli.org/wp-content/uploads/2021/12/T4-10.pdf#page=17"
+      },
+      "peopleContext": [
+        "maninka",
+        "mande",
+        "soninke"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "sunjata-battle-kirina",
+          "year": 1235
+        },
+        {
+          "entry": "diafunu-zafunu",
+          "year": 1225
+        },
+        {
+          "entry": "mali",
+          "year": 1240
+        }
+      ]
+    },
+    {
+      "id": "tiramakhan-western-campaigns",
+      "reviewStatus": "Pending",
+      "name": "Tiramakhan Traoré’s western campaigns and the origins of Kaabu",
+      "era": "kingdoms",
+      "kind": "event",
+      "start": 1240,
+      "end": 1270,
+      "center": [
+        -14.19,
+        12.54
+      ],
+      "region": "Jolof, Senegambia, Casamance and the Kaabu uplands (Gambia, Senegal, Guinea-Bissau)",
+      "mapLabel": "Tiramakhan’s western campaigns",
+      "period": "Mid-13th century CE (traditional, undated)",
+      "milestoneDate": "c. 1240–1270 CE",
+      "summary": "In Manden tradition, Sunjata sent his general Tiramakhan (Tiramaghan) Traoré against the king of Jolof, who had seized a caravan of traders sent to buy horses. After defeating the king of Jolof, Tiramakhan fought across Senegambia and conquered the Casamance and the uplands of present-day Guinea-Bissau, known as Kaabu (Gabu). Niane writes that under Sunjata’s son Mansa Wulen (Uli) the Maninka consolidated these conquests and settled the region. Levtzion connects the extension of Mali’s authority to this region with a westward migration of Malinke traders, peasants and warriors. Many chiefly houses there trace their origin to Tiramakhan and to the kingdom of Kaabu he is said to have founded. By the mid-fifteenth century Mali had vassal kingdoms between the Gambia and the Rio Grande, and the farim of Kaabu represented the mansa in the west.",
+      "researchCaution": "Cross-verified that Manden and Kaabu traditions credit Tiramakhan with the western conquests and the founding of Kaabu: Niane (UNESCO IV, p. 157) and Levtzion (Cambridge History of Africa 3, p. 456) both report it. The events themselves rest on oral tradition and epic. Niane notes that some Gangaran traditions say Tiramakhan returned to Mali and that several Kaabu villages claim his grave. No source dates the campaigns; the span shown is an approximate display anchor. Levtzion dates the rise of an independent Jolof kingdom to the second half of the fourteenth century, so how the epic’s king of Jolof relates to that later state is unclear. The sources describe Malinke settlement; they do not describe the displacement or replacement of earlier populations. The route is schematic.",
+      "evidenceClassification": "historical-tradition",
+      "sourceLabel": "Djibril Tamsir Niane · Le Mali et la deuxième expansion manden, UNESCO Histoire générale de l’Afrique IV (French ed.), p. 157",
+      "source": "https://bokundoli.org/wp-content/uploads/2021/12/T4-10.pdf#page=17",
+      "additionalSources": [
+        [
+          "Nehemia Levtzion · The western Maghrib and Sudan, The Cambridge History of Africa, vol. 3, p. 456",
+          "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=470"
+        ],
+        [
+          "Djibril Tamsir Niane · Le Mali et la deuxième expansion manden, UNESCO Histoire générale de l’Afrique IV (French ed.), p. 171",
+          "https://bokundoli.org/wp-content/uploads/2021/12/T4-10.pdf#page=31"
+        ]
+      ],
+      "demographicRoute": {
+        "kind": "campaign",
+        "label": "Tiramakhan’s campaigns from Manden against Jolof, then into Senegambia and Kaabu, as told in Manden and Kaabu tradition. The path is schematic.",
+        "points": [
+          [
+            -8.43,
+            11.94
+          ],
+          [
+            -15.37,
+            15.39
+          ],
+          [
+            -14.19,
+            12.54
+          ]
+        ],
+        "source": "https://bokundoli.org/wp-content/uploads/2021/12/T4-10.pdf#page=17"
+      },
+      "peopleContext": [
+        "mandinka",
+        "maninka",
+        "wolof"
+      ],
+      "peopleMilestone": {
+        "year": 1260,
+        "kind": "Conquest and settlement",
+        "profiles": [
+          "mandinka"
+        ],
+        "impact": "Niane and Levtzion link Mali’s western expansion to Malinke settlement in Senegambia and Kaabu. This was settlement under Mali’s authority; the sources do not describe the replacement of earlier populations."
+      },
+      "relatedTimeline": [
+        {
+          "entry": "sunjata-campaigns-after-kirina",
+          "year": 1240
+        },
+        {
+          "entry": "kaabu",
+          "year": 1350
+        },
+        {
+          "entry": "jolof",
+          "year": 1350
+        }
+      ]
+    },
+    {
+      "id": "saran-manjan-musa-campaigns",
+      "reviewStatus": "Pending",
+      "name": "Saran Manjan reasserts Mali’s authority on the Niger and in the Sahel",
+      "era": "kingdoms",
+      "kind": "event",
+      "start": 1312,
+      "end": 1324,
+      "center": [
+        -0.05,
+        16.27
+      ],
+      "region": "Middle Niger from Timbuktu to Gao, and the southern Sahara",
+      "mapLabel": "Mali reasserts authority over Gao",
+      "period": "Early reign of Mansa Musa, before 1324 CE",
+      "milestoneDate": "c. 1312–1324 CE",
+      "summary": "Niane writes that on taking the throne Mansa Musa first set out to consolidate his inheritance and enforce the authority of the centre. His general Saran Manjan strengthened the mansa’s authority along the Niger valley beyond Gao and across the Sahel, and obtained the submission of Saharan nomads given to raiding and revolt. Niane links this to Musa’s plans for the pilgrimage, since Sakura had been killed by Saharan raiders on his way back from Mecca. Levtzion writes that Mansa Musa reasserted Mali’s authority over Gao, a remote and rebellious tributary. Under Musa, Muli, downstream of Gao, was regarded as Mali’s easternmost province; some veiled Sanhaja of the southern Sahara paid tribute and served in Mali’s armies; and in the west Mali’s rule reached the Gambia and the lower Senegal.",
+      "researchCaution": "Cross-verified for the reassertion of authority over Gao: Niane (UNESCO IV, p. 173) and Levtzion (Cambridge History of Africa 3, p. 381). Saran Manjan is named by Niane alone. The sources give Musa’s reign differently: Niane 1307–1332, Levtzion “perhaps 1312–37”. The atlas uses 1312 for his accession. Muli is not mapped because its location is uncertain. The route is schematic.",
+      "evidenceClassification": "supported-reconstruction",
+      "sourceLabel": "Djibril Tamsir Niane · Le Mali et la deuxième expansion manden, UNESCO Histoire générale de l’Afrique IV (French ed.), p. 173",
+      "source": "https://bokundoli.org/wp-content/uploads/2021/12/T4-10.pdf#page=33",
+      "additionalSources": [
+        [
+          "Nehemia Levtzion · The western Maghrib and Sudan, The Cambridge History of Africa, vol. 3, p. 381",
+          "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=395"
+        ]
+      ],
+      "demographicRoute": {
+        "kind": "campaign",
+        "label": "Mali’s forces along the Niger from Manden to Timbuktu and Gao, early in Mansa Musa’s reign. The path is schematic.",
+        "points": [
+          [
+            -8.43,
+            11.94
+          ],
+          [
+            -4.555,
+            13.906
+          ],
+          [
+            -3,
+            16.77
+          ],
+          [
+            -0.05,
+            16.27
+          ]
+        ],
+        "source": "https://bokundoli.org/wp-content/uploads/2021/12/T4-10.pdf#page=33"
+      },
+      "peopleContext": [
+        "maninka",
+        "songhai-people",
+        "tuareg"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "mansa-musa-accession",
+          "year": 1312
+        },
+        {
+          "entry": "mali-pilgrimage",
+          "year": 1324
+        },
+        {
+          "entry": "mali-gao-takrur-authority",
+          "year": 1325
+        }
+      ]
+    },
+    {
+      "id": "mali-vizier-eastern-campaign",
+      "reviewStatus": "Pending",
+      "name": "The vizier Mari Jata’s campaign in Mali’s eastern provinces",
+      "era": "kingdoms",
+      "kind": "event",
+      "start": 1374,
+      "end": 1387,
+      "center": [
+        1.175,
+        18.75
+      ],
+      "region": "From Gao toward Tadmekka (Essouk) or Takedda, eastern Mali and Niger",
+      "mapLabel": "Mali’s eastern campaign (target disputed)",
+      "period": "c. 1374–1387 CE",
+      "milestoneDate": "c. 1374–1387 CE",
+      "summary": "Mansa Musa II (1374–1387) reigned in name only. Real power lay with his vizier, also called Mari Jata, who restored an empire weakened by civil war and the misrule of the previous king. Levtzion writes that the vizier mobilised the army to subdue the eastern provinces, which were presumably in revolt, and advanced beyond Gao to besiege Tadmekka. He did not take the town, which remained outside Mali’s rule from then on, and Gao probably also won complete independence during the struggles for the throne that followed. Niane writes instead that the general put down an uprising at Tiggida (Takedda), the copper-producing town.",
+      "researchCaution": "Scholarly disagreement over the target: Levtzion (Cambridge History of Africa 3, p. 383) names Tadmekka, in the Adrar des Ifoghas; Niane (UNESCO IV, p. 172) names Takedda, a different town to the east. Both describe a campaign in the east under the vizier, so the campaign itself is cross-verified. The route ends at Tadmekka, Levtzion’s reading; Takedda is not mapped. The route is schematic.",
+      "evidenceClassification": "disputed-interpretation",
+      "sourceLabel": "Nehemia Levtzion · The western Maghrib and Sudan, The Cambridge History of Africa, vol. 3, p. 383",
+      "source": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=397",
+      "additionalSources": [
+        [
+          "Djibril Tamsir Niane · Le Mali et la deuxième expansion manden, UNESCO Histoire générale de l’Afrique IV (French ed.), pp. 171–172",
+          "https://bokundoli.org/wp-content/uploads/2021/12/T4-10.pdf#page=32"
+        ]
+      ],
+      "demographicRoute": {
+        "kind": "campaign",
+        "label": "The vizier’s army from Manden down the Niger to Gao and on to Tadmekka, c. 1374–1387. The target is disputed and the path is schematic.",
+        "points": [
+          [
+            -8.43,
+            11.94
+          ],
+          [
+            -3,
+            16.77
+          ],
+          [
+            -0.05,
+            16.27
+          ],
+          [
+            1.175,
+            18.75
+          ]
+        ],
+        "source": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=397"
+      },
+      "peopleContext": [
+        "maninka",
+        "songhai-people",
+        "tuareg"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "mali-succession-struggles",
+          "year": 1374
+        },
+        {
+          "entry": "tadmakka-market",
+          "year": 1380
+        }
+      ]
+    },
+    {
+      "id": "askia-mali-western-sahel",
+      "reviewStatus": "Pending",
+      "name": "Askia Muhammad’s campaigns against Mali in the western Sahel",
+      "era": "kingdoms",
+      "kind": "event",
+      "start": 1500,
+      "end": 1507,
+      "center": [
+        -9.5,
+        15.3
+      ],
+      "region": "Diara (Jara) or Diala in Kaarta, and Galam on the upper Senegal, western Mali and eastern Senegal",
+      "mapLabel": "Askia Muhammad against Mali in the west",
+      "period": "1500–1507 CE",
+      "milestoneDate": "1500–1501 CE",
+      "summary": "Songhay’s first conquests under Sunni Ali took territories that were already independent of Mali. Askia Muhammad and his lieutenant ʿUmar Komdiagha then attacked Mali’s northwestern provinces beyond the upper Senegal. Levtzion writes that in 1500/1 Diala, in Kaarta, was conquered and a royal residence of Mali was pillaged there; in 1506/7 Askia Muhammad raided Galam on the Senegal, which was said still to be under Mali. Ly-Tall describes the same campaign of 1500–1501 in the Manden kingdom of Jara (Diara): the askia came to the help of his brother Omar Komzagho, defeated the mansa’s representative and stayed in the region for a long time to reorganise it. In Levtzion’s words, Askia Muhammad “wiped away the last vestiges of Mali’s rule in the Sahel.”",
+      "researchCaution": "Cross-verified for a Songhay conquest of a Mali position in the western Sahel in 1500–1501: Ly-Tall (UNESCO IV, p. 207) and Levtzion (Cambridge History of Africa 3, pp. 431, 455). The sources differ on the details. Ly-Tall calls the place Jara (Diara); Levtzion calls it Diala, in Kaarta. Elsewhere Levtzion writes that Diara had already broken away from Mali early in the fifteenth century, when the Diawara killed Mali’s representative there (p. 384). The Galam raid rests on Levtzion alone. The route is schematic.",
+      "evidenceClassification": "supported-reconstruction",
+      "sourceLabel": "Madina Ly-Tall · Le déclin de l’empire du Mali, UNESCO Histoire générale de l’Afrique IV (French ed.), p. 207",
+      "source": "https://bokundoli.org/wp-content/uploads/2021/12/T4-11.pdf#page=11",
+      "additionalSources": [
+        [
+          "Nehemia Levtzion · The western Maghrib and Sudan, The Cambridge History of Africa, vol. 3, p. 431",
+          "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=445"
+        ],
+        [
+          "Nehemia Levtzion · The western Maghrib and Sudan, The Cambridge History of Africa, vol. 3, p. 455",
+          "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=469"
+        ],
+        [
+          "Nehemia Levtzion · The western Maghrib and Sudan, The Cambridge History of Africa, vol. 3, p. 384",
+          "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=398"
+        ]
+      ],
+      "demographicRoute": {
+        "kind": "campaign",
+        "label": "Songhay forces from the Niger Bend to Diara (1500–1501) and Galam (1506–1507). The path is schematic.",
+        "points": [
+          [
+            -3,
+            16.77
+          ],
+          [
+            -9.5,
+            15.3
+          ],
+          [
+            -12.1,
+            14.91
+          ]
+        ],
+        "source": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=445"
+      },
+      "peopleContext": [
+        "songhai-people",
+        "soninke",
+        "maninka"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "songhai",
+          "year": 1500
+        },
+        {
+          "entry": "denianke-fulani-invasion",
+          "year": 1512
+        },
+        {
+          "entry": "diafunu-diara-settlement-tradition",
+          "year": 1200
+        }
+      ]
+    },
+    {
       "id": "first-hijra-aksum",
       "migration": {
         "origin": "Mecca",
@@ -43487,16 +43852,16 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
       ],
       "region": "Manden heartland, Upper Niger",
       "period": "Late 13th century CE · approximate",
-      "summary": "Ibn Khaldun records that Sakura, a freed slave of the royal household, seized power after the reigns of Sunjata’s immediate successors. He reports that Mali’s dominions expanded under Sakura, including over Gao. Sakura performed the hajj and was killed on the return journey at Tajura, near Tripoli.",
+      "summary": "Ibn Khaldun records that Sakura, a freed slave of the royal household, seized power after the reigns of Sunjata’s immediate successors. He reports that Mali’s dominions expanded under Sakura, including over Gao. Sakura performed the hajj and was killed on the return journey at Tajura, near Tripoli. Levtzion suggests the conquest of Gao was probably a reconquest. Songhay had broken away earlier, perhaps in the reign of the weak king Khalifa, when ʿAli Kolon, a Songhay prince held as a hostage at Mali’s court, escaped home and made himself king. Niane adds that Sakura resumed the conquests, subdued Tuareg groups and strengthened Mali’s hold over the Niger valley.",
       "peopleContext": [
         "mande",
         "maninka"
       ],
       "peopleContextNote": "The Mande and Maninka profiles cover the Mali Empire, whose political core lay in Manden.",
-      "researchCaution": "The dates of Sakura’s reign are approximate. They rest on Ibn Khaldun’s account, written about a century later from informants. The pin marks the Manden heartland.",
+      "researchCaution": "The dates of Sakura’s reign are approximate. They rest on Ibn Khaldun’s account, written about a century later from informants. The pin marks the Manden heartland. The conquest of Gao under Sakura is cross-verified: Niane (UNESCO IV, p. 171) and Levtzion (Cambridge History of Africa 3, p. 380) both report it. The ʿAli Kolon episode rests on al-Saʿdi’s chronicle as reported by Levtzion. The campaign route is schematic.",
       "evidenceClassification": "historical-tradition",
       "reviewStatus": "Pending",
-      "editorialReviewNote": "Drafted for the Mali guided journey. The cited books are proposed for checking this record. Their text and page references have not yet been consulted, and two-book cross-verification is pending.",
+      "editorialReviewNote": "Levtzion (Cambridge History of Africa 3, pp. 379–380) and Niane (UNESCO IV, p. 171) consulted for the Gao campaign. The other books listed under citations remain proposed and have not yet been consulted.",
       "citations": [
         {
           "title": "Corpus of Early Arabic Sources for West African History",
@@ -43523,7 +43888,38 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
           "entry": "mali-gao-takrur-authority",
           "year": 1325
         }
-      ]
+      ],
+      "sourceLabel": "Nehemia Levtzion · The western Maghrib and Sudan, The Cambridge History of Africa, vol. 3, p. 380",
+      "source": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=394",
+      "additionalSources": [
+        [
+          "Nehemia Levtzion · The western Maghrib and Sudan, The Cambridge History of Africa, vol. 3, p. 379",
+          "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=393"
+        ],
+        [
+          "Djibril Tamsir Niane · Le Mali et la deuxième expansion manden, UNESCO Histoire générale de l’Afrique IV (French ed.), p. 171",
+          "https://bokundoli.org/wp-content/uploads/2021/12/T4-10.pdf#page=31"
+        ]
+      ],
+      "demographicRoute": {
+        "kind": "campaign",
+        "label": "Mali’s forces from Manden down the Niger to Gao under Sakura, late thirteenth century. The path is schematic.",
+        "points": [
+          [
+            -8.43,
+            11.94
+          ],
+          [
+            -3,
+            16.77
+          ],
+          [
+            -0.05,
+            16.27
+          ]
+        ],
+        "source": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=394"
+      }
     },
     {
       "id": "ibn-battuta-mali-court",
@@ -43748,17 +44144,17 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
       ],
       "region": "Manden heartland, Upper Niger",
       "period": "1545–1546 CE",
-      "summary": "Al-Saʿdi records that Askia Ishaq I sent the future Askia Dawud against Mali. Mali’s ruler fled, and the Songhay army occupied the capital for several days before withdrawing. The raid showed how far power on the Niger had shifted from Mali to Songhai.",
+      "summary": "Al-Saʿdi records that Askia Ishaq I sent the future Askia Dawud against Mali. Mali’s ruler fled, and the Songhay army occupied the capital for several days before withdrawing. The raid showed how far power on the Niger had shifted from Mali to Songhai. Levtzion places the raid within a wider change of strategy: from the 1540s Askia Ishaq and Askia Dawud attacked Mali’s provinces on the Bani and the Niger, which guarded the way to its heartland. The Songhay preferred to wear Mali down by repeated attacks rather than conquer its hilly, wooded heartland, which their river fleet could not reach past the Sotuba falls.",
       "peopleContext": [
         "songhai-people",
         "mande",
         "maninka"
       ],
       "peopleContextNote": "The Songhai profile covers the empire based at Gao. The Mande and Maninka profiles cover the Mali Empire.",
-      "researchCaution": "The location of Mali’s capital at this date is uncertain. The pin marks the Manden heartland. The raid was not a lasting occupation.",
+      "researchCaution": "The location of Mali’s capital at this date is uncertain. The pin marks the Manden heartland. The raid was not a lasting occupation. Preliminary: Levtzion (Cambridge History of Africa 3, p. 455) has been consulted; al-Saʿdi in Hunwick’s translation has not. The route starts from the Niger Bend as a reference point and is schematic.",
       "evidenceClassification": "historical-tradition",
       "reviewStatus": "Pending",
-      "editorialReviewNote": "Drafted for the Mali guided journey. The cited books are proposed for checking this record. Their text and page references have not yet been consulted, and two-book cross-verification is pending.",
+      "editorialReviewNote": "Levtzion (Cambridge History of Africa 3, p. 455) consulted. The other books listed under citations remain proposed and have not yet been consulted.",
       "citations": [
         {
           "title": "Timbuktu and the Songhay Empire: Al-Saʿdī’s Taʾrīkh al-sūdān down to 1613 and Other Contemporary Documents",
@@ -43781,7 +44177,29 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
           "entry": "songhai",
           "year": 1545
         }
-      ]
+      ],
+      "sourceLabel": "Nehemia Levtzion · The western Maghrib and Sudan, The Cambridge History of Africa, vol. 3, p. 455",
+      "source": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=469",
+      "additionalSources": [],
+      "demographicRoute": {
+        "kind": "campaign",
+        "label": "Songhay army under the Kurmina-fari Dawud from the Niger Bend to Mali’s capital, 1545–1546. The path is schematic.",
+        "points": [
+          [
+            -3,
+            16.77
+          ],
+          [
+            -4.555,
+            13.906
+          ],
+          [
+            -8.43,
+            11.94
+          ]
+        ],
+        "source": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=469"
+      }
     },
     {
       "id": "mali-djenne-campaign-1599",
@@ -52847,6 +53265,11 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
       ["modern",1763,"berbice-enslaved-uprising-1763","Berbice uprising led by Coffij and Accarra"]
     ],
     "Political contacts": [
+      ["kingdoms",1238,"sunjata-campaigns-after-kirina","Sunjata’s campaigns after Kirina"],
+      ["kingdoms",1255,"tiramakhan-western-campaigns","Tiramakhan Traoré’s western campaigns"],
+      ["kingdoms",1318,"saran-manjan-musa-campaigns","Mali reasserts authority over Gao"],
+      ["kingdoms",1380,"mali-vizier-eastern-campaign","Mali’s eastern campaign under the vizier"],
+      ["kingdoms",1500,"askia-mali-western-sahel","Songhay takes Mali’s western Sahel"],
       ["modern",1830,"bainuk-capital-1830","Balanta destroy the Bainuk capital"],
       ["modern",1836,"casamance-french-posts-1836","French posts at Karabane and Seeju"],
       ["modern",1878,"fode-kaba-fonyi-1878","Fode Kaba dominates the Joola of Fonyi"],
@@ -56208,6 +56631,7 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
       ]
     ],
     "Demographic change": [
+      ["kingdoms",1260,"tiramakhan-western-campaigns","Malinke settlement in Senegambia and Kaabu"],
       ["modern",1681,"aowin-enchi-relocation","Aowin (Anyi) move across the Tano to Enchi"],
       ["modern",1715,"sanwi-kingdom-founding","Sanwi founded at Krinjabo after the Asante attack"],
       ["modern",1715,"moronou-kingdom","The Monfwe cross the Comoé to found Moronou"],
@@ -118205,9 +118629,12 @@ function entriesInRange(start,end) {
 
 function timelineRange(year) {
   if (eraOverview) return eraChapter ? [eraChapter.start,eraChapter.end] : [era.start,era.end];
+  // Read the slider width only while scrubbing: reading it forces a layout, and the map
+  // calls this several times per redraw.
+  if (!timelineScrubbing) return [year,year];
   const pixelWidth = Math.max(1,slider.clientWidth - 24);
   const span = +slider.max - +slider.min;
-  if (!timelineScrubbing || span <= pixelWidth) return [year,year];
+  if (span <= pixelWidth) return [year,year];
   // Cover the dates between adjacent pointer positions on the slider track.
   const radius = Math.ceil(span / pixelWidth / 2);
   const position = toPosition(year);
@@ -121518,10 +121945,18 @@ function drawPoliticalInfluence(markers,sites,snapshot) {
   }
 }
 
+// The map's on-screen size, kept by a ResizeObserver. Reading clientWidth on every pan or
+// zoom frame forced an extra layout of the whole page before each viewBox change.
+let mapSvgSize, mapSvgSizeObserver;
 function setMapLabelScale() {
+  if (!mapSvgSizeObserver) {
+    mapSvgSizeObserver = new ResizeObserver(()=>{ mapSvgSize = [mapSvg.clientWidth,mapSvg.clientHeight]; });
+    mapSvgSizeObserver.observe(mapSvg);
+  }
   // Cancel the flat viewBox magnification for labels. Globe zoom leaves SVG text size fixed.
   // On small screens the whole map is scaled down: keep 16px labels at least 12px on screen.
-  const fitted = Math.min(mapSvg.clientWidth/650,mapSvg.clientHeight/640) || 1;
+  const [width,height] = mapSvgSize ?? [mapSvg.clientWidth,mapSvg.clientHeight];
+  const fitted = Math.min(width/650,height/640) || 1;
   const scale = String((globeMode ? 1 : 1/flat.zoom)*Math.max(1,.75/fitted));
   if (mapSvg.style.getPropertyValue('--map-label-scale')!==scale) mapSvg.style.setProperty('--map-label-scale',scale);
 }
@@ -121529,8 +121964,21 @@ function setMapLabelScale() {
 // cluster; selecting it zooms to those sites. The selected site, journey sites and political
 // markers are never clustered, and clustering stops at close zoom so sites at the same
 // place cannot stay grouped. Clustered groups are removed from `pins`.
-function clusterMapPins(pins,zoom) {
+// Clusters depend only on the drawn markers and the zoom, so a pan reuses them: rebuilding
+// the cluster nodes on every pan update restyled the whole marker layer.
+let pinClusterCache;
+function clusterMapPins(pins,zoom,scaleKey,ctm) {
   const layer = byId('markers');
+  const cache = pinClusterCache;
+  if (cache && cache.scaleKey===scaleKey && cache.generation===markersGeneration && ctm &&
+    cache.nodes.every(node=>node.isConnected)) {
+    for (const cluster of cache.clusters) for (const group of cluster.members) pins.delete(group);
+    return cache.clusters.map(({x,y,size})=>{
+      const left = ctm.e+x*ctm.a, top = ctm.f+y*ctm.d;
+      return {left:left-size,right:left+size,top:top-size,bottom:top+size};
+    });
+  }
+  pinClusterCache = undefined;
   layer.querySelectorAll('.pin-cluster').forEach(node=>node.remove());
   for (const group of layer.querySelectorAll('[data-clustered]')) group.removeAttribute('data-clustered');
   const boxes = [];
@@ -121551,6 +121999,7 @@ function clusterMapPins(pins,zoom) {
   const matrix = layer.getScreenCTM()?.inverse();
   if (!matrix) return boxes;
   const unit = Math.hypot(matrix.a,matrix.b);
+  const cached = [];
   for (const cluster of groups) {
     if (cluster.members.length<minimum) continue;
     const ids = cluster.members.map(group=>group.dataset.entry);
@@ -121576,6 +122025,8 @@ function clusterMapPins(pins,zoom) {
       if (event.key==='Enter' || event.key===' ') { event.preventDefault(); open(); }
     });
     layer.append(node);
+    cached.push({node,members:cluster.members,size,
+      x:ctm ? (cluster.x-ctm.e)/ctm.a : 0,y:ctm ? (cluster.y-ctm.f)/ctm.d : 0});
     for (const group of cluster.members) {
       group.setAttribute('data-clustered','');
       pins.delete(group);
@@ -121589,6 +122040,7 @@ function clusterMapPins(pins,zoom) {
       if (!group.contains(document.activeElement)) layer.append(group);
     }
   }
+  if (ctm) pinClusterCache = {scaleKey,generation:markersGeneration,clusters:cached,nodes:cached.map(item=>item.node)};
   return boxes;
 }
 // List a cluster's records in the details panel, oldest first, and zoom to them.
@@ -121629,7 +122081,7 @@ function placeMapLabels() {
   map.classList.toggle('show-local-labels',zoom>=2);
   // Measure everything before changing any label: measuring after each change forces a
   // fresh layout per label, which made panning slow in the busier eras.
-  const viewport = mapSvg.getBoundingClientRect();
+  const viewport = mapViewportRect();
   const limit = Math.floor((viewport.width<600 ? 5 : 9)*Math.max(1,zoom));
   const ctm = mapSvg.getScreenCTM();
   const scaleKey = [ctm.a,ctm.d,mapSvg.style.getPropertyValue('--map-label-scale'),
@@ -121653,7 +122105,7 @@ function placeMapLabels() {
     const group = pin.closest('.marker');
     if (!pins.has(group)) pins.set(group,measure(pin));
   }
-  const clusterBoxes = clusterMapPins(pins,zoom);
+  const clusterBoxes = clusterMapPins(pins,zoom,scaleKey,ctm);
   // Bucket pins in a screen grid so each label is tested only against nearby pins.
   // Testing every label against every pin took most of each pan frame in the busier eras.
   const cell = 64, pinGrid = new Map();
@@ -121812,7 +122264,7 @@ function placeMapPopup() {
     closeMapPopup();
     return;
   }
-  const view = mapSvg.getBoundingClientRect(), mapBox = map.getBoundingClientRect();
+  const view = mapViewportRect(), mapBox = map.getBoundingClientRect();
   let box;
   if (cluster) {
     const point = mapPoint(...cluster.center), matrix = byId('markers').getScreenCTM();
@@ -121853,7 +122305,7 @@ function updateMapOrientation() {
   byId('map-scale-bar').style.width = Math.round(km/kmPerPx)+'px';
   byId('map-scale-label').textContent = km.toLocaleString('en') + ' km' + (globeMode ? ' at centre' : ' at ' + Math.round(Math.abs(40-flat.y/8.2)) + '°' + (40-flat.y/8.2>=0 ? 'N' : 'S'));
   // The inset appears on the flat map once the view no longer shows the whole continent.
-  const box = mapSvg.getBoundingClientRect(), inverse = matrix.inverse();
+  const box = mapViewportRect(), inverse = matrix.inverse();
   const a = new DOMPoint(box.left,box.top).matrixTransform(inverse), b = new DOMPoint(box.right,box.bottom).matrixTransform(inverse);
   const view = {x:Math.max(0,a.x),y:Math.max(0,a.y),right:Math.min(650,b.x),bottom:Math.min(640,b.y)};
   inset.hidden = globeMode || flat.zoom<1.4 || view.right<=view.x || view.bottom<=view.y;
@@ -121877,7 +122329,9 @@ byId('map-inset').addEventListener('click',event=>{
   scheduleMap();
 });
 
+let markersGeneration = 0;
 function renderMapEntries() {
+  markersGeneration++;
   drawMapEntries();
   drawBatchMarkers();
   drawJourneyGuides();
@@ -123842,7 +124296,7 @@ const mobileSheet = (()=>{
       mapTop = undefined;
       return;
     }
-    const top = Math.round(mapSvg.getBoundingClientRect().top+scrollY);
+    const top = Math.round(mapViewportRect().top+scrollY);
     if (top===mapTop) return;
     mapTop = top;
     document.documentElement.style.setProperty('--phone-map-top',top+'px');
@@ -123970,7 +124424,7 @@ function showMapMarkerTooltip(marker,event) {
     ? {left:event.clientX,right:event.clientX,top:event.clientY,bottom:event.clientY}
     : anchorElement.getBoundingClientRect();
   const bounds = map.getBoundingClientRect();
-  const viewport = mapSvg.getBoundingClientRect();
+  const viewport = mapViewportRect();
   const {width,height} = markerTooltip.getBoundingClientRect();
   const left = Math.max(8,Math.min(bounds.width-width-8,(anchor.left+anchor.right-width)/2-bounds.left));
   const above = anchor.top-height-8;
@@ -124132,9 +124586,56 @@ function drawSphere(texture) {
   }
   globeContext.stroke();
 }
-async function refreshMap(panOnly = false) {
+// A flat-map drag or zoom moves the map drawn at the start of the gesture with a CSS
+// transform. Changing the viewBox on every frame made the browser re-rasterise the whole
+// map, which lagged with several layers on. After a zoom the markers are redrawn; after a
+// plain drag the map keeps its offset, since it is already drawn beyond its edges, and only
+// the labels are placed again. The next full redraw sets the viewBox and clears the offset.
+let drawnView, mapGesture, mapGestureTimer;
+// The map's own box on the page, without the gesture transform.
+function mapViewportRect() {
+  const rect = mapSvg.getBoundingClientRect();
+  if (!mapGesture?.transform) return rect;
+  const [x,y,scale] = mapGesture.transform;
+  const width = rect.width/scale, height = rect.height/scale;
+  const left = (rect.left+rect.right)/2-x-width/2, top = (rect.top+rect.bottom)/2-y-height/2;
+  return new DOMRect(left,top,width,height);
+}
+function endMapGesture() {
+  clearTimeout(mapGestureTimer);
+  if (!mapGesture) return;
+  mapGesture = undefined;
+  map.classList.remove('map-gesture');
+  mapSvg.style.removeProperty('transform');
+}
+function moveMapGesture() {
+  if (!mapGesture) {
+    mapGesture = {...drawnView};
+    map.classList.add('map-gesture');
+  }
+  const [width,height] = mapSvgSize ?? [mapSvg.clientWidth,mapSvg.clientHeight];
+  const unit = flat.zoom*Math.min(width/650,height/640);
+  const scale = flat.zoom/mapGesture.zoom;
+  mapGesture.transform = [(mapGesture.x-flat.x)*unit,(mapGesture.y-flat.y)*unit,scale];
+  mapSvg.style.transform = 'translate(' + mapGesture.transform[0] + 'px,' + mapGesture.transform[1] + 'px) scale(' + scale + ')';
+  updateMapOrientation();
+  placeMapPopup();
+  clearTimeout(mapGestureTimer);
+  // A zoom settles through its own timer, which redraws the markers.
+  mapGestureTimer = setTimeout(()=>{
+    if (zoomSettleTimer) return;
+    if (mapGesture && mapGesture.zoom===flat.zoom) placeMapLabels();
+    else refreshMap(true,true);
+  },140);
+}
+async function refreshMap(panOnly = false, settled = false) {
   const base = baseSelect.value;
   globeMode = dimensionSelect.value === 'globe';
+  if (panOnly && !settled && !globeMode && !flat.extended && drawnView && !drawnView.globe && !drawnView.extended) {
+    moveMapGesture();
+    return;
+  }
+  endMapGesture();
   map.dataset.base = base;
   map.classList.toggle('globe-mode',globeMode);
   map.classList.toggle('extended-flat',!globeMode && flat.extended);
@@ -124144,6 +124645,7 @@ async function refreshMap(panOnly = false) {
   setMapLabelScale();
   mapSvg.style.setProperty('--map-pin-scale',mapPinScale());
   mapSvg.setAttribute('viewBox',globeMode?'0 0 650 640':`${flat.x-325/zoom} ${flat.y-320/zoom} ${650/zoom} ${640/zoom}`);
+  drawnView = {x:flat.x,y:flat.y,zoom:flat.zoom,globe:globeMode,extended:flat.extended};
   // Panning the flat map only shifts the viewBox: markers keep their positions and sizes.
   if (panOnly && !globeMode) {
     const correction = String(drawnPinScale ? mapPinScale()/drawnPinScale : 1);
@@ -124154,11 +124656,15 @@ async function refreshMap(panOnly = false) {
         pin.setAttribute('transform','translate('+pin.dataset.point+') scale('+1/flat.zoom+')');
       }
     }
-    placeMapLabelsWhilePanning();
+    // During a wheel or pinch zoom, labels keep their places until the zoom settles and the
+    // markers are redrawn. Measuring every label at each zoom step caused long frames.
+    if (settled && !zoomSettleTimer) placeMapLabels();
+    else if (!zoomSettleTimer) placeMapLabelsWhilePanning();
     return;
   }
   clearTimeout(panLabelTimer);
   clearTimeout(zoomSettleTimer);
+  zoomSettleTimer = undefined;
   drawnPinScale = mapPinScale();
   mapSvg.style.removeProperty('--pin-zoom-correction');
   renderMapEntries();
@@ -124231,6 +124737,7 @@ function zoomMap(factor,anchor) {
     // markers once the wheel or pinch pauses. Rebuilding every marker on each zoom step
     // lagged in the busier eras.
     clearTimeout(zoomSettleTimer);
+    clearTimeout(panLabelTimer);
     zoomSettleTimer = setTimeout(()=>scheduleMap(),170);
     scheduleMap(true);
     return;
@@ -126258,15 +126765,20 @@ const guidedJourneys = [
     stops:[
       {entry:'manden-chiefdoms',year:1190,branches:['sunjata'],text:'Begin in Manden, where chiefdoms along the Upper Niger formed the setting for Mali’s rise. Branch to follow Sunjata’s story in detail.'},
       {entry:'sunjata-battle-kirina',year:1235,text:'Sunjata’s coalition defeated Sosso. Kirina is the best-known location in oral accounts, and c. 1235 is the conventional date.'},
+      {"entry":"sunjata-campaigns-after-kirina","year":1238,"text":"After Kirina, Manden tradition says Sunjata defeated Sosso’s allies at Kita and Diafunu, while Fakoli Koroma campaigned toward the forest and the upper Senegal."},
       {entry:'mali',year:1240,text:'See the Upper Niger core of early imperial Mali. Its growth came through alliances, conquest and tributary relationships.'},
+      {"entry":"tiramakhan-western-campaigns","year":1255,"text":"In the west, tradition credits the general Tiramakhan Traoré with defeating the king of Jolof and conquering Senegambia and Kaabu. Malinke traders, farmers and warriors settled there under Mali’s authority."},
       {entry:'mansa-sakura-expansion',year:1295,text:'Ibn Khaldun credits Sakura, a freed slave of the royal household who seized the throne, with expanding Mali’s dominions, including over Gao.'},
       {entry:'mansa-musa-accession',year:1312,text:'Musa became mansa around 1312, ruling an empire already active in trans-Saharan trade.'},
+      {"entry":"saran-manjan-musa-campaigns","year":1318,"text":"Before his pilgrimage, Musa had his authority reasserted along the Niger to Gao and over Saharan nomads. Niane names the general Saran Manjan."},
       {entry:'mali-pilgrimage',year:1324,branches:['mansa-musa'],text:'Musa’s pilgrimage through Cairo to Mecca made Mali’s wealth known across the Mediterranean world. Branch to follow the hajj stop by stop.'},
       {entry:'mali-gao-takrur-authority',year:1325,text:'At its widest, Mali’s sphere reached Gao on the Middle Niger and Takrur on the Senegal. Local rulers remained, and the terms of their subordination varied.'},
       {entry:'ibn-battuta-mali-court',year:1352,text:'Under Mansa Sulayman, Ibn Battuta visited the capital and left the fullest eyewitness description of Mali’s court.'},
       {entry:'mali-succession-struggles',year:1360,text:'After Sulayman’s death, contested reigns and powerful ministers weakened the centre of the empire.'},
+      {"entry":"mali-vizier-eastern-campaign","year":1380,"text":"The vizier Mari Jata, ruling for a figurehead mansa, campaigned beyond Gao. Historians disagree on whether his target was Tadmekka or Takedda; either way, Mali’s eastern reach was ending."},
       {entry:'tuareg-take-timbuktu',year:1433,crossovers:['rise-and-fall-mossi-kingdoms'],text:'Tuareg forces took Timbuktu, and Mali’s authority on the Middle Niger contracted. Branch to the Mossi journey, which joins at the Mossi sack of Timbuktu.'},
       {entry:'songhai',year:1468,text:'Songhai expanded from Gao. Sunni Ali took Timbuktu in 1468 and Djenné in 1473, and Songhai became the leading power on the Middle Niger.'},
+      {"entry":"askia-mali-western-sahel","year":1500,"text":"Askia Muhammad took the war west. In 1500–1501 Songhay forces conquered a Mali position at Diara or Diala and pillaged a royal residence; Galam was raided in 1506–1507."},
       {entry:'portuguese-embassies-mali',year:1534,text:'Portuguese envoys still sought out the mansa, travelling inland from the Senegambian rivers. Mali continued as a state in the west.'},
       {entry:'songhay-occupy-mali-capital',year:1545,text:'A Songhay army briefly occupied Mali’s capital, showing how far power had shifted down the Niger.'},
       {entry:'kaabu',year:1550,text:'In the west, Kaabu became an important regional polity as Mali’s authority receded. The date of its independence varies across accounts.'},
@@ -127032,7 +127544,7 @@ function sizePanelRow() {
   }
   const mapBox = map.getBoundingClientRect();
   // Toolbar and any bar above the map drawing, plus the panel borders.
-  const extras = Math.round(mapSvg.getBoundingClientRect().top - mapBox.top + map.clientTop);
+  const extras = Math.round(mapViewportRect().top - mapBox.top + map.clientTop);
   const natural = Math.min(mapSvg.clientWidth*640/650,Math.max(380,Math.min(innerHeight-136,880))) + extras;
   const height = Math.round(Math.max(natural,Math.min(1150,innerHeight - (mapBox.top + scrollY) - 16)));
   const row = height + 'px', drawing = (height - extras) + 'px';
@@ -127093,11 +127605,8 @@ function mapZoomAnchor(clientX,clientY) {
   const matrix = !globeMode && mapSvg.getScreenCTM();
   if (matrix) {
     const point = new DOMPoint(clientX,clientY).matrixTransform(matrix.inverse());
-    const box = mapSvg.viewBox.baseVal;
-    return [
-      ((point.x-box.x)/box.width-.5)*650,
-      ((point.y-box.y)/box.height-.5)*640
-    ];
+    // The current camera, not the drawn viewBox, which lags behind during a gesture.
+    return [(point.x-flat.x)*flat.zoom,(point.y-flat.y)*flat.zoom];
   }
 }
 mapSvg.addEventListener('wheel',event=>{
