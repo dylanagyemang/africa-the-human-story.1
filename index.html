@@ -583,6 +583,9 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
 .pin-cluster{cursor:pointer}
 .pin-cluster circle{fill:#1b2a30;stroke:#f1ca78;stroke-width:1.5;vector-effect:non-scaling-stroke}
 .pin-cluster:hover circle,.pin-cluster:focus-visible circle{fill:#30291c}
+.people-cluster circle{stroke:var(--people-color,#f1ca78);stroke-width:2.5}
+.people-overview-marker[data-spread] .people-overview-leader{stroke-width:1.2px;vector-effect:non-scaling-stroke;opacity:.75}
+.people-cluster .map-label{font:600 calc(15px * var(--map-label-scale, 1)) Georgia,serif;text-anchor:start;dominant-baseline:auto}
 .pin-cluster text{font-family:system-ui,sans-serif;font-weight:600;fill:#fff3dc;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 /* Related Peoples profiles: one card per profile with details, plain links in a row. */
 .record .linked-people,.linked-people{list-style:none;margin:.55rem 0 0;padding:0;display:grid;gap:.45rem}
@@ -119380,7 +119383,7 @@ function render() {
   byId('earlier').disabled = +slider.value <= +slider.min;
   byId('later').disabled = +slider.value >= +slider.max;
   byId('next-timeline-event').disabled = !nextTimelineEvent();
-  byId('map-prev-event').disabled = !previousTimelineEvent();
+  syncMapPlayer();
   byId('next-timeline-chapter').hidden = !eraChapters[era.id];
   byId('next-timeline-chapter').disabled = !nextTimelineChapter();
 
@@ -119749,7 +119752,39 @@ function previousTimelineEvent() {
 // The map's event player. Previous and next event work like the timeline list. Play steps
 // through the events every few seconds, keeping the reader's zoom and panning only when the
 // next site is off screen. Any other click, or moving the slider, stops it.
-let eventPlayTimer;
+var eventPlayTimer, eventPlayStepping = false;
+// In Peoples the player repeats the Previous and Next buttons beside the slider: group events
+// when a group is chosen, chapters when a profile is open.
+function peopleStepping() {
+  return peopleView && /^Next (event|chapter)$/.test(byId('later').textContent.trim());
+}
+function syncMapPlayer() {
+  const earlier = byId('earlier'), later = byId('later');
+  let hidden, previousOff, nextOff, noun = 'event';
+  if (peopleView) {
+    noun = /chapter/.test(later.textContent) ? 'chapter' : 'event';
+    previousOff = earlier.disabled;
+    nextOff = later.disabled;
+    hidden = !peopleStepping() || later.hidden || (previousOff && nextOff && !eventPlayTimer);
+  } else {
+    hidden = byId('next-timeline-event').hidden;
+    previousOff = !previousTimelineEvent();
+    nextOff = byId('next-timeline-event').disabled;
+  }
+  for (const id of ['map-prev-event','map-play-events','map-next-event']) byId(id).hidden = hidden;
+  byId('map-prev-event').disabled = previousOff;
+  byId('map-next-event').disabled = nextOff;
+  for (const [id,label] of [['map-prev-event','Previous ' + noun],['map-next-event','Next ' + noun]]) {
+    byId(id).setAttribute('aria-label',label);
+    byId(id).title = label;
+  }
+  const button = byId('map-play-events'), playing = Boolean(eventPlayTimer);
+  const label = playing ? 'Pause' : 'Play through ' + noun + 's';
+  button.setAttribute('aria-pressed',String(playing));
+  button.setAttribute('aria-label',label);
+  button.title = label;
+  button.disabled = !playing && nextOff;
+}
 function showTimelineEventInView(button) {
   const entry = entries.find(item=>item.id===button.dataset.milestoneEntry);
   jumpToTimelineRecord(entry,Number(button.dataset.year));
@@ -119768,22 +119803,22 @@ function showTimelineEventInView(button) {
   }
   scheduleMap();
 }
-function syncEventPlayButton() {
-  const button = byId('map-play-events'), playing = Boolean(eventPlayTimer);
-  button.setAttribute('aria-pressed',String(playing));
-  const label = playing ? 'Pause' : 'Play through events';
-  button.setAttribute('aria-label',label);
-  button.title = label;
-  button.disabled = !playing && byId('next-timeline-event').disabled;
-}
 function stopEventPlay() {
   if (!eventPlayTimer) return;
   clearInterval(eventPlayTimer);
   eventPlayTimer = undefined;
-  syncEventPlayButton();
+  syncMapPlayer();
 }
 function stepEventPlay() {
-  const next = !peopleView && nextTimelineEvent();
+  if (peopleView) {
+    const later = byId('later');
+    if (!peopleStepping() || later.disabled) { stopEventPlay(); return; }
+    eventPlayStepping = true;
+    try { later.click(); } finally { eventPlayStepping = false; }
+    if (later.disabled) stopEventPlay();
+    return;
+  }
+  const next = nextTimelineEvent();
   if (!next) { stopEventPlay(); return; }
   showTimelineEventInView(next);
   if (!nextTimelineEvent()) stopEventPlay();
@@ -119792,25 +119827,22 @@ byId('map-play-events').addEventListener('click',()=>{
   if (eventPlayTimer) { stopEventPlay(); return; }
   stopTimelinePlay();
   eventPlayTimer = setInterval(stepEventPlay,3500);
-  syncEventPlayButton();
+  syncMapPlayer();
   stepEventPlay();
 });
 document.addEventListener('click',event=>{
-  if (eventPlayTimer && !event.target.closest?.('#map-play-events')) stopEventPlay();
+  if (eventPlayTimer && !eventPlayStepping && !event.target.closest?.('#map-play-events')) stopEventPlay();
 },true);
 slider.addEventListener('pointerdown',stopEventPlay);
 slider.addEventListener('keydown',stopEventPlay);
-byId('map-next-event').addEventListener('click',()=>nextTimelineEvent()?.click());
-byId('map-prev-event').addEventListener('click',()=>previousTimelineEvent()?.click());
+byId('map-next-event').addEventListener('click',()=>peopleView ? byId('later').click() : nextTimelineEvent()?.click());
+byId('map-prev-event').addEventListener('click',()=>peopleView ? byId('earlier').click() : previousTimelineEvent()?.click());
 {
-  const source = byId('next-timeline-event');
-  const sync = ()=>{
-    for (const id of ['map-prev-event','map-play-events','map-next-event']) byId(id).hidden = source.hidden;
-    byId('map-next-event').disabled = source.disabled;
-    syncEventPlayButton();
-  };
-  new MutationObserver(sync).observe(source,{attributes:true,attributeFilter:['hidden','disabled']});
-  sync();
+  const observer = new MutationObserver(()=>syncMapPlayer());
+  for (const id of ['next-timeline-event','earlier','later']) {
+    observer.observe(byId(id),{attributes:true,attributeFilter:['hidden','disabled'],childList:true,characterData:true,subtree:true});
+  }
+  syncMapPlayer();
 }
 byId('next-timeline-chapter').addEventListener('click',()=>{
   const next = nextTimelineChapter();
@@ -122303,8 +122335,8 @@ function clusterMapPins(pins,zoom,scaleKey,ctm) {
     });
   }
   pinClusterCache = undefined;
-  layer.querySelectorAll('.pin-cluster').forEach(node=>node.remove());
-  for (const group of layer.querySelectorAll('[data-clustered]')) group.removeAttribute('data-clustered');
+  layer.querySelectorAll('.pin-cluster:not(.people-cluster)').forEach(node=>node.remove());
+  for (const group of layer.querySelectorAll('.marker:not(.people-overview-marker)[data-clustered]')) group.removeAttribute('data-clustered');
   const boxes = [];
   if (peopleView || profile || dateComparisonActive() || zoom>=(globeMode ? 4 : 6)) return boxes;
   const radius = 15, minimum = 3;
@@ -122365,6 +122397,215 @@ function clusterMapPins(pins,zoom,scaleKey,ctm) {
     }
   }
   if (ctm) pinClusterCache = {scaleKey,generation:markersGeneration,clusters:cached,nodes:cached.map(item=>item.node)};
+  return boxes;
+}
+// Peoples overview: where markers of one language group crowd together they fold into one
+// bubble for the group, ringed in the group's colour, with its name and count. Group bubbles
+// that would overlap fold again into their language family (Akan, Guan and Ga-Dangme into
+// Kwa). Selecting a bubble zooms in while that still separates its members; when it cannot,
+// because they sit at almost one place, it fans them out in a ring around the bubble until the
+// zoom changes. With a profile chosen in multi-select, every marker shows.
+let peopleClusterCache, peopleSpread;
+function restorePeopleSpread(layer) {
+  for (const group of layer.querySelectorAll('.people-overview-marker[data-spread]')) {
+    const saved = JSON.parse(group.dataset.spread);
+    const pin = group.querySelector('.people-overview-pin'), label = group.querySelector('.map-label');
+    pin.setAttribute('cx',saved.cx);
+    pin.setAttribute('cy',saved.cy);
+    if (label) {
+      label.setAttribute('x',saved.lx);
+      label.setAttribute('y',saved.ly);
+      if (saved.anchor) label.setAttribute('text-anchor',saved.anchor); else label.removeAttribute('text-anchor');
+      mapBoxes.delete(label);
+    }
+    const leader = group.querySelector('.people-overview-leader');
+    if (saved.line) {
+      leader.setAttribute('x2',saved.line[0]);
+      leader.setAttribute('y2',saved.line[1]);
+    } else leader?.remove();
+    mapBoxes.delete(pin);
+    group.removeAttribute('data-spread');
+    if (saved.tier) group.dataset.labelTier = saved.tier; else delete group.dataset.labelTier;
+  }
+}
+function spreadPeopleCluster(cluster,unit,matrix) {
+  const centre = new DOMPoint(cluster.x,cluster.y).matrixTransform(matrix);
+  const count = cluster.members.length;
+  // About 30 pixels of ring per marker, and never tighter than 40 pixels.
+  const ring = Math.max(40,count*30/(2*Math.PI))*unit;
+  cluster.members.sort((a,b)=>comparePeopleLabels(a.person.name,b.person.name));
+  cluster.members.forEach(({group},index)=>{
+    const pin = group.querySelector('.people-overview-pin'), label = group.querySelector('.map-label');
+    let leader = group.querySelector('.people-overview-leader');
+    group.dataset.spread = JSON.stringify({cx:pin.getAttribute('cx'),cy:pin.getAttribute('cy'),
+      lx:label?.getAttribute('x'),ly:label?.getAttribute('y'),anchor:label?.getAttribute('text-anchor'),tier:group.dataset.labelTier,
+      line:leader ? [leader.getAttribute('x2'),leader.getAttribute('y2')] : null});
+    const placeX = +(leader ?? pin).getAttribute(leader ? 'x1' : 'cx'), placeY = +(leader ?? pin).getAttribute(leader ? 'y1' : 'cy');
+    const angle = -Math.PI/2 + 2*Math.PI*index/count;
+    const x = centre.x+Math.cos(angle)*ring, y = centre.y+Math.sin(angle)*ring;
+    if (!leader) {
+      leader = svg('line',{class:'people-overview-leader',x1:placeX,y1:placeY});
+      group.prepend(leader);
+    }
+    leader.setAttribute('x2',x);
+    leader.setAttribute('y2',y);
+    pin.setAttribute('cx',x);
+    pin.setAttribute('cy',y);
+    if (label) {
+      const right = Math.cos(angle)>=-.01;
+      label.setAttribute('x',x+(right ? 9 : -9)*unit);
+      label.setAttribute('y',y+4*unit);
+      label.setAttribute('text-anchor',right ? 'start' : 'end');
+      mapBoxes.delete(label);
+    }
+    mapBoxes.delete(pin);
+    // Fanned-out names are what the reader asked to see: they win label space over neighbours.
+    group.dataset.labelTier = 'major';
+    group.parentNode.append(group);
+  });
+}
+function clusterPeoplePins(zoom,scaleKey,ctm,measure) {
+  const layer = byId('markers');
+  const cache = peopleClusterCache;
+  if (cache && cache.scaleKey===scaleKey && cache.generation===markersGeneration &&
+    cache.nodes.every(node=>node.isConnected)) {
+    return cache.clusters.map(({x,y,size})=>{
+      const left = ctm.e+x*ctm.a, top = ctm.f+y*ctm.d;
+      return {left:left-size,right:left+size,top:top-size,bottom:top+size};
+    });
+  }
+  peopleClusterCache = undefined;
+  restorePeopleSpread(layer);
+  layer.querySelectorAll('.people-cluster').forEach(node=>node.remove());
+  for (const group of layer.querySelectorAll('.people-overview-marker[data-clustered]')) group.removeAttribute('data-clustered');
+  const boxes = [];
+  if (peopleSpread && Math.abs(peopleSpread.zoom-zoom)>1e-6) peopleSpread = undefined;
+  if (!peopleView || dateComparisonActive()) return boxes;
+  // Cluster on each people's own place: crowded markers are already fanned out on leader
+  // lines, and the fanned positions would hide the crowding.
+  const layerMatrix = layer.getScreenCTM();
+  if (!layerMatrix) return boxes;
+  const radius = 28, minimum = 3, groups = [];
+  for (const group of layer.querySelectorAll('.people-overview-marker[data-profile-id]:not(.people-unrelated):not([aria-pressed="true"])')) {
+    const person = people.find(item=>item.id===group.dataset.profileId);
+    const key = person?.languageGroup;
+    // Profiles without an assigned language group are not a group: they are never folded.
+    if (!key || key==='unknown' || !languageGroups[key]) continue;
+    const pin = group.querySelector('.people-overview-pin');
+    if (!pin || !measure(pin).width) continue;
+    const leader = group.querySelector('.people-overview-leader');
+    const placeX = +(leader ?? pin).getAttribute(leader ? 'x1' : 'cx'), placeY = +(leader ?? pin).getAttribute(leader ? 'y1' : 'cy');
+    const {x,y} = new DOMPoint(placeX,placeY).matrixTransform(layerMatrix);
+    let cluster = groups.find(item=>item.key===key && Math.hypot(item.x-x,item.y-y)<radius);
+    if (!cluster) groups.push(cluster = {key,x,y,sumX:0,sumY:0,members:[],places:[]});
+    cluster.members.push({group,person});
+    cluster.places.push([x,y]);
+    cluster.sumX += x;
+    cluster.sumY += y;
+    cluster.x = cluster.sumX/cluster.members.length;
+    cluster.y = cluster.sumY/cluster.members.length;
+  }
+  const join = (cluster,other,key)=>{
+    cluster.key = key;
+    cluster.members.push(...other.members);
+    cluster.places.push(...other.places);
+    cluster.sumX += other.sumX;
+    cluster.sumY += other.sumY;
+    cluster.x = cluster.sumX/cluster.members.length;
+    cluster.y = cluster.sumY/cluster.members.length;
+    groups.splice(groups.indexOf(other),1);
+  };
+  const size = cluster=>cluster.members.length>99 ? 15 : cluster.members.length>9 ? 13 : 11;
+  const family = cluster=>{
+    const families = new Set(cluster.members.map(({person})=>person.languageFamily));
+    return families.size===1 ? 'family:' + [...families][0] : 'peoples';
+  };
+  // Joining markers one by one can leave one group split into neighbouring clusters: merge
+  // them. Then fold overlapping bubbles of different groups into their language family.
+  for (let merged = true; merged;) {
+    merged = false;
+    for (const cluster of groups) {
+      const other = groups.find(item=>item!==cluster && item.key===cluster.key && Math.hypot(item.x-cluster.x,item.y-cluster.y)<radius*1.6);
+      if (other) { join(cluster,other,cluster.key); merged = true; break; }
+    }
+  }
+  for (let merged = true; merged;) {
+    merged = false;
+    const bubbles = groups.filter(cluster=>cluster.members.length>=minimum);
+    for (const cluster of bubbles) {
+      const other = bubbles.find(item=>item!==cluster && Math.hypot(item.x-cluster.x,item.y-cluster.y)<size(item)+size(cluster)+6);
+      if (!other) continue;
+      join(cluster,other,'');
+      cluster.key = family(cluster);
+      merged = true;
+      break;
+    }
+  }
+  const matrix = layer.getScreenCTM()?.inverse();
+  if (!matrix) return boxes;
+  const unit = Math.hypot(matrix.a,matrix.b);
+  const region = byId('people-region').value, polity = selectedPeoplePolity();
+  const maxZoom = globeMode ? 5 : 10;
+  const cached = [];
+  for (const cluster of groups) {
+    if (cluster.members.length<minimum) continue;
+    if (peopleSpread && cluster.members.some(({person})=>peopleSpread.ids.has(person.id))) {
+      spreadPeopleCluster(cluster,unit,matrix);
+      continue;
+    }
+    const count = cluster.members.length, radiusPx = size(cluster);
+    const point = new DOMPoint(cluster.x,cluster.y).matrixTransform(matrix);
+    const name = cluster.key.startsWith('family:') ? languageFamilies[cluster.key.slice(7)][0]
+      : cluster.key==='peoples' ? 'Peoples' : languageGroups[cluster.key];
+    const groupCounts = new Map();
+    for (const {person} of cluster.members) {
+      const groupName = languageGroups[person.languageGroup];
+      groupCounts.set(groupName,(groupCounts.get(groupName) ?? 0)+1);
+    }
+    const names = cluster.members.map(({person})=>person.name).sort(comparePeopleLabels);
+    const detail = groupCounts.size>1
+      ? [...groupCounts].sort((a,b)=>b[1]-a[1]).map(([groupName,n])=>groupName + ' ' + n).join(' · ')
+      : names.length>8 ? names.slice(0,8).join(', ') + ' and ' + (names.length-8) + ' more' : names.join(', ');
+    // Zoom while that pulls the members apart; past that, fan them out where they are.
+    const xs = cluster.places.map(([x])=>x), ys = cluster.places.map(([,y])=>y);
+    const span = Math.hypot(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys));
+    const gain = Math.min(maxZoom/zoom,160/Math.max(span,1));
+    const spread = gain<1.5 || span*maxZoom/zoom<radius*1.2;
+    const summary = name + ' · ' + count + ' peoples\n' + detail + '\n' + (spread ? 'Select to spread them out' : 'Select to zoom in');
+    const node = svg('g',{class:'pin-cluster people-cluster',tabindex:0,role:'button','aria-label':summary.replace(/\n/g,'. ')});
+    node.dataset.summary = summary;
+    node.dataset.labelTier = 'major';
+    const colours = new Map();
+    for (const {person} of cluster.members) colours.set(peopleColor(person),(colours.get(peopleColor(person)) ?? 0)+1);
+    node.style.setProperty('--people-color',[...colours].sort((a,b)=>b[1]-a[1])[0][0]);
+    node.append(svg('circle',{class:'pin-cluster-dot',cx:point.x,cy:point.y,r:radiusPx*unit}));
+    const text = svg('text',{x:point.x,y:point.y,'font-size':11*unit});
+    text.textContent = count;
+    const label = svg('text',{class:'map-label',x:point.x+(radiusPx+7)*unit,y:point.y+5*unit});
+    label.textContent = name;
+    node.append(text,label);
+    const open = ()=>{
+      hideMapMarkerTooltip();
+      if (spread) {
+        // Several groups can be fanned out at once; zooming folds them all again.
+        const ids = cluster.members.map(({person})=>person.id);
+        peopleSpread = {ids:new Set([...(peopleSpread?.ids ?? []),...ids]),zoom};
+        peopleClusterCache = undefined;
+        scheduleMap();
+        return;
+      }
+      fitMapRecord({label:'Zoom to peoples',points:cluster.members.map(({person})=>peopleOverviewCenter(person,region,polity))});
+    };
+    node.addEventListener('click',open);
+    node.addEventListener('keydown',event=>{
+      if (event.key==='Enter' || event.key===' ') { event.preventDefault(); open(); }
+    });
+    layer.append(node);
+    boxes.push({left:cluster.x-radiusPx,right:cluster.x+radiusPx,top:cluster.y-radiusPx,bottom:cluster.y+radiusPx});
+    cached.push({node,size:radiusPx,x:ctm ? (cluster.x-ctm.e)/ctm.a : 0,y:ctm ? (cluster.y-ctm.f)/ctm.d : 0});
+    for (const {group} of cluster.members) group.setAttribute('data-clustered','');
+  }
+  if (ctm) peopleClusterCache = {scaleKey,generation:markersGeneration,clusters:cached,nodes:cached.map(item=>item.node)};
   return boxes;
 }
 // List a cluster's records in the details panel, oldest first, and zoom to them.
@@ -122430,6 +122671,7 @@ function placeMapLabels() {
     if (!pins.has(group)) pins.set(group,measure(pin));
   }
   const clusterBoxes = clusterMapPins(pins,zoom,scaleKey,ctm);
+  clusterBoxes.push(...clusterPeoplePins(zoom,scaleKey,ctm,measure));
   // Bucket pins in a screen grid so each label is tested only against nearby pins.
   // Testing every label against every pin took most of each pan frame in the busier eras.
   const cell = 64, pinGrid = new Map();
@@ -127906,7 +128148,7 @@ window.addEventListener('resize',sizePanelRow);
 // Resize on the next frame: resizing the row inside the observer's own callback can resize the
 // observed bars again in the same frame, which the browser reports as a ResizeObserver loop.
 const panelRowObserver = new ResizeObserver(()=>requestAnimationFrame(sizePanelRow));
-for (const element of [document.querySelector('.mast'),byId('eras'),document.querySelector('.timeline'),document.querySelector('.map-toolbar'),byId('map-comparison-bar')]) {
+for (const element of [document.querySelector('.mast'),byId('people-search'),byId('eras'),document.querySelector('.timeline'),document.querySelector('.map-toolbar'),byId('map-comparison-bar')]) {
   panelRowObserver.observe(element);
 }
 sizePanelRow();
