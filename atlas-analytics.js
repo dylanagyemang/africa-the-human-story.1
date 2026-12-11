@@ -43,13 +43,15 @@
   if (!settings && preference) return;
 
   const panel = settings || document.createElement('aside');
-  // On phones the prompt is a compact bar so it covers less of the map.
-  const compact = !settings && matchMedia('(max-width: 650px)').matches;
+  // The prompt is a slim bar: full width on phones, centred at the bottom on wider screens,
+  // so it covers as little of the map and side panels as possible.
+  const compact = !settings;
+  const phone = matchMedia('(max-width: 650px)').matches;
   if (!settings) {
     panel.setAttribute('aria-label', 'Optional analytics');
-    panel.style.cssText = compact
+    panel.style.cssText = phone
       ? 'position:fixed;inset:auto .5rem .5rem .5rem;z-index:1000;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .4rem;padding:.45rem .6rem;background:#11191c;color:#f0e9db;border:1px solid #566465;border-radius:.55rem;font:.85rem/1.35 system-ui'
-      : 'position:fixed;inset:auto 1rem 1rem auto;z-index:1000;max-width:min(23rem,calc(100% - 2rem));padding:.85rem 1rem;background:#11191c;color:#f0e9db;border:1px solid #566465;border-radius:.65rem;font:1rem/1.45 system-ui';
+      : 'position:fixed;left:50%;bottom:.75rem;transform:translateX(-50%);z-index:1000;width:max-content;max-width:calc(100% - 2rem);display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .5rem;padding:.4rem .7rem;background:#11191cf2;color:#f0e9db;border:1px solid #566465;border-radius:.55rem;box-shadow:0 4px 14px #0008;font:.9rem/1.35 system-ui';
     const description = document.createElement('p');
     description.textContent = 'Allow optional Google Analytics page views?';
     description.style.margin = compact ? '0' : '0 0 .6rem';

@@ -76,6 +76,7 @@ h2,h3{font:1.35rem/1.13 Georgia,serif;margin:0}
 .active{display:flex;flex-wrap:wrap;gap:.35rem;margin:.7rem 0}
 .active button,.controls button{background:#172126;border:1px solid #495a5c;border-radius:.42rem;padding:.38rem .6rem;font-size:.84rem}
 .active button[aria-pressed=true],.controls button:hover{border-color:#a68750;color:var(--gold);background:#2a261c}
+#timeline-play[aria-pressed=true]{border-color:#a68750;color:var(--gold);background:#2a261c}
 .record{border-top:1px solid var(--line);padding-top:.86rem}
 .record h3{font-size:clamp(1.35rem,2.4vw,2rem);color:var(--gold)}
 .record p{margin:.55rem 0}
@@ -450,6 +451,13 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 /* Legible small text: legends used <small> inside .75rem text, which rendered at 10px. */
 .era small{font-size:.8rem}
 .legend,.political-legend-content{font-size:.8rem}
+.legend-toggle{display:none}
+@media(min-width:1061px){
+ .legend{bottom:2.55rem;max-height:min(8.6rem,30%);overflow-y:auto;scrollbar-width:thin}
+ .legend-toggle:not([hidden]){display:block;position:absolute;left:.65rem;bottom:.55rem;z-index:2;font:inherit;font-size:.78rem;color:#e1e6df;background:#0b141bea;border:1px solid #495a5c;border-radius:.35rem;padding:.22rem .55rem;cursor:pointer}
+ .legend-toggle:hover,.legend-toggle:focus-visible{border-color:#a68750;color:var(--gold)}
+ .map.legend-collapsed .legend{display:none}
+}
 .legend small,.political-legend-content small{font-size:inherit}
 .chapter-track button{font-size:.78rem}
 /* Numbered clusters stand in for pins that would sit on top of each other. */
@@ -466,6 +474,21 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 .record .linked-people p{margin:0;font-size:.9rem}
 .linked-people-plain{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.55rem}
 .overview-card .journey-controls{display:flex;flex-wrap:wrap;gap:.35rem}
+.map-marker-tooltip.cluster-summary{white-space:pre-line;font-weight:500;line-height:1.4}
+/* Scale bar and inset map, top right of the map drawing. */
+.map-popup{position:absolute;z-index:3;width:min(17rem,calc(100% - 1.5rem));background:rgba(9,14,17,.95);border:1px solid #a68750;border-radius:.55rem;padding:.6rem .75rem .65rem;box-shadow:0 .5rem 1.4rem rgba(0,0,0,.45);font-size:.86rem;line-height:1.4}
+.map-popup h3{margin:0 1.4rem .2rem 0;font-size:1.02rem;color:var(--gold);line-height:1.25}
+.map-popup p{margin:0 0 .4rem}
+.map-popup-date{color:#b9c2bd;font-size:.8rem}
+.map-popup-close{position:absolute;top:.3rem;right:.35rem;width:1.7rem;height:1.7rem;padding:0;border:0;border-radius:.35rem;background:none;color:#c9d1cc;font-size:1.15rem;line-height:1;cursor:pointer}
+.map-popup-close:hover,.map-popup-close:focus-visible{background:#2a261c;color:var(--gold)}
+.map-popup-open{font:inherit;font-size:.82rem;color:var(--ink);background:#172126;border:1px solid #495a5c;border-radius:.42rem;padding:.32rem .6rem;cursor:pointer}
+.map-popup-open:hover,.map-popup-open:focus-visible{border-color:#a68750;color:var(--gold);background:#2a261c}
+.map-orientation{position:absolute;top:auto;right:.7rem;margin-top:.55rem;z-index:1;display:grid;justify-items:end;gap:.35rem;pointer-events:none}
+.map-inset{pointer-events:auto;display:block;width:6.5rem;height:auto;background:#10191eea;border:1px solid #566064;border-radius:.4rem;cursor:pointer;touch-action:manipulation}
+.map-scale{background:#10191eea;border:1px solid #566064;border-radius:.35rem;padding:.18rem .45rem .3rem;font:.78rem/1.2 system-ui,sans-serif;color:var(--ink);text-align:right}
+.map-scale-bar{height:.32rem;border:2px solid var(--ink);border-top:0;margin:.15rem 0 0 auto}
+@media(max-width:650px){.map-inset{display:none}}
 .active button small{display:block;color:var(--gold);font-size:.78rem;margin-bottom:.1rem}
 #cluster-clear{margin:.5rem 0 0}
 .active.cluster-list{max-height:min(24rem,45vh)}
@@ -484,7 +507,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 <input id="timeline" type="range" step="1">
 <div id="chapter-track" class="chapter-track" role="group" aria-label="Timeline chapters" hidden></div>
 <div class="extents"><span id="first-year"></span><span id="last-year"></span></div>
-<div class="controls"><button id="earlier" type="button"></button><button id="later" type="button"></button><button id="next-timeline-event" type="button">Next event</button><button id="next-timeline-chapter" type="button" hidden>Next chapter</button><button id="era-overview" type="button">Show era overview</button><button id="entire-era" type="button" hidden>Entire era</button><button id="timeline-compare-open" type="button" aria-haspopup="dialog">Compare dates</button><button id="random-date" type="button">Random date</button></div>
+<div class="controls"><button id="timeline-play" type="button" aria-pressed="false" title="Step through the era automatically">▶ Play</button><button id="earlier" type="button"></button><button id="later" type="button"></button><button id="next-timeline-event" type="button">Next event</button><button id="next-timeline-chapter" type="button" hidden>Next chapter</button><button id="era-overview" type="button">Show era overview</button><button id="entire-era" type="button" hidden>Entire era</button><button id="timeline-compare-open" type="button" aria-haspopup="dialog">Compare dates</button><button id="random-date" type="button">Random date</button></div>
 <section id="journey-panel" aria-labelledby="journey-title" hidden>
   <h2 id="journey-title" tabindex="-1"></h2>
   <p id="journey-stop" role="status"></p>
@@ -532,7 +555,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 <button id="back-map-view" type="button" disabled>Back to previous view</button>
 <label>Basemap <select id="basemap" aria-label="Basemap"><option value="standard">Standard</option><option value="satellite">Satellite</option><option value="terrain" selected>Terrain</option></select></label>
 <label>View <select id="projection" aria-label="Map projection"><option value="flat">2D map</option><option value="globe">3D globe</option></select></label>
-<button id="zoom-in" type="button" aria-label="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out">−</button><button id="reset-map" type="button">Reset view</button>
+<button id="zoom-in" type="button" aria-label="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out">−</button><button id="reset-map" type="button">Reset view</button><button id="copy-view-link" type="button" title="Copy a link that opens this era, date, record and map view">Copy link</button>
 <button id="show-liberian-atlantic-route" type="button" hidden>Show full Atlantic route</button>
 <button id="show-maroon-atlantic-routes" type="button" hidden>Show Maroon Atlantic routes</button>
 <button id="fit-map-record" type="button" hidden>Fit route</button>
@@ -568,6 +591,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 <span id="destination" hidden></span></div>
 <div class="map-date" id="map-date" aria-hidden="true"></div>
 <div class="map-comparison-bar" id="map-comparison-bar" role="status" hidden><span id="map-comparison-label"></span><span class="map-comparison-layers"><label><input type="checkbox" id="compare-layer-rivers"> Rivers &amp; lakes</label><label><input type="checkbox" id="compare-layer-migration"> Migration routes <span id="compare-migration-count"></span></label><label><input type="checkbox" id="compare-layer-trade"> Trade routes <span id="compare-trade-count"></span></label><label><input type="checkbox" id="compare-layer-influence"> Campaigns &amp; religious influence <span id="compare-influence-count"></span></label></span><button type="button" id="map-comparison-back">Back to comparison</button><button type="button" id="map-comparison-exit">Exit comparison</button></div>
+<div class="map-popup" id="map-popup" role="dialog" aria-labelledby="map-popup-title" hidden><button class="map-popup-close" id="map-popup-close" type="button" aria-label="Close popup">×</button><h3 id="map-popup-title"></h3><p class="map-popup-date" id="map-popup-date"></p><p class="map-popup-summary" id="map-popup-summary"></p><button class="map-popup-open" id="map-popup-open" type="button">Open full record</button></div><div class="map-orientation" id="map-orientation"><canvas class="map-inset" id="map-inset" width="260" height="256" aria-label="Overview of Africa. Select a place to move the map there." hidden></canvas><div class="map-scale" id="map-scale" aria-hidden="true" hidden><span id="map-scale-label"></span><div class="map-scale-bar" id="map-scale-bar"></div></div></div>
 <span id="map-status" role="status"></span>
 <div id="map-marker-tooltip" class="map-marker-tooltip" aria-hidden="true" hidden></div>
 <svg viewBox="0 0 650 640" tabindex="0" role="group" aria-label="Historical atlas of Africa" aria-describedby="map-desc">
@@ -684,6 +708,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 <g id="markers"></g>
 </svg>
 <div class="legend" id="legend"></div>
+<button class="legend-toggle" id="legend-toggle" type="button" aria-controls="legend" aria-expanded="true" hidden>Hide legend</button>
 </section>
 <section class="detail" aria-labelledby="active-heading"><h2 id="active-heading">On the map</h2><button id="cluster-clear" class="profile-link" type="button" hidden>Show all sites</button><div class="active" id="active"></div><div class="record" id="record" aria-live="polite"></div></section>
 </main>
@@ -118262,12 +118287,27 @@ function mapPinScale() {
   return globeMode ? 1 : Math.min(Math.sqrt(flat.zoom),2)/flat.zoom;
 }
 
+// Major map labels: kingdoms, empires and other states, and their capitals. They are
+// placed before other labels; the rest wait for a closer zoom when enough major labels show.
+// This is a display ranking only and makes no historical claim.
+const majorLabelKinds = new Set(['anchor','polity']);
+const majorLabelName = /\b(kingdoms?|empire|sultanate|caliphate|capital|polity)\b|^Ancient Egypt$/i;
+const majorLabelCache = new Map();
+function majorMapLabel(entry) {
+  if (!majorLabelCache.has(entry.id)) {
+    majorLabelCache.set(entry.id,Boolean(majorLabelKinds.has(entry.kind) || entry.politicalSnapshot ||
+      entry.politicalCenter || entry.linkedPolities ||
+      (!['event','trade','migration'].includes(entry.kind) && majorLabelName.test(entry.name))));
+  }
+  return majorLabelCache.get(entry.id);
+}
 function drawMarker(entry, opacity = 1, legacy = false, overviewPoint) {
   const point = mapPoint(...entry.center);
   if (!point) return;
   const [x,y] = overviewPoint || point;
   const scale = mapPinScale();
   const group = svg('g',{class:eraOverview ? 'marker era-overview-marker' : 'marker',tabindex:0,role:'button','aria-label':entry.name,'aria-pressed':!eraOverview && entry.id === selected,'data-entry':entry.id,'data-kind':entry.kind || 'region'});
+  if (majorMapLabel(entry)) group.dataset.labelTier = 'major';
   group.setAttribute('opacity',opacity);
   if (legacy) {
     for (const attribute of ['tabindex','role','aria-label','aria-pressed','data-entry']) group.removeAttribute(attribute);
@@ -118531,7 +118571,7 @@ function render() {
   if (clusterFocus && clusterFocus.era!==undefined && clusterFocus.era!==era.id) clusterFocus = undefined;
   if (clusterFocus) clusterFocus.era = era.id;
   byId('active-heading').textContent = clusterFocus
-    ? clusterFocus.entries.length + ' sites, oldest first'
+    ? clusterFocus.entries.length + ' records, oldest first'
     : eraOverview ? (eraChapter ? 'Sites in this chapter' : 'Sites in this era') : 'On the map';
   byId('cluster-clear').hidden = !clusterFocus;
   byId('active').classList.toggle('cluster-list',Boolean(clusterFocus));
@@ -118834,6 +118874,44 @@ slider.addEventListener('wheel',event => {
   lastWheel = event.timeStamp;
   nudge(Math.sign(event.deltaY));
 },{passive:false});
+// Play steps the slider forward one increment at a time until the end of the era.
+// Any other click, key on the slider, or slider drag stops it.
+var timelinePlayTimer;
+function stopTimelinePlay() {
+  if (!timelinePlayTimer) return;
+  clearInterval(timelinePlayTimer);
+  timelinePlayTimer = undefined;
+  const button = byId('timeline-play');
+  button.setAttribute('aria-pressed','false');
+  button.textContent = '▶ Play';
+}
+function stepTimelinePlay() {
+  if (peopleView || +slider.value>=+slider.max) { stopTimelinePlay(); return; }
+  nudge(1);
+  if (+slider.value>=+slider.max) stopTimelinePlay();
+}
+function startTimelinePlay() {
+  if (+slider.value>=+slider.max) {
+    clearClusterFocus();
+    setYear(yearAtPosition(+slider.min));
+  } else {
+    stepTimelinePlay();
+  }
+  if (+slider.value>=+slider.max) return;
+  const button = byId('timeline-play');
+  button.setAttribute('aria-pressed','true');
+  button.textContent = '❚❚ Pause';
+  timelinePlayTimer = setInterval(stepTimelinePlay,1600);
+}
+byId('timeline-play').addEventListener('click',()=>{
+  if (timelinePlayTimer) stopTimelinePlay();
+  else startTimelinePlay();
+});
+document.addEventListener('click',event=>{
+  if (timelinePlayTimer && !event.target.closest?.('#timeline-play')) stopTimelinePlay();
+},true);
+slider.addEventListener('pointerdown',stopTimelinePlay);
+slider.addEventListener('keydown',stopTimelinePlay);
 byId('earlier').addEventListener('click',() => nudge(-1));
 byId('later').addEventListener('click',() => nudge(1));
 byId('era-overview').addEventListener('click',()=>{
@@ -118922,6 +119000,9 @@ function setView(isPeople) {
   slider.disabled = peopleOverview;
   byId('era-overview').hidden = isPeople && (!profile || profile.chapters.length<2);
   byId('random-date').hidden = isPeople;
+  byId('timeline-play').hidden = isPeople;
+  byId('copy-view-link').hidden = isPeople;
+  if (isPeople) stopTimelinePlay();
   byId('milestone-title').textContent = isPeople ? profile?.name || 'People by region' : 'Timeline';
   byId('rail-help').textContent = isPeople ? profile?.intro || '' : 'Jump to a year or site.';
   byId('active-heading').textContent = isPeople ? 'People profile' : 'On the map';
@@ -121336,7 +121417,7 @@ function clusterMapPins(pins,zoom) {
   layer.querySelectorAll('.pin-cluster').forEach(node=>node.remove());
   for (const group of layer.querySelectorAll('[data-clustered]')) group.removeAttribute('data-clustered');
   const boxes = [];
-  if (peopleView || profile || zoom>=(globeMode ? 4 : 6)) return boxes;
+  if (peopleView || profile || dateComparisonActive() || zoom>=(globeMode ? 4 : 6)) return boxes;
   const radius = 15, minimum = 3;
   const groups = [];
   for (const [group,box] of pins) {
@@ -121360,11 +121441,11 @@ function clusterMapPins(pins,zoom) {
     const count = cluster.members.length;
     const size = count>99 ? 14 : count>9 ? 12 : 10;
     boxes.push({left:cluster.x-size,right:cluster.x+size,top:cluster.y-size,bottom:cluster.y+size});
+    const summary = clusterSummary(ids);
     const node = svg('g',{class:'pin-cluster',tabindex:0,role:'button',
-      'aria-label':count + ' sites close together. Select to zoom in.'});
-    const title = svg('title',{});
-    title.textContent = count + ' sites · select to zoom in';
-    node.append(title,svg('circle',{cx:point.x,cy:point.y,r:size*unit}));
+      'aria-label':summary.replace(/\n/g,'. ')});
+    node.dataset.summary = summary;
+    node.append(svg('circle',{class:'pin-cluster-dot',cx:point.x,cy:point.y,r:size*unit}));
     const text = svg('text',{x:point.x,y:point.y,'font-size':11*unit});
     text.textContent = count;
     node.append(text);
@@ -121380,14 +121461,39 @@ function clusterMapPins(pins,zoom) {
     node.addEventListener('keydown',event=>{
       if (event.key==='Enter' || event.key===' ') { event.preventDefault(); open(); }
     });
-    // Drawn beneath the markers so the selected site and its label stay on top.
-    layer.prepend(node);
+    layer.append(node);
     for (const group of cluster.members) {
       group.setAttribute('data-clustered','');
       pins.delete(group);
     }
   }
+  // Clusters sit above rivers, routes and study areas. The selected and story markers are
+  // moved above the clusters so their labels stay readable; a focused marker stays put so
+  // keyboard focus is not lost.
+  if (boxes.length) {
+    for (const group of layer.querySelectorAll('.marker[aria-pressed="true"]:not([data-clustered]),.story-site:not([data-clustered])')) {
+      if (!group.contains(document.activeElement)) layer.append(group);
+    }
+  }
   return boxes;
+}
+// Hover summary of a cluster: how many records, their date span and what kinds they are.
+const clusterKindNames = [[['site','fossil'],'site','sites'],[['event'],'event','events'],[['trade'],'trade route','trade routes'],
+  [['region','polity'],'region or polity','regions and polities']];
+function clusterSummary(ids) {
+  const members = ids.map(id=>entries.find(entry=>entry.id===id)).filter(Boolean);
+  const years = members.map(clusterSiteYear);
+  const first = Math.min(...years), last = Math.max(...years);
+  const span = first===last ? formatYear(first) : formatYear(first) + ' – ' + formatYear(last);
+  const counts = [];
+  let counted = 0;
+  for (const [kinds,one,many] of clusterKindNames) {
+    const n = members.filter(entry=>kinds.includes(entry.kind || 'region')).length;
+    if (n) counts.push(n + ' ' + (n===1 ? one : many));
+    counted += n;
+  }
+  if (members.length>counted) counts.push((members.length-counted) + ' other ' + (members.length-counted===1 ? 'record' : 'records'));
+  return members.length + ' records · ' + span + '\n' + counts.join(' · ') + '\nSelect to list them, oldest first';
 }
 // Label and pin boxes in map units. Markers are rebuilt on every redraw, so a pan can reuse
 // these boxes instead of measuring every label again.
@@ -121456,7 +121562,8 @@ function placeMapLabels() {
     let rect = measure(label), flip = false, shift;
     const pin = group.classList.contains('marker') && pins.get(group);
     const priority = label.closest('[aria-pressed="true"],.story-site') ? 2
-      : label.closest('.political-site,[data-geography-study]') || label.classList.contains('comparison-region-label') ? 1 : 0;
+      : label.closest('.political-site,[data-geography-study]') || label.classList.contains('comparison-region-label') ? 1
+      : group.dataset.labelTier==='major' ? .5 : 0;
     const cost = pin && rect.width ? sideCost(group,rect) : 0;
     if (cost) {
       const axis = pin.left+pin.right;
@@ -121485,16 +121592,24 @@ function placeMapLabels() {
   labels.sort((a,b)=>b.priority-a.priority || a.hits-b.hits);
   const placed = [];
   const shown = new Map();
+  // Detail labels wait for a closer view once a few major labels are showing.
+  const detailZoom = 1.5;
+  let majorsPlaced = 0;
   for (const {label,rect,priority,hits} of labels) {
+    if (priority===0 && zoom<detailZoom && majorsPlaced>=3) {
+      shown.set(label,false);
+      continue;
+    }
     const inView = rect.width>0 && rect.height>0 && rect.right>viewport.left &&
       rect.left<viewport.right && rect.bottom>viewport.top && rect.top<viewport.bottom;
     const fullyInView = rect.left>=viewport.left && rect.right<=viewport.right && rect.top>=viewport.top && rect.bottom<=viewport.bottom;
     const overlaps = placed.concat(oceanNames).some(other=>rect.left<other.right+4 && rect.right+4>other.left &&
       rect.top<other.bottom+3 && rect.bottom+3>other.top);
     // An ordinary label that would cover another site's pin stays hidden.
-    const show = inView && (priority===2 || (fullyInView && placed.length<limit && !overlaps && (priority>0 || !hits)));
+    const show = inView && (priority===2 || (fullyInView && placed.length<limit && !overlaps && (priority>=1 || !hits)));
     shown.set(label,show);
     if (show) placed.push(rect);
+    if (show && priority===.5) majorsPlaced++;
   }
   for (const [label,axis] of flipAxes) {
     label.setAttribute('x',axis-Number(label.getAttribute('x')));
@@ -121509,7 +121624,92 @@ function placeMapLabels() {
     mapBoxes.set(label,{x:(rect.left-ctm.e)/ctm.a,y:(rect.top-ctm.f)/ctm.d,width:rect.width/ctm.a,height:rect.height/ctm.d});
   }
   for (const [label,show] of shown) label.toggleAttribute('data-label-hidden',!show);
+  updateMapOrientation();
+  placeMapPopup();
 }
+// A small card beside a marker chosen on the map, with a button to the full record.
+// Phones already raise the record sheet when a marker is tapped, so the card is for wider screens.
+var mapPopupEntry;
+function closeMapPopup() {
+  mapPopupEntry = undefined;
+  byId('map-popup').hidden = true;
+}
+function openMapPopup(id) {
+  const entry = entries.find(item=>item.id===id);
+  if (!entry || !byId('mobile-sheet').hidden || peopleView || selected!==id) { closeMapPopup(); return; }
+  mapPopupEntry = id;
+  byId('map-popup-title').textContent = entry.name;
+  byId('map-popup-date').textContent = (entry.period || 'c. ' + formatYear(entry.start,entry.dateSystem) + ' – ' +
+    formatYear(entry.end,entry.dateSystem)) + (entry.region ? ' · ' + entry.region : '');
+  const summary = entry.summary || '';
+  const sentence = summary.match(/^.+?[.!?](?=\s|$)/)?.[0] || summary;
+  byId('map-popup-summary').textContent = sentence.length>170 ? sentence.slice(0,sentence.lastIndexOf(' ',165)) + '…' : sentence;
+  byId('map-popup-summary').hidden = !sentence;
+  placeMapPopup();
+}
+function placeMapPopup() {
+  const popup = byId('map-popup');
+  if (!mapPopupEntry) { popup.hidden = true; return; }
+  if (selected!==mapPopupEntry || peopleView || eraOverview || dateComparisonActive() || !byId('mobile-sheet').hidden) {
+    closeMapPopup();
+    return;
+  }
+  const pin = byId('markers').querySelector('.marker[data-entry="'+CSS.escape(mapPopupEntry)+'"] .pin');
+  const view = mapSvg.getBoundingClientRect(), mapBox = map.getBoundingClientRect();
+  const box = pin?.getBoundingClientRect();
+  if (!box || !box.width || box.right<view.left || box.left>view.right || box.bottom<view.top || box.top>view.bottom) {
+    popup.hidden = true;
+    return;
+  }
+  popup.hidden = false;
+  const width = popup.offsetWidth, height = popup.offsetHeight, gap = 14;
+  let left = box.right+gap;
+  if (left+width>view.right-6) left = box.left-gap-width;
+  if (left<view.left+6) left = Math.max(view.left+6,Math.min(view.right-6-width,(box.left+box.right-width)/2));
+  const top = Math.max(view.top+6,Math.min(view.bottom-6-height,(box.top+box.bottom)/2-height/2));
+  popup.style.left = Math.round(left-mapBox.left-map.clientLeft)+'px';
+  popup.style.top = Math.round(top-mapBox.top-map.clientTop)+'px';
+}
+// Scale bar at the centre of the view, and an inset showing the visible part of Africa.
+// The flat map uses 8.2 map units per degree; a degree of longitude spans 111.32 km × cos(latitude).
+function updateMapOrientation() {
+  const layer = byId('markers'), matrix = layer.getScreenCTM();
+  const scaleBox = byId('map-scale'), inset = byId('map-inset');
+  if (!matrix) { scaleBox.hidden = true; inset.hidden = true; return; }
+  const pxPerUnit = Math.hypot(matrix.a,matrix.b);
+  const kmPerUnit = globeMode ? 6371/(296*sphere.zoom)
+    : 111.32*Math.cos(Math.max(-80,Math.min(80,40-flat.y/8.2))*Math.PI/180)/8.2;
+  const kmPerPx = kmPerUnit/pxPerUnit;
+  const target = 110*kmPerPx;
+  const steps = [10,20,50,100,200,250,500,1000,2000,2500,5000];
+  const km = steps.reduce((best,step)=>step<=target ? step : best,steps[0]);
+  scaleBox.hidden = !Number.isFinite(kmPerPx) || kmPerPx<=0;
+  byId('map-scale-bar').style.width = Math.round(km/kmPerPx)+'px';
+  byId('map-scale-label').textContent = km.toLocaleString('en') + ' km' + (globeMode ? ' at centre' : ' at ' + Math.round(Math.abs(40-flat.y/8.2)) + '°' + (40-flat.y/8.2>=0 ? 'N' : 'S'));
+  // The inset appears on the flat map once the view no longer shows the whole continent.
+  const box = mapSvg.getBoundingClientRect(), inverse = matrix.inverse();
+  const a = new DOMPoint(box.left,box.top).matrixTransform(inverse), b = new DOMPoint(box.right,box.bottom).matrixTransform(inverse);
+  const view = {x:Math.max(0,a.x),y:Math.max(0,a.y),right:Math.min(650,b.x),bottom:Math.min(640,b.y)};
+  inset.hidden = globeMode || flat.zoom<1.4 || view.right<=view.x || view.bottom<=view.y;
+  if (inset.hidden) return;
+  // The inset is a canvas, so it is not mistaken for the map's own SVG by selectors.
+  mapInsetLand ??= Array.from(mapSvg.querySelectorAll('#land-mask path'),path=>new Path2D(path.getAttribute('d')));
+  const context = inset.getContext('2d'), scale = inset.width/650;
+  context.setTransform(1,0,0,1,0,0);
+  context.clearRect(0,0,inset.width,inset.height);
+  context.setTransform(scale,0,0,scale,0,0);
+  context.fillStyle = '#55634f'; context.strokeStyle = '#9aa88f'; context.lineWidth = 3;
+  for (const land of mapInsetLand) { context.fill(land); context.stroke(land); }
+  context.fillStyle = '#f1ca7826'; context.strokeStyle = '#f1ca78'; context.lineWidth = 8;
+  context.fillRect(view.x,view.y,view.right-view.x,view.bottom-view.y);
+  context.strokeRect(view.x,view.y,view.right-view.x,view.bottom-view.y);
+}
+let mapInsetLand;
+byId('map-inset').addEventListener('click',event=>{
+  const box = event.currentTarget.getBoundingClientRect();
+  clampFlatCenter((event.clientX-box.left)/box.width*650,(event.clientY-box.top)/box.height*640);
+  scheduleMap();
+});
 
 function renderMapEntries() {
   drawMapEntries();
@@ -123381,6 +123581,31 @@ byId('political-period').addEventListener('change',event=>{
 });
 const map = document.querySelector('.map');
 const mapSvg = map.querySelector('svg');
+mapSvg.addEventListener('click',event=>{
+  if (event.target.closest('.pin-cluster')) { closeMapPopup(); return; }
+  const marker = event.target.closest('.marker[role=button][data-entry]');
+  if (marker) setTimeout(()=>openMapPopup(marker.dataset.entry),0);
+});
+mapSvg.addEventListener('keydown',event=>{
+  const marker = event.target.closest?.('.marker[role=button][data-entry]');
+  if (marker && (event.key==='Enter' || event.key===' ')) setTimeout(()=>openMapPopup(marker.dataset.entry),0);
+});
+byId('map-popup-close').addEventListener('click',()=>{
+  const id = mapPopupEntry;
+  closeMapPopup();
+  byId('markers').querySelector('.marker[data-entry="'+CSS.escape(id ?? '')+'"]')?.focus();
+});
+byId('map-popup-open').addEventListener('click',()=>{
+  closeMapPopup();
+  const heading = byId('record').querySelector('h2,h3');
+  if (!heading) return;
+  heading.tabIndex = -1;
+  heading.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  heading.focus({preventScroll:true});
+});
+document.addEventListener('keydown',event=>{
+  if (event.key==='Escape' && mapPopupEntry && !document.querySelector('dialog[open]')) closeMapPopup();
+});
 
 // Mobile bottom sheet. On phones the details panel and the timeline list move into a sheet
 // fixed to the bottom of the screen, and move back when the screen widens. Elements keep
@@ -123556,16 +123781,17 @@ function hideMapMarkerTooltip() {
   markerTooltip.hidden = true;
 }
 
-const mapTooltipTarget = '.marker[role="button"], .political-area, .batch-pin';
+const mapTooltipTarget = '.marker[role="button"], .political-area, .batch-pin, .pin-cluster';
 
 function showMapMarkerTooltip(marker,event) {
   hideMapMarkerTooltip();
   const area = marker.matches('.political-area');
-  const anchorElement = area ? marker : marker.querySelector('.pin,.people-overview-pin,.batch-pin-anchor');
+  const anchorElement = area ? marker : marker.querySelector('.pin,.people-overview-pin,.batch-pin-anchor,.pin-cluster-dot');
   if (!anchorElement) return;
   tooltipMarker = marker;
   if (!area) marker.classList.add('has-marker-tooltip');
-  markerTooltip.textContent = marker.querySelector('.map-label')?.textContent || marker.getAttribute('aria-label');
+  markerTooltip.textContent = marker.dataset.summary || marker.querySelector('.map-label')?.textContent || marker.getAttribute('aria-label');
+  markerTooltip.classList.toggle('cluster-summary',Boolean(marker.dataset.summary));
   markerTooltip.hidden = false;
   const anchor = area && event
     ? {left:event.clientX,right:event.clientX,top:event.clientY,bottom:event.clientY}
@@ -126595,6 +126821,7 @@ document.addEventListener('click',rememberAtlasNavigation,true);
 document.addEventListener('keydown',rememberAtlasNavigation,true);
 
 window.addEventListener('popstate',event=>{
+  stopTimelinePlay();
   if (event.state?.atlasView) restoreAtlasView(event.state.atlasView);
   updateMapBackButton();
 });
@@ -126713,7 +126940,7 @@ mapSvg.addEventListener('pointerdown',event=>{
     drag={x:event.clientX,y:event.clientY,id:event.pointerId,pending:true};
     return;
   }
-  if (event.button!==0 || event.target.closest('.marker,.pin-cluster,.map-route-action,.batch-pin')) return;
+  if (event.button!==0 || event.target.closest('.marker,.pin-cluster,.map-route-action,.batch-pin,.map-popup')) return;
   drag={x:event.clientX,y:event.clientY,id:event.pointerId};
   mapSvg.setPointerCapture(event.pointerId);
 });
@@ -126779,6 +127006,87 @@ function showRandomDate() {
   jumpToTimelineRecord(entries.find(entry=>entry.id===stop?.entry),stop?.year ?? target.initial);
 }
 
+// A link to the current view: era, date, selected record, basemap, projection and camera.
+function currentViewLink() {
+  const url = new URL(location.pathname,location.href);
+  const params = url.searchParams;
+  params.set('era',era.id);
+  if (!eraOverview) {
+    params.set('year',String(currentYear()));
+    if (selected && entries.some(entry=>entry.id===selected)) params.set('entry',selected);
+  }
+  if (baseSelect.value!=='terrain') params.set('basemap',baseSelect.value);
+  const round = (value,places)=>String(Math.round(value*10**places)/10**places);
+  if (dimensionSelect.value==='globe') {
+    params.set('view','globe');
+    params.set('zoom',round(sphere.zoom,2));
+    params.set('lon',round(sphere.lon,2));
+    params.set('lat',round(sphere.lat,2));
+  } else if (flat.zoom!==1 || flat.x!==325 || flat.y!==320 || flat.extended) {
+    params.set('zoom',round(flat.zoom,2));
+    params.set('lon',round(flat.x/8.2-24,2));
+    params.set('lat',round(40-flat.y/8.2,2));
+  }
+  return url.href;
+}
+function applyLinkedMapView(params) {
+  const basemap = params.get('basemap');
+  if ([...baseSelect.options].some(option=>option.value===basemap)) baseSelect.value = basemap;
+  const globe = params.get('view')==='globe';
+  if (globe) dimensionSelect.value = 'globe';
+  const number = name=>{
+    const value = Number(params.get(name));
+    return params.has(name) && Number.isFinite(value) ? value : undefined;
+  };
+  const zoom = number('zoom'), lon = number('lon'), lat = number('lat');
+  if (globe) {
+    if (zoom!==undefined) sphere.zoom = Math.max(1,Math.min(6,zoom));
+    if (lon!==undefined) sphere.lon = Math.max(-180,Math.min(180,lon));
+    if (lat!==undefined) sphere.lat = Math.max(-80,Math.min(80,lat));
+  } else if (lon!==undefined && lat!==undefined) {
+    flat.extended = !withinAfricaMap([lon,lat]);
+    flat.zoom = Math.max(flat.extended ? .2 : 1,Math.min(12,zoom ?? flat.zoom));
+    clampFlatCenter(...flatMapPoint(lon,lat));
+  }
+  if (basemap || globe || lon!==undefined) scheduleMap();
+}
+async function copyViewLink() {
+  const button = byId('copy-view-link');
+  const link = currentViewLink();
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(link);
+    copied = true;
+  } catch {
+    const field = document.createElement('textarea');
+    field.value = link;
+    field.setAttribute('readonly','');
+    field.style.cssText = 'position:fixed;left:-9999px';
+    document.body.append(field);
+    field.select();
+    try { copied = document.execCommand('copy'); } catch {}
+    field.remove();
+  }
+  // Without clipboard access, put the link in the address bar to copy from there.
+  if (!copied) history.replaceState(history.state,'',link);
+  button.textContent = copied ? 'Link copied' : 'Link in address bar';
+  clearTimeout(copyViewLink.timer);
+  copyViewLink.timer = setTimeout(()=>{ button.textContent = 'Copy link'; },2200);
+}
+byId('copy-view-link').addEventListener('click',copyViewLink);
+// The legend toggle shows only when the legend has content.
+{
+  const legend = byId('legend'), toggle = byId('legend-toggle');
+  const sync = ()=>{ toggle.hidden = !legend.childNodes.length; };
+  new MutationObserver(sync).observe(legend,{childList:true});
+  sync();
+  toggle.addEventListener('click',()=>{
+    const collapsed = map.classList.toggle('legend-collapsed');
+    toggle.setAttribute('aria-expanded',String(!collapsed));
+    toggle.textContent = collapsed ? 'Show legend' : 'Hide legend';
+  });
+}
+
 function openAtlasFromLocation() {
   const url = new URL(location.href);
   const params = url.searchParams;
@@ -126804,6 +127112,7 @@ function openAtlasFromLocation() {
     } else if (target.start<=year && year<=target.end) {
       setYear(year===0 ? 1 : year);
     }
+    applyLinkedMapView(params);
     return;
   }
   const navigation = performance.getEntriesByType('navigation')[0];
