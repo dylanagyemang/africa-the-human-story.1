@@ -661,6 +661,8 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
  body.phone-app .map{position:fixed;inset:0;z-index:1;margin:0;border:0;border-radius:0}
  body.phone-app .map .map-canvas>svg{height:100vh!important;height:100dvh!important;min-height:0!important;max-height:none!important}
  body.phone-app #map-date{display:none}
+ body.phone-app .map-player{top:var(--phone-float-top);margin-top:0;left:.6rem}
+ body.phone-app .map-player:has(button:not([hidden])) ~ .map-toolbar,body.phone-app .map-toolbar:has(~ .map-player button:not([hidden])){top:calc(var(--phone-float-top) + 3.2rem)}
  /* The toolbar keeps only route buttons that appear for some records, floating under the bar. */
  body.phone-app .map-toolbar{position:absolute;z-index:3;top:var(--phone-float-top);left:.6rem;right:4.2rem;padding:0;background:none;border:0;flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none;pointer-events:none}
  body.phone-app .map-toolbar>*{pointer-events:auto}
@@ -739,6 +741,24 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
    controls are slim full-width bars; the side panels and the map run to the window's edges and
    share the height left below them (set by sizePanelRow), so the page does not scroll. */
 .more-menu .more-tutorial,#map-copy-link,.map-copy-note{display:none}
+/* Event player on the map: the date with previous event, play through events and next event.
+   Semi-transparent until pointed at. It replaces the plain date label in the same place. */
+.map-player{position:absolute;top:auto;left:.7rem;margin-top:.55rem;z-index:3;display:flex;align-items:center;gap:.1rem;max-width:calc(100% - 5rem);padding:.15rem;background:#10191e99;border:1px solid #56606488;border-radius:.6rem;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);box-shadow:0 .2rem .6rem #0005;transition:background-color .15s,border-color .15s}
+.map-player:hover,.map-player:focus-within{background:#10191ef0;border-color:#566064}
+.map-player .map-date{position:static;min-width:0;margin:0;padding:.2rem .45rem;background:none;border:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.map-player button{flex:none;display:grid;place-items:center;width:2rem;height:2rem;padding:0;color:var(--ink);background:none;border:0;border-radius:.45rem;cursor:pointer}
+.map-player button:hover:not(:disabled){background:#22333a;color:var(--gold)}
+.map-player button:disabled{opacity:.35}
+.map-player button[hidden]{display:none}
+.map .map-player svg{width:1.05rem!important;height:1.05rem!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;cursor:inherit;touch-action:auto}
+.map-player svg .fill{fill:currentColor}
+#map-play-events .icon-pause,#map-play-events[aria-pressed=true] .icon-play{display:none}
+#map-play-events[aria-pressed=true] .icon-pause{display:block}
+#map-play-events[aria-pressed=true]{color:var(--gold)}
+.map.date-comparison .map-player,.map-player:not(:has(button:not([hidden]))):has(.map-date:empty){display:none}
+@media(pointer:coarse){.map-player button{width:40px;height:40px}}
+/* The time is shown beside the slider; its caption stays for screen readers only. */
+.eyear label[for=timeline]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* The arrow folds the map tools away, leaving it and the zoom buttons. In a stack hanging from
    the top it points up to fold and down to open; the desktop stack at the bottom reverses it. */
 .map-controls.collapsed>button:not(#map-tools-toggle,#zoom-in,#zoom-out){display:none}
@@ -866,7 +886,7 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
 <button id="show-maroon-atlantic-routes" type="button" hidden>Show Maroon Atlantic routes</button>
 <button id="fit-map-record" type="button" hidden>Fit route</button>
 <span id="destination" hidden></span></div>
-<div class="map-date" id="map-date" aria-hidden="true"></div>
+<div class="map-player" id="map-player" role="group" aria-label="Step through events"><button id="map-prev-event" type="button" aria-label="Previous event" title="Previous event"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 4.5v11"/><path class="fill" d="M15.5 4.8 7.6 10l7.9 5.2z"/></svg></button><div class="map-date" id="map-date" aria-hidden="true"></div><button id="map-play-events" type="button" aria-pressed="false" aria-label="Play through events" title="Play through events"><svg class="icon-play" viewBox="0 0 20 20" aria-hidden="true"><path class="fill" d="M6.2 4.4 15.8 10l-9.6 5.6z"/></svg><svg class="icon-pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.2 4.6v10.8M12.8 4.6v10.8"/></svg></button><button id="map-next-event" type="button" aria-label="Next event" title="Next event"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="fill" d="M4.5 4.8 12.4 10l-7.9 5.2z"/><path d="M15 4.5v11"/></svg></button></div>
 <div class="map-comparison-bar" id="map-comparison-bar" role="status" hidden><span id="map-comparison-label"></span><span class="map-comparison-layers"><label><input type="checkbox" id="compare-layer-rivers"> Rivers &amp; lakes</label><label><input type="checkbox" id="compare-layer-migration"> Migration routes <span id="compare-migration-count"></span></label><label><input type="checkbox" id="compare-layer-trade"> Trade routes <span id="compare-trade-count"></span></label><label><input type="checkbox" id="compare-layer-influence"> Campaigns &amp; religious influence <span id="compare-influence-count"></span></label></span><button type="button" id="map-comparison-back">Back to comparison</button><button type="button" id="map-comparison-exit">Exit comparison</button></div>
 <div class="rail-tip" id="rail-tip" role="tooltip" hidden></div><div class="map-popup" id="map-popup" role="dialog" aria-labelledby="map-popup-title" hidden><button class="map-popup-close" id="map-popup-close" type="button" aria-label="Close popup">×</button><h3 id="map-popup-title"></h3><p class="map-popup-date" id="map-popup-date"></p><p class="map-popup-summary" id="map-popup-summary"></p><div class="map-popup-actions"><button class="map-popup-open" id="map-popup-zoom" type="button" hidden>Zoom in</button><button class="map-popup-open" id="map-popup-open" type="button">Open full record</button></div></div><div class="map-side"><div class="map-controls" role="group" aria-label="Map view"><button id="map-tools-toggle" type="button" aria-expanded="true" aria-label="Hide map tools" title="Hide map tools"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.2 10 9.7l4.5-4.5M5.5 10.3l4.5 4.5 4.5-4.5"/></svg></button><button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button><button id="reset-map" type="button" aria-label="Reset view" title="Reset view: show all of Africa"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.5 10 3.5l7 6M5.2 8v8h3.6v-4.6h2.4V16h3.6V8"/></svg></button><button id="map-fit-record" type="button" aria-label="Zoom to site" title="Zoom to site" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="5.6"/><circle class="dot" cx="10" cy="10" r="1.7"/><path d="M10 1.8v3.1M10 15.1v3.1M1.8 10h3.1M15.1 10h3.1"/></svg></button><button id="map-era-overview" type="button" aria-label="Show era overview" title="Show era overview: all sites in this era, at this zoom" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 5.6V10l3 1.9"/><circle class="dot" cx="3.2" cy="3.4" r="1.3"/><circle class="dot" cx="16.8" cy="3.4" r="1.3"/><circle class="dot" cx="16.8" cy="16.6" r="1.3"/><circle class="dot" cx="3.2" cy="16.6" r="1.3"/></svg></button><button id="map-compare-dates" type="button" aria-haspopup="dialog" aria-label="Compare dates" title="Compare dates"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.6" y="4" width="14.8" height="12" rx="1.6"/><path d="M10 2.4v15.2M7.2 8 5.2 10l2 2M12.8 8l2 2-2 2"/></svg></button><button id="map-back-view" type="button" aria-label="Back to previous view" title="Back to previous view" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4 3.5 8l4 4"/><path d="M3.8 8h7.7a4.8 4.8 0 0 1 0 9.6H8"/></svg></button><button id="map-copy-link" type="button" aria-label="Copy link" title="Copy a link that opens this era, date, record and map view"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.7 11.3a3.1 3.1 0 0 0 4.4 0l2.7-2.7a3.1 3.1 0 0 0-4.4-4.4l-1.1 1.1"/><path d="M11.3 8.7a3.1 3.1 0 0 0-4.4 0l-2.7 2.7a3.1 3.1 0 0 0 4.4 4.4l1.1-1.1"/></svg></button></div><span class="map-copy-note" id="map-copy-note" role="status" hidden></span></div>
 <span id="map-status" role="status"></span>
@@ -119360,6 +119380,7 @@ function render() {
   byId('earlier').disabled = +slider.value <= +slider.min;
   byId('later').disabled = +slider.value >= +slider.max;
   byId('next-timeline-event').disabled = !nextTimelineEvent();
+  byId('map-prev-event').disabled = !previousTimelineEvent();
   byId('next-timeline-chapter').hidden = !eraChapters[era.id];
   byId('next-timeline-chapter').disabled = !nextTimelineChapter();
 
@@ -119718,6 +119739,79 @@ function nextTimelineChapter() {
 }
 
 byId('next-timeline-event').addEventListener('click',()=>nextTimelineEvent()?.click());
+function previousTimelineEvent() {
+  if (eraOverview) return;
+  const buttons = [...byId('milestones').querySelectorAll('button[data-milestone-entry]')];
+  const year = currentYear();
+  const index = buttons.findIndex(button=>button.dataset.milestoneEntry===selected && Number(button.dataset.year)===year);
+  return index>=0 ? buttons[index-1] : buttons.findLast(button=>Number(button.dataset.year)<year);
+}
+// The map's event player. Previous and next event work like the timeline list. Play steps
+// through the events every few seconds, keeping the reader's zoom and panning only when the
+// next site is off screen. Any other click, or moving the slider, stops it.
+let eventPlayTimer;
+function showTimelineEventInView(button) {
+  const entry = entries.find(item=>item.id===button.dataset.milestoneEntry);
+  jumpToTimelineRecord(entry,Number(button.dataset.year));
+  const focus = currentMapFocus();
+  const point = focus?.points?.find(point=>point?.length===2 && point.every(Number.isFinite));
+  if (!point) return;
+  if (globeMode) {
+    const projected = mapPoint(...point);
+    if (!projected || projected[0]<40 || projected[0]>610 || projected[1]<40 || projected[1]>600) Object.assign(sphere,{lon:point[0],lat:point[1]});
+  } else if (!withinAfricaMap(point)) {
+    fitMapRecord(focus);
+    return;
+  } else {
+    const [x,y] = flatMapPoint(...point);
+    if (Math.abs(x-flat.x)>290/flat.zoom || Math.abs(y-flat.y)>280/flat.zoom) clampFlatCenter(x,y);
+  }
+  scheduleMap();
+}
+function syncEventPlayButton() {
+  const button = byId('map-play-events'), playing = Boolean(eventPlayTimer);
+  button.setAttribute('aria-pressed',String(playing));
+  const label = playing ? 'Pause' : 'Play through events';
+  button.setAttribute('aria-label',label);
+  button.title = label;
+  button.disabled = !playing && byId('next-timeline-event').disabled;
+}
+function stopEventPlay() {
+  if (!eventPlayTimer) return;
+  clearInterval(eventPlayTimer);
+  eventPlayTimer = undefined;
+  syncEventPlayButton();
+}
+function stepEventPlay() {
+  const next = !peopleView && nextTimelineEvent();
+  if (!next) { stopEventPlay(); return; }
+  showTimelineEventInView(next);
+  if (!nextTimelineEvent()) stopEventPlay();
+}
+byId('map-play-events').addEventListener('click',()=>{
+  if (eventPlayTimer) { stopEventPlay(); return; }
+  stopTimelinePlay();
+  eventPlayTimer = setInterval(stepEventPlay,3500);
+  syncEventPlayButton();
+  stepEventPlay();
+});
+document.addEventListener('click',event=>{
+  if (eventPlayTimer && !event.target.closest?.('#map-play-events')) stopEventPlay();
+},true);
+slider.addEventListener('pointerdown',stopEventPlay);
+slider.addEventListener('keydown',stopEventPlay);
+byId('map-next-event').addEventListener('click',()=>nextTimelineEvent()?.click());
+byId('map-prev-event').addEventListener('click',()=>previousTimelineEvent()?.click());
+{
+  const source = byId('next-timeline-event');
+  const sync = ()=>{
+    for (const id of ['map-prev-event','map-play-events','map-next-event']) byId(id).hidden = source.hidden;
+    byId('map-next-event').disabled = source.disabled;
+    syncEventPlayButton();
+  };
+  new MutationObserver(sync).observe(source,{attributes:true,attributeFilter:['hidden','disabled']});
+  sync();
+}
 byId('next-timeline-chapter').addEventListener('click',()=>{
   const next = nextTimelineChapter();
   if (!next) return;
