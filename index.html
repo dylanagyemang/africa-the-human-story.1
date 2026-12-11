@@ -728,13 +728,63 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
 .map .legend-toggle:not([hidden]){display:none}
 .map.legend-collapsed .legend{display:none}
 @media(min-width:1061px){.legend{bottom:calc(3.75rem + var(--journey-h,0px))}}
-@media(max-width:650px){.map-controls #zoom-in,.map-controls #zoom-out{display:none}.map-controls #reset-map{border-top:0}
+@media(max-width:650px){.map-controls #zoom-in,.map-controls #zoom-out{display:none}
  /* Phone maps can be short: the scale sits beside the Layers and Legend tiles, clear of the buttons. */
  .map-orientation{right:auto;left:8rem;justify-items:start}}
 .active button small{display:block;color:var(--gold);font-size:.78rem;margin-bottom:.1rem}
 #cluster-clear{margin:.5rem 0 0}
 .active.cluster-list{max-height:min(24rem,45vh)}
 .overview-card .journey-controls button{text-align:left}
+/* Wide screens: the atlas fills the window like a map application. The header, eras and time
+   controls are slim full-width bars; the side panels and the map run to the window's edges and
+   share the height left below them (set by sizePanelRow), so the page does not scroll. */
+.more-menu .more-tutorial,#map-copy-link,.map-copy-note{display:none}
+/* The arrow folds the map tools away, leaving it and the zoom buttons. In a stack hanging from
+   the top it points up to fold and down to open; the desktop stack at the bottom reverses it. */
+.map-controls.collapsed>button:not(#map-tools-toggle,#zoom-in,#zoom-out){display:none}
+.map-controls:not(.collapsed) #map-tools-toggle svg{transform:rotate(180deg)}
+@media(min-width:1061px){
+ .shell{max-width:none;padding:0}
+ .mast{padding:.4rem .9rem;background:#0d1417;border-bottom:1px solid var(--line)}
+ .brand{font-size:1.5rem;line-height:1}
+ .brand a{display:flex;align-items:baseline;gap:.6rem;white-space:nowrap}
+ .brand span{display:inline;font-size:.47em;line-height:1}
+ .atlas-tutorial{display:none}
+ .more-menu .more-tutorial{display:block}
+ .eras{border-radius:0;border-width:0 0 1px}
+ /* Name first, then "ERA VI  1600 CE–Present" on one small line. */
+ .era{min-height:0;padding:.3rem .45rem .35rem;font-size:.9rem;line-height:1.2;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;column-gap:.4rem}
+ .era span{flex:0 0 100%}
+ .era small{order:1;font-size:.72rem}
+ .era small:first-child{letter-spacing:.04em}
+ .atlas{gap:0;margin-top:0;grid-template-columns:var(--rail-col,clamp(170px,19vw,24rem)) minmax(0,1fr) var(--detail-col,clamp(240px,23.8vw,30rem))}
+ .timeline{border-radius:0;border-width:0 0 1px;padding:.35rem .9rem .45rem;grid-template-columns:minmax(8.5rem,max-content) minmax(0,1fr);column-gap:1.1rem;align-items:center}
+ .timeline .eyear{grid-column:1;grid-row:1/5;flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:center;gap:.05rem;max-width:15rem}
+ .timeline .year{font-size:1.15rem;line-height:1.2}
+ .timeline>input,.timeline .chapter-track,.timeline .extents,.timeline .controls{grid-column:2}
+ .timeline>input{grid-row:1}
+ .timeline .chapter-track{grid-row:2}
+ .rail,.detail,.map{border-radius:0;border-width:0}
+ #people-search{padding:.45rem .9rem;border-radius:0;border-width:0 0 1px}
+ .rail{border-right:1px solid var(--line)}
+ .detail{border-left:1px solid var(--line)}
+ /* The toolbar floats on the map under the date label; Copy link becomes a map icon. */
+ .map-toolbar{position:absolute;z-index:3;left:.7rem;right:4rem;top:auto;margin-top:3.3rem;padding:0;background:none;border:0;pointer-events:none}
+ .map-toolbar>*{pointer-events:auto}
+ .map-toolbar #copy-view-link{display:none}
+ .map-toolbar #destination:not([hidden]){max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:.25rem .5rem;font-size:.82rem;background:#10191eea;border:1px solid #566064;border-radius:.4rem}
+ .map-controls #map-copy-link{display:grid}
+ .map-copy-note:not([hidden]){display:block;padding:.25rem .5rem;font-size:.78rem;color:var(--gold);background:#10191eea;border:1px solid #566064;border-radius:.4rem;white-space:nowrap}
+ /* Map tools at the lower right, zoom at the bottom as in GIS viewers; minimap and scale at the top right. */
+ .map-side{top:auto;bottom:calc(.55rem + var(--journey-h,0px));margin-top:0}
+ .map-controls #zoom-in,.map-controls #zoom-out{order:1}
+ .map-controls:not(.collapsed) #map-tools-toggle svg{transform:none}
+ .map-controls.collapsed #map-tools-toggle svg{transform:rotate(180deg)}
+ .map-copy-note{order:-1}
+ .map-orientation{top:.6rem;bottom:auto;align-content:start}
+ .map-toolbar{right:8.5rem}
+ footer{padding:.2rem .9rem .25rem;font-size:.72rem;border-top:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
 </style>
 </head>
 <body>
@@ -754,7 +804,7 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
 <button id="phone-copy-link" class="phone-menu-action" type="button">Copy link</button>
 <div id="phone-menu-bottom"></div>
 </nav>
-<header class="mast"><h1 class="brand"><a id="atlas-home" href="index.html" aria-label="Africa: The Human Story home">AFRICA<span>THE HUMAN STORY</span></a></h1><div class="view-controls" aria-label="Atlas views"><button id="atlas-view" type="button" aria-pressed="true">Timeline</button><button id="people-view" type="button" aria-pressed="false">Peoples</button><button id="atlas-search-open" type="button" aria-haspopup="dialog">Search</button><button id="journeys-open" type="button" aria-haspopup="dialog">Guided journeys</button><button id="batch-open" type="button" aria-haspopup="dialog">Archaeology catalog</button><button id="more-open" type="button" aria-expanded="false" aria-controls="more-menu">More ▾</button></div><div class="more-menu" id="more-menu" hidden><button id="books-open" type="button">Books &amp; references</button><a href="about.html">About the Atlas</a><a href="feedback.html" aria-haspopup="dialog">Feedback</a><button id="shortcuts-open" type="button" aria-haspopup="dialog">Keyboard shortcuts</button></div></header>
+<header class="mast"><h1 class="brand"><a id="atlas-home" href="index.html" aria-label="Africa: The Human Story home">AFRICA<span>THE HUMAN STORY</span></a></h1><div class="view-controls" aria-label="Atlas views"><button id="atlas-view" type="button" aria-pressed="true">Timeline</button><button id="people-view" type="button" aria-pressed="false">Peoples</button><button id="atlas-search-open" type="button" aria-haspopup="dialog">Search</button><button id="journeys-open" type="button" aria-haspopup="dialog">Guided journeys</button><button id="batch-open" type="button" aria-haspopup="dialog">Archaeology catalog</button><button id="more-open" type="button" aria-expanded="false" aria-controls="more-menu">More ▾</button></div><div class="more-menu" id="more-menu" hidden><button id="books-open" type="button">Books &amp; references</button><a href="about.html">About the Atlas</a><a href="feedback.html" aria-haspopup="dialog">Feedback</a><button id="shortcuts-open" type="button" aria-haspopup="dialog">Keyboard shortcuts</button><a class="more-tutorial" href="https://www.youtube.com/watch?v=nBc3v-dM8OE&amp;t=4s" target="_blank" rel="noopener">Website tutorial (YouTube)</a></div></header>
 <p class="atlas-tutorial">New to the atlas? <a href="https://www.youtube.com/watch?v=nBc3v-dM8OE&amp;t=4s" target="_blank" rel="noopener">Watch the website tutorial on YouTube</a></p>
 <section id="people-search" hidden><label for="people-region">Region</label><select id="people-region"><option value="west">West Africa</option><option value="north">North Africa</option><option value="central">Central Africa</option><option value="east">East Africa</option><option value="southern">Southern Africa</option><option value="all">All regions</option></select><label for="people-browse">Browse by</label><select id="people-browse"><option value="language">Language family</option><option value="polity">Kingdoms &amp; empires</option><option value="prehistoric">Prehistoric peoples &amp; hominins</option></select><label for="people-family" id="people-family-label">Language family</label><select id="people-family"></select><label for="people-group" id="people-group-label">Group</label><select id="people-group"></select><label for="people-polity" id="people-polity-label" hidden>Kingdom or state</label><select id="people-polity" hidden></select><label for="people-branch" id="people-branch-label" hidden>Within group</label><select id="people-branch" hidden></select><button id="people-region-map" type="button">Show overview map</button><button id="people-multi-select" type="button" aria-pressed="false">Select multiple peoples</button><small id="people-selection-count" role="status"></small><label for="people-query">Find a people</label><input id="people-query" type="search" placeholder="Search names, places, or kingdoms"><details id="people-directory"><summary id="people-directory-label">Browse profiles</summary><small id="people-site-key" class="muted" hidden>(H) Historical center or archaeological site</small><div id="people-results"></div></details></section>
 <nav class="eras" id="eras" aria-label="Historical eras"></nav>
@@ -818,7 +868,7 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
 <span id="destination" hidden></span></div>
 <div class="map-date" id="map-date" aria-hidden="true"></div>
 <div class="map-comparison-bar" id="map-comparison-bar" role="status" hidden><span id="map-comparison-label"></span><span class="map-comparison-layers"><label><input type="checkbox" id="compare-layer-rivers"> Rivers &amp; lakes</label><label><input type="checkbox" id="compare-layer-migration"> Migration routes <span id="compare-migration-count"></span></label><label><input type="checkbox" id="compare-layer-trade"> Trade routes <span id="compare-trade-count"></span></label><label><input type="checkbox" id="compare-layer-influence"> Campaigns &amp; religious influence <span id="compare-influence-count"></span></label></span><button type="button" id="map-comparison-back">Back to comparison</button><button type="button" id="map-comparison-exit">Exit comparison</button></div>
-<div class="rail-tip" id="rail-tip" role="tooltip" hidden></div><div class="map-popup" id="map-popup" role="dialog" aria-labelledby="map-popup-title" hidden><button class="map-popup-close" id="map-popup-close" type="button" aria-label="Close popup">×</button><h3 id="map-popup-title"></h3><p class="map-popup-date" id="map-popup-date"></p><p class="map-popup-summary" id="map-popup-summary"></p><div class="map-popup-actions"><button class="map-popup-open" id="map-popup-zoom" type="button" hidden>Zoom in</button><button class="map-popup-open" id="map-popup-open" type="button">Open full record</button></div></div><div class="map-side"><div class="map-controls" role="group" aria-label="Map view"><button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button><button id="reset-map" type="button" aria-label="Reset view" title="Reset view: show all of Africa"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.5 10 3.5l7 6M5.2 8v8h3.6v-4.6h2.4V16h3.6V8"/></svg></button><button id="map-fit-record" type="button" aria-label="Zoom to site" title="Zoom to site" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="5.6"/><circle class="dot" cx="10" cy="10" r="1.7"/><path d="M10 1.8v3.1M10 15.1v3.1M1.8 10h3.1M15.1 10h3.1"/></svg></button><button id="map-era-overview" type="button" aria-label="Show era overview" title="Show era overview: all sites in this era, at this zoom" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 5.6V10l3 1.9"/><circle class="dot" cx="3.2" cy="3.4" r="1.3"/><circle class="dot" cx="16.8" cy="3.4" r="1.3"/><circle class="dot" cx="16.8" cy="16.6" r="1.3"/><circle class="dot" cx="3.2" cy="16.6" r="1.3"/></svg></button><button id="map-back-view" type="button" aria-label="Back to previous view" title="Back to previous view" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4 3.5 8l4 4"/><path d="M3.8 8h7.7a4.8 4.8 0 0 1 0 9.6H8"/></svg></button></div></div>
+<div class="rail-tip" id="rail-tip" role="tooltip" hidden></div><div class="map-popup" id="map-popup" role="dialog" aria-labelledby="map-popup-title" hidden><button class="map-popup-close" id="map-popup-close" type="button" aria-label="Close popup">×</button><h3 id="map-popup-title"></h3><p class="map-popup-date" id="map-popup-date"></p><p class="map-popup-summary" id="map-popup-summary"></p><div class="map-popup-actions"><button class="map-popup-open" id="map-popup-zoom" type="button" hidden>Zoom in</button><button class="map-popup-open" id="map-popup-open" type="button">Open full record</button></div></div><div class="map-side"><div class="map-controls" role="group" aria-label="Map view"><button id="map-tools-toggle" type="button" aria-expanded="true" aria-label="Hide map tools" title="Hide map tools"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.2 10 9.7l4.5-4.5M5.5 10.3l4.5 4.5 4.5-4.5"/></svg></button><button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button><button id="reset-map" type="button" aria-label="Reset view" title="Reset view: show all of Africa"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.5 10 3.5l7 6M5.2 8v8h3.6v-4.6h2.4V16h3.6V8"/></svg></button><button id="map-fit-record" type="button" aria-label="Zoom to site" title="Zoom to site" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="5.6"/><circle class="dot" cx="10" cy="10" r="1.7"/><path d="M10 1.8v3.1M10 15.1v3.1M1.8 10h3.1M15.1 10h3.1"/></svg></button><button id="map-era-overview" type="button" aria-label="Show era overview" title="Show era overview: all sites in this era, at this zoom" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 5.6V10l3 1.9"/><circle class="dot" cx="3.2" cy="3.4" r="1.3"/><circle class="dot" cx="16.8" cy="3.4" r="1.3"/><circle class="dot" cx="16.8" cy="16.6" r="1.3"/><circle class="dot" cx="3.2" cy="16.6" r="1.3"/></svg></button><button id="map-compare-dates" type="button" aria-haspopup="dialog" aria-label="Compare dates" title="Compare dates"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.6" y="4" width="14.8" height="12" rx="1.6"/><path d="M10 2.4v15.2M7.2 8 5.2 10l2 2M12.8 8l2 2-2 2"/></svg></button><button id="map-back-view" type="button" aria-label="Back to previous view" title="Back to previous view" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4 3.5 8l4 4"/><path d="M3.8 8h7.7a4.8 4.8 0 0 1 0 9.6H8"/></svg></button><button id="map-copy-link" type="button" aria-label="Copy link" title="Copy a link that opens this era, date, record and map view"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.7 11.3a3.1 3.1 0 0 0 4.4 0l2.7-2.7a3.1 3.1 0 0 0-4.4-4.4l-1.1 1.1"/><path d="M11.3 8.7a3.1 3.1 0 0 0-4.4 0l-2.7 2.7a3.1 3.1 0 0 0 4.4 4.4l1.1-1.1"/></svg></button></div><span class="map-copy-note" id="map-copy-note" role="status" hidden></span></div>
 <span id="map-status" role="status"></span>
 <div id="map-marker-tooltip" class="map-marker-tooltip" aria-hidden="true" hidden></div>
 <div class="map-canvas"><svg viewBox="0 0 650 640" tabindex="0" role="group" aria-label="Historical atlas of Africa" aria-describedby="map-desc">
@@ -127737,8 +127787,8 @@ byId('fit-map-record').addEventListener('click',()=>{
   const focus = currentMapFocus();
   if (focus) fitMapRecord(focus);
 });
-// Desktop map row: never shorter than the map's natural square-ish size, and taller
-// when the window has room below the timeline.
+// Desktop map row: takes the window's height below the timeline, less the credits line, so
+// the page does not scroll. Very short windows keep a usable map and scroll instead.
 function sizePanelRow() {
   const root = document.documentElement;
   if (innerWidth<1061) {
@@ -127748,8 +127798,8 @@ function sizePanelRow() {
   const mapBox = map.getBoundingClientRect();
   // Toolbar and any bar above the map drawing, plus the panel borders.
   const extras = Math.round(mapViewportRect().top - mapBox.top + map.clientTop);
-  const natural = Math.min(mapSvg.clientWidth*640/650,Math.max(380,Math.min(innerHeight-136,880))) + extras;
-  const height = Math.round(Math.max(natural,Math.min(1150,innerHeight - (mapBox.top + scrollY) - 16)));
+  const credits = document.querySelector('.shell>footer')?.offsetHeight ?? 0;
+  const height = Math.floor(Math.max(380 + extras,innerHeight - (mapBox.top + scrollY) - credits));
   const row = height + 'px', drawing = (height - extras) + 'px';
   if (root.classList.contains('sized-panels') && root.style.getPropertyValue('--panel-row')===row &&
       root.style.getPropertyValue('--map-svg-h')===drawing) return;
@@ -127759,8 +127809,10 @@ function sizePanelRow() {
   scheduleMap();
 }
 window.addEventListener('resize',sizePanelRow);
-const panelRowObserver = new ResizeObserver(sizePanelRow);
-for (const element of [document.querySelector('.timeline'),document.querySelector('.map-toolbar'),byId('map-comparison-bar')]) {
+// Resize on the next frame: resizing the row inside the observer's own callback can resize the
+// observed bars again in the same frame, which the browser reports as a ResizeObserver loop.
+const panelRowObserver = new ResizeObserver(()=>requestAnimationFrame(sizePanelRow));
+for (const element of [document.querySelector('.mast'),byId('eras'),document.querySelector('.timeline'),document.querySelector('.map-toolbar'),byId('map-comparison-bar')]) {
   panelRowObserver.observe(element);
 }
 sizePanelRow();
@@ -127818,6 +127870,46 @@ byId('zoom-in').addEventListener('click',()=>zoomMap(1.45));
   const source = byId('back-map-view'), icon = byId('map-back-view');
   const sync = ()=>{ icon.hidden = source.disabled; };
   new MutationObserver(sync).observe(source,{attributes:true,attributeFilter:['disabled']});
+  sync();
+  icon.addEventListener('click',()=>source.click());
+}
+// The arrow at the top of the map tools folds them away to it and the zoom buttons. Remembered.
+{
+  const tools = document.querySelector('.map-controls'), toggle = byId('map-tools-toggle');
+  const set = open=>{
+    tools.classList.toggle('collapsed',!open);
+    toggle.setAttribute('aria-expanded',String(open));
+    const label = open ? 'Hide map tools' : 'Show map tools';
+    toggle.setAttribute('aria-label',label);
+    toggle.title = label;
+  };
+  let open = true;
+  try { open = localStorage.getItem('atlas-map-tools')!=='closed'; } catch {}
+  set(open);
+  toggle.addEventListener('click',()=>{
+    const next = tools.classList.contains('collapsed');
+    set(next);
+    try { localStorage.setItem('atlas-map-tools',next ? 'open' : 'closed'); } catch {}
+  });
+}
+// The compare icon opens the timeline's Compare dates form.
+{
+  const source = byId('timeline-compare-open'), icon = byId('map-compare-dates');
+  const sync = ()=>{ icon.hidden = source.hidden; icon.disabled = source.disabled; };
+  new MutationObserver(sync).observe(source,{attributes:true,attributeFilter:['hidden','disabled']});
+  sync();
+  icon.addEventListener('click',()=>source.click());
+}
+// On wide screens Copy link is a map icon; the button's "Link copied" message shows under the icons.
+{
+  const source = byId('copy-view-link'), icon = byId('map-copy-link'), note = byId('map-copy-note');
+  const sync = ()=>{
+    icon.hidden = source.hidden;
+    const text = source.textContent.trim();
+    note.textContent = text;
+    note.hidden = text==='Copy link';
+  };
+  new MutationObserver(sync).observe(source,{attributes:true,attributeFilter:['hidden'],childList:true,characterData:true,subtree:true});
   sync();
   icon.addEventListener('click',()=>source.click());
 }
