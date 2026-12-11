@@ -358,6 +358,24 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
 .dialog-x:hover,.dialog-x:focus-visible{border-color:var(--gold);color:var(--gold)}
 /* Phones: dialogs with their own Close button do not need the extra corner button. */
 @media(max-width:650px){dialog:has(form[method=dialog] button)>.dialog-x{display:none}}
+@media(max-width:650px){
+ :is(#books,#atlas-search,#batch-catalog,#guided-journeys,#timeline-compare,#shortcuts,#atlas-feedback){box-sizing:border-box;width:calc(100vw - 1rem)!important;max-width:none!important;max-height:calc(100dvh - 1rem)!important;margin:auto;padding:1rem 1rem 1.25rem;border-radius:1rem;overflow:auto;overscroll-behavior:contain}
+ :is(#books,#atlas-search,#batch-catalog,#guided-journeys,#timeline-compare,#shortcuts,#atlas-feedback) h2{margin:.2rem 0 .85rem;font-size:1.35rem;line-height:1.2}
+ :is(#books,#atlas-search,#batch-catalog,#guided-journeys,#timeline-compare,#shortcuts,#atlas-feedback) form[method=dialog] button{min-height:40px;padding:.35rem .9rem;font:inherit;font-size:.9rem;color:var(--ink);background:#18252b;border:1px solid #566465;border-radius:2rem;cursor:pointer}
+ :is(#books,#atlas-search,#batch-catalog,#guided-journeys,#timeline-compare) :is(input[type=search],input[type=text],input[type=number],select){box-sizing:border-box;width:100%;max-width:none;min-width:0;min-height:44px;margin:0;font:inherit;color:var(--ink);background:#18252b;border:1px solid #566465;border-radius:.5rem;padding:.5rem .65rem}
+ :is(#books,#atlas-search,#batch-catalog,#guided-journeys,#timeline-compare) :is(input,select):focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+ #books label{margin:.9rem 0 .35rem;color:var(--muted);font-size:.88rem}
+ #books .bibliography-filters{margin-bottom:.6rem}
+ #atlas-search-form,.batch-filters{grid-template-columns:1fr;gap:.35rem}
+ #atlas-search-form label,.batch-filters label{margin-top:.35rem;color:var(--muted);font-size:.88rem}
+ #guided-journeys .journey-filters{display:grid;grid-template-columns:1fr;gap:.35rem}
+ #guided-journeys .journey-filters>label{color:var(--muted);font-size:.88rem;margin-top:.25rem}
+ #timeline-compare-form{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+ #timeline-compare-form label{min-width:0;color:var(--muted);font-size:.88rem}
+ #timeline-compare-form :is(label[for=timeline-compare-mode],label[for=timeline-compare-kingdom-search]){grid-column:1/-1}
+ #timeline-compare-form :is(input,#timeline-compare-kingdom-search,#timeline-compare-kingdom){width:100%;max-width:none}
+ #timeline-compare-form button{min-height:44px}
+}
 #guided-journeys form{float:right}
 .journey-filters{clear:both;margin:.65rem 0}
 .journey-filters input,.journey-filters select{font:inherit;color:var(--ink);background:#18252b;border:1px solid #566465;border-radius:.35rem;padding:.35rem .55rem}
@@ -634,6 +652,77 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
 .clear-layers:hover:not(:disabled),.clear-layers:focus-visible{color:var(--gold);border-color:#a68750}
 .clear-layers:disabled{opacity:.45;cursor:default}
 @media(pointer:coarse){.clear-layers{min-height:40px}}
+/* Phones: the map fills the screen. A floating bar shows the era and date and opens the time
+   controls; the menu holds the header, Peoples filters and credits. body.phone-app is set by script. */
+.phone-bar,.phone-time-panel,.phone-menu,.phone-scrim{display:none}
+@media(max-width:650px){
+ body.phone-app{--phone-float-top:calc(env(safe-area-inset-top,0px) + 4.1rem);height:100vh;height:100dvh;padding-bottom:0;overflow:hidden;overscroll-behavior:none}
+ html:has(body.phone-app){overflow:hidden;height:100%}
+ body.phone-app .map{position:fixed;inset:0;z-index:1;margin:0;border:0;border-radius:0}
+ body.phone-app .map .map-canvas>svg{height:100vh!important;height:100dvh!important;min-height:0!important;max-height:none!important}
+ body.phone-app #map-date{display:none}
+ /* The toolbar keeps only route buttons that appear for some records, floating under the bar. */
+ body.phone-app .map-toolbar{position:absolute;z-index:3;top:var(--phone-float-top);left:.6rem;right:4.2rem;padding:0;background:none;border:0;flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none;pointer-events:none}
+ body.phone-app .map-toolbar>*{pointer-events:auto}
+ body.phone-app .map-toolbar #copy-view-link{display:none}
+ body.phone-app .map-toolbar #destination:not([hidden]){flex:0 1 auto;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:.25rem .5rem;font-size:.8rem;background:#10191eea;border:1px solid #566064;border-radius:.4rem}
+ body.phone-app .map-side{top:var(--phone-float-top);margin-top:0}
+ /* Date comparison: a compact card under the bar with the title and its two buttons, clear of
+    the map buttons on the right. Its layer choices move into the Layers menu. */
+ body.phone-app .map-comparison-bar:not([hidden]){position:absolute;z-index:4;top:var(--phone-float-top);left:.6rem;right:calc(.7rem + 44px + .5rem);display:grid;grid-template-columns:1fr 1fr;gap:.4rem;padding:.5rem .55rem;font-size:.82rem;line-height:1.3;background:#10191ef2;border:1px solid #566064;border-radius:.6rem;box-shadow:0 .3rem 1rem #000a}
+ body.phone-app #map-comparison-label{grid-column:1/-1;padding:0 .15rem}
+ body.phone-app .map-comparison-bar button{min-height:38px;padding:.25rem .5rem;font-size:.82rem}
+ body.phone-app .map-comparison-bar:not(:has(#map-comparison-back:not([hidden]))) #map-comparison-exit{grid-column:1/-1}
+ #compare-layer-group:not([hidden]){display:flex}
+ #compare-layer-group .map-comparison-layers{display:flex;flex-wrap:wrap;gap:.3rem .9rem}
+ #compare-layer-group .map-comparison-layers label{min-height:32px;white-space:normal}
+ body.phone-app .map-tiles{top:var(--phone-float-top);bottom:calc(.55rem + var(--journey-h,0px) + var(--sheet-peek,6.5rem))}
+ body.phone-app .map-orientation{bottom:calc(.55rem + var(--journey-h,0px) + var(--sheet-peek,6.5rem))}
+ body.phone-app #journey-panel.journey-overlay:not([hidden]){bottom:calc(.35rem + var(--sheet-peek,6.5rem))}
+ body.phone-app .legend{position:absolute;z-index:3;left:.6rem;right:.6rem;bottom:calc(4.3rem + var(--journey-h,0px) + var(--sheet-peek,6.5rem));width:auto;max-width:none;max-height:38vh;max-height:38dvh;overflow:auto;border:1px solid #566064;border-radius:.5rem;background:#0b141bf2;box-shadow:0 .3rem 1rem #000a}
+ /* Top bar. */
+ body.phone-app .phone-bar:not([hidden]){display:flex;position:fixed;z-index:30;top:calc(env(safe-area-inset-top,0px) + .5rem);left:.6rem;right:.6rem;height:3.1rem;align-items:center;gap:.1rem;padding:0 .25rem;background:#10191ef2;border:1px solid #566064;border-radius:1.6rem;box-shadow:0 .3rem 1rem #000a}
+ .phone-bar button{display:grid;place-items:center;flex:none;min-width:44px;height:44px;padding:0;color:var(--ink);background:none;border:0;border-radius:1.4rem;font:inherit;cursor:pointer}
+ .phone-bar button[hidden]{display:none}
+ .phone-bar button:disabled{opacity:.35;cursor:default}
+ .phone-bar button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+ .phone-bar svg{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ .phone-bar #phone-time{flex:1;min-width:0;justify-items:start;align-content:center;gap:0;padding:0 .5rem;text-align:left}
+ #phone-time[aria-expanded=true]{background:#22333a}
+ #phone-era,#phone-year{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #phone-era{font-size:.7rem;line-height:1.15;color:var(--muted)}
+ #phone-year{font:1.05rem/1.2 Georgia,serif;color:var(--gold)}
+ /* Time panel: the era strip and time controls, dropped down from the bar. */
+ body.phone-app .phone-time-panel:not([hidden]){display:grid;gap:.5rem;position:fixed;z-index:35;top:var(--phone-float-top);left:.6rem;right:.6rem;max-height:calc(100dvh - var(--phone-float-top) - var(--sheet-peek,6.5rem) - .5rem);overflow:auto;overscroll-behavior:contain;padding:.5rem;background:var(--panel);border:1px solid var(--line);border-radius:.8rem;box-shadow:0 .5rem 1.4rem #000c}
+ .phone-time-panel .timeline{margin:0}
+ /* Menu, sliding in from the left over a dimmed map. */
+ body.phone-app .phone-scrim:not([hidden]){display:block;position:fixed;inset:0;z-index:49;background:#000a}
+ body.phone-app .phone-menu:not([hidden]){display:flex;flex-direction:column;gap:.75rem;position:fixed;z-index:50;top:0;bottom:0;left:0;width:min(86vw,22rem);overflow:auto;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top,0px) + .6rem) .8rem calc(env(safe-area-inset-bottom,0px) + 1rem);background:var(--panel);border-right:1px solid var(--line);box-shadow:.5rem 0 1.5rem #000c}
+ /* Menu contents: the brand, a Timeline/Peoples switch, then full-width rows. */
+ body.phone-app .phone-menu:not([hidden]){gap:1rem;padding-top:calc(env(safe-area-inset-top,0px) + .9rem)}
+ .phone-menu-head{position:absolute;top:calc(env(safe-area-inset-top,0px) + .5rem);right:.4rem}
+ .phone-menu-head span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .phone-menu-head button{min-width:44px;min-height:44px;font-size:1.6rem;line-height:1;color:var(--muted);background:none;border:0;border-radius:50%;cursor:pointer}
+ .phone-menu-head button:hover,.phone-menu-head button:focus-visible{color:var(--gold)}
+ #phone-menu-top,#phone-menu-bottom{display:grid;gap:.9rem}
+ .phone-menu .mast{display:grid;grid-template-columns:minmax(0,1fr);gap:.9rem;padding:0;margin:0}
+ .phone-menu .brand{margin:0 3rem 0 .1rem;font-size:1.55rem}
+ .phone-menu .view-controls{display:grid;grid-template-columns:1fr 1fr;column-gap:0;row-gap:.45rem;width:100%;overflow:visible;-webkit-mask-image:none;mask-image:none}
+ .phone-menu .view-controls>*,.phone-menu .more-menu :is(button,a),.phone-menu .phone-menu-action{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:.5rem;width:100%;min-height:48px;margin:0;padding:.55rem .85rem;font:inherit;font-size:1rem;color:var(--ink);text-align:left;text-decoration:none;background:#162126;border:1px solid #33454a;border-radius:.55rem;cursor:pointer}
+ .phone-menu .view-controls>:nth-child(n+3)::after,.phone-menu .more-menu :is(button,a)::after,.phone-menu .phone-menu-action::after{content:"›";font-size:1.35rem;line-height:1;color:var(--muted)}
+ .phone-menu .view-controls>*:hover,.phone-menu .more-menu :is(button,a):hover,.phone-menu .phone-menu-action:hover{border-color:#9c8250}
+ .phone-menu #atlas-view,.phone-menu #people-view{grid-column:auto;justify-content:center;margin:0;text-align:center}
+ .phone-menu #atlas-view{border-radius:.55rem 0 0 .55rem}
+ .phone-menu #people-view{border-radius:0 .55rem .55rem 0;border-left-width:0}
+ .phone-menu :is(#atlas-view,#people-view)[aria-pressed=true]{color:var(--gold);background:#30291c;border-color:#9c8250}
+ .phone-menu #more-open{display:none}
+ .phone-menu .more-menu{position:static;display:grid;gap:.45rem;margin:0;padding:0;border:0;background:none;box-shadow:none}
+ .phone-menu .more-menu::before{content:"Library & help";margin:.35rem 0 .1rem .15rem;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+ .phone-menu #people-search{margin:0}
+ .phone-menu #people-search:not([hidden])::before{content:"Find peoples";grid-column:1/-1;margin:.35rem 0 .1rem .15rem;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+ #phone-menu-bottom{margin-top:auto;padding-top:.9rem;border-top:1px solid var(--line)}
+ .phone-menu .atlas-tutorial,.phone-menu footer{margin:0;padding:0;font-size:.82rem;line-height:1.5;color:var(--muted)}
+}
 .layer-group.map-style>label:has(select){flex:1 1 8rem}
 /* The Legend tile replaces the button under the legend, at every screen width. */
 .map .legend-toggle:not([hidden]){display:none}
@@ -650,6 +739,21 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
 </head>
 <body>
 <div class="shell">
+<div class="phone-bar" id="phone-bar" hidden>
+<button id="phone-menu-open" type="button" aria-label="Menu" aria-expanded="false" aria-controls="phone-menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13"/></svg></button>
+<button id="phone-time" type="button" aria-expanded="false" aria-controls="phone-time-panel" title="Time controls and eras"><span id="phone-era"></span><span id="phone-year"></span></button>
+<button id="phone-earlier" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button>
+<button id="phone-later" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></button>
+<button id="phone-search" type="button" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.1"/><path d="m12.4 12.4 4.3 4.3"/></svg></button>
+</div>
+<div class="phone-time-panel" id="phone-time-panel" role="region" aria-label="Time controls and eras" hidden></div>
+<div class="phone-scrim" id="phone-scrim" hidden></div>
+<nav class="phone-menu" id="phone-menu" aria-label="Menu" hidden>
+<div class="phone-menu-head"><span>Menu</span><button id="phone-menu-close" type="button" aria-label="Close menu">×</button></div>
+<div id="phone-menu-top"></div>
+<button id="phone-copy-link" class="phone-menu-action" type="button">Copy link</button>
+<div id="phone-menu-bottom"></div>
+</nav>
 <header class="mast"><h1 class="brand"><a id="atlas-home" href="index.html" aria-label="Africa: The Human Story home">AFRICA<span>THE HUMAN STORY</span></a></h1><div class="view-controls" aria-label="Atlas views"><button id="atlas-view" type="button" aria-pressed="true">Timeline</button><button id="people-view" type="button" aria-pressed="false">Peoples</button><button id="atlas-search-open" type="button" aria-haspopup="dialog">Search</button><button id="journeys-open" type="button" aria-haspopup="dialog">Guided journeys</button><button id="batch-open" type="button" aria-haspopup="dialog">Archaeology catalog</button><button id="more-open" type="button" aria-expanded="false" aria-controls="more-menu">More ▾</button></div><div class="more-menu" id="more-menu" hidden><button id="books-open" type="button">Books &amp; references</button><a href="about.html">About the Atlas</a><a href="feedback.html" aria-haspopup="dialog">Feedback</a><button id="shortcuts-open" type="button" aria-haspopup="dialog">Keyboard shortcuts</button></div></header>
 <p class="atlas-tutorial">New to the atlas? <a href="https://www.youtube.com/watch?v=nBc3v-dM8OE&amp;t=4s" target="_blank" rel="noopener">Watch the website tutorial on YouTube</a></p>
 <section id="people-search" hidden><label for="people-region">Region</label><select id="people-region"><option value="west">West Africa</option><option value="north">North Africa</option><option value="central">Central Africa</option><option value="east">East Africa</option><option value="southern">Southern Africa</option><option value="all">All regions</option></select><label for="people-browse">Browse by</label><select id="people-browse"><option value="language">Language family</option><option value="polity">Kingdoms &amp; empires</option><option value="prehistoric">Prehistoric peoples &amp; hominins</option></select><label for="people-family" id="people-family-label">Language family</label><select id="people-family"></select><label for="people-group" id="people-group-label">Group</label><select id="people-group"></select><label for="people-polity" id="people-polity-label" hidden>Kingdom or state</label><select id="people-polity" hidden></select><label for="people-branch" id="people-branch-label" hidden>Within group</label><select id="people-branch" hidden></select><button id="people-region-map" type="button">Show overview map</button><button id="people-multi-select" type="button" aria-pressed="false">Select multiple peoples</button><small id="people-selection-count" role="status"></small><label for="people-query">Find a people</label><input id="people-query" type="search" placeholder="Search names, places, or kingdoms"><details id="people-directory"><summary id="people-directory-label">Browse profiles</summary><small id="people-site-key" class="muted" hidden>(H) Historical center or archaeological site</small><div id="people-results"></div></details></section>
@@ -833,6 +937,7 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
 <summary id="map-layers-summary" title="Layers and map style"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 17.5 7 10 11 2.5 7Z"/><path d="M2.5 10.5 10 14.5l7.5-4"/><path d="M2.5 14 10 18l7.5-4"/></svg><span id="map-layers-label">Layers</span></summary>
 <div class="map-layer-controls">
 <button id="clear-layers" class="clear-layers" type="button" disabled>Clear all layers</button>
+<fieldset class="layer-group" id="compare-layer-group" hidden><legend>Comparison layers</legend></fieldset>
 <fieldset class="layer-group map-style"><legend>Map style</legend>
 <label>Basemap <select id="basemap" aria-label="Basemap"><option value="standard">Standard</option><option value="satellite">Satellite</option><option value="terrain" selected>Terrain</option></select></label><label>View <select id="projection" aria-label="Map projection"><option value="flat">2D map</option><option value="globe">3D globe</option></select></label>
 </fieldset>
@@ -917,7 +1022,7 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
   </header>
   <form id="timeline-compare-form">
     <label for="timeline-compare-mode">View
-      <select id="timeline-compare-mode"><option value="dates">Two dates</option><option value="range">Date range</option></select>
+      <select id="timeline-compare-mode"><option value="range" selected>Date range</option><option value="dates">Two dates</option></select>
     </label>
     <label for="timeline-compare-start"><span id="timeline-compare-start-label">First year</span>
       <input id="timeline-compare-start" type="number" min="1" step="1" required>
@@ -122416,7 +122521,7 @@ function renderMapEntries() {
   const fit = byId('fit-map-record');
   fit.hidden = !focus;
   if (focus) fit.textContent = focus.label;
-  const active = byId('map-layers').querySelectorAll('label:not([hidden]) input[type="checkbox"]:checked').length;
+  const active = [...byId('map-layers').querySelectorAll('label:not([hidden]) input[type="checkbox"]:checked')].filter(box=>!box.closest('[hidden]')).length;
   byId('map-layers-label').textContent = active ? 'Layers ('+active+')' : 'Layers';
   byId('clear-layers').disabled = !active;
   byId('map-layers-summary').setAttribute('aria-label',(active ? active+' layers on' : 'Layers')+' · layers and map style');
@@ -124605,7 +124710,25 @@ function sphereGeometryFor(width,height,radius) {
     pixels:Int32Array.from(pixels),nx:Float64Array.from(nxs),ny:Float64Array.from(nys),z:Float64Array.from(zs)};
   return sphereGeometry;
 }
+// The globe is drawn on a canvas covering the map's visible area. The viewBox is 650 x 640,
+// so a tall phone screen shows space above and below it; the canvas extends into that space,
+// centred on the same point, so a zoomed-in globe is not cut off there.
+let globePad = [0,0];
+function fitGlobeCanvas() {
+  const [width,height] = mapSvgSize ?? [mapSvg.clientWidth,mapSvg.clientHeight];
+  if (!width || !height) return;
+  const scale = Math.min(width/650,height/640);
+  const padX = Math.min(1200,Math.max(0,Math.ceil((width/scale-650)/2)));
+  const padY = Math.min(1200,Math.max(0,Math.ceil((height/scale-640)/2)));
+  if (padX===globePad[0] && padY===globePad[1]) return;
+  globePad = [padX,padY];
+  const layer = canvas.parentElement;
+  layer.setAttribute('x',-padX); layer.setAttribute('y',-padY);
+  layer.setAttribute('width',650+2*padX); layer.setAttribute('height',640+2*padY);
+  canvas.width = 650+2*padX; canvas.height = 640+2*padY;
+}
 function drawSphere(texture) {
+  fitGlobeCanvas();
   const {width,height} = canvas;
   // Paint at half resolution while the globe is moving, then once more at full resolution.
   const moving = performance.now()-globeMovedAt < 180;
@@ -124649,6 +124772,8 @@ function drawSphere(texture) {
     })));
   globeContext.strokeStyle='#dfddc185';
   globeContext.lineWidth=1;
+  // Outline points are in viewBox units; the canvas starts at (-padX,-padY).
+  globeContext.setTransform(1,0,0,1,globePad[0],globePad[1]);
   globeContext.beginPath();
   for (const ring of globeBoundaryRings) {
     let open=false;
@@ -124661,6 +124786,7 @@ function drawSphere(texture) {
     }
   }
   globeContext.stroke();
+  globeContext.setTransform(1,0,0,1,0,0);
 }
 // A flat-map drag or zoom moves the map drawn at the start of the gesture with a CSS
 // transform. Changing the viewBox on every frame made the browser re-rasterise the whole
@@ -127711,9 +127837,133 @@ byId('zoom-in').addEventListener('click',()=>zoomMap(1.45));
 // Clear all layers: switch off each layer that is on, as if its box were unticked, so each
 // layer's own handlers run. Map style (basemap, 2D/3D) is left as it is.
 byId('clear-layers').addEventListener('click',()=>{
-  for (const box of byId('map-layers').querySelectorAll('label:not([hidden]) input[type="checkbox"]:checked')) box.click();
+  for (const box of byId('map-layers').querySelectorAll('label:not([hidden]) input[type="checkbox"]:checked')) if (!box.closest('[hidden]')) box.click();
   byId('map-layers-summary').focus();
 });
+// Phones: the map fills the screen. The header, eras and time controls move into a floating
+// bar, its time panel and a menu, and go back to their places on wider screens.
+{
+  const phone = matchMedia('(max-width:650px)');
+  const bar = byId('phone-bar'), timePanel = byId('phone-time-panel'), timeButton = byId('phone-time');
+  const menu = byId('phone-menu'), menuButton = byId('phone-menu-open'), scrim = byId('phone-scrim');
+  const moves = [[byId('eras'),timePanel],[document.querySelector('.timeline'),timePanel],
+    [document.querySelector('.mast'),byId('phone-menu-top')],[document.querySelector('.atlas-tutorial'),byId('phone-menu-bottom')],
+    [byId('people-search'),document.querySelector('.mast .view-controls')],[document.querySelector('footer'),byId('phone-menu-bottom')]];
+  const homes = moves.map(([element])=>{
+    const marker = document.createComment('phone layout: original place');
+    element.before(marker);
+    return marker;
+  });
+  const yearOutput = byId('year'), earlier = byId('earlier'), later = byId('later');
+  const sync = ()=>{
+    // Peoples view hides the eras: name the view and the open profile, or else the region.
+    const peoples = byId('eras').hidden;
+    const region = byId('people-region');
+    const profileName = peoples && typeof profile!=='undefined' && profile?.name;
+    byId('phone-era').textContent = peoples ? (profileName ? 'Peoples · ' + profileName : 'Peoples')
+      : byId('eras').querySelector('[aria-pressed="true"] span')?.textContent || '';
+    // During a date comparison the bar names the compared dates rather than the slider's date.
+    const comparison = byId('map-comparison-bar');
+    byId('phone-year').textContent = !comparison.hidden && byId('map-comparison-label').textContent.replace(/^Comparing\s+/,'')
+      || (yearOutput.value || yearOutput.textContent)
+      || (peoples ? (typeof profile!=='undefined' && profile?.name) || region.options[region.selectedIndex]?.text || '' : '');
+    for (const [source,copy] of [[earlier,byId('phone-earlier')],[later,byId('phone-later')]]) {
+      copy.hidden = source.hidden;
+      copy.disabled = source.disabled;
+      copy.setAttribute('aria-label',source.textContent.trim());
+      copy.title = source.textContent.trim();
+    }
+  };
+  new MutationObserver(sync).observe(yearOutput,{childList:true,characterData:true,subtree:true});
+  new MutationObserver(sync).observe(byId('map-comparison-bar'),{attributes:true,attributeFilter:['hidden'],childList:true,characterData:true,subtree:true});
+  new MutationObserver(sync).observe(byId('eras'),{attributes:true,attributeFilter:['aria-pressed','hidden'],childList:true,subtree:true});
+  // Profile and region choices change the label without touching the date.
+  document.addEventListener('change',sync);
+  document.addEventListener('click',()=>setTimeout(sync));
+  for (const source of [earlier,later]) new MutationObserver(sync).observe(source,{attributes:true,childList:true,characterData:true,subtree:true});
+  byId('phone-earlier').addEventListener('click',()=>earlier.click());
+  byId('phone-later').addEventListener('click',()=>later.click());
+  byId('phone-search').addEventListener('click',()=>byId('atlas-search-open').click());
+  const copySource = byId('copy-view-link'), copy = byId('phone-copy-link');
+  new MutationObserver(()=>{ copy.textContent = copySource.textContent; }).observe(copySource,{childList:true,characterData:true,subtree:true});
+  copy.addEventListener('click',()=>copySource.click());
+
+  function showTime(open) {
+    timePanel.hidden = !open;
+    timeButton.setAttribute('aria-expanded',String(open));
+  }
+  function showMenu(open) {
+    menu.hidden = !open;
+    scrim.hidden = !open;
+    menuButton.setAttribute('aria-expanded',String(open));
+    if (open) {
+      showTime(false);
+      byId('phone-menu-close').focus();
+    } else if (menu.contains(document.activeElement)) menuButton.focus();
+  }
+  timeButton.addEventListener('click',()=>showTime(timePanel.hidden));
+  menuButton.addEventListener('click',()=>showMenu(true));
+  byId('phone-menu-close').addEventListener('click',()=>showMenu(false));
+  scrim.addEventListener('click',()=>showMenu(false));
+  // Close the menu once a view or dialog has been chosen from it; the Peoples filters and the
+  // More list stay open to be used.
+  menu.addEventListener('click',event=>{
+    const choice = event.target.closest('.view-controls button,.more-menu :is(button,a)');
+    if (choice && !choice.matches('#people-view,#more-open')) setTimeout(()=>showMenu(false));
+  });
+  document.addEventListener('pointerdown',event=>{
+    if (!timePanel.hidden && !timePanel.contains(event.target) && !bar.contains(event.target)) showTime(false);
+  });
+  document.addEventListener('keydown',event=>{
+    if (event.key!=='Escape') return;
+    if (!menu.hidden) showMenu(false);
+    else if (!timePanel.hidden) { showTime(false); timeButton.focus(); }
+  });
+
+  // In the menu the More list is always shown under its own heading. The header's More script
+  // hides it after any click elsewhere, so keep it showing while the phone layout is on.
+  const more = byId('more-menu');
+  new MutationObserver(()=>{ if (phone.matches && more.hidden) more.hidden = false; })
+    .observe(more,{attributes:true,attributeFilter:['hidden']});
+  const compareBar = byId('map-comparison-bar'), compareLayers = compareBar.querySelector('.map-comparison-layers');
+  const compareGroup = byId('compare-layer-group'), compareHome = document.createComment('comparison layers home');
+  compareLayers.before(compareHome);
+  const syncCompare = ()=>{ compareGroup.hidden = !phone.matches || compareBar.hidden; };
+  new MutationObserver(syncCompare).observe(compareBar,{attributes:true,attributeFilter:['hidden']});
+  let legendHidden = false;
+  function place() {
+    if (phone.matches) {
+      // Peoples filters go just after the view buttons, before the Library & help list.
+      moves.forEach(([element,target])=>target.matches('.view-controls') ? target.after(element) : target.append(element));
+      bar.hidden = false;
+      more.hidden = false;
+      compareGroup.append(compareLayers);
+      document.body.classList.add('phone-app');
+      // The legend starts hidden on phones, where it would cover the map; the Legend tile shows it.
+      // Set directly: the toggle's own handler is attached later in this script.
+      if (!legendHidden && !map.classList.contains('legend-collapsed')) {
+        map.classList.add('legend-collapsed');
+        const toggle = byId('legend-toggle');
+        toggle.setAttribute('aria-expanded','false');
+        toggle.textContent = 'Show legend';
+      }
+      legendHidden = true;
+    } else {
+      moves.forEach(([element],index)=>homes[index].after(element));
+      bar.hidden = true;
+      more.hidden = true;
+      byId('more-open').setAttribute('aria-expanded','false');
+      compareHome.after(compareLayers);
+      showTime(false);
+      showMenu(false);
+      document.body.classList.remove('phone-app');
+    }
+    syncCompare();
+    sync();
+  }
+  phone.addEventListener('change',place);
+  place();
+}
 // The layers menu floats over the map: close it on Escape or a press elsewhere. A press,
 // not a click, because the map turns taps into its own gestures.
 {
