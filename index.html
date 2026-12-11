@@ -124694,7 +124694,8 @@ function placeMapLabelsWhilePanning() {
 }
 let mapNeedsDraw = false;
 function scheduleMap(panOnly = false) {
-  if (!panOnly) mapNeedsDraw = true;
+  // Event listeners pass their event here, so only an explicit true counts as a pan.
+  if (panOnly !== true) mapNeedsDraw = true;
   if (frame) return;
   frame=requestAnimationFrame(() => {
     frame=0;
