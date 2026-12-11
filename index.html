@@ -527,6 +527,10 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
  .rail,.detail{position:relative}
  .panel-toggle{display:block;position:absolute;top:.55rem;right:.5rem;z-index:2;width:1.9rem;height:1.9rem;padding:0;font:inherit;font-size:1.05rem;line-height:1;color:#c9d1cc;background:#131e22;border:1px solid #495a5c;border-radius:.4rem;cursor:pointer}
  .panel-toggle:hover,.panel-toggle:focus-visible{color:var(--gold);border-color:#a68750;background:#2a261c}
+ /* The panels scroll: keep the collapse button in their top corner rather than scrolling it away.
+    The margins put it where it sat before and take back the space it would occupy. Sticky
+    offsets count from inside the panel's 1rem padding, hence the negative top. */
+ .rail>.panel-toggle,.detail>.panel-toggle{position:sticky;top:-.45rem;right:auto;align-self:flex-end;flex:none;margin:-.45rem -.5rem -1.45rem 0}
  .rail h2,.detail h2{padding-right:2.2rem}
  .rail-collapsed .rail{padding:.5rem .35rem}
  .rail-collapsed .rail>:not(#timeline-milestone-panel):not(#rail-toggle),
@@ -582,11 +586,62 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
 .map-popup-summary{white-space:pre-line}
 .map-popup-open{font:inherit;font-size:.82rem;color:var(--ink);background:#172126;border:1px solid #495a5c;border-radius:.42rem;padding:.32rem .6rem;cursor:pointer}
 .map-popup-open:hover,.map-popup-open:focus-visible{border-color:#a68750;color:var(--gold);background:#2a261c}
-.map-orientation{position:absolute;top:auto;right:.7rem;margin-top:.55rem;z-index:1;display:grid;justify-items:end;gap:.35rem;pointer-events:none}
+/* The inset map and scale sit at the map's lower right, above an open journey box, so
+   the zoom and home buttons keep a fixed place at the top right. */
+.map-orientation{position:absolute;right:.7rem;bottom:calc(.55rem + var(--journey-h,0px));z-index:1;display:grid;justify-items:end;align-content:end;gap:.35rem;pointer-events:none}
+@media(min-width:651px){.legend{max-width:calc(100% - 9.2rem)}}
 .map-inset{pointer-events:auto;display:block;width:6.5rem;height:auto;background:#10191eea;border:1px solid #566064;border-radius:.4rem;cursor:pointer;touch-action:manipulation}
 .map-scale{background:#10191eea;border:1px solid #566064;border-radius:.35rem;padding:.18rem .45rem .3rem;font:.78rem/1.2 system-ui,sans-serif;color:var(--ink);text-align:right}
 .map-scale-bar{height:.32rem;border:2px solid var(--ink);border-top:0;margin:.15rem 0 0 auto}
 @media(max-width:650px){.map-inset{display:none}}
+/* Zoom, reset and era-overview icons, stacked under the scale bar. */
+.map-side{position:absolute;top:auto;right:.7rem;margin-top:.55rem;z-index:4;display:grid;justify-items:end;gap:.45rem}
+.map-controls{pointer-events:auto;display:flex;flex-direction:column;background:#10191eea;border:1px solid #566064;border-radius:.45rem;overflow:hidden;box-shadow:0 .2rem .6rem #0007}
+.map-controls button{display:grid;place-items:center;width:2.15rem;height:2.15rem;padding:0;color:var(--ink);background:none;border:0;border-top:1px solid #34444a;font:1.25rem/1 system-ui,sans-serif;cursor:pointer}
+.map-controls button:first-child{border-top:0}
+.map-controls button[hidden]{display:none}
+.map-controls button:hover{background:#22333a;color:var(--gold)}
+.map-controls button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+/* The map's own svg rules (height, aspect ratio, cursor) also match these icons. */
+.map .map-side svg,.map .map-tiles svg{width:1.15rem!important;height:1.15rem!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;cursor:inherit;touch-action:auto}
+.map-controls svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.map-controls svg .dot{fill:currentColor;stroke:none}
+@media(pointer:coarse){.map-controls button{width:44px;height:44px}}
+/* Layers tile: an icon with a caption, opening the layer and map-style menu to its left. */
+/* Layers and Legend tiles, side by side at the map's lower left, above an open journey box.
+   The row spans the map so the menu above it can use the map's height. */
+.map-tiles{position:absolute;left:.65rem;right:.65rem;top:3.4rem;bottom:calc(.55rem + var(--journey-h,0px));z-index:4;display:flex;align-items:flex-end;gap:.4rem;pointer-events:none}
+.map-tiles>*{pointer-events:auto}
+.map-tiles .map-layers{flex-basis:auto}
+.map-tiles .map-layers summary,.map-tiles .map-tile{display:grid;justify-items:center;gap:.12rem;width:auto;min-width:2.15rem;padding:.35rem .3rem .25rem;list-style:none;color:var(--ink);background:#10191eea;border:1px solid #566064;border-radius:.45rem;box-shadow:0 .2rem .6rem #0007;font:.66rem/1.1 system-ui,sans-serif}
+.map-tiles .map-layers summary::-webkit-details-marker{display:none}
+.map-tiles .map-tile{cursor:pointer}
+.map-tiles .map-tile[hidden]{display:none}
+.map-tiles .map-layers summary:hover,.map-tiles .map-layers[open] summary,.map-tiles .map-tile:hover{color:var(--gold);border-color:#a68750}
+.map-tiles .map-tile[aria-expanded=false]{color:#9aa5a2}
+.map-tiles .map-layers summary:focus-visible,.map-tiles .map-tile:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.map-tiles .map-layers svg,.map-tiles .map-tile svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.map-tiles .map-layer-controls{position:absolute;left:0;bottom:3.6rem;width:min(21rem,100%);max-height:calc(100% - 3.6rem);overflow:auto;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:.5rem;padding:.6rem .7rem;background:#10191ef5;border:1px solid #566064;border-radius:.5rem;box-shadow:0 .4rem 1.2rem #000a;font-size:.85rem}
+/* The labels keep the flex layout they had in the toolbar, so long pickers shrink to fit. */
+.map-tiles .map-layer-controls label{display:flex;gap:.3rem;align-items:center;font-size:.85rem;color:var(--ink)}
+.map-tiles .map-layer-controls select{font:inherit;color:var(--ink);background:#18252b;border:1px solid #566465;border-radius:.35rem;padding:.25rem .35rem}
+@media(pointer:coarse){.map-tiles .map-layers summary,.map-tiles .map-tile{min-width:44px;min-height:44px}.map-tiles .map-layer-controls label{min-height:36px}}
+/* The map's toolbar hides its own copy of the fit button; the target icon stands in for it. */
+.map-toolbar #fit-map-record,.map-toolbar #back-map-view{display:none}
+/* Basemap and 2D/3D share one row in the Layers menu. */
+/* Stays at the top of the menu while it scrolls. */
+.clear-layers{position:sticky;top:0;z-index:1;flex:none;box-shadow:0 .15rem .5rem #000a;align-self:flex-end;font:inherit;font-size:.8rem;color:var(--ink);background:#18252b;border:1px solid #566465;border-radius:.35rem;padding:.25rem .6rem;cursor:pointer}
+.clear-layers:hover:not(:disabled),.clear-layers:focus-visible{color:var(--gold);border-color:#a68750}
+.clear-layers:disabled{opacity:.45;cursor:default}
+@media(pointer:coarse){.clear-layers{min-height:40px}}
+.layer-group.map-style>label:has(select){flex:1 1 8rem}
+/* The Legend tile replaces the button under the legend, at every screen width. */
+.map .legend-toggle:not([hidden]){display:none}
+.map.legend-collapsed .legend{display:none}
+@media(min-width:1061px){.legend{bottom:calc(3.75rem + var(--journey-h,0px))}}
+@media(max-width:650px){.map-controls #zoom-in,.map-controls #zoom-out{display:none}.map-controls #reset-map{border-top:0}
+ /* Phone maps can be short: the scale sits beside the Layers and Legend tiles, clear of the buttons. */
+ .map-orientation{right:auto;left:8rem;justify-items:start}}
 .active button small{display:block;color:var(--gold);font-size:.78rem;margin-bottom:.1rem}
 #cluster-clear{margin:.5rem 0 0}
 .active.cluster-list{max-height:min(24rem,45vh)}
@@ -652,45 +707,14 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
 <section class="map with-relief" aria-label="Map of Africa">
 <div class="map-toolbar">
 <button id="back-map-view" type="button" disabled>Back to previous view</button>
-<label>Basemap <select id="basemap" aria-label="Basemap"><option value="standard">Standard</option><option value="satellite">Satellite</option><option value="terrain" selected>Terrain</option></select></label>
-<label>View <select id="projection" aria-label="Map projection"><option value="flat">2D map</option><option value="globe">3D globe</option></select></label>
-<button id="zoom-in" type="button" aria-label="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out">−</button><button id="reset-map" type="button">Reset view</button><button id="copy-view-link" type="button" title="Copy a link that opens this era, date, record and map view">Copy link</button>
+<button id="copy-view-link" type="button" title="Copy a link that opens this era, date, record and map view">Copy link</button>
 <button id="show-liberian-atlantic-route" type="button" hidden>Show full Atlantic route</button>
 <button id="show-maroon-atlantic-routes" type="button" hidden>Show Maroon Atlantic routes</button>
 <button id="fit-map-record" type="button" hidden>Fit route</button>
-<details class="map-layers" id="map-layers">
-<summary id="map-layers-summary">Layers</summary>
-<div class="map-layer-controls">
-<fieldset class="layer-group"><legend>Geography</legend>
-<label><input type="checkbox" id="borders"> Modern borders</label><label><input type="checkbox" id="waterways"> Major African rivers and lakes (modern reference)</label><label><input type="checkbox" id="paleogeography"> Historical geography</label>
-</fieldset>
-<fieldset class="layer-group"><legend>History &amp; movement</legend>
-<label id="political-influence-option" hidden><input id="political-influence" type="checkbox"> Political influence</label>
-<label id="political-period-option" hidden>Political snapshots <select id="political-period">
-  <option value="">Choose a snapshot</option>
-</select></label>
-<label id="people-political-polity-option" hidden>Linked polity <select id="people-political-polity"></select></label>
-<label id="people-political-year-option" hidden>Influence year <input id="people-political-year" type="range" step="1"> <output id="people-political-date" for="people-political-year"></output></label>
-<label id="political-opacity-option" hidden>Political shading <input id="political-opacity" type="range" min="15" max="150" value="100"></label>
-<label><input type="checkbox" id="trade-routes"> Trade routes</label><label id="people-migration-option" hidden><input id="people-migration-layer" type="checkbox"> Migration routes</label>
-<label id="people-connection-option" hidden><input id="people-connection-layer" type="checkbox"> Descent &amp; integration</label>
-<label id="people-influence-option" hidden><input id="people-influence-layer" type="checkbox"> Campaigns &amp; religious influence</label>
-<label id="prehistoric-routes-option" hidden><input id="prehistoric-routes" type="checkbox" checked> Prehistoric connections</label>
-</fieldset>
-<fieldset class="layer-group" id="archaeology-layer-group"><legend>Archaeology</legend>
-<label id="batch-layer-option"><input id="batch-layer" type="checkbox"> Preliminary archaeological records (selected date)</label>
-</fieldset>
-<fieldset class="layer-group"><legend>Display</legend>
-<label id="layer-markers-option"><input id="layer-markers-only" type="checkbox"> Layer markers only</label>
-<label id="hide-unrelated-peoples-option" hidden><input id="hide-unrelated-peoples" type="checkbox"> Hide unrelated peoples</label>
-</fieldset>
-<span id="map-layer-status" class="map-layer-status" role="status" hidden></span>
-</div>
-</details>
 <span id="destination" hidden></span></div>
 <div class="map-date" id="map-date" aria-hidden="true"></div>
 <div class="map-comparison-bar" id="map-comparison-bar" role="status" hidden><span id="map-comparison-label"></span><span class="map-comparison-layers"><label><input type="checkbox" id="compare-layer-rivers"> Rivers &amp; lakes</label><label><input type="checkbox" id="compare-layer-migration"> Migration routes <span id="compare-migration-count"></span></label><label><input type="checkbox" id="compare-layer-trade"> Trade routes <span id="compare-trade-count"></span></label><label><input type="checkbox" id="compare-layer-influence"> Campaigns &amp; religious influence <span id="compare-influence-count"></span></label></span><button type="button" id="map-comparison-back">Back to comparison</button><button type="button" id="map-comparison-exit">Exit comparison</button></div>
-<div class="rail-tip" id="rail-tip" role="tooltip" hidden></div><div class="map-popup" id="map-popup" role="dialog" aria-labelledby="map-popup-title" hidden><button class="map-popup-close" id="map-popup-close" type="button" aria-label="Close popup">×</button><h3 id="map-popup-title"></h3><p class="map-popup-date" id="map-popup-date"></p><p class="map-popup-summary" id="map-popup-summary"></p><div class="map-popup-actions"><button class="map-popup-open" id="map-popup-zoom" type="button" hidden>Zoom in</button><button class="map-popup-open" id="map-popup-open" type="button">Open full record</button></div></div><div class="map-orientation" id="map-orientation"><canvas class="map-inset" id="map-inset" width="260" height="256" aria-label="Overview of Africa. Select a place to move the map there." hidden></canvas><div class="map-scale" id="map-scale" aria-hidden="true" hidden><span id="map-scale-label"></span><div class="map-scale-bar" id="map-scale-bar"></div></div></div>
+<div class="rail-tip" id="rail-tip" role="tooltip" hidden></div><div class="map-popup" id="map-popup" role="dialog" aria-labelledby="map-popup-title" hidden><button class="map-popup-close" id="map-popup-close" type="button" aria-label="Close popup">×</button><h3 id="map-popup-title"></h3><p class="map-popup-date" id="map-popup-date"></p><p class="map-popup-summary" id="map-popup-summary"></p><div class="map-popup-actions"><button class="map-popup-open" id="map-popup-zoom" type="button" hidden>Zoom in</button><button class="map-popup-open" id="map-popup-open" type="button">Open full record</button></div></div><div class="map-side"><div class="map-controls" role="group" aria-label="Map view"><button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button><button id="reset-map" type="button" aria-label="Reset view" title="Reset view: show all of Africa"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.5 10 3.5l7 6M5.2 8v8h3.6v-4.6h2.4V16h3.6V8"/></svg></button><button id="map-fit-record" type="button" aria-label="Zoom to site" title="Zoom to site" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="5.6"/><circle class="dot" cx="10" cy="10" r="1.7"/><path d="M10 1.8v3.1M10 15.1v3.1M1.8 10h3.1M15.1 10h3.1"/></svg></button><button id="map-era-overview" type="button" aria-label="Show era overview" title="Show era overview: all sites in this era, at this zoom" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 5.6V10l3 1.9"/><circle class="dot" cx="3.2" cy="3.4" r="1.3"/><circle class="dot" cx="16.8" cy="3.4" r="1.3"/><circle class="dot" cx="16.8" cy="16.6" r="1.3"/><circle class="dot" cx="3.2" cy="16.6" r="1.3"/></svg></button><button id="map-back-view" type="button" aria-label="Back to previous view" title="Back to previous view" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4 3.5 8l4 4"/><path d="M3.8 8h7.7a4.8 4.8 0 0 1 0 9.6H8"/></svg></button></div></div>
 <span id="map-status" role="status"></span>
 <div id="map-marker-tooltip" class="map-marker-tooltip" aria-hidden="true" hidden></div>
 <div class="map-canvas"><svg viewBox="0 0 650 640" tabindex="0" role="group" aria-label="Historical atlas of Africa" aria-describedby="map-desc">
@@ -805,7 +829,39 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
 </g>
 <g class="water" aria-hidden="true"><text x="22" y="402">ATLANTIC</text><text x="22" y="420">OCEAN</text><text x="520" y="373">INDIAN</text><text x="520" y="391">OCEAN</text></g>
 <g id="markers"></g>
-</svg></div>
+</svg><div class="map-orientation" id="map-orientation"><canvas class="map-inset" id="map-inset" width="260" height="256" aria-label="Overview of Africa. Select a place to move the map there." hidden></canvas><div class="map-scale" id="map-scale" aria-hidden="true" hidden><span id="map-scale-label"></span><div class="map-scale-bar" id="map-scale-bar"></div></div></div><div class="map-tiles"><details class="map-layers" id="map-layers">
+<summary id="map-layers-summary" title="Layers and map style"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 17.5 7 10 11 2.5 7Z"/><path d="M2.5 10.5 10 14.5l7.5-4"/><path d="M2.5 14 10 18l7.5-4"/></svg><span id="map-layers-label">Layers</span></summary>
+<div class="map-layer-controls">
+<button id="clear-layers" class="clear-layers" type="button" disabled>Clear all layers</button>
+<fieldset class="layer-group map-style"><legend>Map style</legend>
+<label>Basemap <select id="basemap" aria-label="Basemap"><option value="standard">Standard</option><option value="satellite">Satellite</option><option value="terrain" selected>Terrain</option></select></label><label>View <select id="projection" aria-label="Map projection"><option value="flat">2D map</option><option value="globe">3D globe</option></select></label>
+</fieldset>
+<fieldset class="layer-group"><legend>Geography</legend>
+<label><input type="checkbox" id="borders"> Modern borders</label><label><input type="checkbox" id="waterways"> Major African rivers and lakes (modern reference)</label><label><input type="checkbox" id="paleogeography"> Historical geography</label>
+</fieldset>
+<fieldset class="layer-group"><legend>History &amp; movement</legend>
+<label id="political-influence-option" hidden><input id="political-influence" type="checkbox"> Political influence</label>
+<label id="political-period-option" hidden>Political snapshots <select id="political-period">
+  <option value="">Choose a snapshot</option>
+</select></label>
+<label id="people-political-polity-option" hidden>Linked polity <select id="people-political-polity"></select></label>
+<label id="people-political-year-option" hidden>Influence year <input id="people-political-year" type="range" step="1"> <output id="people-political-date" for="people-political-year"></output></label>
+<label id="political-opacity-option" hidden>Political shading <input id="political-opacity" type="range" min="15" max="150" value="100"></label>
+<label><input type="checkbox" id="trade-routes"> Trade routes</label><label id="people-migration-option" hidden><input id="people-migration-layer" type="checkbox"> Migration routes</label>
+<label id="people-connection-option" hidden><input id="people-connection-layer" type="checkbox"> Descent &amp; integration</label>
+<label id="people-influence-option" hidden><input id="people-influence-layer" type="checkbox"> Campaigns &amp; religious influence</label>
+<label id="prehistoric-routes-option" hidden><input id="prehistoric-routes" type="checkbox" checked> Prehistoric connections</label>
+</fieldset>
+<fieldset class="layer-group" id="archaeology-layer-group"><legend>Archaeology</legend>
+<label id="batch-layer-option"><input id="batch-layer" type="checkbox"> Preliminary archaeological records (selected date)</label>
+</fieldset>
+<fieldset class="layer-group"><legend>Display</legend>
+<label id="layer-markers-option"><input id="layer-markers-only" type="checkbox"> Layer markers only</label>
+<label id="hide-unrelated-peoples-option" hidden><input id="hide-unrelated-peoples" type="checkbox"> Hide unrelated peoples</label>
+</fieldset>
+<span id="map-layer-status" class="map-layer-status" role="status" hidden></span>
+</div>
+</details><button class="map-tile" id="map-legend-toggle" type="button" aria-controls="legend" aria-expanded="true" title="Hide legend" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="dot" cx="4" cy="5" r="1.3"/><circle class="dot" cx="4" cy="10" r="1.3"/><circle class="dot" cx="4" cy="15" r="1.3"/><path d="M7.8 5h8.7M7.8 10h8.7M7.8 15h8.7"/></svg><span>Legend</span></button></div></div>
 <div class="legend" id="legend"></div>
 <button class="legend-toggle" id="legend-toggle" type="button" aria-controls="legend" aria-expanded="true" hidden>Hide legend</button>
 </section>
@@ -122361,7 +122417,9 @@ function renderMapEntries() {
   fit.hidden = !focus;
   if (focus) fit.textContent = focus.label;
   const active = byId('map-layers').querySelectorAll('label:not([hidden]) input[type="checkbox"]:checked').length;
-  byId('map-layers-summary').textContent = active ? 'Layers ('+active+')' : 'Layers';
+  byId('map-layers-label').textContent = active ? 'Layers ('+active+')' : 'Layers';
+  byId('clear-layers').disabled = !active;
+  byId('map-layers-summary').setAttribute('aria-label',(active ? active+' layers on' : 'Layers')+' · layers and map style');
   const political = byId('political-influence').checked && !byId('political-influence-option').hidden;
   const hasOutline = Boolean(byId('markers').querySelector('.political-area'));
   byId('political-opacity-option').hidden = !political || !hasOutline;
@@ -124219,7 +124277,7 @@ byId('political-period').addEventListener('change',event=>{
   }
 });
 const map = document.querySelector('.map');
-const mapSvg = map.querySelector('svg');
+const mapSvg = map.querySelector('.map-canvas>svg');
 mapSvg.addEventListener('click',event=>{
   if (event.target.closest('.pin-cluster')) return;
   const marker = event.target.closest('.marker[role=button][data-entry]');
@@ -124406,12 +124464,11 @@ const mobileSheet = (()=>{
   head.addEventListener('pointerup',endDrag);
   head.addEventListener('pointercancel',endDrag);
 
-  // Tapping a map marker raises the sheet to show its details. Choosing a timeline item
-  // lowers it again so the map is visible.
+  // Tapping a map marker shows its name in the low sheet, keeping the map in view; tapping
+  // the name raises the sheet for the full record. Choosing a timeline item lowers it again.
   mapSvg.addEventListener('click',event=>{
     if (sheet.hidden || !event.target.closest('.marker[role=button]')) return;
     setPane('details');
-    if (sheet.dataset.state==='peek') setState('half');
   });
   byId('milestones').addEventListener('click',event=>{
     if (!sheet.hidden && event.target.closest('button')) setState('peek');
@@ -127615,6 +127672,61 @@ byId('political-opacity').addEventListener('input',event=>{
 byId('map-layers').addEventListener('toggle',scheduleMap);
 window.addEventListener('resize',scheduleMap);
 byId('zoom-in').addEventListener('click',()=>zoomMap(1.45));
+// The map's overview icon repeats the timeline's overview button, so a reader who chose a
+// pin can bring back the rest of the era's sites without leaving the map. It keeps the zoom.
+{
+  const source = byId('era-overview'), icon = byId('map-era-overview');
+  const sync = ()=>{
+    icon.hidden = source.hidden;
+    icon.disabled = source.disabled;
+    const label = source.textContent.trim();
+    icon.setAttribute('aria-label',label);
+    icon.title = /^Show (era|chapter) overview$/.test(label) ? label + ': all its sites, at this zoom' : label;
+  };
+  new MutationObserver(sync).observe(source,{attributes:true,attributeFilter:['hidden','disabled'],childList:true,characterData:true,subtree:true});
+  sync();
+  icon.addEventListener('click',()=>source.click());
+}
+// The return-arrow icon repeats the toolbar's back button, shown only when there is a view to go back to.
+{
+  const source = byId('back-map-view'), icon = byId('map-back-view');
+  const sync = ()=>{ icon.hidden = source.disabled; };
+  new MutationObserver(sync).observe(source,{attributes:true,attributeFilter:['disabled']});
+  sync();
+  icon.addEventListener('click',()=>source.click());
+}
+// The target icon repeats the toolbar's fit button (zoom to site, fit route, journey stops).
+{
+  const source = byId('fit-map-record'), icon = byId('map-fit-record');
+  const sync = ()=>{
+    icon.hidden = source.hidden;
+    const label = source.textContent.trim() || 'Zoom to site';
+    icon.setAttribute('aria-label',label);
+    icon.title = label;
+  };
+  new MutationObserver(sync).observe(source,{attributes:true,attributeFilter:['hidden'],childList:true,characterData:true,subtree:true});
+  sync();
+  icon.addEventListener('click',()=>source.click());
+}
+// Clear all layers: switch off each layer that is on, as if its box were unticked, so each
+// layer's own handlers run. Map style (basemap, 2D/3D) is left as it is.
+byId('clear-layers').addEventListener('click',()=>{
+  for (const box of byId('map-layers').querySelectorAll('label:not([hidden]) input[type="checkbox"]:checked')) box.click();
+  byId('map-layers-summary').focus();
+});
+// The layers menu floats over the map: close it on Escape or a press elsewhere. A press,
+// not a click, because the map turns taps into its own gestures.
+{
+  const layers = byId('map-layers');
+  document.addEventListener('pointerdown',event=>{
+    if (layers.open && !layers.contains(event.target)) layers.open = false;
+  });
+  layers.addEventListener('keydown',event=>{
+    if (event.key!=='Escape' || !layers.open) return;
+    layers.open = false;
+    byId('map-layers-summary').focus();
+  });
+}
 byId('zoom-out').addEventListener('click',()=>zoomMap(1/1.45));
 byId('reset-map').addEventListener('click',()=>{
   if (globeMode) Object.assign(sphere,{zoom:1,lon:18,lat:5});
@@ -128051,6 +128163,16 @@ shortenMilestones();
     toggle.setAttribute('aria-expanded',String(!collapsed));
     toggle.textContent = collapsed ? 'Show legend' : 'Hide legend';
   });
+  // The Legend tile on the map stands in for this button.
+  const tile = byId('map-legend-toggle');
+  const syncTile = ()=>{
+    tile.hidden = toggle.hidden;
+    tile.setAttribute('aria-expanded',toggle.getAttribute('aria-expanded'));
+    tile.title = toggle.textContent;
+  };
+  new MutationObserver(syncTile).observe(toggle,{attributes:true,attributeFilter:['hidden','aria-expanded'],childList:true});
+  syncTile();
+  tile.addEventListener('click',()=>toggle.click());
 }
 
 function openAtlasFromLocation() {
