@@ -53,7 +53,7 @@ h2,h3{font:1.35rem/1.13 Georgia,serif;margin:0}
 .map.map-gesture .map-canvas>svg{overflow:visible;will-change:transform;transform-origin:50% 50%}
 /* The map area clips the moved map, so map content drawn beyond the edges during a drag
    cannot cover the toolbar or the panels above it. */
-.map-canvas{overflow:hidden}
+.map-canvas{overflow:hidden;position:relative}
 /* The map keeps a drag offset until its next redraw, so a focus outline on the map itself
    would move into view as a stray rectangle. The map panel shows the keyboard focus instead. */
 .map-canvas>svg:focus,.map-canvas>svg:focus-visible{outline:none}
@@ -335,6 +335,18 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
 #journey-panel.journey-overlay .journey-compact{display:block;position:absolute;top:.45rem;right:.55rem;font:inherit;font-size:.78rem;color:#c9d1cc;background:rgba(24,37,43,.85);border:1px solid #566465;border-radius:.35rem;padding:.18rem .5rem;cursor:pointer}
 #journey-panel.journey-overlay .journey-compact:hover,#journey-panel.journey-overlay .journey-compact:focus-visible{color:var(--gold);border-color:#a68750}
 #journey-panel.journey-overlay.compact :is(#journey-description,#journey-guide-key){display:none}
+/* Phones: the journey sits on the map in a smaller box. The title keeps to one line, long
+   stop text scrolls inside the box, and the buttons form one row that scrolls sideways. */
+@media(max-width:650px){
+  #journey-panel.journey-overlay:not([hidden]){left:.35rem;right:.35rem;bottom:.35rem;padding:.45rem .55rem .5rem;max-height:62%}
+  #journey-panel.journey-overlay h2{font-size:.98rem;margin-right:5.4rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #journey-panel.journey-overlay p{font-size:.86rem;line-height:1.36}
+  #journey-panel.journey-overlay #journey-description{max-height:6.9em;overflow:auto}
+  #journey-panel.journey-overlay .journey-controls{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:.1rem}
+  #journey-panel.journey-overlay .journey-controls::-webkit-scrollbar{display:none}
+  #journey-panel.journey-overlay .journey-controls button{flex:none;font-size:.84rem;padding:.38rem .6rem}
+  #journey-panel.journey-overlay .journey-compact{top:.4rem;right:.45rem}
+}
 #journey-panel h2,#guided-journeys h2{margin:.15rem 0 .4rem}
 #journey-panel p,#guided-journeys p{margin:.35rem 0}
 .journey-controls{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
@@ -344,6 +356,8 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
 #guided-journeys::backdrop{background:#000a}
 .dialog-x{position:fixed;z-index:1;display:grid;place-items:center;width:2.4rem;height:2.4rem;padding:0;border:1px solid #566465;border-radius:50%;background:#090e11;color:#f0e9db;font-size:1.45rem;line-height:1;cursor:pointer;box-shadow:0 2px 10px #0008}
 .dialog-x:hover,.dialog-x:focus-visible{border-color:var(--gold);color:var(--gold)}
+/* Phones: dialogs with their own Close button do not need the extra corner button. */
+@media(max-width:650px){dialog:has(form[method=dialog] button)>.dialog-x{display:none}}
 #guided-journeys form{float:right}
 .journey-filters{clear:both;margin:.65rem 0}
 .journey-filters input,.journey-filters select{font:inherit;color:var(--ink);background:#18252b;border:1px solid #566465;border-radius:.35rem;padding:.35rem .55rem}
@@ -464,6 +478,11 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
  body.has-mobile-sheet .map svg{min-height:220px;
   height:calc(100vh - var(--sheet-peek,6.5rem) - var(--phone-map-top,460px));
   height:calc(100svh - var(--sheet-peek,6.5rem) - var(--phone-map-top,460px))}
+ /* During a journey the map fills the screen below its toolbar, so the journey box on the
+    map leaves most of it visible. */
+ body.has-mobile-sheet .map:has(#journey-panel.journey-overlay:not([hidden])) svg{
+  height:calc(100vh - var(--sheet-peek,6.5rem) - 4.2rem);
+  height:calc(100svh - var(--sheet-peek,6.5rem) - 4.2rem)}
 }
 @media(max-width:650px) and (prefers-reduced-motion:reduce){.mobile-sheet{transition:none}}
 /* On tablets and phones the legend sits below the map instead of covering it. */
@@ -126277,8 +126296,8 @@ const guidedJourneys = [
       {entry:'adinkra-cloth-1817',year:1817,text:'Stamped Adinkra motifs on cloth convey ideas and proverbs. The date comes from a surviving object collected at Kumasi.'},
       {entry:'vai-syllabary-early',year:1833,text:'Vai writers developed a syllabary for their language in the nineteenth century.'},
       {entry:'bamum-script-foumban',year:1900,text:'The Bamum court developed and revised a script for records, correspondence and teaching.'},
-      {entry:'bassa-vah-early-print',year:1907,text:'Thomas Flo Lewis helped adapt Bassa Vah for printing, including its notation for tone.'},
       {entry:'nsibidi-cross-river',year:1905,text:'A 1905 report records established use of Nsibidi. Later descriptions show signs used across several media and social settings.'},
+      {entry:'bassa-vah-early-print',year:1907,text:'Thomas Flo Lewis helped adapt Bassa Vah for printing, including its notation for tone.'},
       {entry:'mende-kikakui-writing',year:1917,text:'Mende Kikakui emerged as a syllabary read from right to left.'},
       {entry:'osmanya-somali-writing',year:1921,text:'Osmanya is one of the scripts devised for Somali in the twentieth century.'},
       {entry:'kpelle-syllabary',year:1935,text:'Gbili devised signs for related pairs of Kpelle syllables.'},
@@ -126359,8 +126378,8 @@ const guidedJourneys = [
       {entry:'amazigh-revolts-740s',year:740,text:'Amazigh coalitions challenged Umayyad governors. Kharijite movements helped shape part of the opposition and the political landscape that followed.'},
       {entry:'rustamid-tahert',year:780,branches:['islam-soninke'],text:'Tahert became a center of Ibadi government and exchange. Follow the Soninke branch to see the communities at the other end of Saharan trade connections.'},
       {entry:'fatimid-kutama-ifriqiya',year:909,branches:['islam-fatimid-egypt'],text:'Kutama support helped an Ismaʿili movement overthrow the Aghlabids. The Egypt branch follows the Fatimids east to Cairo.'},
-      {entry:'wargla-mzab-ibadi-settlement',year:1050,text:'Ibadi families helped build communities in the M’Zab. Their oasis settlements show how religious affiliation shaped migration and the built environment.'},
       {entry:'ibn-yasin-sanhaja-reform',year:1039,text:'Among the Juddala and Lamtuna Sanhaja, the Maliki teacher ʿAbd Allah ibn Yasin began the reform movement that became the Almoravids.'},
+      {entry:'wargla-mzab-ibadi-settlement',year:1050,text:'Ibadi families helped build communities in the M’Zab. Their oasis settlements show how religious affiliation shaped migration and the built environment.'},
       {entry:'almoravid-awdaghust-1054',year:1054,branches:['islam-soninke'],text:'The Sanhaja-led Almoravid movement reached Awdaghost. The capture of a caravan town shows political and religious power intersecting with trade. Continue into the Soninke branch to compare this with Wagadu’s merchant communities.'},
       {entry:'tinmal-masmuda-almohads',year:1130,text:'In the High Atlas, Tinmal became a center for the Almohad movement, which drew support from Masmuda communities and their allies.'}
     ]
@@ -127684,6 +127703,30 @@ mapSvg.addEventListener('click',event=>{
   if (!suppressMapTap || (event.pointerType && event.pointerType!=='touch') || event.detail===0) return;
   event.stopImmediatePropagation();
 },true);
+// On touch screens a tap that misses every control goes to the nearest pin within reach.
+// Pins are drawn a few pixels wide, far smaller than a fingertip. A tap on a route line
+// goes to a pin only when the pin is very close.
+{
+  const coarse = matchMedia('(pointer: coarse)');
+  const tappable = '.marker[role=button]:not([data-clustered]),.pin-cluster,.batch-pin';
+  mapSvg.addEventListener('click',event=>{
+    if (event.detail===0 || (event.pointerType!=='touch' && !coarse.matches)) return;
+    if (event.target.closest(tappable+',.map-popup,.people-overview-marker')) return;
+    const reach = event.target.closest('.map-route-action') ? 16 : 24;
+    let nearest, distance = reach;
+    for (const group of byId('markers').querySelectorAll(tappable)) {
+      const pin = group.querySelector('.pin,.people-overview-pin,.pin-cluster-dot') ?? group;
+      const box = pin.getBoundingClientRect();
+      if (!box.width) continue;
+      const gap = Math.hypot(box.left+box.width/2-event.clientX,box.top+box.height/2-event.clientY);
+      if (gap<distance) { distance = gap; nearest = pin; }
+    }
+    if (!nearest) return;
+    event.stopImmediatePropagation();
+    event.preventDefault();
+    nearest.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,clientX:event.clientX,clientY:event.clientY}));
+  },true);
+}
 mapSvg.addEventListener('keydown',event=>{
   if (event.target!==mapSvg) return;
   const offsets={ArrowLeft:[32,0],ArrowRight:[-32,0],ArrowUp:[0,32],ArrowDown:[0,-32]};
@@ -127775,21 +127818,33 @@ async function copyViewLink() {
   copyViewLink.timer = setTimeout(()=>{ button.textContent = 'Copy link'; },2200);
 }
 byId('copy-view-link').addEventListener('click',copyViewLink);
-// The journey box moves over the map on wide screens and stays above it on tablets and phones.
+// The journey box moves over the map on wide screens and phones, and stays above it on
+// tablets. On phones a box above the map pushed the map below the screen at every stop.
 {
   const panel = byId('journey-panel'), home = document.createComment('journey panel home');
   panel.before(home);
-  const narrow = matchMedia('(max-width:1060px)');
+  const narrow = matchMedia('(min-width:651px) and (max-width:1060px)');
+  const phone = matchMedia('(max-width:650px)');
   const place = ()=>{
     if (narrow.matches) {
       home.after(panel);
       panel.classList.remove('journey-overlay');
     } else {
-      map.append(panel);
+      // Phones show the map key below the map, so the box goes on the map area itself.
+      (phone.matches ? map.querySelector('.map-canvas') : map).append(panel);
       panel.classList.add('journey-overlay');
     }
     measure();
   };
+  // Each stop focuses the journey title. On phones, bring the whole map into view with it,
+  // since scrolling only as far as the title left most of the map above the screen.
+  byId('journey-title').addEventListener('focus',()=>{
+    if (!phone.matches || !panel.classList.contains('journey-overlay')) return;
+    // A record sheet raised by an earlier tap would cover the journey box.
+    if (!byId('mobile-sheet').hidden) mobileSheet.setState('peek');
+    requestAnimationFrame(()=>map.scrollIntoView({block:'start'}));
+  });
+  phone.addEventListener('change',place);
   const measure = ()=>{
     map.style.setProperty('--journey-h',journeyOverlayHeight()+'px');
   };
