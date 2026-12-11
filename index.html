@@ -567,7 +567,7 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 </details>
 <span id="destination" hidden></span></div>
 <div class="map-date" id="map-date" aria-hidden="true"></div>
-<div class="map-comparison-bar" id="map-comparison-bar" role="status" hidden><span id="map-comparison-label"></span><span class="map-comparison-layers"><label><input type="checkbox" id="compare-layer-rivers"> Rivers &amp; lakes</label><label><input type="checkbox" id="compare-layer-migration"> Migration routes <span id="compare-migration-count"></span></label><label><input type="checkbox" id="compare-layer-trade"> Trade routes <span id="compare-trade-count"></span></label></span><button type="button" id="map-comparison-back">Back to comparison</button><button type="button" id="map-comparison-exit">Exit comparison</button></div>
+<div class="map-comparison-bar" id="map-comparison-bar" role="status" hidden><span id="map-comparison-label"></span><span class="map-comparison-layers"><label><input type="checkbox" id="compare-layer-rivers"> Rivers &amp; lakes</label><label><input type="checkbox" id="compare-layer-migration"> Migration routes <span id="compare-migration-count"></span></label><label><input type="checkbox" id="compare-layer-trade"> Trade routes <span id="compare-trade-count"></span></label><label><input type="checkbox" id="compare-layer-influence"> Campaigns &amp; religious influence <span id="compare-influence-count"></span></label></span><button type="button" id="map-comparison-back">Back to comparison</button><button type="button" id="map-comparison-exit">Exit comparison</button></div>
 <span id="map-status" role="status"></span>
 <div id="map-marker-tooltip" class="map-marker-tooltip" aria-hidden="true" hidden></div>
 <svg viewBox="0 0 650 640" tabindex="0" role="group" aria-label="Historical atlas of Africa" aria-describedby="map-desc">
@@ -119759,7 +119759,9 @@ function comparisonLayers({start,end,items}) {
   return {
     trade:records.filter(entry=>entry.tradeStops?.length),
     migration:records.filter(entry=>entry.migration && (entry.migration.year===undefined || (entry.migration.year>=start && entry.migration.year<=end))),
-    formerRivers:records.filter(entry=>entry.historicalRiver)
+    formerRivers:records.filter(entry=>entry.historicalRiver),
+    // Campaign, contact and administrative routes; ancestry links stay with the migration layers.
+    influence:records.filter(entry=>['campaign','contact','administration'].includes(entry.demographicRoute?.kind))
   };
 }
 function drawDateComparison(markers) {
@@ -119828,6 +119830,9 @@ function drawDateComparison(markers) {
   if (byId('compare-layer-migration').checked) {
     for (const route of layers.migration) drawTimelineMigration(markers,route,false);
   }
+  if (byId('compare-layer-influence').checked) {
+    for (const route of layers.influence) drawDemographicRoute(markers,route,()=>selectEntry(route.id));
+  }
   const order = {between:0,range:1,start:2,end:3,both:4};
   const focus = comparison.items.find(item=>item.entry.id===comparison.focus);
   const drawOrder = [...comparison.items].filter(item=>item!==focus)
@@ -119886,6 +119891,16 @@ function drawDateComparisonLegend(legend) {
     legend.append(make('small',layers.migration.length ? 'Migration routes from the compared records (schematic)' : 'No migration routes in the compared records'));
     if (layers.migration.some(entry=>entry.migration.tentative)) legend.append(make('small','Dotted arrow: proposed movement'));
   }
+  if (byId('compare-layer-influence').checked) {
+    const kinds = new Set(layers.influence.map(entry=>entry.demographicRoute.kind));
+    if (!kinds.size) legend.append(make('small','No campaign or religious-influence routes in the compared records'));
+    for (const [kind,label] of [['campaign','Military campaign'],['contact','Contact, commerce, pilgrimage or scholarship'],['administration','Administrative influence']]) {
+      if (!kinds.has(kind)) continue;
+      const item = make('small',label+' (schematic, from the compared records)');
+      item.prepend(make('i','','trade-legend religion-route-key '+kind));
+      legend.append(item);
+    }
+  }
   if (comparison.items.some(item=>item.outline)) legend.append(make('small','Faded markers inside the outline: location only, not linked to '+comparison.kingdom.name));
   if (!comparison.shapeCount) {
     // Say which years a chosen kingdom's outlines cover when none matches the dates.
@@ -119934,6 +119949,7 @@ function showDateComparisonOnMap() {
   const layers = comparisonLayers(dateComparison);
   byId('compare-trade-count').textContent = '('+layers.trade.length+')';
   byId('compare-migration-count').textContent = '('+layers.migration.length+')';
+  byId('compare-influence-count').textContent = '('+layers.influence.length+')';
   drawLegend([]);
   // Frame the compared records and outlines.
   const points = dateComparison.items.map(item=>item.entry.center).filter(Boolean);
@@ -119950,7 +119966,7 @@ function exitDateComparison() {
 }
 byId('timeline-compare-map').addEventListener('click',showDateComparisonOnMap);
 byId('map-comparison-exit').addEventListener('click',exitDateComparison);
-for (const id of ['compare-layer-rivers','compare-layer-migration','compare-layer-trade']) {
+for (const id of ['compare-layer-rivers','compare-layer-migration','compare-layer-trade','compare-layer-influence']) {
   byId(id).addEventListener('change',()=>{
     if (!dateComparisonActive()) return;
     drawLegend([]);
