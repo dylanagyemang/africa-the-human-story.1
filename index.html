@@ -128779,15 +128779,58 @@ function showRandomDate() {
   jumpToTimelineRecord(entries.find(entry=>entry.id===stop?.entry),stop?.year ?? target.initial);
 }
 
-// A link to the current view: era, date, selected record, basemap, projection and camera.
+// A link to the current view: era, date, selected record, Peoples profile, guided journey,
+// date comparison, map layers, basemap, projection and camera.
+const linkLayerIds = [...savedLayerIds,'batch-layer'];
+const linkCompareLayers = ['rivers','migration','trade','influence'];
+const linkPeopleFilters = {region:'people-region',browse:'people-browse',family:'people-family',
+  group:'people-group',branch:'people-branch',polity:'people-polity',q:'people-query'};
 function currentViewLink() {
   const url = new URL(location.pathname,location.href);
   const params = url.searchParams;
-  params.set('era',era.id);
-  if (!eraOverview) {
-    params.set('year',String(currentYear()));
-    if (selected && entries.some(entry=>entry.id===selected)) params.set('entry',selected);
+  const comparing = !peopleView && dateComparisonActive();
+  const journey = !peopleView && !comparing && activeJourney;
+  if (peopleView) {
+    params.set('people',profile ? profile.id : 'all');
+    if (profile && profileOverview) params.set('routes','1');
+    else if (profile) params.set('step',slider.value);
+    for (const [name,id] of Object.entries(linkPeopleFilters)) if (byId(id).value) params.set(name,byId(id).value);
+    if (peopleMultiSelect) params.set('pick',[...selectedPeople].join(','));
+    if (byId('political-influence').checked && byId('people-political-polity').value) {
+      params.set('ppolity',byId('people-political-polity').value);
+      params.set('pyear',byId('people-political-year').value);
+    }
+  } else if (journey) {
+    params.set('journey',journey.id);
+    params.set('stop',String(journey.index));
+  } else {
+    params.set('era',era.id);
+    if (!eraOverview) {
+      params.set('year',String(currentYear()));
+      if (selected && entries.some(entry=>entry.id===selected)) params.set('entry',selected);
+    }
+    if (selectedGeography) params.set('geo',selectedGeography.id);
+    if (byId('milestone-topic').value) params.set('topic',byId('milestone-topic').value);
+    if (timelinePane!=='timeline') params.set('pane',timelinePane);
   }
+  if (comparing) {
+    const comparison = dateComparison;
+    params.set('compare',comparison.range ? 'range' : 'dates');
+    params.set('from',String(comparison.start));
+    params.set('to',String(comparison.end));
+    if (comparison.regionFilter) params.set('cregion',comparison.regionFilter);
+    if (comparison.kingdom) params.set('kingdom',comparison.kingdom.id);
+    if (comparison.focus) params.set('focus',comparison.focus);
+    const compareLayers = linkCompareLayers.filter(name=>byId('compare-layer-'+name).checked);
+    if (compareLayers.length) params.set('clayers',compareLayers.join(','));
+  }
+  // Layers are listed only when they differ from a fresh visit. During a journey the link keeps
+  // the reader's own layers; the journey turns on its own layers when the link opens.
+  const journeyOnly = new Set(journey ? journeyLayerIds.filter(id=>!journey.layerSettings.includes(id)) : []);
+  const layers = linkLayerIds.filter(id=>byId(id).checked && !journeyOnly.has(id));
+  const defaults = linkLayerIds.filter(id=>byId(id).defaultChecked);
+  if (layers.join()!==defaults.join()) params.set('layers',layers.join(','));
+  if (byId('political-opacity').value!==byId('political-opacity').defaultValue) params.set('shade',byId('political-opacity').value);
   if (baseSelect.value!=='terrain') params.set('basemap',baseSelect.value);
   const round = (value,places)=>String(Math.round(value*10**places)/10**places);
   if (dimensionSelect.value==='globe') {
@@ -128801,6 +128844,93 @@ function currentViewLink() {
     params.set('lat',round(40-flat.y/8.2,2));
   }
   return url.href;
+}
+// Layer settings from a link, applied before the view so the first drawing uses them.
+function applyLinkedLayers(params) {
+  if (params.has('layers')) {
+    const on = new Set(params.get('layers').split(','));
+    for (const id of linkLayerIds) byId(id).checked = on.has(id);
+    map.classList.toggle('show-borders',byId('borders').checked);
+  }
+  const shade = Number(params.get('shade'));
+  if (params.has('shade') && shade>=15 && shade<=150) {
+    byId('political-opacity').value = String(shade);
+    map.style.setProperty('--political-fill',shade/100);
+  }
+  if (params.has('clayers')) {
+    const on = new Set(params.get('clayers').split(','));
+    for (const name of linkCompareLayers) byId('compare-layer-'+name).checked = on.has(name);
+  }
+}
+// A Peoples view from a link: filters, then the profile or the overview.
+function openLinkedPeople(params) {
+  const id = params.get('people');
+  const person = people.find(item=>item.id===id);
+  if (id!=='all' && !person) return false;
+  // The Timeline behind the Peoples view opens where a fresh visit does.
+  showHomeEra();
+  for (const [name,control] of Object.entries(linkPeopleFilters)) {
+    if (!params.has(name)) continue;
+    const field = byId(control);
+    if (field.tagName==='SELECT' && ![...field.options].some(option=>option.value===params.get(name))) continue;
+    field.value = params.get(name);
+    if (name!=='q') updatePeopleFilters();
+  }
+  if (params.has('pick')) {
+    peopleMultiSelect = true;
+    selectedPeople.clear();
+    for (const pick of params.get('pick').split(',')) if (people.some(item=>item.id===pick)) selectedPeople.add(pick);
+    byId('people-multi-select').setAttribute('aria-pressed','true');
+    renderPeopleSelectionCount();
+  }
+  if (person) {
+    const step = Number(params.get('step'));
+    openProfile(person,Number.isInteger(step) && step>=0 && step<person.chapters.length ? step : undefined);
+    if (params.get('routes')==='1') profileOverview = true;
+  } else {
+    openPeopleOverview();
+  }
+  const polity = byId('people-political-polity');
+  if (params.has('ppolity')) {
+    render();
+    if ([...polity.options].some(option=>option.value===params.get('ppolity'))) {
+      polity.value = params.get('ppolity');
+      peoplePoliticalLayers();
+      if (params.has('pyear')) byId('people-political-year').value = params.get('pyear');
+    }
+  }
+  render();
+  return true;
+}
+// A date comparison from a link: fills the Compare dates form and shows the result on the map.
+function openLinkedComparison(params) {
+  const year = name=>{
+    const value = params.get(name);
+    return value && /^-?\d+$/.test(value) ? Number(value) : undefined;
+  };
+  const start = year('from'), end = year('to');
+  if (start===undefined || end===undefined) return;
+  fillComparisonFilters();
+  byId('timeline-compare-mode').value = params.get('compare')==='dates' ? 'dates' : 'range';
+  for (const [field,value] of [['start',start],['end',end]]) {
+    byId('timeline-compare-'+field).value = Math.abs(value);
+    byId('timeline-compare-'+field+'-era').value = value<0 ? 'BCE' : 'CE';
+  }
+  const region = byId('timeline-compare-region');
+  region.value = [...region.options].some(option=>option.value===params.get('cregion')) ? params.get('cregion') : '';
+  const kingdom = params.get('kingdom');
+  if (kingdom && comparisonKingdoms().some(item=>item.id===kingdom)) {
+    byId('timeline-compare-kingdom').value = kingdom;
+    fillKingdomOptions();
+    byId('timeline-compare-kingdom').value = kingdom;
+  }
+  comparisonEra = era.id;
+  comparisonDateSource = '';
+  renderTimelineComparison();
+  if (!lastComparison) return;
+  showDateComparisonOnMap();
+  const focus = params.get('focus');
+  if (focus && dateComparison.items.some(item=>item.entry.id===focus)) showComparisonRecord(focus);
 }
 function applyLinkedMapView(params) {
   const basemap = params.get('basemap');
@@ -129127,6 +129257,19 @@ shortenMilestones();
 function openAtlasFromLocation() {
   const url = new URL(location.href);
   const params = url.searchParams;
+  applyLinkedLayers(params);
+  if (params.has('people') && openLinkedPeople(params)) {
+    applyLinkedMapView(params);
+    return;
+  }
+  const linkedJourney = guidedJourneys.find(journey=>journey.id===params.get('journey'));
+  if (linkedJourney) {
+    const stop = Number(params.get('stop'));
+    startJourneyAt(linkedJourney,Number.isInteger(stop) && stop>=0 && stop<linkedJourney.stops.length ? stop : 0);
+    if (params.has('compare')) openLinkedComparison(params);
+    applyLinkedMapView(params);
+    return;
+  }
   const entry = entries.find(record=>record.id===params.get('entry'));
   const requestedEra = eras.find(item=>item.id===params.get('era'));
   const date = params.get('year');
@@ -129149,6 +129292,19 @@ function openAtlasFromLocation() {
     } else if (target.start<=year && year<=target.end) {
       setYear(year===0 ? 1 : year);
     }
+    const pane = params.get('pane');
+    if (pane && pane!==timelinePane && [...byId('timeline-tabs').children].some(button=>button.dataset.pane===pane)) setTimelinePane(pane);
+    const topic = byId('milestone-topic');
+    if (params.has('topic') && [...topic.options].some(option=>option.value===params.get('topic'))) {
+      topic.value = params.get('topic');
+      topic.dispatchEvent(new Event('change',{bubbles:true}));
+    }
+    const feature = geographicFeatures.find(item=>item.id===params.get('geo'));
+    if (feature) {
+      selectedGeography = feature;
+      render();
+    }
+    if (params.has('compare')) openLinkedComparison(params);
     applyLinkedMapView(params);
     return;
   }
