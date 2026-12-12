@@ -107,10 +107,11 @@ h2,h3{font:1.35rem/1.13 Georgia,serif;margin:0}
 footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 @media(min-width:790px) and (max-width:1060px){.atlas{grid-template-columns:minmax(150px,.8fr) minmax(0,2fr) minmax(195px,1fr)}.rail,.detail{padding:.75rem}.map svg{height:clamp(380px,57vh,560px)}.detail .active button{padding:.32rem .44rem}}
 @media(max-width:789px){.atlas{grid-template-columns:minmax(150px,1fr) minmax(0,2.5fr)}.detail{grid-column:1/-1}.map svg{height:clamp(390px,55vh,620px)}}
-@media(max-width:650px){.mast p{display:none}.eras{grid-template-columns:repeat(3,minmax(0,1fr))}.era{min-height:3.6rem;padding:.35rem;font-size:.87rem}.atlas{grid-template-columns:1fr}.timeline{grid-row:1}.map{grid-row:2}.map svg{height:auto;min-height:330px}.detail{grid-row:3}.rail{grid-row:4}.legend{font-size:.69rem}}
+/* Phones and tablets: screens up to 1060px wide, and touch screens under 500px tall (a phone turned sideways). */
+@media (max-width:1060px), (max-height:500px) and (pointer:coarse){.mast p{display:none}.eras{grid-template-columns:repeat(3,minmax(0,1fr))}.era{min-height:3.6rem;padding:.35rem;font-size:.87rem}.atlas{grid-template-columns:1fr}.timeline{grid-row:1}.map{grid-row:2}.map svg{height:auto;min-height:330px}.detail{grid-row:3}.rail{grid-row:4}.legend{font-size:.69rem}}
 [hidden]{display:none!important}
 .view-controls{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.3rem}
-@media(max-width:650px){.mast{flex-wrap:wrap;gap:.65rem}.view-controls{justify-content:flex-start}}
+@media (max-width:1060px), (max-height:500px) and (pointer:coarse){.mast{flex-wrap:wrap;gap:.65rem}.view-controls{justify-content:flex-start}}
 .view-controls :is(button,a),.profile-link,.profile-trail button{background:#131e22;border:1px solid #566465;border-radius:.42rem;padding:.43rem .68rem}
 .view-controls a{color:inherit;text-decoration:none}
 .view-controls a:hover,.view-controls button[aria-pressed=true],.profile-link:hover,.profile-trail button:hover{color:var(--gold);border-color:#9c8250;background:#30291c}
@@ -338,7 +339,7 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
 #journey-panel.journey-overlay.compact :is(#journey-description,#journey-guide-key){display:none}
 /* Phones: the journey sits on the map in a smaller box. The title keeps to one line, long
    stop text scrolls inside the box, and the buttons form one row that scrolls sideways. */
-@media(max-width:650px){
+@media (max-width:1060px), (max-height:500px) and (pointer:coarse){
   #journey-panel.journey-overlay:not([hidden]){left:.35rem;right:.35rem;bottom:.35rem;padding:.45rem .55rem .5rem;max-height:62%}
   #journey-panel.journey-overlay h2{font-size:.98rem;margin-right:5.4rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #journey-panel.journey-overlay p{font-size:.86rem;line-height:1.36}
@@ -358,8 +359,8 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
 .dialog-x{position:fixed;z-index:1;display:grid;place-items:center;width:2.4rem;height:2.4rem;padding:0;border:1px solid #566465;border-radius:50%;background:#090e11;color:#f0e9db;font-size:1.45rem;line-height:1;cursor:pointer;box-shadow:0 2px 10px #0008}
 .dialog-x:hover,.dialog-x:focus-visible{border-color:var(--gold);color:var(--gold)}
 /* Phones: dialogs with their own Close button do not need the extra corner button. */
-@media(max-width:650px){dialog:has(form[method=dialog] button)>.dialog-x{display:none}}
-@media(max-width:650px){
+@media (max-width:1060px), (max-height:500px) and (pointer:coarse){dialog:has(form[method=dialog] button)>.dialog-x{display:none}}
+@media (max-width:1060px), (max-height:500px) and (pointer:coarse){
  :is(#books,#atlas-search,#batch-catalog,#guided-journeys,#timeline-compare,#shortcuts,#atlas-feedback){box-sizing:border-box;width:calc(100vw - 1rem)!important;max-width:none!important;max-height:calc(100dvh - 1rem)!important;margin:auto;padding:1rem 1rem 1.25rem;border-radius:1rem;overflow:auto;overscroll-behavior:contain}
  :is(#books,#atlas-search,#batch-catalog,#guided-journeys,#timeline-compare,#shortcuts,#atlas-feedback) h2{margin:.2rem 0 .85rem;font-size:1.35rem;line-height:1.2}
  :is(#books,#atlas-search,#batch-catalog,#guided-journeys,#timeline-compare,#shortcuts,#atlas-feedback) form[method=dialog] button{min-height:40px;padding:.35rem .9rem;font:inherit;font-size:.9rem;color:var(--ink);background:#18252b;border:1px solid #566465;border-radius:2rem;cursor:pointer}
@@ -437,10 +438,10 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
 /* Dragging the map pans it: never start a text selection on map labels. */
 .map svg{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .map-layers{flex-basis:auto}
-@media(min-width:651px){.map svg{height:auto;aspect-ratio:650/640;max-height:clamp(380px,calc(100vh - 8.5rem),880px)}}
+@media (min-width:1061px) and (min-height:501px), (min-width:1061px) and (pointer:fine){.map svg{height:auto;aspect-ratio:650/640;max-height:clamp(380px,calc(100vh - 8.5rem),880px)}}
 .active{display:grid;max-height:12rem}
 .active button{text-align:left}
-@media(max-width:650px){
+@media (max-width:1060px), (max-height:500px) and (pointer:coarse){
  .mast{gap:.45rem;padding:.5rem 0 .4rem}
  .brand{font-size:1.4rem}
  .view-controls{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
@@ -467,7 +468,7 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
 /* Phones: the record details and the timeline list share a bottom sheet over the page.
    --sheet-peek is the collapsed height, measured from the sheet header by script. */
 .mobile-sheet{display:none}
-@media(max-width:650px){
+@media (max-width:1060px), (max-height:500px) and (pointer:coarse){
  body.has-mobile-sheet{padding-bottom:var(--sheet-peek,6.5rem)}
  .mobile-sheet{display:flex;flex-direction:column;position:fixed;left:0;right:0;bottom:0;z-index:40;height:88vh;height:88dvh;
   background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:1rem 1rem 0 0;box-shadow:0 -.5rem 1.5rem #000a;
@@ -503,7 +504,7 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
   height:calc(100vh - var(--sheet-peek,6.5rem) - 4.2rem);
   height:calc(100svh - var(--sheet-peek,6.5rem) - 4.2rem)}
 }
-@media(max-width:650px) and (prefers-reduced-motion:reduce){.mobile-sheet{transition:none}}
+@media (max-width:1060px) and (prefers-reduced-motion:reduce), (max-height:500px) and (pointer:coarse) and (prefers-reduced-motion:reduce){.mobile-sheet{transition:none}}
 /* On tablets and phones the legend sits below the map instead of covering it. */
 @media(max-width:1060px){
  .legend{position:static;width:auto;max-width:none;border-radius:0;border-top:1px solid var(--line);padding:.45rem .65rem}
@@ -630,11 +631,11 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
 /* The inset map and scale sit at the map's lower right, above an open journey box, so
    the zoom and home buttons keep a fixed place at the top right. */
 .map-orientation{position:absolute;right:.7rem;bottom:calc(.55rem + var(--journey-h,0px));z-index:1;display:grid;justify-items:end;align-content:end;gap:.35rem;pointer-events:none}
-@media(min-width:651px){.legend{max-width:calc(100% - 9.2rem)}}
+@media (min-width:1061px) and (min-height:501px), (min-width:1061px) and (pointer:fine){.legend{max-width:calc(100% - 9.2rem)}}
 .map-inset{pointer-events:auto;display:block;width:6.5rem;height:auto;background:#10191eea;border:1px solid #566064;border-radius:.4rem;cursor:pointer;touch-action:manipulation}
 .map-scale{background:#10191eea;border:1px solid #566064;border-radius:.35rem;padding:.18rem .45rem .3rem;font:.78rem/1.2 system-ui,sans-serif;color:var(--ink);text-align:right}
 .map-scale-bar{height:.32rem;border:2px solid var(--ink);border-top:0;margin:.15rem 0 0 auto}
-@media(max-width:650px){.map-inset{display:none}}
+@media (max-width:1060px), (max-height:500px) and (pointer:coarse){.map-inset{display:none}}
 /* Zoom, reset and era-overview icons, stacked under the scale bar. */
 .map-side{position:absolute;top:auto;right:.7rem;margin-top:.55rem;z-index:4;display:grid;justify-items:end;gap:.45rem}
 .map-controls{pointer-events:auto;display:flex;flex-direction:column;background:#10191eea;border:1px solid #566064;border-radius:.45rem;overflow:hidden;box-shadow:0 .2rem .6rem #0007}
@@ -678,7 +679,7 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
 /* Phones: the map fills the screen. A floating bar shows the era and date and opens the time
    controls; the menu holds the header, Peoples filters and credits. body.phone-app is set by script. */
 .phone-bar,.phone-time-panel,.phone-menu,.phone-scrim{display:none}
-@media(max-width:650px){
+@media (max-width:1060px), (max-height:500px) and (pointer:coarse){
  body.phone-app{--phone-float-top:calc(env(safe-area-inset-top,0px) + 4.1rem);height:100vh;height:100dvh;padding-bottom:0;overflow:hidden;overscroll-behavior:none}
  html:has(body.phone-app){overflow:hidden;height:100%}
  body.phone-app .map{position:fixed;inset:0;z-index:1;margin:0;border:0;border-radius:0}
@@ -756,7 +757,7 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
 .map .legend-toggle:not([hidden]){display:none}
 .map.legend-collapsed .legend{display:none}
 @media(min-width:1061px){.legend{bottom:calc(3.75rem + var(--journey-h,0px))}}
-@media(max-width:650px){.map-controls #zoom-in,.map-controls #zoom-out{display:none}
+@media (max-width:1060px), (max-height:500px) and (pointer:coarse){.map-controls #zoom-in,.map-controls #zoom-out{display:none}
  /* Phone maps can be short: the scale sits beside the Layers and Legend tiles, clear of the buttons. */
  .map-orientation{right:auto;left:8rem;justify-items:start}}
 .active button small{display:block;color:var(--gold);font-size:.78rem;margin-bottom:.1rem}
@@ -121034,14 +121035,18 @@ function showDateComparisonOnMap() {
   byId('compare-migration-count').textContent = '('+layers.migration.length+')';
   byId('compare-influence-count').textContent = '('+layers.influence.length+')';
   drawLegend([]);
-  // Frame the compared records and outlines.
-  const points = dateComparison.items.map(item=>item.entry.center).filter(Boolean);
-  for (const shape of shapes) {
-    for (const [,,ring] of [...shape.first,...shape.second,...(shape.peak?.zones ?? [])]) points.push(...ring);
-  }
-  if (points.length) fitMapRecord({points,label:'Fit comparison'});
+  const fit = comparisonFitFocus();
+  if (fit) fitMapRecord(fit);
   else scheduleMap();
   syncMapPlayer();
+}
+// Frame the compared records and outlines.
+function comparisonFitFocus() {
+  const points = dateComparison.items.map(item=>item.entry.center).filter(Boolean);
+  for (const shape of dateComparison.shapes ?? []) {
+    for (const [,,ring] of [...shape.first,...shape.second,...(shape.peak?.zones ?? [])]) points.push(...ring);
+  }
+  return points.length ? {label:'Fit comparison',points} : undefined;
 }
 function exitDateComparison() {
   stopEventPlay();
@@ -125009,7 +125014,7 @@ const mobileSheet = (()=>{
     panel.before(marker);
     return marker;
   });
-  const phone = matchMedia('(max-width:650px)');
+  const phone = matchMedia('(max-width:1060px), (max-height:500px) and (pointer:coarse)');
   const states = ['peek','half','full'];
   const offsets = ()=>{
     const height = sheet.offsetHeight;
@@ -125624,6 +125629,12 @@ function peopleOverviewFocus() {
 }
 
 function currentMapFocus() {
+  // In a date comparison the fit button frames the record opened from it, or else the comparison,
+  // even when the comparison was started from an era overview.
+  if (dateComparisonActive() && !peopleView) {
+    const record = entries.find(entry=>entry.id===dateComparison.focus);
+    return (record && mapFocusForRecord(record)) || comparisonFitFocus();
+  }
   if (peopleOverview) {
     const event = groupEventList[activeGroupEvent];
     return event ? mapFocusForRecord(event.chapter ?? event.entry,event.chapter) : peopleOverviewFocus();
@@ -128499,7 +128510,7 @@ byId('clear-layers').addEventListener('click',()=>{
 // Phones: the map fills the screen. The header, eras and time controls move into a floating
 // bar, its time panel and a menu, and go back to their places on wider screens.
 {
-  const phone = matchMedia('(max-width:650px)');
+  const phone = matchMedia('(max-width:1060px), (max-height:500px) and (pointer:coarse)');
   const bar = byId('phone-bar'), timePanel = byId('phone-time-panel'), timeButton = byId('phone-time');
   const menu = byId('phone-menu'), menuButton = byId('phone-menu-open'), scrim = byId('phone-scrim');
   const moves = [[byId('eras'),timePanel],[document.querySelector('.timeline'),timePanel],
@@ -128841,8 +128852,9 @@ byId('copy-view-link').addEventListener('click',copyViewLink);
 {
   const panel = byId('journey-panel'), home = document.createComment('journey panel home');
   panel.before(home);
-  const narrow = matchMedia('(min-width:651px) and (max-width:1060px)');
-  const phone = matchMedia('(max-width:650px)');
+  // Tablets use the phone layout, so no screen keeps the journey box above the map any more.
+  const narrow = matchMedia('not all');
+  const phone = matchMedia('(max-width:1060px), (max-height:500px) and (pointer:coarse)');
   const place = ()=>{
     if (narrow.matches) {
       home.after(panel);

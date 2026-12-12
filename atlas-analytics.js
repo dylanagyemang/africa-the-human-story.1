@@ -46,7 +46,7 @@
   // The prompt is a slim bar: full width on phones, centred at the bottom on wider screens,
   // so it covers as little of the map and side panels as possible.
   const compact = !settings;
-  const phone = matchMedia('(max-width: 650px)').matches;
+  const phone = matchMedia('(max-width: 1060px), (max-height: 500px) and (pointer: coarse)').matches;
   if (!settings) {
     panel.setAttribute('aria-label', 'Optional analytics');
     panel.style.cssText = phone
