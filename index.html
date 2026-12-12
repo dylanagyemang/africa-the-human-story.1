@@ -584,6 +584,14 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
 .pin-cluster circle{fill:#1b2a30;stroke:#f1ca78;stroke-width:1.5;vector-effect:non-scaling-stroke}
 .pin-cluster:hover circle,.pin-cluster:focus-visible circle{fill:#30291c}
 .people-cluster circle{stroke:var(--people-color,#f1ca78);stroke-width:2.5}
+/* Approximate locations at close zoom: a blurred ring, with the pin itself faded and hollow. */
+.approx-ring,.approx-legend{display:none}
+.map.show-approximate-rings .approx-legend{display:inline}
+.map.show-approximate-rings .marker[data-approximate] .approx-ring{display:inline;fill:currentColor;fill-opacity:.08;stroke:currentColor;stroke-opacity:.9;stroke-width:5px;vector-effect:non-scaling-stroke;filter:blur(var(--approx-blur,1.6px));pointer-events:none}
+.map.show-approximate-rings .marker[data-approximate] .pin{fill-opacity:.2}
+.map.show-approximate-rings .marker[data-approximate]:not([aria-pressed=true]):not(:focus-visible) .pin{stroke:currentColor;stroke-opacity:.8}
+.people-spread-anchor circle{fill:rgba(11,20,27,.2)}
+.people-spread-anchor:hover circle,.people-spread-anchor:focus-visible circle{fill:rgba(48,41,28,.7)}
 .people-overview-marker[data-spread] .people-overview-leader{stroke-width:1.2px;vector-effect:non-scaling-stroke;opacity:.75}
 .people-cluster .map-label{font:600 calc(15px * var(--map-label-scale, 1)) Georgia,serif;text-anchor:start;dominant-baseline:auto}
 .pin-cluster text{font-family:system-ui,sans-serif;font-weight:600;fill:#fff3dc;text-anchor:middle;dominant-baseline:central;pointer-events:none}
@@ -118728,6 +118736,7 @@ function drawLegend(active) {
     if(markers.some(entry=>entry.pinEra===era.id)) legend.append(make('small','● Historical geography study sites (approximate)'));
     if (era.id === 'kingdoms' && markers.some(entry=>entry.plantRemains)) legend.append(make('small','◆ Plant remains'));
     if(markers.length) legend.append(make('small','Approximate locations'));
+    if(markers.some(approximateLocation)) legend.append(make('small','◌ Soft ring · location approximate at this scale','approx-legend'));
   }
   const evidenceKeys = {dna:'▲ Ancient DNA',provenance:'◆ Material provenance',tradition:'■ Archaeological traditions',water:'◎ Water corridors'};
   for (const [kind,label] of Object.entries(evidenceKeys)) {
@@ -119096,6 +119105,18 @@ function majorMapLabel(entry) {
   }
   return majorLabelCache.get(entry.id);
 }
+// A record's location line ends with a qualifier after " · " when the pin is not the place
+// itself: "regional reference", "approximate", "schematic", "present-day Ghana" and so on.
+// Qualifiers that name the actual site ("site reference", "locality reference") keep a solid pin.
+const approximateLocationCache = new Map();
+function approximateLocation(entry) {
+  if (!approximateLocationCache.has(entry.id)) {
+    const qualifier = (entry.region || '').split(' · ').slice(1).join(' · ');
+    const precise = /^(site|site-complex|sediment-core|locality) reference$|^reference site$/i.test(qualifier.trim());
+    approximateLocationCache.set(entry.id,!precise && /approximate|regional|broad|schematic|study area|area reference|model|present-day|tradition|reference/i.test(qualifier));
+  }
+  return approximateLocationCache.get(entry.id);
+}
 function drawMarker(entry, opacity = 1, legacy = false, overviewPoint) {
   const point = mapPoint(...entry.center);
   if (!point) return;
@@ -119132,6 +119153,12 @@ function drawMarker(entry, opacity = 1, legacy = false, overviewPoint) {
     group.append(svg('rect',{class:'pin',x:x-half,y:y-half,width:2*half,height:2*half,transform:'rotate(45 '+x+' '+y+')'}));
   } else {
     group.append(svg('circle',{class:'pin',cx:x,cy:y,r:5*scale}));
+  }
+  // Close in, an approximate location shows as a soft ring rather than a precise point.
+  if (approximateLocation(entry)) {
+    group.dataset.approximate = '';
+    group.prepend(svg('circle',{class:'approx-ring',cx:x,cy:y,r:18*scale,'aria-hidden':'true'}));
+    if (group.hasAttribute('aria-label')) group.setAttribute('aria-label',entry.name + ' (approximate location)');
   }
   const labelOffset = (showHalo ? rx : 5*scale) + 6;
   const labelOnLeft = !globeMode && !map.classList.contains('zoomed') && x > 610;
@@ -122550,7 +122577,35 @@ function clusterPeoplePins(zoom,scaleKey,ctm,measure) {
   for (const cluster of groups) {
     if (cluster.members.length<minimum) continue;
     if (peopleSpread && cluster.members.some(({person})=>peopleSpread.ids.has(person.id))) {
+      // A hollow ring stays where the bubble was. Selecting it folds the group back.
+      const point = new DOMPoint(cluster.x,cluster.y).matrixTransform(matrix);
+      const ids = cluster.members.map(({person})=>person.id);
+      const name = cluster.key.startsWith('family:') ? languageFamilies[cluster.key.slice(7)][0]
+        : cluster.key==='peoples' ? 'Peoples' : languageGroups[cluster.key];
+      const colours = new Map();
+      for (const {person} of cluster.members) colours.set(peopleColor(person),(colours.get(peopleColor(person)) ?? 0)+1);
+      const summary = name + ' · ' + cluster.members.length + ' peoples\nSelect to fold them back together';
+      const anchor = svg('g',{class:'pin-cluster people-cluster people-spread-anchor',tabindex:0,role:'button',
+        'aria-label':'Fold the ' + cluster.members.length + ' ' + name + ' peoples back together'});
+      anchor.dataset.summary = summary;
+      anchor.style.setProperty('--people-color',[...colours].sort((a,b)=>b[1]-a[1])[0][0]);
+      anchor.append(svg('circle',{class:'pin-cluster-dot',cx:point.x,cy:point.y,r:9*unit}));
+      const collapse = ()=>{
+        hideMapMarkerTooltip();
+        for (const id of ids) peopleSpread?.ids.delete(id);
+        if (!peopleSpread?.ids.size) peopleSpread = undefined;
+        peopleClusterCache = undefined;
+        scheduleMap();
+      };
+      anchor.addEventListener('click',collapse);
+      anchor.addEventListener('keydown',event=>{
+        if (event.key==='Enter' || event.key===' ') { event.preventDefault(); collapse(); }
+      });
+      // Added before the fanned markers so they and their leader lines draw on top.
+      layer.append(anchor);
       spreadPeopleCluster(cluster,unit,matrix);
+      boxes.push({left:cluster.x-9,right:cluster.x+9,top:cluster.y-9,bottom:cluster.y+9});
+      cached.push({node:anchor,size:9,x:ctm ? (cluster.x-ctm.e)/ctm.a : 0,y:ctm ? (cluster.y-ctm.f)/ctm.d : 0});
       continue;
     }
     const count = cluster.members.length, radiusPx = size(cluster);
@@ -122644,6 +122699,9 @@ function placeMapLabels() {
   setMapLabelScale();
   const zoom = globeMode ? sphere.zoom : flat.zoom;
   map.classList.toggle('show-local-labels',zoom>=2);
+  map.classList.toggle('show-approximate-rings',zoom>=(globeMode ? 6 : 12));
+  // The flat map scales its drawing with the zoom, so the ring's blur is scaled back down.
+  mapSvg.style.setProperty('--approx-blur',(globeMode ? 1.6 : 1.6/flat.zoom)+'px');
   // Measure everything before changing any label: measuring after each change forces a
   // fresh layout per label, which made panning slow in the busier eras.
   const viewport = mapViewportRect();
@@ -125129,7 +125187,24 @@ function drawSphere(texture) {
   const tw = texture.width, th = texture.height;
   const lon = sphere.lon*rad, lat = sphere.lat*rad;
   const sinLat = Math.sin(lat), cosLat = Math.cos(lat);
-  for (let i=0;i<pixels.length;i++) {
+  // Zoomed in, one texture pixel covers several screen pixels: blend the four nearest
+  // texture pixels so the image softens instead of breaking into blocks.
+  if (sphere.zoom>5) {
+    for (let i=0;i<pixels.length;i++) {
+      const phi = Math.asin(Math.max(-1,Math.min(1,ny[i]*cosLat+z[i]*sinLat)));
+      const lambda = lon+Math.atan2(nx[i],z[i]*cosLat-ny[i]*sinLat);
+      const fx = (lambda/(2*Math.PI)+.5)*tw-.5, fy = (.5-phi/Math.PI)*th-.5;
+      const x = Math.floor(fx), y = Math.floor(fy), ax = fx-x, ay = fy-y;
+      let x0 = x%tw;
+      if (x0<0) x0 += tw;
+      const x1 = x0+1===tw ? 0 : x0+1;
+      const y0 = Math.max(0,Math.min(th-1,y)), y1 = Math.max(0,Math.min(th-1,y+1));
+      const c00 = source[y0*tw+x0], c10 = source[y0*tw+x1], c01 = source[y1*tw+x0], c11 = source[y1*tw+x1];
+      const w00 = (1-ax)*(1-ay), w10 = ax*(1-ay), w01 = (1-ax)*ay, w11 = ax*ay, shade = .64+.36*z[i];
+      const channel = shift=>((c00>>>shift & 255)*w00+(c10>>>shift & 255)*w10+(c01>>>shift & 255)*w01+(c11>>>shift & 255)*w11)*shade+.5;
+      out[pixels[i]] = 0xff000000 | (channel(16) << 16) | (channel(8) << 8) | channel(0);
+    }
+  } else for (let i=0;i<pixels.length;i++) {
     const phi = Math.asin(Math.max(-1,Math.min(1,ny[i]*cosLat+z[i]*sinLat)));
     const lambda = lon+Math.atan2(nx[i],z[i]*cosLat-ny[i]*sinLat);
     let tx = Math.floor((lambda/(2*Math.PI)+.5)*tw)%tw;
@@ -125313,11 +125388,14 @@ function framePoliticalPilot(snapshot) {
   }
   scheduleMap();
 }
+// Closest zooms. The relief and satellite images run out of detail long before this; the
+// coastline, rivers, routes and markers are drawn as shapes and stay sharp.
+const MAX_FLAT_ZOOM = 40, MAX_GLOBE_ZOOM = 24;
 let zoomSettleTimer, drawnPinScale;
 function zoomMap(factor,anchor) {
   const camera=globeMode?sphere:flat;
   const previous=camera.zoom;
-  camera.zoom=Math.max(!globeMode && flat.extended ? .2 : 1,Math.min(globeMode?6:12,previous*factor));
+  camera.zoom=Math.max(!globeMode && flat.extended ? .2 : 1,Math.min(globeMode?MAX_GLOBE_ZOOM:MAX_FLAT_ZOOM,previous*factor));
   if (globeMode) globeMovedAt = performance.now();
   if (!globeMode) {
     const delta=1/previous-1/flat.zoom;
@@ -128574,12 +128652,12 @@ function applyLinkedMapView(params) {
   };
   const zoom = number('zoom'), lon = number('lon'), lat = number('lat');
   if (globe) {
-    if (zoom!==undefined) sphere.zoom = Math.max(1,Math.min(6,zoom));
+    if (zoom!==undefined) sphere.zoom = Math.max(1,Math.min(MAX_GLOBE_ZOOM,zoom));
     if (lon!==undefined) sphere.lon = Math.max(-180,Math.min(180,lon));
     if (lat!==undefined) sphere.lat = Math.max(-80,Math.min(80,lat));
   } else if (lon!==undefined && lat!==undefined) {
     flat.extended = !withinAfricaMap([lon,lat]);
-    flat.zoom = Math.max(flat.extended ? .2 : 1,Math.min(12,zoom ?? flat.zoom));
+    flat.zoom = Math.max(flat.extended ? .2 : 1,Math.min(MAX_FLAT_ZOOM,zoom ?? flat.zoom));
     clampFlatCenter(...flatMapPoint(lon,lat));
   }
   if (basemap || globe || lon!==undefined) scheduleMap();
