@@ -288,6 +288,7 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
 .map-comparison-layers label{display:flex;align-items:center;gap:.25rem;white-space:nowrap}
 .map-comparison-layers input{accent-color:var(--gold)}
 .map-comparison-layers span{color:var(--muted)}
+.map-comparison-bar .compare-icon{display:none}
 .map-comparison-bar button{font:inherit;color:var(--ink);background:#18252b;border:1px solid #566465;border-radius:.35rem;padding:.25rem .5rem;cursor:pointer}
 .map.date-comparison .map-date{display:none}
 .compare-retained{fill:var(--political-color);fill-opacity:.3;stroke:none}
@@ -683,8 +684,8 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
  body.phone-app .map{position:fixed;inset:0;z-index:1;margin:0;border:0;border-radius:0}
  body.phone-app .map .map-canvas>svg{height:100vh!important;height:100dvh!important;min-height:0!important;max-height:none!important}
  body.phone-app #map-date{display:none}
- body.phone-app .map-player{top:var(--phone-float-top);margin-top:0;left:.6rem}
- body.phone-app .map-player:has(button:not([hidden])) ~ .map-toolbar,body.phone-app .map-toolbar:has(~ .map-player button:not([hidden])){top:calc(var(--phone-float-top) + 3.2rem)}
+ /* Phones: the event player sits at the lower right, level with the Layers and Legend buttons. */
+ body.phone-app .map-player{top:auto;left:auto;right:.6rem;bottom:calc(.55rem + var(--journey-h,0px) + var(--sheet-peek,6.5rem));margin-top:0;max-width:calc(100% - 1.2rem)}
  /* The toolbar keeps only route buttons that appear for some records, floating under the bar. */
  body.phone-app .map-toolbar{position:absolute;z-index:3;top:var(--phone-float-top);left:.6rem;right:4.2rem;padding:0;background:none;border:0;flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none;pointer-events:none}
  body.phone-app .map-toolbar>*{pointer-events:auto}
@@ -693,10 +694,12 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
  body.phone-app .map-side{top:var(--phone-float-top);margin-top:0}
  /* Date comparison: a compact card under the bar with the title and its two buttons, clear of
     the map buttons on the right. Its layer choices move into the Layers menu. */
- body.phone-app .map-comparison-bar:not([hidden]){position:absolute;z-index:4;top:var(--phone-float-top);left:.6rem;right:calc(.7rem + 44px + .5rem);display:grid;grid-template-columns:1fr 1fr;gap:.4rem;padding:.5rem .55rem;font-size:.82rem;line-height:1.3;background:#10191ef2;border:1px solid #566064;border-radius:.6rem;box-shadow:0 .3rem 1rem #000a}
- body.phone-app #map-comparison-label{grid-column:1/-1;padding:0 .15rem}
- body.phone-app .map-comparison-bar button{min-height:38px;padding:.25rem .5rem;font-size:.82rem}
- body.phone-app .map-comparison-bar:not(:has(#map-comparison-back:not([hidden]))) #map-comparison-exit{grid-column:1/-1}
+ body.phone-app .map-comparison-bar:not([hidden]){position:absolute;z-index:4;top:var(--phone-float-top);left:.6rem;right:calc(.7rem + 44px + .5rem);display:flex;flex-wrap:nowrap;align-items:center;gap:.35rem;padding:.3rem .35rem .3rem .65rem;font-size:.82rem;line-height:1.3;background:#10191ef2;border:1px solid #566064;border-radius:.6rem;box-shadow:0 .3rem 1rem #000a}
+ body.phone-app #map-comparison-label{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ /* Phones: the bar is one row, with a return arrow (back to comparison) and a cross (exit). */
+ body.phone-app .map-comparison-bar button{flex:none;display:grid;place-items:center;width:38px;height:38px;padding:0}
+ body.phone-app .map .map-comparison-bar .compare-icon{display:block;width:1.2rem!important;height:1.2rem!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;cursor:inherit;touch-action:auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ body.phone-app .map-comparison-bar .compare-text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
  #compare-layer-group:not([hidden]){display:flex}
  #compare-layer-group .map-comparison-layers{display:flex;flex-wrap:wrap;gap:.3rem .9rem}
  #compare-layer-group .map-comparison-layers label{min-height:32px;white-space:normal}
@@ -724,7 +727,8 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
  body.phone-app .phone-menu:not([hidden]){display:flex;flex-direction:column;gap:.75rem;position:fixed;z-index:50;top:0;bottom:0;left:0;width:min(86vw,22rem);overflow:auto;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top,0px) + .6rem) .8rem calc(env(safe-area-inset-bottom,0px) + 1rem);background:var(--panel);border-right:1px solid var(--line);box-shadow:.5rem 0 1.5rem #000c}
  /* Menu contents: the brand, a Timeline/Peoples switch, then full-width rows. */
  body.phone-app .phone-menu:not([hidden]){gap:1rem;padding-top:calc(env(safe-area-inset-top,0px) + .9rem)}
- .phone-menu-head{position:absolute;top:calc(env(safe-area-inset-top,0px) + .5rem);right:.4rem}
+ /* Above the header moved into the menu, which is positioned too and would otherwise take the tap. */
+ .phone-menu-head{position:absolute;z-index:2;top:calc(env(safe-area-inset-top,0px) + .5rem);right:.4rem}
  .phone-menu-head span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
  .phone-menu-head button{min-width:44px;min-height:44px;font-size:1.6rem;line-height:1;color:var(--muted);background:none;border:0;border-radius:50%;cursor:pointer}
  .phone-menu-head button:hover,.phone-menu-head button:focus-visible{color:var(--gold)}
@@ -777,7 +781,11 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
 #map-play-events .icon-pause,#map-play-events[aria-pressed=true] .icon-play{display:none}
 #map-play-events[aria-pressed=true] .icon-pause{display:block}
 #map-play-events[aria-pressed=true]{color:var(--gold)}
-.map.date-comparison .map-player,.map-player:not(:has(button:not([hidden]))):has(.map-date:empty){display:none}
+.map-player:not(:has(button:not([hidden]))):has(.map-date:empty){display:none}
+/* In a date comparison the player steps through the compared records; its label counts them. */
+.map.date-comparison .map-player .map-date{display:block;max-width:24rem}
+body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;padding:.2rem .3rem;font-size:.85rem}
+.map.date-comparison .map-player:not(:has(button:not([hidden]))){display:none}
 @media(pointer:coarse){.map-player button{width:40px;height:40px}}
 /* The time is shown beside the slider; its caption stays for screen readers only. */
 .eyear label[for=timeline]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -903,6 +911,7 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
   <ol class="milestones" id="milestones"></ol>
 </div></aside>
 <section class="map with-relief" aria-label="Map of Africa">
+<div class="map-comparison-bar" id="map-comparison-bar" role="status" hidden><span id="map-comparison-label"></span><span class="map-comparison-layers"><label><input type="checkbox" id="compare-layer-rivers"> Rivers &amp; lakes</label><label><input type="checkbox" id="compare-layer-migration"> Migration routes <span id="compare-migration-count"></span></label><label><input type="checkbox" id="compare-layer-trade"> Trade routes <span id="compare-trade-count"></span></label><label><input type="checkbox" id="compare-layer-influence"> Campaigns &amp; religious influence <span id="compare-influence-count"></span></label></span><button type="button" id="map-comparison-back" title="Back to comparison"><svg class="compare-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5 4 9l4 4"/><path d="M4.5 9H12a4 4 0 0 1 0 8h-1.5"/></svg><span class="compare-text">Back to comparison</span></button><button type="button" id="map-comparison-exit" title="Exit comparison"><svg class="compare-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg><span class="compare-text">Exit comparison</span></button></div>
 <div class="map-toolbar">
 <button id="back-map-view" type="button" disabled>Back to previous view</button>
 <button id="copy-view-link" type="button" title="Copy a link that opens this era, date, record and map view">Copy link</button>
@@ -911,7 +920,6 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
 <button id="fit-map-record" type="button" hidden>Fit route</button>
 <span id="destination" hidden></span></div>
 <div class="map-player" id="map-player" role="group" aria-label="Step through events"><button id="map-prev-event" type="button" aria-label="Previous event" title="Previous event"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 4.5v11"/><path class="fill" d="M15.5 4.8 7.6 10l7.9 5.2z"/></svg></button><div class="map-date" id="map-date" aria-hidden="true"></div><button id="map-play-events" type="button" aria-pressed="false" aria-label="Play through events" title="Play through events"><svg class="icon-play" viewBox="0 0 20 20" aria-hidden="true"><path class="fill" d="M6.2 4.4 15.8 10l-9.6 5.6z"/></svg><svg class="icon-pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.2 4.6v10.8M12.8 4.6v10.8"/></svg></button><button id="map-next-event" type="button" aria-label="Next event" title="Next event"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="fill" d="M4.5 4.8 12.4 10l-7.9 5.2z"/><path d="M15 4.5v11"/></svg></button></div>
-<div class="map-comparison-bar" id="map-comparison-bar" role="status" hidden><span id="map-comparison-label"></span><span class="map-comparison-layers"><label><input type="checkbox" id="compare-layer-rivers"> Rivers &amp; lakes</label><label><input type="checkbox" id="compare-layer-migration"> Migration routes <span id="compare-migration-count"></span></label><label><input type="checkbox" id="compare-layer-trade"> Trade routes <span id="compare-trade-count"></span></label><label><input type="checkbox" id="compare-layer-influence"> Campaigns &amp; religious influence <span id="compare-influence-count"></span></label></span><button type="button" id="map-comparison-back">Back to comparison</button><button type="button" id="map-comparison-exit">Exit comparison</button></div>
 <div class="rail-tip" id="rail-tip" role="tooltip" hidden></div><div class="map-popup" id="map-popup" role="dialog" aria-labelledby="map-popup-title" hidden><button class="map-popup-close" id="map-popup-close" type="button" aria-label="Close popup">×</button><h3 id="map-popup-title"></h3><p class="map-popup-date" id="map-popup-date"></p><p class="map-popup-summary" id="map-popup-summary"></p><div class="map-popup-actions"><button class="map-popup-open" id="map-popup-zoom" type="button" hidden>Zoom in</button><button class="map-popup-open" id="map-popup-open" type="button">Open full record</button></div></div><div class="map-side"><div class="map-controls" role="group" aria-label="Map view"><button id="map-tools-toggle" type="button" aria-expanded="true" aria-label="Hide map tools" title="Hide map tools"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.2 10 9.7l4.5-4.5M5.5 10.3l4.5 4.5 4.5-4.5"/></svg></button><button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button><button id="reset-map" type="button" aria-label="Reset view" title="Reset view: show all of Africa"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.5 10 3.5l7 6M5.2 8v8h3.6v-4.6h2.4V16h3.6V8"/></svg></button><button id="map-fit-record" type="button" aria-label="Zoom to site" title="Zoom to site" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="5.6"/><circle class="dot" cx="10" cy="10" r="1.7"/><path d="M10 1.8v3.1M10 15.1v3.1M1.8 10h3.1M15.1 10h3.1"/></svg></button><button id="map-era-overview" type="button" aria-label="Show era overview" title="Show era overview: all sites in this era, at this zoom" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 5.6V10l3 1.9"/><circle class="dot" cx="3.2" cy="3.4" r="1.3"/><circle class="dot" cx="16.8" cy="3.4" r="1.3"/><circle class="dot" cx="16.8" cy="16.6" r="1.3"/><circle class="dot" cx="3.2" cy="16.6" r="1.3"/></svg></button><button id="map-compare-dates" type="button" aria-haspopup="dialog" aria-label="Compare dates" title="Compare dates"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.6" y="4" width="14.8" height="12" rx="1.6"/><path d="M10 2.4v15.2M7.2 8 5.2 10l2 2M12.8 8l2 2-2 2"/></svg></button><button id="map-back-view" type="button" aria-label="Back to previous view" title="Back to previous view" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4 3.5 8l4 4"/><path d="M3.8 8h7.7a4.8 4.8 0 0 1 0 9.6H8"/></svg></button><button id="map-copy-link" type="button" aria-label="Copy link" title="Copy a link that opens this era, date, record and map view"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.7 11.3a3.1 3.1 0 0 0 4.4 0l2.7-2.7a3.1 3.1 0 0 0-4.4-4.4l-1.1 1.1"/><path d="M11.3 8.7a3.1 3.1 0 0 0-4.4 0l-2.7 2.7a3.1 3.1 0 0 0 4.4 4.4l1.1-1.1"/></svg></button></div><span class="map-copy-note" id="map-copy-note" role="status" hidden></span></div>
 <span id="map-status" role="status"></span>
 <div id="map-marker-tooltip" class="map-marker-tooltip" aria-hidden="true" hidden></div>
@@ -1187,8 +1195,8 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
   <form method="dialog"><button>Close</button></form>
   <h2 id="shortcuts-title">Keyboard shortcuts</h2>
   <dl class="shortcut-list">
-    <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Previous or next journey stop. Outside a journey, step the timeline back or forward.</dd>
-    <dt><kbd>P</kbd></dt><dd>Play or pause the timeline</dd>
+    <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Previous or next journey stop. In a date comparison, the previous or next compared record. Otherwise, step the timeline back or forward.</dd>
+    <dt><kbd>P</kbd></dt><dd>Play or pause the timeline, or the compared records in a date comparison</dd>
     <dt><kbd>T</kbd></dt><dd>Hide or show the journey stop text</dd>
     <dt><kbd>[</kbd></dt><dd>Fold or open the timeline panel (wide screens)</dd>
     <dt><kbd>]</kbd></dt><dd>Fold or open the details panel (wide screens)</dd>
@@ -119805,7 +119813,19 @@ function peopleStepping() {
 function syncMapPlayer() {
   const earlier = byId('earlier'), later = byId('later');
   let hidden, previousOff, nextOff, noun = 'event';
-  if (peopleView) {
+  byId('map-date').removeAttribute('title');
+  if (dateComparisonActive()) {
+    const sequence = comparisonSequence(), index = sequence.indexOf(dateComparison.focus);
+    noun = 'compared record';
+    hidden = !sequence.length;
+    previousOff = index<=0;
+    nextOff = index>=sequence.length-1;
+    const entry = entries.find(item=>item.id===dateComparison.focus);
+    byId('map-date').title = entry ? entry.name + ' · ' + (entry.period || formatYear(entry.start,entry.dateSystem)) : '';
+    byId('map-date').textContent = index>=0
+      ? (index+1) + ' / ' + sequence.length + ' · ' + (entry.period || formatYear(entry.start,entry.dateSystem))
+      : sequence.length + ' compared records · oldest first';
+  } else if (peopleView) {
     noun = /chapter/.test(later.textContent) ? 'chapter' : 'event';
     previousOff = earlier.disabled;
     nextOff = later.disabled;
@@ -119847,6 +119867,38 @@ function showTimelineEventInView(button) {
   }
   scheduleMap();
 }
+// Compared records in date order, for the player. Faded markers that only share a kingdom's
+// outline are left out, since the comparison does not link them to it.
+function comparisonSequence() {
+  if (!dateComparisonActive()) return [];
+  const seen = new Set();
+  return dateComparison.items.filter(item=>item.entry.center && !item.outline && !seen.has(item.entry.id) && seen.add(item.entry.id))
+    .map(item=>item.entry)
+    .sort((a,b)=>a.start-b.start || a.end-b.end || a.name.localeCompare(b.name))
+    .map(entry=>entry.id);
+}
+// Open the previous or next compared record with its card, panning only when it is off screen.
+function stepComparison(delta) {
+  const sequence = comparisonSequence();
+  if (!sequence.length) return false;
+  const index = sequence.indexOf(dateComparison.focus);
+  const target = sequence[index<0 ? (delta>0 ? 0 : sequence.length-1) : index+delta];
+  if (!target) return false;
+  const entry = entries.find(item=>item.id===target);
+  showComparisonRecord(target);
+  const point = entry.center;
+  if (globeMode) {
+    const projected = mapPoint(...point);
+    if (!projected || projected[0]<40 || projected[0]>610 || projected[1]<40 || projected[1]>600) Object.assign(sphere,{lon:point[0],lat:point[1]});
+  } else {
+    const [x,y] = flatMapPoint(...point);
+    if (Math.abs(x-flat.x)>290/flat.zoom || Math.abs(y-flat.y)>280/flat.zoom) clampFlatCenter(x,y);
+  }
+  scheduleMap();
+  openMapPopup(target);
+  syncMapPlayer();
+  return true;
+}
 function stopEventPlay() {
   if (!eventPlayTimer) return;
   clearInterval(eventPlayTimer);
@@ -119854,6 +119906,11 @@ function stopEventPlay() {
   syncMapPlayer();
 }
 function stepEventPlay() {
+  if (dateComparisonActive()) {
+    const sequence = comparisonSequence();
+    if (!stepComparison(1) || sequence.indexOf(dateComparison.focus)>=sequence.length-1) stopEventPlay();
+    return;
+  }
   if (peopleView) {
     const later = byId('later');
     if (!peopleStepping() || later.disabled) { stopEventPlay(); return; }
@@ -119879,8 +119936,8 @@ document.addEventListener('click',event=>{
 },true);
 slider.addEventListener('pointerdown',stopEventPlay);
 slider.addEventListener('keydown',stopEventPlay);
-byId('map-next-event').addEventListener('click',()=>peopleView ? byId('later').click() : nextTimelineEvent()?.click());
-byId('map-prev-event').addEventListener('click',()=>peopleView ? byId('earlier').click() : previousTimelineEvent()?.click());
+byId('map-next-event').addEventListener('click',()=>dateComparisonActive() ? stepComparison(1) : peopleView ? byId('later').click() : nextTimelineEvent()?.click());
+byId('map-prev-event').addEventListener('click',()=>dateComparisonActive() ? stepComparison(-1) : peopleView ? byId('earlier').click() : previousTimelineEvent()?.click());
 {
   const observer = new MutationObserver(()=>syncMapPlayer());
   for (const id of ['next-timeline-event','earlier','later']) {
@@ -120888,6 +120945,7 @@ function showComparisonRecord(id) {
   dateComparison.focus = id;
   showRecord(entry);
   scheduleMap();
+  syncMapPlayer();
 }
 function drawDateComparisonLegend(legend) {
   const comparison = dateComparison;
@@ -120983,8 +121041,10 @@ function showDateComparisonOnMap() {
   }
   if (points.length) fitMapRecord({points,label:'Fit comparison'});
   else scheduleMap();
+  syncMapPlayer();
 }
 function exitDateComparison() {
+  stopEventPlay();
   dateComparison = null;
   render();
   scheduleMap();
@@ -122847,8 +122907,12 @@ function placeMapLabels() {
   placeMapPopup();
 }
 // A small card beside a marker chosen on the map, with a button to the full record.
-// Phones already raise the record sheet when a marker is tapped, so the card is for wider screens.
+// On phones the card shows while the record sheet is lowered; raising the sheet closes it.
 var mapPopupEntry, mapPopupCluster, mapPopupPoint;
+function phoneSheetRaised() {
+  const sheet = byId('mobile-sheet');
+  return !sheet.hidden && sheet.dataset.state!=='peek';
+}
 function detailPanelFolded() {
   return innerWidth>=1061 && document.querySelector('.atlas').classList.contains('detail-collapsed');
 }
@@ -122865,15 +122929,29 @@ function setMapPopupMode(cluster) {
 }
 // A route or arrow has no pin, so its card is anchored where the line was clicked,
 // kept as longitude and latitude so the card follows the map as it moves.
+// The record a map click chose: within a date comparison that is the record opened from the
+// comparison, which leaves the timeline selection as it was.
+function mapPopupSelection() {
+  return dateComparisonActive() ? dateComparison.focus : selected;
+}
+// In a comparison, say which of the compared dates the record belongs to, as the legend does.
+function comparisonPopupNote(id) {
+  if (!dateComparisonActive()) return '';
+  const comparison = dateComparison, date = year=>formatYear(year,'BCE');
+  const item = comparison.items.find(item=>item.entry.id===id);
+  if (!item || comparison.range || comparison.single) return '';
+  return {start:date(comparison.start)+' only',end:date(comparison.end)+' only',both:'Both dates',between:'Only between the dates'}[item.group] || '';
+}
 function openMapPopup(id, point) {
   const entry = entries.find(item=>item.id===id);
-  if (!entry || !byId('mobile-sheet').hidden || peopleView || selected!==id) { closeMapPopup(); return; }
+  if (!entry || phoneSheetRaised() || peopleView || mapPopupSelection()!==id) { closeMapPopup(); return; }
   mapPopupCluster = undefined;
   mapPopupEntry = id;
   mapPopupPoint = point;
   setMapPopupMode();
   byId('map-popup-title').textContent = entry.name;
-  byId('map-popup-date').textContent = (entry.period || 'c. ' + formatYear(entry.start,entry.dateSystem) + ' – ' +
+  const note = comparisonPopupNote(id);
+  byId('map-popup-date').textContent = (note ? 'Comparison: ' + note + ' · ' : '') + (entry.period || 'c. ' + formatYear(entry.start,entry.dateSystem) + ' – ' +
     formatYear(entry.end,entry.dateSystem)) + (entry.region ? ' · ' + entry.region : '');
   const summary = entry.summary || '';
   const sentence = summary.match(/^.+?[.!?](?=\s|$)/)?.[0] || summary;
@@ -122904,9 +122982,9 @@ function placeMapPopup() {
   const popup = byId('map-popup');
   if (!mapPopupEntry && !mapPopupCluster) { popup.hidden = true; return; }
   const cluster = mapPopupCluster;
-  if (peopleView || dateComparisonActive() || !byId('mobile-sheet').hidden ||
+  if (peopleView || phoneSheetRaised() || (cluster && dateComparisonActive()) ||
       (cluster ? cluster.era!==era.id || cluster.position!==slider.value || cluster.overview!==eraOverview
-        : selected!==mapPopupEntry || eraOverview)) {
+        : mapPopupSelection()!==mapPopupEntry || (eraOverview && !dateComparisonActive()))) {
     closeMapPopup();
     return;
   }
@@ -122931,7 +123009,22 @@ function placeMapPopup() {
   let left = box.right+gap;
   if (left+width>view.right-6) left = box.left-gap-width;
   if (left<view.left+6) left = Math.max(view.left+6,Math.min(view.right-6-width,(box.left+box.right-width)/2));
-  const top = Math.max(view.top+6,Math.min(view.bottom-6-height,(box.top+box.bottom)/2-height/2));
+  // Keep clear of the event player at the top of the map, so its buttons stay usable during play.
+  const player = byId('map-player').getBoundingClientRect();
+  const overlapsPlayer = player.width && left<player.right && left+width>player.left;
+  let ceiling = view.top+6, floor = view.bottom-6;
+  if (byId('mobile-sheet').hidden) {
+    if (overlapsPlayer) ceiling = player.bottom+6;
+  } else {
+    // Phones: between the floating top bar and the map buttons above the lowered sheet.
+    ceiling = Math.max(ceiling,(byId('phone-bar')?.getBoundingClientRect().bottom ?? 0)+8);
+    const comparisonBar = byId('map-comparison-bar');
+    if (!comparisonBar.hidden) ceiling = Math.max(ceiling,comparisonBar.getBoundingClientRect().bottom+8);
+    const tiles = document.querySelector('.map-tiles')?.lastElementChild?.getBoundingClientRect();
+    floor = Math.min(floor,byId('mobile-sheet').getBoundingClientRect().top-6,
+      overlapsPlayer ? player.top-6 : floor,tiles?.height ? tiles.top-6 : floor);
+  }
+  const top = Math.max(ceiling,Math.min(floor-height,(box.top+box.bottom)/2-height/2));
   popup.style.left = Math.round(left-mapBox.left-map.clientLeft)+'px';
   popup.style.top = Math.round(top-mapBox.top-map.clientTop)+'px';
 }
@@ -124859,7 +124952,7 @@ mapSvg.addEventListener('click',event=>{
     const matrix = byId('markers').getScreenCTM();
     const local = matrix && new DOMPoint(event.clientX,event.clientY).matrixTransform(matrix.inverse());
     const point = local && mapLonLat(local.x,local.y);
-    if (point) setTimeout(()=>selected && openMapPopup(selected,point),0);
+    if (point) setTimeout(()=>mapPopupSelection() && openMapPopup(mapPopupSelection(),point),0);
   }
 });
 mapSvg.addEventListener('keydown',event=>{
@@ -124871,7 +124964,7 @@ mapSvg.addEventListener('keydown',event=>{
   const route = event.target.closest?.('.map-route-action');
   if (!route || (event.key!=='Enter' && event.key!==' ')) return;
   const box = route.getBBox(), point = box.width || box.height ? mapLonLat(box.x+box.width/2,box.y+box.height/2) : null;
-  if (point) setTimeout(()=>selected && openMapPopup(selected,point),0);
+  if (point) setTimeout(()=>mapPopupSelection() && openMapPopup(mapPopupSelection(),point),0);
 },true);
 byId('map-popup-close').addEventListener('click',()=>{
   const id = mapPopupEntry;
@@ -124886,6 +124979,14 @@ byId('map-popup-zoom').addEventListener('click',()=>{
 byId('map-popup-open').addEventListener('click',()=>{
   if (mapPopupCluster) { listClusterRecords(mapPopupCluster.ids); return; }
   closeMapPopup();
+  if (!byId('mobile-sheet').hidden) {
+    mobileSheet.setPane('details');
+    mobileSheet.setState('half');
+    // The details pane lists the sites on the map first; bring the record itself to the top.
+    const heading = byId('record').querySelector('h2,h3');
+    if (heading) requestAnimationFrame(()=>heading.scrollIntoView({block:'start'}));
+    return;
+  }
   expandDetailPanel();
   const heading = byId('record').querySelector('h2,h3');
   if (!heading) return;
@@ -124916,6 +125017,7 @@ const mobileSheet = (()=>{
   };
   function setState(state) {
     sheet.dataset.state = state;
+    if (state!=='peek') closeMapPopup();
     handle.setAttribute('aria-expanded',String(state!=='peek'));
     body.inert = state==='peek';
   }
@@ -128792,13 +128894,13 @@ byId('copy-view-link').addEventListener('click',copyViewLink);
     let handled = false;
     switch (event.key) {
       case 'ArrowLeft':
-        handled = journeyOn ? press('journey-previous') : press('earlier');
+        handled = journeyOn ? press('journey-previous') : dateComparisonActive() ? press('map-prev-event') : press('earlier');
         break;
       case 'ArrowRight':
-        handled = journeyOn ? press('journey-next') : press('later');
+        handled = journeyOn ? press('journey-next') : dateComparisonActive() ? press('map-next-event') : press('later');
         break;
       case 'p': case 'P':
-        handled = press('timeline-play');
+        handled = dateComparisonActive() ? press('map-play-events') : press('timeline-play');
         break;
       case '[':
         handled = press('rail-toggle');
