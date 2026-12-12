@@ -545,6 +545,17 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
  .rail,.detail{position:relative}
  .panel-toggle{display:block;position:absolute;top:.55rem;right:.5rem;z-index:2;width:1.9rem;height:1.9rem;padding:0;font:inherit;font-size:1.05rem;line-height:1;color:#c9d1cc;background:#131e22;border:1px solid #495a5c;border-radius:.4rem;cursor:pointer}
  .panel-toggle:hover,.panel-toggle:focus-visible{color:var(--gold);border-color:#a68750;background:#2a261c}
+ /* Top bars: the header's menu button and the toggle hide the era tabs, Peoples filters and timeline
+    so the map reaches the header; showing them again pushes the map back down. */
+ .atlas>.timeline{grid-template-columns:minmax(8.5rem,max-content) minmax(0,1fr) auto}
+ .timeline .top-toggle{display:block;grid-column:3;grid-row:1/5;align-self:center;min-width:1.9rem;height:1.9rem;padding:0 .4rem;font:inherit;font-size:1.05rem;line-height:1;color:#c9d1cc;background:#131e22;border:1px solid #495a5c;border-radius:.4rem;cursor:pointer}
+ .top-toggle:hover,.top-toggle:focus-visible,.mast .top-menu:hover,.mast .top-menu:focus-visible{color:var(--gold);border-color:#a68750;background:#2a261c}
+ .mast .top-menu{display:grid;place-items:center;flex:none;width:2.4rem;height:2.4rem;margin-right:-.3rem;padding:0;color:#c9d1cc;background:none;border:1px solid transparent;border-radius:.4rem;cursor:pointer}
+ .mast .top-menu[aria-expanded=true]{border-color:#a68750;color:var(--gold)}
+ .mast{justify-content:flex-start}
+ .mast .view-controls{margin-left:auto}
+ .top-folded :is(.eras,#people-search,.atlas>.timeline){display:none}
+ .top-folded .atlas{grid-template-rows:var(--panel-row,auto)}
  /* The panels scroll: keep the collapse button in their top corner rather than scrolling it away.
     The margins put it where it sat before and take back the space it would occupy. Sticky
     offsets count from inside the panel's 1rem padding, hence the negative top. */
@@ -773,6 +784,7 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
 /* The arrow folds the map tools away, leaving it and the zoom buttons. In a stack hanging from
    the top it points up to fold and down to open; the desktop stack at the bottom reverses it. */
 .map-controls.collapsed>button:not(#map-tools-toggle,#zoom-in,#zoom-out){display:none}
+@media(max-width:1060px){.top-toggle,.mast .top-menu{display:none}}
 .map-controls:not(.collapsed) #map-tools-toggle svg{transform:rotate(180deg)}
 @media(min-width:1061px){
  .shell{max-width:none;padding:0}
@@ -835,12 +847,13 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
 <button id="phone-copy-link" class="phone-menu-action" type="button">Copy link</button>
 <div id="phone-menu-bottom"></div>
 </nav>
-<header class="mast"><h1 class="brand"><a id="atlas-home" href="index.html" aria-label="Africa: The Human Story home">AFRICA<span>THE HUMAN STORY</span></a></h1><div class="view-controls" aria-label="Atlas views"><button id="atlas-view" type="button" aria-pressed="true">Timeline</button><button id="people-view" type="button" aria-pressed="false">Peoples</button><button id="atlas-search-open" type="button" aria-haspopup="dialog">Search</button><button id="journeys-open" type="button" aria-haspopup="dialog">Guided journeys</button><button id="batch-open" type="button" aria-haspopup="dialog">Archaeology catalog</button><button id="more-open" type="button" aria-expanded="false" aria-controls="more-menu">More ▾</button></div><div class="more-menu" id="more-menu" hidden><button id="books-open" type="button">Books &amp; references</button><a href="about.html">About the Atlas</a><a href="feedback.html" aria-haspopup="dialog">Feedback</a><button id="shortcuts-open" type="button" aria-haspopup="dialog">Keyboard shortcuts</button><a class="more-tutorial" href="https://www.youtube.com/watch?v=nBc3v-dM8OE&amp;t=4s" target="_blank" rel="noopener">Website tutorial (YouTube)</a></div></header>
+<header class="mast"><button class="top-menu" id="top-menu" type="button" aria-expanded="true" aria-label="Hide the era tabs and timeline controls" title="Hide the era tabs and timeline controls"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><h1 class="brand"><a id="atlas-home" href="index.html" aria-label="Africa: The Human Story home">AFRICA<span>THE HUMAN STORY</span></a></h1><div class="view-controls" aria-label="Atlas views"><button id="atlas-view" type="button" aria-pressed="true">Timeline</button><button id="people-view" type="button" aria-pressed="false">Peoples</button><button id="atlas-search-open" type="button" aria-haspopup="dialog">Search</button><button id="journeys-open" type="button" aria-haspopup="dialog">Guided journeys</button><button id="batch-open" type="button" aria-haspopup="dialog">Archaeology catalog</button><button id="more-open" type="button" aria-expanded="false" aria-controls="more-menu">More ▾</button></div><div class="more-menu" id="more-menu" hidden><button id="books-open" type="button">Books &amp; references</button><a href="about.html">About the Atlas</a><a href="feedback.html" aria-haspopup="dialog">Feedback</a><button id="shortcuts-open" type="button" aria-haspopup="dialog">Keyboard shortcuts</button><a class="more-tutorial" href="https://www.youtube.com/watch?v=nBc3v-dM8OE&amp;t=4s" target="_blank" rel="noopener">Website tutorial (YouTube)</a></div></header>
 <p class="atlas-tutorial">New to the atlas? <a href="https://www.youtube.com/watch?v=nBc3v-dM8OE&amp;t=4s" target="_blank" rel="noopener">Watch the website tutorial on YouTube</a></p>
 <section id="people-search" hidden><label for="people-region">Region</label><select id="people-region"><option value="west">West Africa</option><option value="north">North Africa</option><option value="central">Central Africa</option><option value="east">East Africa</option><option value="southern">Southern Africa</option><option value="all">All regions</option></select><label for="people-browse">Browse by</label><select id="people-browse"><option value="language">Language family</option><option value="polity">Kingdoms &amp; empires</option><option value="prehistoric">Prehistoric peoples &amp; hominins</option></select><label for="people-family" id="people-family-label">Language family</label><select id="people-family"></select><label for="people-group" id="people-group-label">Group</label><select id="people-group"></select><label for="people-polity" id="people-polity-label" hidden>Kingdom or state</label><select id="people-polity" hidden></select><label for="people-branch" id="people-branch-label" hidden>Within group</label><select id="people-branch" hidden></select><button id="people-region-map" type="button">Show overview map</button><button id="people-multi-select" type="button" aria-pressed="false">Select multiple peoples</button><small id="people-selection-count" role="status"></small><label for="people-query">Find a people</label><input id="people-query" type="search" placeholder="Search names, places, or kingdoms"><details id="people-directory"><summary id="people-directory-label">Browse profiles</summary><small id="people-site-key" class="muted" hidden>(H) Historical center or archaeological site</small><div id="people-results"></div></details></section>
 <nav class="eras" id="eras" aria-label="Historical eras"></nav>
 <main class="atlas">
 <section class="timeline" aria-label="Time controls">
+<button class="top-toggle" id="top-toggle" type="button" aria-expanded="true" aria-label="Fold the top bars to enlarge the map" title="Fold the top bars to enlarge the map">⌃</button>
 <div class="eyear"><label for="timeline">Selected time</label><span id="active-chapter-name" class="muted" hidden></span><output class="year" id="year" for="timeline"></output></div>
 <input id="timeline" type="range" step="1">
 <div id="chapter-track" class="chapter-track" role="group" aria-label="Timeline chapters" hidden></div>
@@ -1179,6 +1192,7 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
     <dt><kbd>T</kbd></dt><dd>Hide or show the journey stop text</dd>
     <dt><kbd>[</kbd></dt><dd>Fold or open the timeline panel (wide screens)</dd>
     <dt><kbd>]</kbd></dt><dd>Fold or open the details panel (wide screens)</dd>
+    <dt><kbd>F</kbd></dt><dd>Hide or show the era tabs and timeline controls at the top (wide screens)</dd>
     <dt><kbd>Esc</kbd></dt><dd>Close a popup, menu or dialog</dd>
     <dt><kbd>?</kbd></dt><dd>Show this list</dd>
   </dl>
@@ -122834,13 +122848,14 @@ function placeMapLabels() {
 }
 // A small card beside a marker chosen on the map, with a button to the full record.
 // Phones already raise the record sheet when a marker is tapped, so the card is for wider screens.
-var mapPopupEntry, mapPopupCluster;
+var mapPopupEntry, mapPopupCluster, mapPopupPoint;
 function detailPanelFolded() {
   return innerWidth>=1061 && document.querySelector('.atlas').classList.contains('detail-collapsed');
 }
 function closeMapPopup() {
   mapPopupEntry = undefined;
   mapPopupCluster = undefined;
+  mapPopupPoint = undefined;
   byId('map-popup').hidden = true;
 }
 function setMapPopupMode(cluster) {
@@ -122848,11 +122863,14 @@ function setMapPopupMode(cluster) {
   byId('map-popup-open').textContent = cluster ? 'List ' + cluster.ids.length + ' records' : 'Open full record';
   byId('map-popup-close').setAttribute('aria-label',cluster ? 'Close cluster summary' : 'Close popup');
 }
-function openMapPopup(id) {
+// A route or arrow has no pin, so its card is anchored where the line was clicked,
+// kept as longitude and latitude so the card follows the map as it moves.
+function openMapPopup(id, point) {
   const entry = entries.find(item=>item.id===id);
   if (!entry || !byId('mobile-sheet').hidden || peopleView || selected!==id) { closeMapPopup(); return; }
   mapPopupCluster = undefined;
   mapPopupEntry = id;
+  mapPopupPoint = point;
   setMapPopupMode();
   byId('map-popup-title').textContent = entry.name;
   byId('map-popup-date').textContent = (entry.period || 'c. ' + formatYear(entry.start,entry.dateSystem) + ' – ' +
@@ -122894,11 +122912,12 @@ function placeMapPopup() {
   }
   const view = mapViewportRect(), mapBox = map.getBoundingClientRect();
   let box;
-  if (cluster) {
-    const point = mapPoint(...cluster.center), matrix = byId('markers').getScreenCTM();
+  if (cluster || mapPopupPoint) {
+    const point = mapPoint(...(cluster ? cluster.center : mapPopupPoint)), matrix = byId('markers').getScreenCTM();
     if (point && matrix) {
       const x = matrix.a*point[0]+matrix.c*point[1]+matrix.e, y = matrix.b*point[0]+matrix.d*point[1]+matrix.f;
-      box = {left:x-12,right:x+12,top:y-12,bottom:y+12,width:24};
+      const half = cluster ? 12 : 4;
+      box = {left:x-half,right:x+half,top:y-half,bottom:y+half,width:2*half};
     }
   } else {
     box = byId('markers').querySelector('.marker[data-entry="'+CSS.escape(mapPopupEntry)+'"] .pin')?.getBoundingClientRect();
@@ -124835,11 +124854,25 @@ mapSvg.addEventListener('click',event=>{
   if (event.target.closest('.pin-cluster')) return;
   const marker = event.target.closest('.marker[role=button][data-entry]');
   if (marker) setTimeout(()=>openMapPopup(marker.dataset.entry),0);
+  // Trade routes and migration arrows select their record too; open its card at the clicked point.
+  else if (event.target.closest('.map-route-action')) {
+    const matrix = byId('markers').getScreenCTM();
+    const local = matrix && new DOMPoint(event.clientX,event.clientY).matrixTransform(matrix.inverse());
+    const point = local && mapLonLat(local.x,local.y);
+    if (point) setTimeout(()=>selected && openMapPopup(selected,point),0);
+  }
 });
 mapSvg.addEventListener('keydown',event=>{
   const marker = event.target.closest?.('.marker[role=button][data-entry]');
   if (marker && (event.key==='Enter' || event.key===' ')) setTimeout(()=>openMapPopup(marker.dataset.entry),0);
 });
+// Read a route's middle before its own Enter handler redraws the map and removes it.
+mapSvg.addEventListener('keydown',event=>{
+  const route = event.target.closest?.('.map-route-action');
+  if (!route || (event.key!=='Enter' && event.key!==' ')) return;
+  const box = route.getBBox(), point = box.width || box.height ? mapLonLat(box.x+box.width/2,box.y+box.height/2) : null;
+  if (point) setTimeout(()=>selected && openMapPopup(selected,point),0);
+},true);
 byId('map-popup-close').addEventListener('click',()=>{
   const id = mapPopupEntry;
   closeMapPopup();
@@ -125101,6 +125134,17 @@ function globePoint(lon,lat,camera) {
 }
 function mapPoint(lon,lat) {
   return globeMode ? globePoint(lon,lat,sphere) : flatMapPoint(lon,lat);
+}
+// The inverse of mapPoint: the longitude and latitude under a point in map units, or null off the globe.
+function mapLonLat(x,y) {
+  if (!globeMode) return [x/8.2-24,40-y/8.2];
+  const radius = sphereRadius(), dx = (x-325)/radius, dy = (320-y)/radius, rho = Math.hypot(dx,dy);
+  if (rho>1) return null;
+  if (!rho) return [sphere.lon,sphere.lat];
+  const c = Math.asin(rho), center = sphere.lat*rad;
+  const lat = Math.asin(Math.cos(c)*Math.sin(center)+dy*Math.sin(c)*Math.cos(center)/rho)/rad;
+  const lon = sphere.lon+Math.atan2(dx*Math.sin(c),rho*Math.cos(c)*Math.cos(center)-dy*Math.sin(c)*Math.sin(center))/rad;
+  return [lon,lat];
 }
 
 function showFlatWorldContext() {
@@ -128762,6 +128806,9 @@ byId('copy-view-link').addEventListener('click',copyViewLink);
       case ']':
         handled = press('detail-toggle');
         break;
+      case 'f': case 'F':
+        handled = press('top-toggle');
+        break;
       case 't': case 'T':
         handled = journeyOn && press('journey-compact');
         break;
@@ -128808,7 +128855,7 @@ function setSidePanel(name,collapsed,{remember = true} = {}) {
   if (remember) {
     try {
       localStorage.setItem('atlas-panels',JSON.stringify({rail:atlasGrid.classList.contains('rail-collapsed'),
-        detail:atlasGrid.classList.contains('detail-collapsed')}));
+        detail:atlasGrid.classList.contains('detail-collapsed'),top:topBarsFolded()}));
     } catch {}
   }
   const refit = lastFitCamera && lastFitCamera===mapCameraKey() && lastFitRequest;
@@ -128829,10 +128876,38 @@ byId('detail-toggle').addEventListener('click',event=>{
 document.querySelector('.detail').addEventListener('click',event=>{
   if (atlasGrid.classList.contains('detail-collapsed') && !event.target.closest('#detail-toggle')) setSidePanel('detail',false);
 });
+// The era tabs, Peoples filters and timeline bar hide on wide screens so the map reaches the header.
+// Showing them again pushes the map down rather than covering it, so the map stays in view while
+// the time bar moves.
+function topBarsFolded() {
+  return document.documentElement.classList.contains('top-folded');
+}
+function setTopBars(collapsed,{remember = true} = {}) {
+  document.documentElement.classList.toggle('top-folded',collapsed);
+  const label = collapsed ? 'Show the era tabs and timeline controls' : 'Hide the era tabs and timeline controls';
+  for (const button of [byId('top-menu'),byId('top-toggle')]) {
+    button.setAttribute('aria-expanded',String(!collapsed));
+    button.setAttribute('aria-label',label);
+    button.title = label;
+  }
+  if (remember) {
+    try {
+      const saved = JSON.parse(localStorage.getItem('atlas-panels') || '{}');
+      localStorage.setItem('atlas-panels',JSON.stringify({...saved,top:collapsed}));
+    } catch {}
+  }
+  const refit = lastFitCamera && lastFitCamera===mapCameraKey() && lastFitRequest;
+  sizePanelRow();
+  if (refit) fitMapRecord(refit);
+  else scheduleMap();
+}
+byId('top-menu').addEventListener('click',()=>setTopBars(!topBarsFolded()));
+byId('top-toggle').addEventListener('click',()=>setTopBars(true));
 try {
   const saved = JSON.parse(localStorage.getItem('atlas-panels') || '{}');
   if (saved.rail) setSidePanel('rail',true,{remember:false});
   if (saved.detail) setSidePanel('detail',true,{remember:false});
+  if (saved.top) setTopBars(true,{remember:false});
 } catch {}
 // Slim timeline: a short date on each button, and the full title and first sentence on hover.
 // Consecutive items with the same date show once in the slim bar, with a count.
