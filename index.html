@@ -216,6 +216,18 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 .trade-route-exchange{stroke:#e5bd78;stroke-dasharray:2 5}
 .trade-legend.trade-route-exchange{border-color:#e5bd78;border-top-style:dotted}
 .trade-stop{fill:#d7addf;stroke:#18252b;stroke-width:calc(1.6px * var(--map-pin-scale, 1));pointer-events:none}
+.outlined-route.possible-route-0{stroke:#8dd7bc}.possible-route-key.possible-route-0{border-color:#8dd7bc}
+.outlined-route.possible-route-1{stroke:#f2c46d}.possible-route-key.possible-route-1{border-color:#f2c46d}
+.outlined-route.possible-route-2{stroke:#b9a7ff}.possible-route-key.possible-route-2{border-color:#b9a7ff}
+.outlined-route.possible-route-3{stroke:#ff9e9e}.possible-route-key.possible-route-3{border-color:#ff9e9e}
+.outlined-route.possible-route-4{stroke:#9fd0ff}.possible-route-key.possible-route-4{border-color:#9fd0ff}
+.outlined-route.possible-route{stroke-dasharray:7 5}
+.outlined-route.possible-route.possible-route-questioned{stroke-dasharray:2 6}
+.possible-route-key{border-top-style:dashed!important;border-top-width:3px!important}
+.possible-route-number{font:700 11px/1 system-ui,sans-serif;fill:#152830;pointer-events:none}
+.possible-route-badge{stroke:#152830;stroke-width:1.2}
+.possible-routes li{margin:.45rem 0}
+.possible-routes .possible-route-status{font-style:italic}
 .trade-legend{display:inline-block;width:1rem;border-top:2px dashed #d7addf;margin:0 .25rem .15rem 0}
 .waterway-line{fill:none;stroke:#67d7e5;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
 .waterway-lake{fill:#4295ab;fill-opacity:.7;fill-rule:evenodd;stroke:#89e0eb;stroke-width:1.25;vector-effect:non-scaling-stroke;pointer-events:none}
@@ -926,7 +938,7 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
 <div id="map-marker-tooltip" class="map-marker-tooltip" aria-hidden="true" hidden></div>
 <div class="map-canvas"><svg viewBox="0 0 650 640" tabindex="0" role="group" aria-label="Historical atlas of Africa" aria-describedby="map-desc">
 <desc id="map-desc">Colored markers show approximate regions or documented sites at the selected time. Optional overlays show modern rivers and sourced studies of past landscapes and climate. Dashed outlines indicate approximate study areas.</desc>
-<defs><linearGradient id="land-tone" x1="0" y1="24.6" x2="0" y2="615" gradientUnits="userSpaceOnUse"><stop stop-color="#a68856"/><stop offset=".42" stop-color="#766946"/><stop offset=".66" stop-color="#3c5e3e"/><stop offset="1" stop-color="#6d6341"/></linearGradient><marker id="demographic-arrow-campaign" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#ff9e80" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-administration" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#d7b8ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-contact" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#7de8bc" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="trade-arrow" viewBox="-1 -1 12 12" refX="15" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#d7addf" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#f5c0ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="connection-arrow" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#9af3e3" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker></defs>
+<defs><linearGradient id="land-tone" x1="0" y1="24.6" x2="0" y2="615" gradientUnits="userSpaceOnUse"><stop stop-color="#a68856"/><stop offset=".42" stop-color="#766946"/><stop offset=".66" stop-color="#3c5e3e"/><stop offset="1" stop-color="#6d6341"/></linearGradient><marker id="demographic-arrow-campaign" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#ff9e80" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-administration" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#d7b8ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-contact" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#7de8bc" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="trade-arrow" viewBox="-1 -1 12 12" refX="15" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#d7addf" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-0" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#8dd7bc" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-1" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#f2c46d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-2" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#b9a7ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-3" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#ff9e9e" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-4" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#9fd0ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#f5c0ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="connection-arrow" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#9af3e3" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker></defs>
 <g class="flat-layer"><defs><clipPath id="land-mask"><path d="M474.8,335.8L476.2,336.7L505.9,353.4L506.5,358.2L518.3,366.3L514.5,376.4L515.0,381.1L520.2,384.1L520.4,386.2L518.2,391.2L518.7,393.7L518.1,397.6L521.0,402.7L524.4,410.8L527.4,412.6L520.9,417.3L511.9,420.5L507.0,420.4L504.1,422.9L498.4,423.1L496.2,424.1L486.3,421.8L480.2,422.5L477.9,411.3L475.1,407.5L473.5,405.2L465.4,403.7L460.8,401.2L455.6,399.8L452.3,398.5L448.9,396.4L444.4,386.1L439.7,381.5L438.1,376.7L438.9,372.4L437.4,364.9L440.8,364.5L443.8,361.5L446.9,357.3L449.0,355.5L448.9,352.9L447.1,351.0L446.6,347.8L449.0,346.8L449.5,341.9L446.2,337.3L449.1,336.3L458.1,336.4L474.8,335.8Z"/>
 <path d="M125.7,101.2L125.8,101.8L125.6,103.4L125.6,115.8L98.7,115.3L98.9,136.3L91.2,137.1L89.2,141.3L90.8,153.1L58.7,153.1L56.9,155.8L57.2,152.3L57.4,152.4L75.8,151.7L76.8,148.7L80.2,145.1L82.9,133.7L94.3,124.9L98.2,114.6L100.7,113.9L103.4,107.6L110.3,106.7L113.2,107.7L117.0,107.7L119.6,105.9L124.7,105.6L124.5,101.2L125.7,101.2Z"/>
 <path d="M437.4,364.9L438.9,372.4L438.1,376.7L439.7,381.5L444.4,386.1L448.9,396.4L445.6,395.6L434.6,396.9L432.4,397.9L430.1,403.1L431.9,406.8L430.5,416.5L429.5,424.7L431.7,426.2L437.4,429.4L439.6,427.9L440.3,436.7L434.1,436.6L430.7,432.1L427.7,428.6L421.4,427.5L419.5,423.2L414.5,425.8L408.0,424.6L405.2,420.9L400.0,420.2L396.2,420.4L395.7,417.8L392.9,417.6L389.1,417.1L384.1,418.3L380.5,418.1L378.5,418.9L378.9,409.1L376.2,406.1L375.6,401.1L376.8,396.1L375.1,392.9L375.0,387.8L365.0,387.9L365.7,384.9L361.5,384.9L361.1,386.4L356.0,386.7L354.0,391.4L352.7,393.5L348.2,392.4L345.5,393.5L340.1,394.2L336.9,389.9L335.1,387.2L332.7,382.3L330.7,376.2L306.5,376.1L303.6,377.1L301.2,376.9L297.8,378.0L296.7,375.5L298.8,374.6L299.0,371.0L300.4,368.9L303.4,367.2L305.5,368.0L308.3,364.9L312.8,365.0L313.3,367.3L316.4,368.8L321.2,363.6L326.0,359.6L328.1,357.0L327.8,350.2L331.3,342.3L335.1,338.1L340.5,334.1L341.4,331.5L341.6,328.5L343.0,325.6L342.6,321.0L343.6,313.7L345.2,308.6L347.6,304.2L348.1,299.3L348.8,293.5L352.0,289.4L356.4,286.7L363.2,289.5L368.4,292.5L374.4,293.4L380.5,295.0L383.0,290.0L384.1,289.4L387.8,290.2L397.0,286.1L400.2,287.8L402.9,287.6L404.1,285.6L407.1,284.9L413.3,285.8L418.6,286.0L421.3,285.1L426.2,291.9L429.9,292.8L432.1,291.5L435.9,292.0L440.5,290.3L442.4,293.8L449.6,299.2L449.2,308.8L452.4,309.9L449.8,312.8L446.6,315.0L443.5,319.3L441.8,323.1L441.3,329.7L439.4,332.8L439.4,339.0L437.0,341.3L436.7,346.2L435.6,346.8L434.8,351.3L436.9,355.0L437.4,364.9Z"/>
@@ -3894,6 +3906,10 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
           "entry": "bornu",
           "year": 1500,
           "label": "Bornu at Birni Ngazargamu"
+        },
+        {
+          "entry": "bornu-kano-wars",
+          "year": 1509
         }
       ],
       "tradeStops": [
@@ -5110,8 +5126,8 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
       ],
       "region": "Borderlands between Borgu and northern Yorubaland · schematic reference",
       "period": "c. 1535–1555 CE · estimated",
-      "summary": "After the fall of the capital, the Oyo court lived for decades in the marches between Borgu and Yorubaland. In Johnson’s account, Onigbogi’s son Ofinran, whose mother was Bariba, was first welcomed by the Bariba king, and Oyo refugees joined Bariba campaigns. When relations soured, Ofinran led his people back toward Oyo and camped at Kusu. Tradition places the Oyo adoption of Ifá divination and the Egúngún ancestral masquerade in this period. Ryder notes that Oyo borrowed the Egúngún cult from the Nupe.",
-      "researchCaution": "Smith reconstructs several stopping places in the borderlands. The atlas has not located Gbere or Kusu from the sources consulted, so the shading is a schematic reference rather than a route or territory.",
+      "summary": "After the fall of the capital, the Oyo court lived for decades in the marches between Borgu and Yorubaland. In Johnson’s account, Onigbogi’s son Ofinran, whose mother was Bariba, was first welcomed by the Bariba king, and Oyo refugees joined Bariba campaigns. When relations soured, Ofinran led his people back toward Oyo and camped at Kusu. Tradition places the Oyo adoption of Ifá divination and the Egúngún ancestral masquerade in this period. Ryder notes that Oyo borrowed the Egúngún cult from the Nupe. Fage suggests that Borgu may also have shaped Oyo’s later power, and that the exiled kings may have learnt military tactics and obtained cavalry horses there. Ryder and Alagoa likewise trace Oyo’s cavalry to its savannah neighbours Borgu and Nupe.",
+      "researchCaution": "Smith reconstructs several stopping places in the borderlands. The atlas has not located Gbere or Kusu from the sources consulted, so the shading is a schematic reference rather than a route or territory. Fage presents the Borgu origin of Oyo’s cavalry as probable but speculative. The books date the exile differently: c. 1535 (Fage), the second quarter of the sixteenth century (Ryder) or the fifteenth century (Alagoa).",
       "sourceLabel": "Samuel Johnson · The History of the Yorubas (1921), pp. 159–160",
       "source": "https://archive.org/details/historyofyorubas00john",
       "additionalSources": [
@@ -5126,6 +5142,14 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
         [
           "E. J. Alagoa · Fon and Yoruba: the Niger Delta and the Cameroon, UNESCO General History of Africa V (1992), p. 442",
           "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=469"
+        ],
+        [
+          "J. D. Fage · Upper and Lower Guinea, Cambridge History of Africa 3 (1977), pp. 501–502",
+          "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=515"
+        ],
+        [
+          "A. F. C. Ryder · From the Volta to Cameroon, UNESCO General History of Africa IV (1984), p. 348",
+          "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=372"
         ]
       ],
       "peopleContext": [
@@ -5137,6 +5161,10 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
           "entry": "oyo-igboho-capital",
           "year": 1560,
           "label": "Igboho, the Oyo capital in exile"
+        },
+        {
+          "entry": "borgu-busa-early-kingdom",
+          "year": 1545
         }
       ]
     },
@@ -5305,7 +5333,7 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
       ],
       "region": "Busa (Bussa) and Borgu, Nigeria and Benin · approximate reference",
       "period": "15th–16th century CE · Busa at its height in the 16th century",
-      "summary": "Borgu comprised several kingdoms, of which Busa appears to have been the earliest. Wasangari warriors spread from Busa and ruled over long-established communities, and their chiefs claimed dynastic origins in Borno. Busa reached its height in the sixteenth century and then declined, while Nikki and other kingdoms developed as offshoots. Ryder includes Borgu among the northern kingdoms formed or reconstituted in the fifteenth and sixteenth centuries, whose expansion may help explain upheavals among their southern neighbours. Oyo traditions remember Borgu both as a refuge and as an enemy.",
+      "summary": "Borgu comprised several kingdoms, of which Busa appears to have been the earliest. Wasangari warriors spread from Busa and ruled over long-established communities, and their chiefs claimed dynastic origins in Borno. Busa reached its height in the sixteenth century and then declined, while Nikki and other kingdoms developed as offshoots. Ryder includes Borgu among the northern kingdoms formed or reconstituted in the fifteenth and sixteenth centuries, whose expansion may help explain upheavals among their southern neighbours. Oyo traditions remember Borgu both as a refuge and as an enemy. Busa also checked Songhay: Sunni Ali failed to subdue the Bariba, and in 1504 Askia Muhammad was badly defeated in Borgu.",
       "researchCaution": "Borgu traditions link the founding of Busa, Nikki and Illo to sons of a figure named Kisra. Akinwumi shows that these traditions were revised for political reasons from the mid-1950s, and the order in which the Borgu states were founded is disputed. The shading is an approximate reference, not a boundary.",
       "sourceLabel": "M. Izard and J. Ki-Zerbo · From the Niger to the Volta, UNESCO General History of Africa V (1992), pp. 352–353",
       "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=379",
@@ -5317,6 +5345,10 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
         [
           "Olayemi Akinwumi · Oral Tradition in Changing Political Contexts: The Kisra Legend in Northern Borgu, History in Africa 25 (1998), pp. 1–7 · opening extract consulted",
           "https://doi.org/10.2307/3172177"
+        ],
+        [
+          "Nehemia Levtzion · The western Maghrib and Sudan, Cambridge History of Africa 3 (1977), pp. 426, 432",
+          "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=440"
         ]
       ],
       "peopleContext": [
@@ -5332,6 +5364,288 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
           "entry": "borgu-bussa",
           "year": 1820,
           "label": "Bussa in the nineteenth century"
+        },
+        {
+          "entry": "songhay-borgu-wars",
+          "year": 1504
+        }
+      ],
+      "relatedTrade": [
+        {
+          "entry": "borgu-kola-route",
+          "year": 1500
+        }
+      ]
+    },
+    {
+      "id": "songhay-borgu-wars",
+      "name": "Songhay’s wars with Borgu",
+      "mapLabel": "Songhay–Borgu wars",
+      "era": "kingdoms",
+      "kind": "event",
+      "start": 1464,
+      "end": 1582,
+      "center": [
+        4.475,
+        10.23
+      ],
+      "region": "Borgu and the Niger below Songhay",
+      "period": "Sunni Ali (1464–92) to Askia Dawud (1549–82)",
+      "summary": "The Bariba of Borgu, south-east of the Songhay empire, were among its most persistent enemies. Sunni Ali led expeditions against them but failed to subdue them. In 1504 Askia Muhammad was badly defeated in another attempt. According to the Timbuktu chronicles, the king of Busa captured the askiya’s concubine, mother of the future Askia Musa, and the askiya himself barely escaped. Songhay’s expansion to the south stopped at the frontiers of Mali, the Mossi and Borgu. Levtzion writes that Askia Dawud later won victories over Borgu, and that the kings of the Mossi and of Busa remained Songhay’s worst enemies until the empire fell.",
+      "researchCaution": "Both books agree that Sunni Ali and Askia Muhammad failed in Borgu. The 1504 date, the capture of the askiya’s concubine and Dawud’s victories are reported by Levtzion. The arrow is schematic and points to Busa as a reference for Borgu, which comprised several kingdoms.",
+      "evidenceClassification": "supported-reconstruction",
+      "reviewStatus": "Pending",
+      "editorialReviewNote": "Drafted from the cited chapters in the Cambridge History of Africa, vol. 3 (1977), and the UNESCO General History of Africa, vols IV (1984) and V (1992), consulted on 12 December 2026 at the pages given. Each main date and event appears in both the Cambridge and the UNESCO histories unless the record says otherwise. Awaiting the project owner’s review.",
+      "lastReviewed": "2026-12-12",
+      "demographicRoute": {
+        "kind": "campaign",
+        "label": "Songhay campaigns against Borgu. The route is schematic.",
+        "points": [
+          [
+            -0.05,
+            16.27
+          ],
+          [
+            4.475,
+            10.23
+          ]
+        ],
+        "source": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=446"
+      },
+      "polityContact": {
+        "year": 1504,
+        "kind": "War on Songhay’s southern frontier",
+        "polities": [
+          "songhai",
+          "borgu-busa-early-kingdom"
+        ],
+        "profiles": [
+          "songhai-people",
+          "baatombu",
+          "boko"
+        ],
+        "summary": "Borgu defeated Songhay attempts at conquest under Sunni Ali and Askia Muhammad, whose army was badly beaten in 1504."
+      },
+      "relatedTimeline": [
+        {
+          "entry": "songhai",
+          "year": 1504
+        },
+        {
+          "entry": "borgu-busa-early-kingdom",
+          "year": 1504
+        },
+        {
+          "entry": "songhai-agadez-tribute",
+          "year": 1500
+        },
+        {
+          "entry": "askia-hausaland-campaign",
+          "year": 1514
+        }
+      ],
+      "peopleContext": [
+        "songhai-people",
+        "baatombu",
+        "boko"
+      ],
+      "citations": [
+        {
+          "title": "The western Maghrib and Sudan",
+          "author": "Nehemia Levtzion",
+          "publisher": "Cambridge University Press",
+          "year": 1977,
+          "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=440",
+          "pages": "426",
+          "locator": "Chapter 5 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+          "supports": "Sonni Ali failed to subdue the Bariba of Borgu, who remained, with the Mossi, formidable enemies of Songhay until the end of the empire."
+        },
+        {
+          "title": "The western Maghrib and Sudan",
+          "author": "Nehemia Levtzion",
+          "publisher": "Cambridge University Press",
+          "year": 1977,
+          "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=446",
+          "pages": "432",
+          "locator": "Chapter 5 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+          "supports": "The kings of the Mossi and of Bussa as Songhay’s worst enemies; Askia Muhammad badly defeated in Borgu in 1504; his concubine captured by the king of Bussa; Songhay expansion stopped at the frontiers of Mali, Mossi and Borgu."
+        },
+        {
+          "title": "The western Maghrib and Sudan",
+          "author": "Nehemia Levtzion",
+          "publisher": "Cambridge University Press",
+          "year": 1977,
+          "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=451",
+          "pages": "437",
+          "locator": "Chapter 5 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+          "supports": "Askia Dawud’s victories over the Mossi and Borgu."
+        },
+        {
+          "title": "The Songhay from the 12th to the 16th century",
+          "author": "Sékéné Mody Cissoko",
+          "publisher": "UNESCO; Heinemann; University of California Press",
+          "year": 1984,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=215",
+          "pages": "191",
+          "locator": "Chapter 8 in UNESCO General History of Africa, vol. IV: Africa from the Twelfth to the Sixteenth Century, ed. D. T. Niane",
+          "supports": "Sunni Ali led several expeditions against the Dogon, the Mossi and the Bariba."
+        },
+        {
+          "title": "The Songhay from the 12th to the 16th century",
+          "author": "Sékéné Mody Cissoko",
+          "publisher": "UNESCO; Heinemann; University of California Press",
+          "year": 1984,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=218",
+          "pages": "194",
+          "locator": "Chapter 8 in UNESCO General History of Africa, vol. IV: Africa from the Twelfth to the Sixteenth Century, ed. D. T. Niane",
+          "supports": "Askia Muhammad unsuccessfully attacked the southern peoples, the Bariba, Mossi and Dogon."
+        }
+      ]
+    },
+    {
+      "id": "borgu-kola-route",
+      "name": "The kola road from Hausaland through Borgu to Gonja",
+      "mapLabel": "Hausa–Borgu kola road",
+      "era": "kingdoms",
+      "kind": "trade",
+      "start": 1450,
+      "end": 1600,
+      "center": [
+        3.94,
+        9.61
+      ],
+      "radius": [
+        5,
+        5
+      ],
+      "region": "Kano ↔ Zaria ↔ Borgu ↔ Gonja",
+      "period": "Mid-15th to 16th century CE",
+      "summary": "Kola nuts from the forest beyond Gonja, in present-day northern Ghana, became one of Hausaland’s main imports. The Kano Chronicle suggests that the road to Gonja opened about the middle of the fifteenth century, and merchants from Gonja are recorded at Katsina in the third quarter of that century. Adamu writes that the main route from Hausaland to Gonja passed through Zaria and Borgu. Izard and Ki-Zerbo write that in the sixteenth and seventeenth centuries the long-established peoples of Borgu, under Wasangari rule, absorbed Mande groups who traded between northern Ghana and Hausaland.",
+      "researchCaution": "Fisher and Fage (Cambridge History of Africa 3) document the opening of the Gonja road but do not name Borgu. The route through Borgu is described in the UNESCO chapters by Adamu and Izard and Ki-Zerbo. The line joins representative places and does not trace recorded tracks; the Borgu stop is a schematic reference. The Gonja marker uses the atlas reference point for the later Gonja state.",
+      "evidenceClassification": "supported-reconstruction",
+      "reviewStatus": "Pending",
+      "editorialReviewNote": "Drafted from the cited chapters in the Cambridge History of Africa, vol. 3 (1977), and the UNESCO General History of Africa, vols IV (1984) and V (1992), consulted on 12 December 2026 at the pages given. Each main date and event appears in both the Cambridge and the UNESCO histories unless the record says otherwise. Awaiting the project owner’s review.",
+      "lastReviewed": "2026-12-12",
+      "tradeOriginCenter": [
+        8.52,
+        12
+      ],
+      "tradeOriginLabel": "Kano",
+      "tradeStops": [
+        {
+          "label": "Zaria",
+          "center": [
+            7.72,
+            11.07
+          ]
+        },
+        {
+          "label": "Borgu · schematic",
+          "center": [
+            3.94,
+            9.61
+          ],
+          "showInOverview": true
+        },
+        {
+          "label": "Gonja kola markets",
+          "center": [
+            -1.56,
+            8.81
+          ],
+          "showInOverview": true
+        }
+      ],
+      "tradeDirection": true,
+      "tradeRouteUncertain": true,
+      "tradePartners": "Hausa merchants, Mande traders absorbed into Borgu communities, and suppliers in the kola-producing forest beyond Gonja.",
+      "polityContact": {
+        "year": 1460,
+        "kind": "Caravan trade",
+        "polities": [
+          "hausa-kano",
+          "borgu-busa-early-kingdom"
+        ],
+        "profiles": [
+          "hausa",
+          "baatombu",
+          "wangara-juula"
+        ],
+        "summary": "Hausa kola caravans to Gonja passed through Zaria and Borgu, where Mande traders were absorbed into local communities."
+      },
+      "relatedTimeline": [
+        {
+          "entry": "hausa-kano",
+          "year": 1460
+        },
+        {
+          "entry": "borgu-busa-early-kingdom",
+          "year": 1500
+        },
+        {
+          "entry": "gonja-early-state",
+          "year": 1580
+        }
+      ],
+      "relatedTrade": [
+        {
+          "entry": "hausa-medieval-kola-contact",
+          "year": 1450
+        },
+        {
+          "entry": "trade-kano-borgu-salaga",
+          "year": 1826
+        },
+        {
+          "entry": "trade-hausa-borno-west-east",
+          "year": 1500
+        }
+      ],
+      "peopleContext": [
+        "hausa",
+        "baatombu",
+        "wangara-juula"
+      ],
+      "citations": [
+        {
+          "title": "The eastern Maghrib and the central Sudan",
+          "author": "H. J. Fisher",
+          "publisher": "Cambridge University Press",
+          "year": 1977,
+          "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=297",
+          "pages": "283",
+          "locator": "Chapter 4 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+          "supports": "Kola introduced into Hausaland in the fifteenth century; the forest beyond Gonja as the main source; merchants from Gonja at Katsina in the third quarter of the fifteenth century; the road to Gonja as a celebrated Hausa trade route."
+        },
+        {
+          "title": "Upper and Lower Guinea",
+          "author": "J. D. Fage",
+          "publisher": "Cambridge University Press",
+          "year": 1977,
+          "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=486",
+          "pages": "472–473",
+          "locator": "Chapter 6 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+          "supports": "The Kano Chronicle suggests that the Hausa trade route to Gonja for kola opened about the middle of the fifteenth century."
+        },
+        {
+          "title": "The Hausa and their neighbours in the central Sudan",
+          "author": "Mahdi Adamu",
+          "publisher": "UNESCO; Heinemann; University of California Press",
+          "year": 1984,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=323",
+          "pages": "299",
+          "locator": "Chapter 11 in UNESCO General History of Africa, vol. IV: Africa from the Twelfth to the Sixteenth Century, ed. D. T. Niane",
+          "supports": "Kola as the second main commodity from the south; the main trade route from Hausaland to Gonja passed through Zaria and Borgu."
+        },
+        {
+          "title": "From the Niger to the Volta",
+          "author": "M. Izard and J. Ki-Zerbo",
+          "publisher": "UNESCO; Heinemann; University of California Press",
+          "year": 1992,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=379",
+          "pages": "352",
+          "locator": "Chapter 12 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+          "supports": "Busa as the earliest Borgu kingdom; Wasangari rule over long-established peoples, who in the sixteenth and seventeenth centuries absorbed Mande groups trading between northern Ghana and Hausaland."
         }
       ]
     },
@@ -10015,6 +10329,12 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
         {
           "entry": "hausa-borgu-caravan-diaspora",
           "year": 1800
+        }
+      ],
+      "relatedTrade": [
+        {
+          "entry": "borgu-kola-route",
+          "year": 1460
         }
       ]
     },
@@ -15629,7 +15949,7 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
       "mapLabel": "Durbi Takusheyi",
       "region": "Between Katsina and Daura, northern Nigeria · approximate site location",
       "summary": "High-status burial mounds contained cowrie shells alongside glass, metalwork, beads and other goods. The assemblages show that communities in the Katsina–Daura region had access to long-distance imports before 1700.",
-      "researchCaution": "Radiocarbon and object comparisons date separate groups of burials. The grave goods show the value placed on imported objects. They leave everyday use of cowries as money at the site unresolved.",
+      "researchCaution": "Radiocarbon and object comparisons date separate groups of burials. The grave goods show the value placed on imported objects. They leave everyday use of cowries as money at the site unresolved. None of the sources consulted says how these goods reached the site. The Mamluk bowl came from Syria or Egypt and the cowries from the Indian Ocean, but the numbered lines on the map are the atlas’s candidate corridors, drawn from its documented trade records. They are not a reconstruction.",
       "sourceLabel": "Gronenborn et al., Durbi Takusheyi excavations",
       "source": "https://doi.org/10.1080/0067270X.2012.707470",
       "additionalSources": [
@@ -15654,6 +15974,121 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
       ],
       "peopleContext": [
         "hausa"
+      ],
+      "possibleRoutes": [
+        {
+          "label": "Via Aïr and Agadez to Katsina",
+          "status": "candidate",
+          "points": [
+            [
+              13.19,
+              32.89
+            ],
+            [
+              7.99,
+              16.97
+            ],
+            [
+              7.6,
+              12.99
+            ],
+            [
+              7.88,
+              12.95
+            ]
+          ],
+          "stops": [
+            "Tripoli",
+            "Agadez",
+            "Katsina",
+            "Durbi Takusheyi"
+          ],
+          "basis": "In the fifteenth century, caravans from Hausaland and Bornu met at Agadez on their way to Tripoli and Egypt, and Katsina became a terminus of the trans-Saharan route. The desert section is drawn straight because the tracks are not recorded.",
+          "linked": [
+            "agadez-caravan-salt-trade"
+          ]
+        },
+        {
+          "label": "Via Fezzan, Kawar and Bornu",
+          "status": "candidate",
+          "points": [
+            [
+              13.19,
+              32.89
+            ],
+            [
+              15.12,
+              26.17
+            ],
+            [
+              12.92,
+              18.69
+            ],
+            [
+              12.227,
+              13.047
+            ],
+            [
+              8.52,
+              12
+            ],
+            [
+              7.88,
+              12.95
+            ]
+          ],
+          "stops": [
+            "Tripoli",
+            "Zawila (Fezzan)",
+            "Kawar oases",
+            "Bornu",
+            "Kano",
+            "Durbi Takusheyi"
+          ],
+          "basis": "Bornu traded with North Africa through Fezzan and the Kawar oases, and by the early 1500s a west–east route linked Kano and Katsina with Bornu. These corridors are documented for the late fifteenth and sixteenth centuries, so they bear only on the later burials.",
+          "linked": [
+            "trade-fezzan-bornu",
+            "trade-hausa-borno-west-east"
+          ]
+        },
+        {
+          "label": "Via the western Sahara and the Niger Bend",
+          "status": "candidate",
+          "points": [
+            [
+              -4.28,
+              31.28
+            ],
+            [
+              -5,
+              23.6
+            ],
+            [
+              -7.02,
+              17.3
+            ],
+            [
+              -0.05,
+              16.27
+            ],
+            [
+              7.88,
+              12.95
+            ]
+          ],
+          "stops": [
+            "Sijilmasa",
+            "Taghaza",
+            "Walata",
+            "Gao",
+            "Durbi Takusheyi"
+          ],
+          "basis": "In the fourteenth century cowries reached Mali and Gao by the western caravan route. The atlas has no source for an onward link from Gao to the Katsina–Daura area, so the last leg is a schematic connection only.",
+          "linked": [
+            "trade-mali-gao-cowries",
+            "trade-timbuktu-gao-takedda"
+          ]
+        }
       ]
     },
     {
@@ -30383,6 +30818,12 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
           "year": 1892,
           "label": "Later dispersal of Salaga scholars and traders"
         }
+      ],
+      "relatedTrade": [
+        {
+          "entry": "borgu-kola-route",
+          "year": 1460
+        }
       ]
     },
     {
@@ -42977,7 +43418,7 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
       "period": "c. 400–1500 CE · synthesis",
       "milestoneDate": "c. 400–1500 CE · synthesis",
       "summary": "Plantains are reproduced vegetatively rather than from seed and are adapted to continuous humid conditions, and the water-yam is almost always sterile. Neumann and Hildebrand therefore ask how such crops could have crossed the arid lands between the eastern African coast and the Central African rainforest. Blench applies the same logic to the Sahara: Arab traders had no reason to carry crops that only flourish in a humid zone far outside their normal range. Medieval Arabic sources on West African food plants, reviewed by Lewicki (1974), do not mention these crops. Their names in West African languages also behave quite unlike those of known northern introductions such as the onion, whose names are Arabic loanwords borrowed through Hausa into many unrelated language families. Durable caravan goods did cross the desert. The atlas documents Indian Ocean cowries in Kissi graves from the fifth to seventh centuries, bulk cowries and brass in the Ma’den Ijafen caravan cache, and glass beads circulating between Ilé-Ifẹ̀ and Gao. The Middle Niger is where the two networks met.",
-      "researchCaution": "The ecological argument appears in both Neumann and Hildebrand (p. 354) and Blench (p. 375), but these are journal articles, so the entry is not marked as cross-verified in books. The contrast between living crops and durable trade goods is this atlas’s synthesis of those sources and the linked trade entries; it is not a finding of any single study. The overlap is not clear-cut. Blench says taro near Lake Chad was introduced later by Arabs, with the Arabic name qulqas becoming kolokas among the Shuwa Arabs, and the proposed identification of Ibn Battuta’s kâfi in Mali as taro leaves open which way that crop reached the Sahel. The arrival route of the chickens at Jenné-jeno is not established, so they are not assigned to either corridor. Preliminary: this rests on one published review and has not yet been cross-verified against a second independent book.",
+      "researchCaution": "The ecological argument appears in both Neumann and Hildebrand (p. 354) and Blench (p. 375), but these are journal articles, so the entry is not marked as cross-verified in books. The contrast between living crops and durable trade goods is this atlas’s synthesis of those sources and the linked trade entries; it is not a finding of any single study. The overlap is not clear-cut. Blench says taro near Lake Chad was introduced later by Arabs, with the Arabic name qulqas becoming kolokas among the Shuwa Arabs, and the proposed identification of Ibn Battuta’s kâfi in Mali as taro leaves open which way that crop reached the Sahel. The arrival route of the chickens at Jenné-jeno is not established, so they are not assigned to either corridor. Preliminary: this rests on one published review and has not yet been cross-verified against a second independent book. The numbered routes on the map show the corridors these sources propose or question; they are schematic, and none is a documented itinerary.",
       "sourceLabel": "Neumann & Hildebrand · Early Bananas in Africa: The state of the art, Ethnobotany Research & Applications 7 (2009), p. 354",
       "source": "https://ethnobotanyjournal.org/index.php/era/article/download/361/237/1786#page=2",
       "additionalSources": [
@@ -43029,6 +43470,151 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
         {
           "entry": "taro-nile-or-forest-debate",
           "year": 400
+        }
+      ],
+      "possibleRoutes": [
+        {
+          "label": "Humid-zone crops overland from the East African coast",
+          "status": "questioned",
+          "points": [
+            [
+              39.4,
+              -5.6
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              9.5,
+              3.5
+            ]
+          ],
+          "stops": [
+            "East African coast",
+            "Central African rainforest (schematic)",
+            "West-Central African coast"
+          ],
+          "basis": "The route Neumann and Hildebrand (p. 354) question: plantains are grown from cuttings and the water-yam is almost always sterile, so it is unclear how either could have crossed the arid lands between the East African coast and the Central African rainforest. Blench finds no linguistic evidence for an east–west crossing of the continent. The line is schematic and is not a reconstructed path.",
+          "linked": [
+            "blench-west-coast-crop-package"
+          ]
+        },
+        {
+          "label": "Arrival on the West-Central African coast, then inland",
+          "status": "proposed",
+          "points": [
+            [
+              9.5,
+              3.5
+            ],
+            [
+              7,
+              6.5
+            ]
+          ],
+          "stops": [
+            "West-Central African coast",
+            "Southern Nigeria"
+          ],
+          "basis": "Blench argues that plantain, taro and water-yam were established anciently on the coast of West-Central Africa, before about 3000 BP, with the greatest plantain diversity between southeastern Nigeria and Gabon, and that seafaring Austronesian speakers are the only reasonable carriers. Neumann and Hildebrand note that crops on the coast could spread north and east without crossing arid land, but that the model is “not yet backed by archaeological data”. No sea crossing is drawn because no landing route is documented.",
+          "linked": [
+            "blench-west-coast-crop-package",
+            "ogoni-eastern-delta-plantain-taro"
+          ]
+        },
+        {
+          "label": "Taro down the Nile valley and then west",
+          "status": "questioned",
+          "points": [
+            [
+              31.24,
+              30.04
+            ],
+            [
+              31.5,
+              21
+            ],
+            [
+              22,
+              13.5
+            ],
+            [
+              14.5,
+              13
+            ],
+            [
+              7,
+              6.5
+            ]
+          ],
+          "stops": [
+            "Egypt",
+            "Nile valley",
+            "Across the Sahel (schematic)",
+            "Lake Chad",
+            "Southern Nigeria"
+          ],
+          "basis": "Plucknett (1976) and Watson (1983) proposed that taro spread down the Nile valley and then west. Williamson (1993) and Blench (1997) found no linguistic support for an Arab introduction, and Blench treats the taro near Lake Chad as a later introduction by Arabs. Only the start and end of this proposal are documented; the westward line is schematic.",
+          "linked": [
+            "taro-nile-or-forest-debate"
+          ]
+        },
+        {
+          "label": "Caravan goods across the western Sahara",
+          "status": "candidate",
+          "points": [
+            [
+              -4.28,
+              31.28
+            ],
+            [
+              -8.8,
+              20.46
+            ],
+            [
+              -7.02,
+              17.3
+            ],
+            [
+              -0.05,
+              16.27
+            ]
+          ],
+          "stops": [
+            "Sijilmasa",
+            "Ma’den Ijafen cache",
+            "Walata",
+            "Gao"
+          ],
+          "basis": "The Ma’den Ijafen cache (11th–12th centuries) is direct evidence that cowries and brass were carried in bulk across the Sahara, but its caravan’s destination is unknown. The line links the cache to the Sijilmasa, Walata and Gao markets of Ibn Battuta’s fourteenth-century corridor; this connection is the atlas’s, not a documented itinerary.",
+          "linked": [
+            "maden-ijafen-cowrie-caravan",
+            "trade-mali-gao-cowries"
+          ]
+        },
+        {
+          "label": "Glass between Ilé-Ifẹ̀ and Gao",
+          "status": "findspots",
+          "undirected": true,
+          "points": [
+            [
+              4.56,
+              7.49
+            ],
+            [
+              -0.05,
+              16.27
+            ]
+          ],
+          "stops": [
+            "Ilé-Ifẹ̀",
+            "Gao"
+          ],
+          "basis": "Glass of Ilé-Ifẹ̀’s distinctive composition has been found at Gao Ancien. The line connects the two findspots and does not imply a direct caravan or known intermediate stops.",
+          "linked": [
+            "trade-ife-gao-glass-network"
+          ]
         }
       ]
     },
@@ -43215,7 +43801,7 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
       "period": "c. 400–1850 CE · archaeological and historical review",
       "milestoneDate": "c. 400–1850 CE",
       "summary": "Indo-Pacific money cowries do not live in West African waters, so every West African cowrie was imported. Historians have long assumed two entry routes: overland from North Africa across the Sahara before the fifteenth century, and later by sea, with shells from East Africa predominating by the mid-nineteenth century. Haour and Christie tested this model against more than 4,500 shells from 78 West African sites, looking at dates, species and how the shells were modified. They conclude that, in large assemblages, shell size can indicate where shells came from.",
-      "researchCaution": "Haour and Christie caution that the apparent fit between archaeology and the historical two-route model may partly reflect uneven research: Saharan and Sahelian sites have been studied far more than those in the forest zone. Only the abstract of their paper has been consulted here, not its detailed results. The earliest West African finds, at Kissi in the fifth to seventh centuries, predate the documented medieval relay from the Maldives through Cairo and Sijilmasa, and their route is unknown.",
+      "researchCaution": "Haour and Christie caution that the apparent fit between archaeology and the historical two-route model may partly reflect uneven research: Saharan and Sahelian sites have been studied far more than those in the forest zone. Only the abstract of their paper has been consulted here, not its detailed results. The earliest West African finds, at Kissi in the fifth to seventh centuries, predate the documented medieval relay from the Maldives through Cairo and Sijilmasa, and their route is unknown. The three numbered routes on the map draw the historical model that Haour and Christie test; they are schematic and are not tied to particular shipments. No route is drawn for the Kissi shells.",
       "sourceLabel": "Haour and Christie · Cowries in the archaeology of West Africa: the present picture, Azania (2019)",
       "source": "https://doi.org/10.1080/0067270X.2019.1648726",
       "additionalSources": [],
@@ -43238,6 +43824,135 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
         {
           "entry": "trade-portuguese-atlantic-cowries",
           "year": 1522
+        }
+      ],
+      "possibleRoutes": [
+        {
+          "label": "Overland: Indian Ocean, Cairo and the Sahara",
+          "status": "historical",
+          "points": [
+            [
+              73.51,
+              4.17
+            ],
+            [
+              45.03,
+              12.79
+            ],
+            [
+              36.49,
+              22.33
+            ],
+            [
+              31.24,
+              30.04
+            ],
+            [
+              -4.28,
+              31.28
+            ],
+            [
+              -5,
+              23.6
+            ],
+            [
+              -7.02,
+              17.3
+            ],
+            [
+              -0.05,
+              16.27
+            ]
+          ],
+          "stops": [
+            "Maldives",
+            "Aden area",
+            "Aydhab",
+            "Cairo",
+            "Sijilmasa",
+            "Taghaza",
+            "Walata",
+            "Gao"
+          ],
+          "basis": "The first route of the long-standing two-route model, assumed for the period before the fifteenth century. The stops follow the fourteenth-century relay described by Ibn Battuta and the markets he names in Mali and Gao. The shells at Kissi (fifth to seventh centuries) are earlier than this relay, and how they arrived is unknown.",
+          "linked": [
+            "trade-cowries-maldives-to-sijilmasa",
+            "trade-mali-gao-cowries",
+            "maden-ijafen-cowrie-caravan"
+          ]
+        },
+        {
+          "label": "By sea on European ships (from 1522)",
+          "status": "historical",
+          "points": [
+            [
+              -9.14,
+              38.72
+            ],
+            [
+              -16,
+              26
+            ],
+            [
+              -18,
+              10
+            ],
+            [
+              -1.5,
+              5.1
+            ],
+            [
+              2.1,
+              6.3
+            ]
+          ],
+          "stops": [
+            "Lisbon",
+            "Eastern Atlantic",
+            "Off the West African coast",
+            "Gold Coast markets",
+            "Bight of Benin markets"
+          ],
+          "basis": "The second route of the model. Portuguese cowrie imports are documented from 1522, and Dutch and English shipments of Asian shells grew in the seventeenth century. The shells’ earlier voyage from Asia to Europe is not drawn, and the landing points are representative coastal markets.",
+          "linked": [
+            "trade-portuguese-atlantic-cowries",
+            "trade-atlantic-cowrie-imports-1650"
+          ]
+        },
+        {
+          "label": "By sea from East Africa (by the mid-nineteenth century)",
+          "status": "historical",
+          "points": [
+            [
+              39.4,
+              -5.6
+            ],
+            [
+              42,
+              -14
+            ],
+            [
+              18.4,
+              -35.2
+            ],
+            [
+              7,
+              -22
+            ],
+            [
+              2.1,
+              6.3
+            ]
+          ],
+          "stops": [
+            "East African coast (representative)",
+            "Mozambique Channel",
+            "Cape of Good Hope",
+            "South Atlantic",
+            "Bight of Benin markets"
+          ],
+          "basis": "Haour and Christie note that shells from East Africa predominated by the mid-nineteenth century. The departure point and the sea lane are representative: the paper’s abstract, the only part consulted, does not name ports.",
+          "linked": []
         }
       ]
     },
@@ -45213,6 +45928,10 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
           "entry": "bornu",
           "year": 1570,
           "label": "Explore Bornu during the campaigns of Idris Alauna"
+        },
+        {
+          "entry": "bornu-alawoma-army-campaigns",
+          "year": 1570
         }
       ],
       "kind": "event",
@@ -47310,7 +48029,13 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
       "sourceLabel": "Cambridge · Kanem, Bornu, and the Fazzān: Notes on the Political History of a Trade Route",
       "source": "https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/kanem-bornu-and-the-fazzn-notes-on-the-political-history-of-a-trade-route/2472FC74F3B7C178F5994EDD38AAF92E",
       "evidenceLabel": "UNESCO · General History of Africa, volume IV",
-      "evidenceSource": "https://unesdoc.unesco.org/ark:/48223/pf0000184287"
+      "evidenceSource": "https://unesdoc.unesco.org/ark:/48223/pf0000184287",
+      "relatedTimeline": [
+        {
+          "entry": "bornu-tripoli-diplomacy",
+          "year": 1555
+        }
+      ]
     },
     {
       "id": "nabta-cattle",
@@ -48378,6 +49103,34 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
         {
           "entry": "kebbi-bornu-air-war-1561",
           "year": 1561
+        },
+        {
+          "entry": "bornu-ali-gaji-caliphate",
+          "year": 1484
+        },
+        {
+          "entry": "bornu-katakarmabe-njimi",
+          "year": 1497
+        },
+        {
+          "entry": "bornu-kano-wars",
+          "year": 1509
+        },
+        {
+          "entry": "bornu-tripoli-diplomacy",
+          "year": 1555
+        },
+        {
+          "entry": "bornu-alawoma-army-campaigns",
+          "year": 1570
+        },
+        {
+          "entry": "bornu-alawoma-pilgrimage-reforms",
+          "year": 1571
+        },
+        {
+          "entry": "alawoma-kanem-resettlement",
+          "year": 1575
         }
       ],
       "additionalSources": [
@@ -48388,6 +49141,14 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
         [
           "Dewiere, The Kanem and Borno Sultanates",
           "https://academic.oup.com/edited-volume/61663/chapter-abstract/553467160"
+        ],
+        [
+          "H. J. Fisher · The eastern Maghrib and the central Sudan, Cambridge History of Africa 3 (1977), pp. 291–292",
+          "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=305"
+        ],
+        [
+          "B. M. Barkindo · Kānem-Borno, UNESCO General History of Africa V (1992), pp. 492–499",
+          "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=519"
         ]
       ],
       "name": "Bornu under the Sayfawa dynasty",
@@ -48437,6 +49198,590 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
       }
     },
     {
+      "id": "bornu-ali-gaji-caliphate",
+      "name": "Ali Gaji, Birni Ngazargamu and Bornu’s claim to the caliphate",
+      "mapLabel": "Ali Gaji · caliphal claim",
+      "era": "kingdoms",
+      "kind": "event",
+      "start": 1465,
+      "end": 1497,
+      "center": [
+        12.227,
+        13.047
+      ],
+      "region": "Birni Ngazargamu, Bornu",
+      "period": "c. 1465–1497 CE",
+      "summary": "Ali Gaji ended the long conflict between rival Sayfawa lines and founded a permanent fortified capital at Birni Ngazargamu, between the Yobe and Gana rivers. He relied on Muslim scholars as advisers and reduced the power of overmighty title-holders such as the kaigama. From his reign the mais of Bornu used the title khalifa (caliph). Barkindo reports that Ali Gaji was invested as caliph of Takrur during a pilgrimage in about 1484, and Fisher sees the title as a counterweight to Askia Muhammad of Songhay, who received the same title in Mecca.",
+      "researchCaution": "The pilgrimage and investiture of about 1484 are reported by Barkindo, from the Brief Diwan. Fisher says only that the title came into common use at this time. Lange writes that little reliable information survives for the reign apart from the founding of the capital. Barkindo and Lange date the reign c. 1465–1497; Fisher places the accession in the last quarter of the fifteenth century.",
+      "evidenceClassification": "supported-reconstruction",
+      "reviewStatus": "Pending",
+      "editorialReviewNote": "Drafted from the cited chapters in the Cambridge History of Africa, vol. 3 (1977), and the UNESCO General History of Africa, vols IV (1984) and V (1992), consulted on 12 December 2026 at the pages given. Each main date and event appears in both the Cambridge and the UNESCO histories unless the record says otherwise. Awaiting the project owner’s review.",
+      "lastReviewed": "2026-12-12",
+      "relatedTimeline": [
+        {
+          "entry": "bornu-sayfawa-succession",
+          "year": 1465
+        },
+        {
+          "entry": "bornu",
+          "year": 1472
+        },
+        {
+          "entry": "songhai-askia-islam",
+          "year": 1497
+        },
+        {
+          "entry": "bornu-katakarmabe-njimi",
+          "year": 1497
+        }
+      ],
+      "peopleContext": [
+        "kanuri",
+        "kanembu"
+      ],
+      "citations": [
+        {
+          "title": "The eastern Maghrib and the central Sudan",
+          "author": "H. J. Fisher",
+          "publisher": "Cambridge University Press",
+          "year": 1977,
+          "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=306",
+          "pages": "292",
+          "locator": "Chapter 4 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+          "supports": "Ali Gaji eliminated his dynastic rivals and founded a permanent capital at Ngasargamu; clerical advisers gained significance; the title khalifa came into common use, perhaps as a counterweight to the askiya’s title of khalifa of Takrur."
+        },
+        {
+          "title": "The kingdoms and peoples of Chad",
+          "author": "D. Lange",
+          "publisher": "UNESCO; Heinemann; University of California Press",
+          "year": 1984,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=289",
+          "pages": "265",
+          "locator": "Chapter 10 in UNESCO General History of Africa, vol. IV: Africa from the Twelfth to the Sixteenth Century, ed. D. T. Niane",
+          "supports": "Little reliable information for Ali Ghadjideni’s reign (c. 1465–97) beyond his building of Gazargamo; the return to patrilineal succession."
+        },
+        {
+          "title": "Kānem-Borno: its relations with the Mediterranean Sea, Bagirmi and other states in the Chad basin",
+          "author": "B. M. Barkindo",
+          "publisher": "UNESCO; Heinemann; University of California Press",
+          "year": 1992,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=519",
+          "pages": "492–493",
+          "locator": "Chapter 17 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+          "supports": "Ali Gaji ended the civil conflict, defeated the Bulala about 1471 and built Birnin Gazargamu about 1472; ulama as advisers; reduced powers of the kaigama and yerima; investiture as Khalifa of Takrur during his pilgrimage in about 1484."
+        },
+        {
+          "title": "Kānem-Borno: its relations with the Mediterranean Sea, Bagirmi and other states in the Chad basin",
+          "author": "B. M. Barkindo",
+          "publisher": "UNESCO; Heinemann; University of California Press",
+          "year": 1992,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=522",
+          "pages": "495",
+          "locator": "Chapter 17 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+          "supports": "Ali Gaji invested as khalifa some ten years before Askia Muhammad; Borno’s caliphal claim and its acceptance by scholars."
+        }
+      ]
+    },
+    {
+      "id": "bornu-katakarmabe-njimi",
+      "name": "Idris Katakarmabe re-enters Njimi",
+      "mapLabel": "Katakarmabe re-enters Njimi",
+      "era": "kingdoms",
+      "kind": "event",
+      "start": 1497,
+      "end": 1519,
+      "center": [
+        15.55,
+        14.1
+      ],
+      "region": "From Bornu to Njimi in Kanem",
+      "period": "Early in the reign of Idris Katakarmabe (c. 1497–1519)",
+      "summary": "Ali Gaji’s son Idris Katakarmabe met a Bulala attack at the start of his reign, defeated it and carried the war into Kanem. Bornu forces re-entered Njimi, the old Sayfawa capital, more than a century after the dynasty had left it. Fisher writes that Idris did so twice. The Sayfawa did not resettle Njimi: by then Bornu and its Kanuri society had become their home. Barkindo describes a treaty with the Bulala afterwards, but the peace was short-lived, and the Bulala were not decisively defeated until Idris Alawoma.",
+      "researchCaution": "The arrow is schematic, and the location of Njimi is uncertain; the marker uses the atlas reference point for Kanem. Fisher reports two reoccupations, while Lange and Barkindo describe one. Lange dates the reign c. 1497–1519 and elsewhere c. 1497–1515.",
+      "evidenceClassification": "supported-reconstruction",
+      "reviewStatus": "Pending",
+      "editorialReviewNote": "Drafted from the cited chapters in the Cambridge History of Africa, vol. 3 (1977), and the UNESCO General History of Africa, vols IV (1984) and V (1992), consulted on 12 December 2026 at the pages given. Each main date and event appears in both the Cambridge and the UNESCO histories unless the record says otherwise. Awaiting the project owner’s review.",
+      "lastReviewed": "2026-12-12",
+      "demographicRoute": {
+        "kind": "campaign",
+        "label": "Bornu campaign into Kanem and Njimi. The route is schematic.",
+        "points": [
+          [
+            12.227,
+            13.047
+          ],
+          [
+            15.55,
+            14.1
+          ]
+        ],
+        "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=521"
+      },
+      "polityContact": {
+        "year": 1497,
+        "kind": "War and treaty",
+        "polities": [
+          "bornu",
+          "bulala-kanem"
+        ],
+        "profiles": [
+          "kanuri",
+          "kanembu",
+          "bulala"
+        ],
+        "summary": "Idris Katakarmabe defeated the Bulala and re-entered Njimi, then made a short-lived treaty with them."
+      },
+      "relatedTimeline": [
+        {
+          "entry": "bulala-kanem",
+          "year": 1497
+        },
+        {
+          "entry": "bornu",
+          "year": 1497
+        },
+        {
+          "entry": "bornu-ali-gaji-caliphate",
+          "year": 1484
+        },
+        {
+          "entry": "alawoma-kanem-resettlement",
+          "year": 1575
+        }
+      ],
+      "peopleContext": [
+        "kanuri",
+        "kanembu",
+        "bulala"
+      ],
+      "citations": [
+        {
+          "title": "The eastern Maghrib and the central Sudan",
+          "author": "H. J. Fisher",
+          "publisher": "Cambridge University Press",
+          "year": 1977,
+          "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=306",
+          "pages": "292",
+          "locator": "Chapter 4 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+          "supports": "Idris Katagarmabe carried the war with the Bulala into Kanem and was twice able to reoccupy Njimi; the Saifawa felt no temptation to return permanently; such raids were not a prelude to conquest."
+        },
+        {
+          "title": "The kingdoms and peoples of Chad",
+          "author": "D. Lange",
+          "publisher": "UNESCO; Heinemann; University of California Press",
+          "year": 1984,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=284",
+          "pages": "260",
+          "locator": "Chapter 10 in UNESCO General History of Africa, vol. IV: Africa from the Twelfth to the Sixteenth Century, ed. D. T. Niane",
+          "supports": "Bornu forces recaptured Djimi around the beginning of Idris Katakarmabi’s reign, 122 years after their expulsion; the Bulala not decisively defeated until Idris Alawoma."
+        },
+        {
+          "title": "Kānem-Borno: its relations with the Mediterranean Sea, Bagirmi and other states in the Chad basin",
+          "author": "B. M. Barkindo",
+          "publisher": "UNESCO; Heinemann; University of California Press",
+          "year": 1992,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=521",
+          "pages": "494",
+          "locator": "Chapter 17 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+          "supports": "Katakarmabe defeated a Bulala attack and re-entered Ndjimi, which was never re-occupied; a treaty with the Bulala; intermittent conflict into Alawoma’s reign."
+        }
+      ]
+    },
+    {
+      "id": "bornu-kano-wars",
+      "name": "Bornu and Kano at war",
+      "mapLabel": "Bornu–Kano wars",
+      "era": "kingdoms",
+      "kind": "event",
+      "start": 1499,
+      "end": 1565,
+      "center": [
+        8.52,
+        12
+      ],
+      "region": "Bornu, Nguru and Kano",
+      "period": "c. 1499–1565 CE",
+      "summary": "Bornu’s rulers clashed with two kings of Kano, Abdullahi (c. 1499–1509) and Muhammad Kisoki (c. 1509–65). Laya, following the Kano Chronicle, writes that the mai attacked Kano and that Abdullahi submitted. Kisoki later raided the Bornu town of Nguru, and a Bornu counter-attack on Kano was forced to withdraw. Barkindo links these conflicts to control of the new trade route between Hausaland and Bornu, which raids by the Ngizim, Bedde and Bulala had made unsafe.",
+      "researchCaution": "Preliminary. Both accounts are chapters of the same book (UNESCO V), and both rest on the Kano Chronicle. They are not cross-verified against an independent book. Laya places the second Bornu attack before Idris Alawoma’s reign. The arrow is schematic.",
+      "evidenceClassification": "supported-reconstruction",
+      "reviewStatus": "Pending",
+      "editorialReviewNote": "Drafted from the cited chapters in the Cambridge History of Africa, vol. 3 (1977), and the UNESCO General History of Africa, vols IV (1984) and V (1992), consulted on 12 December 2026 at the pages given. Preliminary: both accounts consulted are chapters of the same book (UNESCO V), and no independent book was found, so the record is not cross-verified. Awaiting the project owner’s review.",
+      "lastReviewed": "2026-12-12",
+      "demographicRoute": {
+        "kind": "campaign",
+        "label": "Bornu campaigns against Kano. The route is schematic.",
+        "points": [
+          [
+            12.227,
+            13.047
+          ],
+          [
+            8.52,
+            12
+          ]
+        ],
+        "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=484"
+      },
+      "polityContact": {
+        "year": 1509,
+        "kind": "War over the Hausaland–Bornu route",
+        "polities": [
+          "bornu",
+          "hausa-kano"
+        ],
+        "profiles": [
+          "kanuri",
+          "hausa"
+        ],
+        "summary": "Bornu attacked Kano, whose kings Abdullahi and Muhammad Kisoki fought back. Preliminary, single book."
+      },
+      "relatedTimeline": [
+        {
+          "entry": "trade-hausa-borno-west-east",
+          "year": 1500
+        },
+        {
+          "entry": "hausa-kano",
+          "year": 1509
+        },
+        {
+          "entry": "bornu",
+          "year": 1509
+        }
+      ],
+      "peopleContext": [
+        "kanuri",
+        "hausa"
+      ],
+      "citations": [
+        {
+          "title": "Kānem-Borno: its relations with the Mediterranean Sea, Bagirmi and other states in the Chad basin",
+          "author": "B. M. Barkindo",
+          "publisher": "UNESCO; Heinemann; University of California Press",
+          "year": 1992,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=521",
+          "pages": "494",
+          "locator": "Chapter 17 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+          "supports": "The new Hausaland–Borno route made unsafe by Ngizim, Bedde and Bulala raids; conflicts between Mai Idris Katakarmabe and the Kano kings Abdullahi (c. 1499–1509) and Muhammad Kisoki (c. 1509–65)."
+        },
+        {
+          "title": "The Hausa states",
+          "author": "D. Laya",
+          "publisher": "UNESCO; Heinemann; University of California Press",
+          "year": 1992,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=484",
+          "pages": "457",
+          "locator": "Chapter 16 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+          "supports": "Sarkin Kano Abdullahi attacked by the mai and submitting; Kisoki’s raid on Nguru; the mai’s attack on Kano and withdrawal; the second attack before Idris Alawoma."
+        }
+      ]
+    },
+    {
+      "id": "bornu-tripoli-diplomacy",
+      "name": "Bornu’s embassies to Tripoli under Spanish and Ottoman rule",
+      "mapLabel": "Bornu–Tripoli embassies",
+      "era": "kingdoms",
+      "kind": "event",
+      "start": 1512,
+      "end": 1600,
+      "center": [
+        13.19,
+        32.89
+      ],
+      "region": "Birni Ngazargamu, Kawar, Fezzan and Tripoli",
+      "period": "c. 1512–1600 CE",
+      "summary": "From the reign of Idris Katakarmabe, Bornu renewed diplomatic and commercial contact with whoever held Tripoli. Barkindo writes that in about 1512 Idris sent a diplomatic and trade mission to the Spaniards, who had recently taken Tripoli. After the Ottomans took the city, Dunama b. Muhammad sent an embassy in about 1555 that made a treaty of “friendship and commerce” with Turgut Pasha, renewed by later mais. By the end of the century Bornu’s army included a corps of Turkish gunmen.",
+      "researchCaution": "Fisher confirms the diplomatic relations with Tripoli but places the earlier contact during the rule of the Knights of St John (1530–1551) and calls it only possible, while Barkindo describes a mission to the Spaniards in about 1512. Both agree that relations with the Ottomans were well established. The arrow is schematic.",
+      "evidenceClassification": "supported-reconstruction",
+      "reviewStatus": "Pending",
+      "editorialReviewNote": "Drafted from the cited chapters in the Cambridge History of Africa, vol. 3 (1977), and the UNESCO General History of Africa, vols IV (1984) and V (1992), consulted on 12 December 2026 at the pages given. Each main date and event appears in both the Cambridge and the UNESCO histories unless the record says otherwise. Awaiting the project owner’s review.",
+      "lastReviewed": "2026-12-12",
+      "demographicRoute": {
+        "kind": "contact",
+        "label": "Bornu embassies to Tripoli. The route is schematic.",
+        "points": [
+          [
+            12.227,
+            13.047
+          ],
+          [
+            12.92,
+            18.69
+          ],
+          [
+            15.12,
+            26.17
+          ],
+          [
+            13.19,
+            32.89
+          ]
+        ],
+        "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=523"
+      },
+      "polityContact": {
+        "year": 1555,
+        "kind": "Embassy and treaty",
+        "polities": [
+          "bornu"
+        ],
+        "profiles": [
+          "kanuri"
+        ],
+        "summary": "Bornu sent missions to Tripoli, under Spanish rule in about 1512 and under the Ottomans in about 1555, when it made a treaty of friendship and commerce."
+      },
+      "relatedTimeline": [
+        {
+          "entry": "bornu",
+          "year": 1555
+        },
+        {
+          "entry": "bornu-katakarmabe-njimi",
+          "year": 1497
+        },
+        {
+          "entry": "trade-borno-tripoli-seventeenth",
+          "year": 1636
+        },
+        {
+          "entry": "bornu-alawoma-army-campaigns",
+          "year": 1570
+        }
+      ],
+      "relatedTrade": [
+        {
+          "entry": "trade-fezzan-bornu",
+          "year": 1555
+        }
+      ],
+      "peopleContext": [
+        "kanuri"
+      ],
+      "citations": [
+        {
+          "title": "The eastern Maghrib and the central Sudan",
+          "author": "H. J. Fisher",
+          "publisher": "Cambridge University Press",
+          "year": 1977,
+          "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=306",
+          "pages": "292",
+          "locator": "Chapter 4 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+          "supports": "Diplomatic relations established with Tripoli, possibly while the Knights of St John held it, much more certainly with the Ottomans after they expelled the Knights."
+        },
+        {
+          "title": "Kānem-Borno: its relations with the Mediterranean Sea, Bagirmi and other states in the Chad basin",
+          "author": "B. M. Barkindo",
+          "publisher": "UNESCO; Heinemann; University of California Press",
+          "year": 1992,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=523",
+          "pages": "496",
+          "locator": "Chapter 17 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+          "supports": "Katakarmabe’s mission to the Spaniards in Tripoli about 1512; Dunama b. Muhammad’s embassy about 1555 and the treaty of friendship and commerce with Turgut Pasha; the corps of Turkish gunmen."
+        }
+      ]
+    },
+    {
+      "id": "bornu-alawoma-army-campaigns",
+      "name": "Idris Alawoma’s army and campaigns in Bornu",
+      "mapLabel": "Alawoma’s campaigns",
+      "era": "kingdoms",
+      "kind": "event",
+      "start": 1564,
+      "end": 1596,
+      "center": [
+        12.227,
+        13.047
+      ],
+      "region": "Bornu’s metropolitan province, Mandara and the southern frontier",
+      "period": "1564 (or 1569/70)–1596 CE",
+      "summary": "Idris Alawoma set out to bring the whole metropolitan province of Bornu under the mai’s control. He reorganised the cavalry, the core of the army, and used a corps of Turkish gunmen built up under his predecessors. Groups that refused to submit were attacked until they surrendered. Barkindo writes that some, such as the Ngafata, Talata and Dugurti, were expelled and replaced with settlers, many from Kanem. In the south he built frontier forts and made agreements with satellite rulers. In Mandara he placed a protégé of his own on the throne. His imam Ahmad ibn Furtuwa recorded the first twelve years of the reign.",
+      "researchCaution": "The books date Alawoma’s accession to 1564 (Barkindo, following Lange’s chronology) or 1569/70 (Fisher). Fisher cautions that historians have tended to overemphasise the impact of firearms, and he places guns in the central Sudan only at the very end of the sixteenth century. The expulsions and resettlement are described by Barkindo, from Ibn Furtuwa’s account; their numbers are unknown, so no migration route is drawn. The arrow to Kerawa marks the Bornu army’s approach recorded at the Wandala capital and is schematic.",
+      "evidenceClassification": "supported-reconstruction",
+      "reviewStatus": "Pending",
+      "editorialReviewNote": "Drafted from the cited chapters in the Cambridge History of Africa, vol. 3 (1977), and the UNESCO General History of Africa, vols IV (1984) and V (1992), consulted on 12 December 2026 at the pages given. Each main date and event appears in both the Cambridge and the UNESCO histories unless the record says otherwise. Awaiting the project owner’s review.",
+      "lastReviewed": "2026-12-12",
+      "demographicRoute": {
+        "kind": "campaign",
+        "label": "Bornu campaigns south toward Mandara (Wandala). The route is schematic.",
+        "points": [
+          [
+            12.227,
+            13.047
+          ],
+          [
+            13.92,
+            11.18
+          ]
+        ],
+        "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=523"
+      },
+      "polityContact": {
+        "year": 1570,
+        "kind": "Conquest and intervention",
+        "polities": [
+          "bornu",
+          "wandala-kerawa-refuge"
+        ],
+        "profiles": [
+          "kanuri"
+        ],
+        "summary": "Idris Alawoma brought the metropolitan province under control and installed his own protégé as ruler of Mandara."
+      },
+      "relatedTimeline": [
+        {
+          "entry": "bornu",
+          "year": 1576
+        },
+        {
+          "entry": "wandala-kerawa-refuge",
+          "year": 1570
+        },
+        {
+          "entry": "alawoma-kanem-resettlement",
+          "year": 1575
+        },
+        {
+          "entry": "bornu-alawoma-pilgrimage-reforms",
+          "year": 1571
+        },
+        {
+          "entry": "bornu-horse-trade",
+          "year": 1570
+        }
+      ],
+      "peopleContext": [
+        "kanuri",
+        "kanembu"
+      ],
+      "citations": [
+        {
+          "title": "The eastern Maghrib and the central Sudan",
+          "author": "H. J. Fisher",
+          "publisher": "Cambridge University Press",
+          "year": 1977,
+          "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=305",
+          "pages": "291",
+          "locator": "Chapter 4 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+          "supports": "Warfare with the So continuing in Bornu and still a major stumbling-block to Aloma in the sixteenth century."
+        },
+        {
+          "title": "The eastern Maghrib and the central Sudan",
+          "author": "H. J. Fisher",
+          "publisher": "Cambridge University Press",
+          "year": 1977,
+          "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=306",
+          "pages": "292",
+          "locator": "Chapter 4 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+          "supports": "Idris Aloma became mai in 1569/70; Ibn Fartuwa as his chronicler."
+        },
+        {
+          "title": "The eastern Maghrib and the central Sudan",
+          "author": "H. J. Fisher",
+          "publisher": "Cambridge University Press",
+          "year": 1977,
+          "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=320",
+          "pages": "306",
+          "locator": "Chapter 4 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+          "supports": "Firearms appear only at the very end of the period, and scholars have tended to overemphasise their impact."
+        },
+        {
+          "title": "The eastern Maghrib and the central Sudan",
+          "author": "H. J. Fisher",
+          "publisher": "Cambridge University Press",
+          "year": 1977,
+          "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=327",
+          "pages": "313",
+          "locator": "Chapter 4 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+          "supports": "Aloma intervened in Mandara to place a protégé from the Mandaran ruling family on the throne."
+        },
+        {
+          "title": "Kānem-Borno: its relations with the Mediterranean Sea, Bagirmi and other states in the Chad basin",
+          "author": "B. M. Barkindo",
+          "publisher": "UNESCO; Heinemann; University of California Press",
+          "year": 1992,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=523",
+          "pages": "496–497",
+          "locator": "Chapter 17 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+          "supports": "Alawoma (1564–96) and Ibn Furtuwa’s panegyric; the metropolitan province brought under control; the reorganised cavalry, Turkish gunmen and larger boats; the Ngafata, Talata, Dugurti, Maya, Ngizim and Bedde attacked; expulsions and resettlement; ribats and agreements with satellite states."
+        }
+      ]
+    },
+    {
+      "id": "bornu-alawoma-pilgrimage-reforms",
+      "name": "Idris Alawoma’s pilgrimage and Islamic reforms",
+      "mapLabel": "Alawoma’s pilgrimage and reforms",
+      "era": "kingdoms",
+      "kind": "event",
+      "start": 1571,
+      "end": 1596,
+      "center": [
+        12.227,
+        13.047
+      ],
+      "region": "Birni Ngazargamu, Bornu",
+      "period": "c. 1571–1596 CE",
+      "summary": "Idris Alawoma made the pilgrimage to Mecca in about 1571, renewing a tradition of royal pilgrimage from Kanem and Bornu. On his return he tried to bring government into line with other Islamic states. He sought to separate the judiciary from the administration, apparently without success, and set up a court of appeal where scholars debated points of law. He is said to have replaced reed mosques with mud-brick ones, and North African and other scholars came to his court. Fisher sees Alawoma as one of the first rulers in the central Sudan to contrast the Islam of his day with the practice of the early Muslim community.",
+      "researchCaution": "The pilgrimage date comes from Barth’s reckoning, which Barkindo adopts, and the reforms are known mainly from Ibn Furtuwa. Fisher confirms the pilgrimage but not the individual reforms.",
+      "evidenceClassification": "supported-reconstruction",
+      "reviewStatus": "Pending",
+      "editorialReviewNote": "Drafted from the cited chapters in the Cambridge History of Africa, vol. 3 (1977), and the UNESCO General History of Africa, vols IV (1984) and V (1992), consulted on 12 December 2026 at the pages given. Each main date and event appears in both the Cambridge and the UNESCO histories unless the record says otherwise. Awaiting the project owner’s review.",
+      "lastReviewed": "2026-12-12",
+      "relatedTimeline": [
+        {
+          "entry": "bornu-ali-gaji-caliphate",
+          "year": 1484
+        },
+        {
+          "entry": "bornu-alawoma-army-campaigns",
+          "year": 1570
+        },
+        {
+          "entry": "borno-old-kanembu-ajami",
+          "year": 1669
+        },
+        {
+          "entry": "kanem-cairo-school",
+          "year": 1250
+        }
+      ],
+      "peopleContext": [
+        "kanuri",
+        "kanembu"
+      ],
+      "citations": [
+        {
+          "title": "The eastern Maghrib and the central Sudan",
+          "author": "H. J. Fisher",
+          "publisher": "Cambridge University Press",
+          "year": 1977,
+          "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=334",
+          "pages": "320–321",
+          "locator": "Chapter 4 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+          "supports": "Aloma’s awareness of the difference between the early Muslim community and the mixed practice of his day; Muslim literacy in Bornu."
+        },
+        {
+          "title": "The eastern Maghrib and the central Sudan",
+          "author": "H. J. Fisher",
+          "publisher": "Cambridge University Press",
+          "year": 1977,
+          "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=339",
+          "pages": "325",
+          "locator": "Chapter 4 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+          "supports": "Earlier mais as pilgrims; Aloma renewed the tradition of royal pilgrimage."
+        },
+        {
+          "title": "Kānem-Borno: its relations with the Mediterranean Sea, Bagirmi and other states in the Chad basin",
+          "author": "B. M. Barkindo",
+          "publisher": "UNESCO; Heinemann; University of California Press",
+          "year": 1992,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=525",
+          "pages": "498",
+          "locator": "Chapter 17 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+          "supports": "Pilgrimage about 1571; attempts to separate judiciary and administration; the court of appeal; mud-brick mosques replacing reed ones; North African scholars at court."
+        }
+      ]
+    },
+    {
       "id": "bulala-kanem",
       "relatedTimeline": [
         {
@@ -48446,6 +49791,10 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
         {
           "entry": "bornu-sayfawa-succession",
           "year": 1430
+        },
+        {
+          "entry": "bornu-katakarmabe-njimi",
+          "year": 1497
         }
       ],
       "name": "Bulala ascendancy in Kanem",
@@ -50141,7 +51490,9 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
       "end": 1591,
       "period": "c. 1464–1591",
       "era": "kingdoms",
-      "groups": ["kingdoms"],
+      "groups": [
+        "kingdoms"
+      ],
       "orientation": "Mali, Niger, Nigeria",
       "trade": "Gold, salt, Niger River trade, taxation",
       "change": "Moroccan invasion and defeat at Tondibi",
@@ -50179,6 +51530,16 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
         {
           "entry": "songhai-askia-islam",
           "year": 1493
+        }
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "songhay-borgu-wars",
+          "year": 1504
+        },
+        {
+          "entry": "songhai-agadez-tribute",
+          "year": 1500
         }
       ]
     },
@@ -54794,6 +56155,7 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
           "Court and resident communities"
         ]
       ],
+      "borgu-busa-early-kingdom": [["baatombu","borgu-busa-early-kingdom","Baatombu (Bariba) communities in the Borgu kingdoms","Local communities"],["boko","songhay-borgu-wars","Boko-speaking communities around Busa","Local communities"],["songhai-people","songhay-borgu-wars","Songhay armies failed to conquer Borgu","External contact and war"]],
       "borgu-nikki": [
         [
           "baatombu",
@@ -55639,6 +57001,11 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
       ["modern",1763,"berbice-enslaved-uprising-1763","Berbice uprising led by Coffij and Accarra"]
     ],
     "Political contacts": [
+      ["kingdoms",1497,"bornu-katakarmabe-njimi","Bornu re-enters Njimi"],
+      ["kingdoms",1504,"songhay-borgu-wars","Borgu defeats Askia Muhammad"],
+      ["kingdoms",1509,"bornu-kano-wars","Bornu–Kano wars (preliminary)"],
+      ["kingdoms",1555,"bornu-tripoli-diplomacy","Bornu’s treaty with Ottoman Tripoli"],
+      ["kingdoms",1570,"bornu-alawoma-army-campaigns","Idris Alawoma’s campaigns"],
       ["kingdoms",1532,"bornu-agadez-conquest-1532","Bornu takes Agadez"],
       ["kingdoms",1561,"kebbi-bornu-air-war-1561","Kebbi–Bornu war over Aïr"],
       ["kingdoms",1600,"air-succession-dispute-1600","Rival claimants in Aïr"],
@@ -58042,6 +59409,7 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
       ]
     ],
     "Trade": [
+      ["kingdoms",1460,"borgu-kola-route","Hausa kola road through Borgu"],
       ["kingdoms",1450,"agadez-caravan-salt-trade","Agadez caravans and Bilma salt"],
       ["kingdoms",1274,"marinid-sijilmasa-ceuta-trade","Marinid Sijilmasa–Fez–Ceuta route"],
       ["kingdoms",750,"carnelian-india-west-africa-hypothesis","Carnelian beads | a possible Indian source via the Sahara"],
@@ -60630,6 +61998,8 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
       ]
     ],
     "Religion": [
+      ["kingdoms",1484,"bornu-ali-gaji-caliphate","Bornu’s mais claim the caliphate"],
+      ["kingdoms",1571,"bornu-alawoma-pilgrimage-reforms","Idris Alawoma’s pilgrimage and reforms"],
       ["kingdoms",1495,"al-maghili-air-visit","Al-Maghili in Agadez and Takedda"],
       ["kingdoms",1276,"fez-jdid-marinid-madrasas","Marinid madrasas of Fez"],
       ["modern",1878,"fode-kaba-fonyi-1878","Fode Kaba converts some Fonyi Joola to Islam"],
@@ -83521,6 +84891,166 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
               "https://onomajournal.org/wp-content/uploads/2024/01/Onoma-58-3.03-Williams-final.pdf#page=5"
             ]
           ]
+        },
+        {
+          "id": "songhay-borgu-wars",
+          "date": "1464–1582 CE",
+          "label": "Songhay’s wars with Borgu",
+          "place": "Borgu and the Niger below Songhay",
+          "center": [
+            4.475,
+            10.23
+          ],
+          "mapLabel": "Songhay–Borgu wars",
+          "summary": "The Bariba of Borgu, south-east of the Songhay empire, were among its most persistent enemies. Sunni Ali led expeditions against them but failed to subdue them. In 1504 Askia Muhammad was badly defeated in another attempt. According to the Timbuktu chronicles, the king of Busa captured the askiya’s concubine, mother of the future Askia Musa, and the askiya himself barely escaped. Songhay’s expansion to the south stopped at the frontiers of Mali, the Mossi and Borgu. Levtzion writes that Askia Dawud later won victories over Borgu, and that the kings of the Mossi and of Busa remained Songhay’s worst enemies until the empire fell.",
+          "note": "Both books agree that Sunni Ali and Askia Muhammad failed in Borgu. The 1504 date, the capture of the askiya’s concubine and Dawud’s victories are reported by Levtzion. The arrow is schematic and points to Busa as a reference for Borgu, which comprised several kingdoms.",
+          "atlasEntry": "songhay-borgu-wars",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1504,
+          "evidenceClassification": "supported-reconstruction",
+          "citations": [
+            {
+              "title": "The western Maghrib and Sudan",
+              "author": "Nehemia Levtzion",
+              "publisher": "Cambridge University Press",
+              "year": 1977,
+              "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=440",
+              "pages": "426",
+              "locator": "Chapter 5 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+              "supports": "Sonni Ali failed to subdue the Bariba of Borgu, who remained, with the Mossi, formidable enemies of Songhay until the end of the empire."
+            },
+            {
+              "title": "The western Maghrib and Sudan",
+              "author": "Nehemia Levtzion",
+              "publisher": "Cambridge University Press",
+              "year": 1977,
+              "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=446",
+              "pages": "432",
+              "locator": "Chapter 5 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+              "supports": "The kings of the Mossi and of Bussa as Songhay’s worst enemies; Askia Muhammad badly defeated in Borgu in 1504; his concubine captured by the king of Bussa; Songhay expansion stopped at the frontiers of Mali, Mossi and Borgu."
+            },
+            {
+              "title": "The western Maghrib and Sudan",
+              "author": "Nehemia Levtzion",
+              "publisher": "Cambridge University Press",
+              "year": 1977,
+              "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=451",
+              "pages": "437",
+              "locator": "Chapter 5 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+              "supports": "Askia Dawud’s victories over the Mossi and Borgu."
+            },
+            {
+              "title": "The Songhay from the 12th to the 16th century",
+              "author": "Sékéné Mody Cissoko",
+              "publisher": "UNESCO; Heinemann; University of California Press",
+              "year": 1984,
+              "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=215",
+              "pages": "191",
+              "locator": "Chapter 8 in UNESCO General History of Africa, vol. IV: Africa from the Twelfth to the Sixteenth Century, ed. D. T. Niane",
+              "supports": "Sunni Ali led several expeditions against the Dogon, the Mossi and the Bariba."
+            },
+            {
+              "title": "The Songhay from the 12th to the 16th century",
+              "author": "Sékéné Mody Cissoko",
+              "publisher": "UNESCO; Heinemann; University of California Press",
+              "year": 1984,
+              "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=218",
+              "pages": "194",
+              "locator": "Chapter 8 in UNESCO General History of Africa, vol. IV: Africa from the Twelfth to the Sixteenth Century, ed. D. T. Niane",
+              "supports": "Askia Muhammad unsuccessfully attacked the southern peoples, the Bariba, Mossi and Dogon."
+            }
+          ]
+        },
+        {
+          "id": "borgu-kola-route",
+          "date": "Mid-15th to 16th century CE",
+          "label": "The kola road from Hausaland through Borgu to Gonja",
+          "place": "Kano ↔ Zaria ↔ Borgu ↔ Gonja",
+          "center": [
+            3.94,
+            9.61
+          ],
+          "mapLabel": "Hausa–Borgu kola road",
+          "summary": "Kola nuts from the forest beyond Gonja, in present-day northern Ghana, became one of Hausaland’s main imports. The Kano Chronicle suggests that the road to Gonja opened about the middle of the fifteenth century, and merchants from Gonja are recorded at Katsina in the third quarter of that century. Adamu writes that the main route from Hausaland to Gonja passed through Zaria and Borgu. Izard and Ki-Zerbo write that in the sixteenth and seventeenth centuries the long-established peoples of Borgu, under Wasangari rule, absorbed Mande groups who traded between northern Ghana and Hausaland.",
+          "note": "Fisher and Fage (Cambridge History of Africa 3) document the opening of the Gonja road but do not name Borgu. The route through Borgu is described in the UNESCO chapters by Adamu and Izard and Ki-Zerbo. The line joins representative places and does not trace recorded tracks; the Borgu stop is a schematic reference. The Gonja marker uses the atlas reference point for the later Gonja state.",
+          "atlasEntry": "borgu-kola-route",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1460,
+          "tradeOriginCenter": [
+            8.52,
+            12
+          ],
+          "tradeOriginLabel": "Kano",
+          "tradeStops": [
+            {
+              "label": "Zaria",
+              "center": [
+                7.72,
+                11.07
+              ]
+            },
+            {
+              "label": "Borgu · schematic",
+              "center": [
+                3.94,
+                9.61
+              ],
+              "showInOverview": true
+            },
+            {
+              "label": "Gonja kola markets",
+              "center": [
+                -1.56,
+                8.81
+              ],
+              "showInOverview": true
+            }
+          ],
+          "tradeDirection": true,
+          "tradeRouteUncertain": true,
+          "evidenceClassification": "supported-reconstruction",
+          "citations": [
+            {
+              "title": "The eastern Maghrib and the central Sudan",
+              "author": "H. J. Fisher",
+              "publisher": "Cambridge University Press",
+              "year": 1977,
+              "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=297",
+              "pages": "283",
+              "locator": "Chapter 4 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+              "supports": "Kola introduced into Hausaland in the fifteenth century; the forest beyond Gonja as the main source; merchants from Gonja at Katsina in the third quarter of the fifteenth century; the road to Gonja as a celebrated Hausa trade route."
+            },
+            {
+              "title": "Upper and Lower Guinea",
+              "author": "J. D. Fage",
+              "publisher": "Cambridge University Press",
+              "year": 1977,
+              "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=486",
+              "pages": "472–473",
+              "locator": "Chapter 6 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+              "supports": "The Kano Chronicle suggests that the Hausa trade route to Gonja for kola opened about the middle of the fifteenth century."
+            },
+            {
+              "title": "The Hausa and their neighbours in the central Sudan",
+              "author": "Mahdi Adamu",
+              "publisher": "UNESCO; Heinemann; University of California Press",
+              "year": 1984,
+              "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=323",
+              "pages": "299",
+              "locator": "Chapter 11 in UNESCO General History of Africa, vol. IV: Africa from the Twelfth to the Sixteenth Century, ed. D. T. Niane",
+              "supports": "Kola as the second main commodity from the south; the main trade route from Hausaland to Gonja passed through Zaria and Borgu."
+            },
+            {
+              "title": "From the Niger to the Volta",
+              "author": "M. Izard and J. Ki-Zerbo",
+              "publisher": "UNESCO; Heinemann; University of California Press",
+              "year": 1992,
+              "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=379",
+              "pages": "352",
+              "locator": "Chapter 12 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+              "supports": "Busa as the earliest Borgu kingdom; Wasangari rule over long-established peoples, who in the sixteenth and seventeenth centuries absorbed Mande groups trading between northern Ghana and Hausaland."
+            }
+          ]
         }
       ],
       "aliases": [
@@ -83605,6 +85135,75 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
           "atlasEntry": "borgu-bussa",
           "atlasYear": 1820,
           "atlasEra": "modern"
+        },
+        {
+          "id": "songhay-borgu-wars",
+          "date": "1464–1582 CE",
+          "label": "Songhay’s wars with Borgu",
+          "place": "Borgu and the Niger below Songhay",
+          "center": [
+            4.475,
+            10.23
+          ],
+          "mapLabel": "Songhay–Borgu wars",
+          "summary": "The Bariba of Borgu, south-east of the Songhay empire, were among its most persistent enemies. Sunni Ali led expeditions against them but failed to subdue them. In 1504 Askia Muhammad was badly defeated in another attempt. According to the Timbuktu chronicles, the king of Busa captured the askiya’s concubine, mother of the future Askia Musa, and the askiya himself barely escaped. Songhay’s expansion to the south stopped at the frontiers of Mali, the Mossi and Borgu. Levtzion writes that Askia Dawud later won victories over Borgu, and that the kings of the Mossi and of Busa remained Songhay’s worst enemies until the empire fell.",
+          "note": "Both books agree that Sunni Ali and Askia Muhammad failed in Borgu. The 1504 date, the capture of the askiya’s concubine and Dawud’s victories are reported by Levtzion. The arrow is schematic and points to Busa as a reference for Borgu, which comprised several kingdoms.",
+          "atlasEntry": "songhay-borgu-wars",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1504,
+          "evidenceClassification": "supported-reconstruction",
+          "citations": [
+            {
+              "title": "The western Maghrib and Sudan",
+              "author": "Nehemia Levtzion",
+              "publisher": "Cambridge University Press",
+              "year": 1977,
+              "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=440",
+              "pages": "426",
+              "locator": "Chapter 5 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+              "supports": "Sonni Ali failed to subdue the Bariba of Borgu, who remained, with the Mossi, formidable enemies of Songhay until the end of the empire."
+            },
+            {
+              "title": "The western Maghrib and Sudan",
+              "author": "Nehemia Levtzion",
+              "publisher": "Cambridge University Press",
+              "year": 1977,
+              "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=446",
+              "pages": "432",
+              "locator": "Chapter 5 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+              "supports": "The kings of the Mossi and of Bussa as Songhay’s worst enemies; Askia Muhammad badly defeated in Borgu in 1504; his concubine captured by the king of Bussa; Songhay expansion stopped at the frontiers of Mali, Mossi and Borgu."
+            },
+            {
+              "title": "The western Maghrib and Sudan",
+              "author": "Nehemia Levtzion",
+              "publisher": "Cambridge University Press",
+              "year": 1977,
+              "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=451",
+              "pages": "437",
+              "locator": "Chapter 5 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+              "supports": "Askia Dawud’s victories over the Mossi and Borgu."
+            },
+            {
+              "title": "The Songhay from the 12th to the 16th century",
+              "author": "Sékéné Mody Cissoko",
+              "publisher": "UNESCO; Heinemann; University of California Press",
+              "year": 1984,
+              "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=215",
+              "pages": "191",
+              "locator": "Chapter 8 in UNESCO General History of Africa, vol. IV: Africa from the Twelfth to the Sixteenth Century, ed. D. T. Niane",
+              "supports": "Sunni Ali led several expeditions against the Dogon, the Mossi and the Bariba."
+            },
+            {
+              "title": "The Songhay from the 12th to the 16th century",
+              "author": "Sékéné Mody Cissoko",
+              "publisher": "UNESCO; Heinemann; University of California Press",
+              "year": 1984,
+              "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=218",
+              "pages": "194",
+              "locator": "Chapter 8 in UNESCO General History of Africa, vol. IV: Africa from the Twelfth to the Sixteenth Century, ed. D. T. Niane",
+              "supports": "Askia Muhammad unsuccessfully attacked the southern peoples, the Bariba, Mossi and Dogon."
+            }
+          ]
         }
       ],
       "aliases": [
@@ -102776,6 +104375,136 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
               "supports": "Muhammad al-Mubarak (c. 1653–87); Agabba’s conquest of Adar in 1674; the Zamfara ambush of the Kel Ewey and Aïr’s revenge in 1675; Aïr’s defeat of Gobir about 1689; Agabba’s march on Surame in 1721 and the death of Kanta Ahmadu; the Kebbi court’s withdrawal in 1722."
             }
           ]
+        },
+        {
+          "id": "bornu-kano-wars",
+          "date": "c. 1499–1565 CE",
+          "label": "Bornu and Kano at war",
+          "place": "Bornu, Nguru and Kano",
+          "center": [
+            8.52,
+            12
+          ],
+          "mapLabel": "Bornu–Kano wars",
+          "summary": "Bornu’s rulers clashed with two kings of Kano, Abdullahi (c. 1499–1509) and Muhammad Kisoki (c. 1509–65). Laya, following the Kano Chronicle, writes that the mai attacked Kano and that Abdullahi submitted. Kisoki later raided the Bornu town of Nguru, and a Bornu counter-attack on Kano was forced to withdraw. Barkindo links these conflicts to control of the new trade route between Hausaland and Bornu, which raids by the Ngizim, Bedde and Bulala had made unsafe.",
+          "note": "Preliminary. Both accounts are chapters of the same book (UNESCO V), and both rest on the Kano Chronicle. They are not cross-verified against an independent book. Laya places the second Bornu attack before Idris Alawoma’s reign. The arrow is schematic.",
+          "atlasEntry": "bornu-kano-wars",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1509,
+          "evidenceClassification": "supported-reconstruction",
+          "citations": [
+            {
+              "title": "Kānem-Borno: its relations with the Mediterranean Sea, Bagirmi and other states in the Chad basin",
+              "author": "B. M. Barkindo",
+              "publisher": "UNESCO; Heinemann; University of California Press",
+              "year": 1992,
+              "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=521",
+              "pages": "494",
+              "locator": "Chapter 17 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+              "supports": "The new Hausaland–Borno route made unsafe by Ngizim, Bedde and Bulala raids; conflicts between Mai Idris Katakarmabe and the Kano kings Abdullahi (c. 1499–1509) and Muhammad Kisoki (c. 1509–65)."
+            },
+            {
+              "title": "The Hausa states",
+              "author": "D. Laya",
+              "publisher": "UNESCO; Heinemann; University of California Press",
+              "year": 1992,
+              "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=484",
+              "pages": "457",
+              "locator": "Chapter 16 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+              "supports": "Sarkin Kano Abdullahi attacked by the mai and submitting; Kisoki’s raid on Nguru; the mai’s attack on Kano and withdrawal; the second attack before Idris Alawoma."
+            }
+          ]
+        },
+        {
+          "id": "borgu-kola-route",
+          "date": "Mid-15th to 16th century CE",
+          "label": "The kola road from Hausaland through Borgu to Gonja",
+          "place": "Kano ↔ Zaria ↔ Borgu ↔ Gonja",
+          "center": [
+            3.94,
+            9.61
+          ],
+          "mapLabel": "Hausa–Borgu kola road",
+          "summary": "Kola nuts from the forest beyond Gonja, in present-day northern Ghana, became one of Hausaland’s main imports. The Kano Chronicle suggests that the road to Gonja opened about the middle of the fifteenth century, and merchants from Gonja are recorded at Katsina in the third quarter of that century. Adamu writes that the main route from Hausaland to Gonja passed through Zaria and Borgu. Izard and Ki-Zerbo write that in the sixteenth and seventeenth centuries the long-established peoples of Borgu, under Wasangari rule, absorbed Mande groups who traded between northern Ghana and Hausaland.",
+          "note": "Fisher and Fage (Cambridge History of Africa 3) document the opening of the Gonja road but do not name Borgu. The route through Borgu is described in the UNESCO chapters by Adamu and Izard and Ki-Zerbo. The line joins representative places and does not trace recorded tracks; the Borgu stop is a schematic reference. The Gonja marker uses the atlas reference point for the later Gonja state.",
+          "atlasEntry": "borgu-kola-route",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1460,
+          "tradeOriginCenter": [
+            8.52,
+            12
+          ],
+          "tradeOriginLabel": "Kano",
+          "tradeStops": [
+            {
+              "label": "Zaria",
+              "center": [
+                7.72,
+                11.07
+              ]
+            },
+            {
+              "label": "Borgu · schematic",
+              "center": [
+                3.94,
+                9.61
+              ],
+              "showInOverview": true
+            },
+            {
+              "label": "Gonja kola markets",
+              "center": [
+                -1.56,
+                8.81
+              ],
+              "showInOverview": true
+            }
+          ],
+          "tradeDirection": true,
+          "tradeRouteUncertain": true,
+          "evidenceClassification": "supported-reconstruction",
+          "citations": [
+            {
+              "title": "The eastern Maghrib and the central Sudan",
+              "author": "H. J. Fisher",
+              "publisher": "Cambridge University Press",
+              "year": 1977,
+              "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=297",
+              "pages": "283",
+              "locator": "Chapter 4 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+              "supports": "Kola introduced into Hausaland in the fifteenth century; the forest beyond Gonja as the main source; merchants from Gonja at Katsina in the third quarter of the fifteenth century; the road to Gonja as a celebrated Hausa trade route."
+            },
+            {
+              "title": "Upper and Lower Guinea",
+              "author": "J. D. Fage",
+              "publisher": "Cambridge University Press",
+              "year": 1977,
+              "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=486",
+              "pages": "472–473",
+              "locator": "Chapter 6 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+              "supports": "The Kano Chronicle suggests that the Hausa trade route to Gonja for kola opened about the middle of the fifteenth century."
+            },
+            {
+              "title": "The Hausa and their neighbours in the central Sudan",
+              "author": "Mahdi Adamu",
+              "publisher": "UNESCO; Heinemann; University of California Press",
+              "year": 1984,
+              "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=323",
+              "pages": "299",
+              "locator": "Chapter 11 in UNESCO General History of Africa, vol. IV: Africa from the Twelfth to the Sixteenth Century, ed. D. T. Niane",
+              "supports": "Kola as the second main commodity from the south; the main trade route from Hausaland to Gonja passed through Zaria and Borgu."
+            },
+            {
+              "title": "From the Niger to the Volta",
+              "author": "M. Izard and J. Ki-Zerbo",
+              "publisher": "UNESCO; Heinemann; University of California Press",
+              "year": 1992,
+              "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=379",
+              "pages": "352",
+              "locator": "Chapter 12 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+              "supports": "Busa as the earliest Borgu kingdom; Wasangari rule over long-established peoples, who in the sixteenth and seventeenth centuries absorbed Mande groups trading between northern Ghana and Hausaland."
+            }
+          ]
         }
       ],
       "regions": [
@@ -103182,6 +104911,104 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
           "atlasEntry": "borno-ngazargamu-jihad-1808",
           "atlasYear": 1808,
           "atlasEra": "modern"
+        },
+        {
+          "id": "bornu-katakarmabe-njimi",
+          "date": "Early in the reign of Idris Katakarmabe (c. 1497–1519)",
+          "label": "Idris Katakarmabe re-enters Njimi",
+          "place": "From Bornu to Njimi in Kanem",
+          "center": [
+            15.55,
+            14.1
+          ],
+          "mapLabel": "Katakarmabe re-enters Njimi",
+          "summary": "Ali Gaji’s son Idris Katakarmabe met a Bulala attack at the start of his reign, defeated it and carried the war into Kanem. Bornu forces re-entered Njimi, the old Sayfawa capital, more than a century after the dynasty had left it. Fisher writes that Idris did so twice. The Sayfawa did not resettle Njimi: by then Bornu and its Kanuri society had become their home. Barkindo describes a treaty with the Bulala afterwards, but the peace was short-lived, and the Bulala were not decisively defeated until Idris Alawoma.",
+          "note": "The arrow is schematic, and the location of Njimi is uncertain; the marker uses the atlas reference point for Kanem. Fisher reports two reoccupations, while Lange and Barkindo describe one. Lange dates the reign c. 1497–1519 and elsewhere c. 1497–1515.",
+          "atlasEntry": "bornu-katakarmabe-njimi",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1497,
+          "evidenceClassification": "supported-reconstruction",
+          "citations": [
+            {
+              "title": "The eastern Maghrib and the central Sudan",
+              "author": "H. J. Fisher",
+              "publisher": "Cambridge University Press",
+              "year": 1977,
+              "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=306",
+              "pages": "292",
+              "locator": "Chapter 4 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+              "supports": "Idris Katagarmabe carried the war with the Bulala into Kanem and was twice able to reoccupy Njimi; the Saifawa felt no temptation to return permanently; such raids were not a prelude to conquest."
+            },
+            {
+              "title": "The kingdoms and peoples of Chad",
+              "author": "D. Lange",
+              "publisher": "UNESCO; Heinemann; University of California Press",
+              "year": 1984,
+              "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=284",
+              "pages": "260",
+              "locator": "Chapter 10 in UNESCO General History of Africa, vol. IV: Africa from the Twelfth to the Sixteenth Century, ed. D. T. Niane",
+              "supports": "Bornu forces recaptured Djimi around the beginning of Idris Katakarmabi’s reign, 122 years after their expulsion; the Bulala not decisively defeated until Idris Alawoma."
+            },
+            {
+              "title": "Kānem-Borno: its relations with the Mediterranean Sea, Bagirmi and other states in the Chad basin",
+              "author": "B. M. Barkindo",
+              "publisher": "UNESCO; Heinemann; University of California Press",
+              "year": 1992,
+              "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=521",
+              "pages": "494",
+              "locator": "Chapter 17 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+              "supports": "Katakarmabe defeated a Bulala attack and re-entered Ndjimi, which was never re-occupied; a treaty with the Bulala; intermittent conflict into Alawoma’s reign."
+            }
+          ]
+        },
+        {
+          "id": "bornu-alawoma-pilgrimage-reforms",
+          "date": "c. 1571–1596 CE",
+          "label": "Idris Alawoma’s pilgrimage and Islamic reforms",
+          "place": "Birni Ngazargamu, Bornu",
+          "center": [
+            12.227,
+            13.047
+          ],
+          "mapLabel": "Alawoma’s pilgrimage and reforms",
+          "summary": "Idris Alawoma made the pilgrimage to Mecca in about 1571, renewing a tradition of royal pilgrimage from Kanem and Bornu. On his return he tried to bring government into line with other Islamic states. He sought to separate the judiciary from the administration, apparently without success, and set up a court of appeal where scholars debated points of law. He is said to have replaced reed mosques with mud-brick ones, and North African and other scholars came to his court. Fisher sees Alawoma as one of the first rulers in the central Sudan to contrast the Islam of his day with the practice of the early Muslim community.",
+          "note": "The pilgrimage date comes from Barth’s reckoning, which Barkindo adopts, and the reforms are known mainly from Ibn Furtuwa. Fisher confirms the pilgrimage but not the individual reforms.",
+          "atlasEntry": "bornu-alawoma-pilgrimage-reforms",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1571,
+          "evidenceClassification": "supported-reconstruction",
+          "citations": [
+            {
+              "title": "The eastern Maghrib and the central Sudan",
+              "author": "H. J. Fisher",
+              "publisher": "Cambridge University Press",
+              "year": 1977,
+              "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=334",
+              "pages": "320–321",
+              "locator": "Chapter 4 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+              "supports": "Aloma’s awareness of the difference between the early Muslim community and the mixed practice of his day; Muslim literacy in Bornu."
+            },
+            {
+              "title": "The eastern Maghrib and the central Sudan",
+              "author": "H. J. Fisher",
+              "publisher": "Cambridge University Press",
+              "year": 1977,
+              "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=339",
+              "pages": "325",
+              "locator": "Chapter 4 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+              "supports": "Earlier mais as pilgrims; Aloma renewed the tradition of royal pilgrimage."
+            },
+            {
+              "title": "Kānem-Borno: its relations with the Mediterranean Sea, Bagirmi and other states in the Chad basin",
+              "author": "B. M. Barkindo",
+              "publisher": "UNESCO; Heinemann; University of California Press",
+              "year": 1992,
+              "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=525",
+              "pages": "498",
+              "locator": "Chapter 17 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+              "supports": "Pilgrimage about 1571; attempts to separate judiciary and administration; the court of appeal; mud-brick mosques replacing reed ones; North African scholars at court."
+            }
+          ]
         }
       ],
       "languageFamily": "saharan",
@@ -103911,6 +105738,310 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
               "supports": "The Kebbi–Borno war of about 1561 over control of Agades, which Borno appears to have lost."
             }
           ]
+        },
+        {
+          "id": "bornu-ali-gaji-caliphate",
+          "date": "c. 1465–1497 CE",
+          "label": "Ali Gaji, Birni Ngazargamu and Bornu’s claim to the caliphate",
+          "place": "Birni Ngazargamu, Bornu",
+          "center": [
+            12.227,
+            13.047
+          ],
+          "mapLabel": "Ali Gaji · caliphal claim",
+          "summary": "Ali Gaji ended the long conflict between rival Sayfawa lines and founded a permanent fortified capital at Birni Ngazargamu, between the Yobe and Gana rivers. He relied on Muslim scholars as advisers and reduced the power of overmighty title-holders such as the kaigama. From his reign the mais of Bornu used the title khalifa (caliph). Barkindo reports that Ali Gaji was invested as caliph of Takrur during a pilgrimage in about 1484, and Fisher sees the title as a counterweight to Askia Muhammad of Songhay, who received the same title in Mecca.",
+          "note": "The pilgrimage and investiture of about 1484 are reported by Barkindo, from the Brief Diwan. Fisher says only that the title came into common use at this time. Lange writes that little reliable information survives for the reign apart from the founding of the capital. Barkindo and Lange date the reign c. 1465–1497; Fisher places the accession in the last quarter of the fifteenth century.",
+          "atlasEntry": "bornu-ali-gaji-caliphate",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1484,
+          "evidenceClassification": "supported-reconstruction",
+          "citations": [
+            {
+              "title": "The eastern Maghrib and the central Sudan",
+              "author": "H. J. Fisher",
+              "publisher": "Cambridge University Press",
+              "year": 1977,
+              "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=306",
+              "pages": "292",
+              "locator": "Chapter 4 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+              "supports": "Ali Gaji eliminated his dynastic rivals and founded a permanent capital at Ngasargamu; clerical advisers gained significance; the title khalifa came into common use, perhaps as a counterweight to the askiya’s title of khalifa of Takrur."
+            },
+            {
+              "title": "The kingdoms and peoples of Chad",
+              "author": "D. Lange",
+              "publisher": "UNESCO; Heinemann; University of California Press",
+              "year": 1984,
+              "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=289",
+              "pages": "265",
+              "locator": "Chapter 10 in UNESCO General History of Africa, vol. IV: Africa from the Twelfth to the Sixteenth Century, ed. D. T. Niane",
+              "supports": "Little reliable information for Ali Ghadjideni’s reign (c. 1465–97) beyond his building of Gazargamo; the return to patrilineal succession."
+            },
+            {
+              "title": "Kānem-Borno: its relations with the Mediterranean Sea, Bagirmi and other states in the Chad basin",
+              "author": "B. M. Barkindo",
+              "publisher": "UNESCO; Heinemann; University of California Press",
+              "year": 1992,
+              "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=519",
+              "pages": "492–493",
+              "locator": "Chapter 17 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+              "supports": "Ali Gaji ended the civil conflict, defeated the Bulala about 1471 and built Birnin Gazargamu about 1472; ulama as advisers; reduced powers of the kaigama and yerima; investiture as Khalifa of Takrur during his pilgrimage in about 1484."
+            },
+            {
+              "title": "Kānem-Borno: its relations with the Mediterranean Sea, Bagirmi and other states in the Chad basin",
+              "author": "B. M. Barkindo",
+              "publisher": "UNESCO; Heinemann; University of California Press",
+              "year": 1992,
+              "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=522",
+              "pages": "495",
+              "locator": "Chapter 17 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+              "supports": "Ali Gaji invested as khalifa some ten years before Askia Muhammad; Borno’s caliphal claim and its acceptance by scholars."
+            }
+          ]
+        },
+        {
+          "id": "bornu-katakarmabe-njimi",
+          "date": "Early in the reign of Idris Katakarmabe (c. 1497–1519)",
+          "label": "Idris Katakarmabe re-enters Njimi",
+          "place": "From Bornu to Njimi in Kanem",
+          "center": [
+            15.55,
+            14.1
+          ],
+          "mapLabel": "Katakarmabe re-enters Njimi",
+          "summary": "Ali Gaji’s son Idris Katakarmabe met a Bulala attack at the start of his reign, defeated it and carried the war into Kanem. Bornu forces re-entered Njimi, the old Sayfawa capital, more than a century after the dynasty had left it. Fisher writes that Idris did so twice. The Sayfawa did not resettle Njimi: by then Bornu and its Kanuri society had become their home. Barkindo describes a treaty with the Bulala afterwards, but the peace was short-lived, and the Bulala were not decisively defeated until Idris Alawoma.",
+          "note": "The arrow is schematic, and the location of Njimi is uncertain; the marker uses the atlas reference point for Kanem. Fisher reports two reoccupations, while Lange and Barkindo describe one. Lange dates the reign c. 1497–1519 and elsewhere c. 1497–1515.",
+          "atlasEntry": "bornu-katakarmabe-njimi",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1497,
+          "evidenceClassification": "supported-reconstruction",
+          "citations": [
+            {
+              "title": "The eastern Maghrib and the central Sudan",
+              "author": "H. J. Fisher",
+              "publisher": "Cambridge University Press",
+              "year": 1977,
+              "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=306",
+              "pages": "292",
+              "locator": "Chapter 4 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+              "supports": "Idris Katagarmabe carried the war with the Bulala into Kanem and was twice able to reoccupy Njimi; the Saifawa felt no temptation to return permanently; such raids were not a prelude to conquest."
+            },
+            {
+              "title": "The kingdoms and peoples of Chad",
+              "author": "D. Lange",
+              "publisher": "UNESCO; Heinemann; University of California Press",
+              "year": 1984,
+              "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=284",
+              "pages": "260",
+              "locator": "Chapter 10 in UNESCO General History of Africa, vol. IV: Africa from the Twelfth to the Sixteenth Century, ed. D. T. Niane",
+              "supports": "Bornu forces recaptured Djimi around the beginning of Idris Katakarmabi’s reign, 122 years after their expulsion; the Bulala not decisively defeated until Idris Alawoma."
+            },
+            {
+              "title": "Kānem-Borno: its relations with the Mediterranean Sea, Bagirmi and other states in the Chad basin",
+              "author": "B. M. Barkindo",
+              "publisher": "UNESCO; Heinemann; University of California Press",
+              "year": 1992,
+              "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=521",
+              "pages": "494",
+              "locator": "Chapter 17 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+              "supports": "Katakarmabe defeated a Bulala attack and re-entered Ndjimi, which was never re-occupied; a treaty with the Bulala; intermittent conflict into Alawoma’s reign."
+            }
+          ]
+        },
+        {
+          "id": "bornu-kano-wars",
+          "date": "c. 1499–1565 CE",
+          "label": "Bornu and Kano at war",
+          "place": "Bornu, Nguru and Kano",
+          "center": [
+            8.52,
+            12
+          ],
+          "mapLabel": "Bornu–Kano wars",
+          "summary": "Bornu’s rulers clashed with two kings of Kano, Abdullahi (c. 1499–1509) and Muhammad Kisoki (c. 1509–65). Laya, following the Kano Chronicle, writes that the mai attacked Kano and that Abdullahi submitted. Kisoki later raided the Bornu town of Nguru, and a Bornu counter-attack on Kano was forced to withdraw. Barkindo links these conflicts to control of the new trade route between Hausaland and Bornu, which raids by the Ngizim, Bedde and Bulala had made unsafe.",
+          "note": "Preliminary. Both accounts are chapters of the same book (UNESCO V), and both rest on the Kano Chronicle. They are not cross-verified against an independent book. Laya places the second Bornu attack before Idris Alawoma’s reign. The arrow is schematic.",
+          "atlasEntry": "bornu-kano-wars",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1509,
+          "evidenceClassification": "supported-reconstruction",
+          "citations": [
+            {
+              "title": "Kānem-Borno: its relations with the Mediterranean Sea, Bagirmi and other states in the Chad basin",
+              "author": "B. M. Barkindo",
+              "publisher": "UNESCO; Heinemann; University of California Press",
+              "year": 1992,
+              "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=521",
+              "pages": "494",
+              "locator": "Chapter 17 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+              "supports": "The new Hausaland–Borno route made unsafe by Ngizim, Bedde and Bulala raids; conflicts between Mai Idris Katakarmabe and the Kano kings Abdullahi (c. 1499–1509) and Muhammad Kisoki (c. 1509–65)."
+            },
+            {
+              "title": "The Hausa states",
+              "author": "D. Laya",
+              "publisher": "UNESCO; Heinemann; University of California Press",
+              "year": 1992,
+              "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=484",
+              "pages": "457",
+              "locator": "Chapter 16 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+              "supports": "Sarkin Kano Abdullahi attacked by the mai and submitting; Kisoki’s raid on Nguru; the mai’s attack on Kano and withdrawal; the second attack before Idris Alawoma."
+            }
+          ]
+        },
+        {
+          "id": "bornu-tripoli-diplomacy",
+          "date": "c. 1512–1600 CE",
+          "label": "Bornu’s embassies to Tripoli under Spanish and Ottoman rule",
+          "place": "Birni Ngazargamu, Kawar, Fezzan and Tripoli",
+          "center": [
+            13.19,
+            32.89
+          ],
+          "mapLabel": "Bornu–Tripoli embassies",
+          "summary": "From the reign of Idris Katakarmabe, Bornu renewed diplomatic and commercial contact with whoever held Tripoli. Barkindo writes that in about 1512 Idris sent a diplomatic and trade mission to the Spaniards, who had recently taken Tripoli. After the Ottomans took the city, Dunama b. Muhammad sent an embassy in about 1555 that made a treaty of “friendship and commerce” with Turgut Pasha, renewed by later mais. By the end of the century Bornu’s army included a corps of Turkish gunmen.",
+          "note": "Fisher confirms the diplomatic relations with Tripoli but places the earlier contact during the rule of the Knights of St John (1530–1551) and calls it only possible, while Barkindo describes a mission to the Spaniards in about 1512. Both agree that relations with the Ottomans were well established. The arrow is schematic.",
+          "atlasEntry": "bornu-tripoli-diplomacy",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1555,
+          "evidenceClassification": "supported-reconstruction",
+          "citations": [
+            {
+              "title": "The eastern Maghrib and the central Sudan",
+              "author": "H. J. Fisher",
+              "publisher": "Cambridge University Press",
+              "year": 1977,
+              "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=306",
+              "pages": "292",
+              "locator": "Chapter 4 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+              "supports": "Diplomatic relations established with Tripoli, possibly while the Knights of St John held it, much more certainly with the Ottomans after they expelled the Knights."
+            },
+            {
+              "title": "Kānem-Borno: its relations with the Mediterranean Sea, Bagirmi and other states in the Chad basin",
+              "author": "B. M. Barkindo",
+              "publisher": "UNESCO; Heinemann; University of California Press",
+              "year": 1992,
+              "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=523",
+              "pages": "496",
+              "locator": "Chapter 17 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+              "supports": "Katakarmabe’s mission to the Spaniards in Tripoli about 1512; Dunama b. Muhammad’s embassy about 1555 and the treaty of friendship and commerce with Turgut Pasha; the corps of Turkish gunmen."
+            }
+          ]
+        },
+        {
+          "id": "bornu-alawoma-army-campaigns",
+          "date": "1564 (or 1569/70)–1596 CE",
+          "label": "Idris Alawoma’s army and campaigns in Bornu",
+          "place": "Bornu’s metropolitan province, Mandara and the southern frontier",
+          "center": [
+            12.227,
+            13.047
+          ],
+          "mapLabel": "Alawoma’s campaigns",
+          "summary": "Idris Alawoma set out to bring the whole metropolitan province of Bornu under the mai’s control. He reorganised the cavalry, the core of the army, and used a corps of Turkish gunmen built up under his predecessors. Groups that refused to submit were attacked until they surrendered. Barkindo writes that some, such as the Ngafata, Talata and Dugurti, were expelled and replaced with settlers, many from Kanem. In the south he built frontier forts and made agreements with satellite rulers. In Mandara he placed a protégé of his own on the throne. His imam Ahmad ibn Furtuwa recorded the first twelve years of the reign.",
+          "note": "The books date Alawoma’s accession to 1564 (Barkindo, following Lange’s chronology) or 1569/70 (Fisher). Fisher cautions that historians have tended to overemphasise the impact of firearms, and he places guns in the central Sudan only at the very end of the sixteenth century. The expulsions and resettlement are described by Barkindo, from Ibn Furtuwa’s account; their numbers are unknown, so no migration route is drawn. The arrow to Kerawa marks the Bornu army’s approach recorded at the Wandala capital and is schematic.",
+          "atlasEntry": "bornu-alawoma-army-campaigns",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1570,
+          "evidenceClassification": "supported-reconstruction",
+          "citations": [
+            {
+              "title": "The eastern Maghrib and the central Sudan",
+              "author": "H. J. Fisher",
+              "publisher": "Cambridge University Press",
+              "year": 1977,
+              "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=305",
+              "pages": "291",
+              "locator": "Chapter 4 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+              "supports": "Warfare with the So continuing in Bornu and still a major stumbling-block to Aloma in the sixteenth century."
+            },
+            {
+              "title": "The eastern Maghrib and the central Sudan",
+              "author": "H. J. Fisher",
+              "publisher": "Cambridge University Press",
+              "year": 1977,
+              "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=306",
+              "pages": "292",
+              "locator": "Chapter 4 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+              "supports": "Idris Aloma became mai in 1569/70; Ibn Fartuwa as his chronicler."
+            },
+            {
+              "title": "The eastern Maghrib and the central Sudan",
+              "author": "H. J. Fisher",
+              "publisher": "Cambridge University Press",
+              "year": 1977,
+              "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=320",
+              "pages": "306",
+              "locator": "Chapter 4 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+              "supports": "Firearms appear only at the very end of the period, and scholars have tended to overemphasise their impact."
+            },
+            {
+              "title": "The eastern Maghrib and the central Sudan",
+              "author": "H. J. Fisher",
+              "publisher": "Cambridge University Press",
+              "year": 1977,
+              "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=327",
+              "pages": "313",
+              "locator": "Chapter 4 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+              "supports": "Aloma intervened in Mandara to place a protégé from the Mandaran ruling family on the throne."
+            },
+            {
+              "title": "Kānem-Borno: its relations with the Mediterranean Sea, Bagirmi and other states in the Chad basin",
+              "author": "B. M. Barkindo",
+              "publisher": "UNESCO; Heinemann; University of California Press",
+              "year": 1992,
+              "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=523",
+              "pages": "496–497",
+              "locator": "Chapter 17 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+              "supports": "Alawoma (1564–96) and Ibn Furtuwa’s panegyric; the metropolitan province brought under control; the reorganised cavalry, Turkish gunmen and larger boats; the Ngafata, Talata, Dugurti, Maya, Ngizim and Bedde attacked; expulsions and resettlement; ribats and agreements with satellite states."
+            }
+          ]
+        },
+        {
+          "id": "bornu-alawoma-pilgrimage-reforms",
+          "date": "c. 1571–1596 CE",
+          "label": "Idris Alawoma’s pilgrimage and Islamic reforms",
+          "place": "Birni Ngazargamu, Bornu",
+          "center": [
+            12.227,
+            13.047
+          ],
+          "mapLabel": "Alawoma’s pilgrimage and reforms",
+          "summary": "Idris Alawoma made the pilgrimage to Mecca in about 1571, renewing a tradition of royal pilgrimage from Kanem and Bornu. On his return he tried to bring government into line with other Islamic states. He sought to separate the judiciary from the administration, apparently without success, and set up a court of appeal where scholars debated points of law. He is said to have replaced reed mosques with mud-brick ones, and North African and other scholars came to his court. Fisher sees Alawoma as one of the first rulers in the central Sudan to contrast the Islam of his day with the practice of the early Muslim community.",
+          "note": "The pilgrimage date comes from Barth’s reckoning, which Barkindo adopts, and the reforms are known mainly from Ibn Furtuwa. Fisher confirms the pilgrimage but not the individual reforms.",
+          "atlasEntry": "bornu-alawoma-pilgrimage-reforms",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1571,
+          "evidenceClassification": "supported-reconstruction",
+          "citations": [
+            {
+              "title": "The eastern Maghrib and the central Sudan",
+              "author": "H. J. Fisher",
+              "publisher": "Cambridge University Press",
+              "year": 1977,
+              "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=334",
+              "pages": "320–321",
+              "locator": "Chapter 4 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+              "supports": "Aloma’s awareness of the difference between the early Muslim community and the mixed practice of his day; Muslim literacy in Bornu."
+            },
+            {
+              "title": "The eastern Maghrib and the central Sudan",
+              "author": "H. J. Fisher",
+              "publisher": "Cambridge University Press",
+              "year": 1977,
+              "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=339",
+              "pages": "325",
+              "locator": "Chapter 4 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+              "supports": "Earlier mais as pilgrims; Aloma renewed the tradition of royal pilgrimage."
+            },
+            {
+              "title": "Kānem-Borno: its relations with the Mediterranean Sea, Bagirmi and other states in the Chad basin",
+              "author": "B. M. Barkindo",
+              "publisher": "UNESCO; Heinemann; University of California Press",
+              "year": 1992,
+              "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=525",
+              "pages": "498",
+              "locator": "Chapter 17 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+              "supports": "Pilgrimage about 1571; attempts to separate judiciary and administration; the court of appeal; mud-brick mosques replacing reed ones; North African scholars at court."
+            }
+          ]
         }
       ],
       "overviewCenter": [
@@ -104018,6 +106149,55 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
           ],
           "atlasYear": 1390,
           "atlasEntry": "bulala-kanem"
+        },
+        {
+          "id": "bornu-katakarmabe-njimi",
+          "date": "Early in the reign of Idris Katakarmabe (c. 1497–1519)",
+          "label": "Idris Katakarmabe re-enters Njimi",
+          "place": "From Bornu to Njimi in Kanem",
+          "center": [
+            15.55,
+            14.1
+          ],
+          "mapLabel": "Katakarmabe re-enters Njimi",
+          "summary": "Ali Gaji’s son Idris Katakarmabe met a Bulala attack at the start of his reign, defeated it and carried the war into Kanem. Bornu forces re-entered Njimi, the old Sayfawa capital, more than a century after the dynasty had left it. Fisher writes that Idris did so twice. The Sayfawa did not resettle Njimi: by then Bornu and its Kanuri society had become their home. Barkindo describes a treaty with the Bulala afterwards, but the peace was short-lived, and the Bulala were not decisively defeated until Idris Alawoma.",
+          "note": "The arrow is schematic, and the location of Njimi is uncertain; the marker uses the atlas reference point for Kanem. Fisher reports two reoccupations, while Lange and Barkindo describe one. Lange dates the reign c. 1497–1519 and elsewhere c. 1497–1515.",
+          "atlasEntry": "bornu-katakarmabe-njimi",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1497,
+          "evidenceClassification": "supported-reconstruction",
+          "citations": [
+            {
+              "title": "The eastern Maghrib and the central Sudan",
+              "author": "H. J. Fisher",
+              "publisher": "Cambridge University Press",
+              "year": 1977,
+              "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=306",
+              "pages": "292",
+              "locator": "Chapter 4 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+              "supports": "Idris Katagarmabe carried the war with the Bulala into Kanem and was twice able to reoccupy Njimi; the Saifawa felt no temptation to return permanently; such raids were not a prelude to conquest."
+            },
+            {
+              "title": "The kingdoms and peoples of Chad",
+              "author": "D. Lange",
+              "publisher": "UNESCO; Heinemann; University of California Press",
+              "year": 1984,
+              "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=284",
+              "pages": "260",
+              "locator": "Chapter 10 in UNESCO General History of Africa, vol. IV: Africa from the Twelfth to the Sixteenth Century, ed. D. T. Niane",
+              "supports": "Bornu forces recaptured Djimi around the beginning of Idris Katakarmabi’s reign, 122 years after their expulsion; the Bulala not decisively defeated until Idris Alawoma."
+            },
+            {
+              "title": "Kānem-Borno: its relations with the Mediterranean Sea, Bagirmi and other states in the Chad basin",
+              "author": "B. M. Barkindo",
+              "publisher": "UNESCO; Heinemann; University of California Press",
+              "year": 1992,
+              "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=521",
+              "pages": "494",
+              "locator": "Chapter 17 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+              "supports": "Katakarmabe defeated a Bulala attack and re-entered Ndjimi, which was never re-occupied; a treaty with the Bulala; intermittent conflict into Alawoma’s reign."
+            }
+          ]
         }
       ],
       "languageFamily": "central-sudanic",
@@ -105013,6 +107193,75 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
               "pages": "495",
               "locator": "Chapter 17 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
               "supports": "Songhay expeditions against Agades in 1501 and 1515 to bring the area under Songhay influence; the result not clear."
+            }
+          ]
+        },
+        {
+          "id": "songhay-borgu-wars",
+          "date": "1464–1582 CE",
+          "label": "Songhay’s wars with Borgu",
+          "place": "Borgu and the Niger below Songhay",
+          "center": [
+            4.475,
+            10.23
+          ],
+          "mapLabel": "Songhay–Borgu wars",
+          "summary": "The Bariba of Borgu, south-east of the Songhay empire, were among its most persistent enemies. Sunni Ali led expeditions against them but failed to subdue them. In 1504 Askia Muhammad was badly defeated in another attempt. According to the Timbuktu chronicles, the king of Busa captured the askiya’s concubine, mother of the future Askia Musa, and the askiya himself barely escaped. Songhay’s expansion to the south stopped at the frontiers of Mali, the Mossi and Borgu. Levtzion writes that Askia Dawud later won victories over Borgu, and that the kings of the Mossi and of Busa remained Songhay’s worst enemies until the empire fell.",
+          "note": "Both books agree that Sunni Ali and Askia Muhammad failed in Borgu. The 1504 date, the capture of the askiya’s concubine and Dawud’s victories are reported by Levtzion. The arrow is schematic and points to Busa as a reference for Borgu, which comprised several kingdoms.",
+          "atlasEntry": "songhay-borgu-wars",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1504,
+          "evidenceClassification": "supported-reconstruction",
+          "citations": [
+            {
+              "title": "The western Maghrib and Sudan",
+              "author": "Nehemia Levtzion",
+              "publisher": "Cambridge University Press",
+              "year": 1977,
+              "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=440",
+              "pages": "426",
+              "locator": "Chapter 5 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+              "supports": "Sonni Ali failed to subdue the Bariba of Borgu, who remained, with the Mossi, formidable enemies of Songhay until the end of the empire."
+            },
+            {
+              "title": "The western Maghrib and Sudan",
+              "author": "Nehemia Levtzion",
+              "publisher": "Cambridge University Press",
+              "year": 1977,
+              "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=446",
+              "pages": "432",
+              "locator": "Chapter 5 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+              "supports": "The kings of the Mossi and of Bussa as Songhay’s worst enemies; Askia Muhammad badly defeated in Borgu in 1504; his concubine captured by the king of Bussa; Songhay expansion stopped at the frontiers of Mali, Mossi and Borgu."
+            },
+            {
+              "title": "The western Maghrib and Sudan",
+              "author": "Nehemia Levtzion",
+              "publisher": "Cambridge University Press",
+              "year": 1977,
+              "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=451",
+              "pages": "437",
+              "locator": "Chapter 5 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+              "supports": "Askia Dawud’s victories over the Mossi and Borgu."
+            },
+            {
+              "title": "The Songhay from the 12th to the 16th century",
+              "author": "Sékéné Mody Cissoko",
+              "publisher": "UNESCO; Heinemann; University of California Press",
+              "year": 1984,
+              "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=215",
+              "pages": "191",
+              "locator": "Chapter 8 in UNESCO General History of Africa, vol. IV: Africa from the Twelfth to the Sixteenth Century, ed. D. T. Niane",
+              "supports": "Sunni Ali led several expeditions against the Dogon, the Mossi and the Bariba."
+            },
+            {
+              "title": "The Songhay from the 12th to the 16th century",
+              "author": "Sékéné Mody Cissoko",
+              "publisher": "UNESCO; Heinemann; University of California Press",
+              "year": 1984,
+              "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=218",
+              "pages": "194",
+              "locator": "Chapter 8 in UNESCO General History of Africa, vol. IV: Africa from the Twelfth to the Sixteenth Century, ed. D. T. Niane",
+              "supports": "Askia Muhammad unsuccessfully attacked the southern peoples, the Bariba, Mossi and Dogon."
             }
           ]
         }
@@ -112844,7 +115093,9 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
     },
     {
       "id": "wangara-juula",
-      "languages": ["Juula"],
+      "languages": [
+        "Juula"
+      ],
       "name": "Wangara / Juula",
       "profileType": "Merchant communities",
       "catalogLabel": "Wangara / Juula (Dyula)",
@@ -114396,6 +116647,97 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
           "atlasEra": "kingdoms",
           "atlasYear": 1500,
           "note": "These traditions concern particular communities and families. The evidence leaves town founding dates and the extent of religious adoption among Bono and other Akan populations uncertain."
+        },
+        {
+          "id": "borgu-kola-route",
+          "date": "Mid-15th to 16th century CE",
+          "label": "The kola road from Hausaland through Borgu to Gonja",
+          "place": "Kano ↔ Zaria ↔ Borgu ↔ Gonja",
+          "center": [
+            3.94,
+            9.61
+          ],
+          "mapLabel": "Hausa–Borgu kola road",
+          "summary": "Kola nuts from the forest beyond Gonja, in present-day northern Ghana, became one of Hausaland’s main imports. The Kano Chronicle suggests that the road to Gonja opened about the middle of the fifteenth century, and merchants from Gonja are recorded at Katsina in the third quarter of that century. Adamu writes that the main route from Hausaland to Gonja passed through Zaria and Borgu. Izard and Ki-Zerbo write that in the sixteenth and seventeenth centuries the long-established peoples of Borgu, under Wasangari rule, absorbed Mande groups who traded between northern Ghana and Hausaland.",
+          "note": "Fisher and Fage (Cambridge History of Africa 3) document the opening of the Gonja road but do not name Borgu. The route through Borgu is described in the UNESCO chapters by Adamu and Izard and Ki-Zerbo. The line joins representative places and does not trace recorded tracks; the Borgu stop is a schematic reference. The Gonja marker uses the atlas reference point for the later Gonja state.",
+          "atlasEntry": "borgu-kola-route",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1460,
+          "tradeOriginCenter": [
+            8.52,
+            12
+          ],
+          "tradeOriginLabel": "Kano",
+          "tradeStops": [
+            {
+              "label": "Zaria",
+              "center": [
+                7.72,
+                11.07
+              ]
+            },
+            {
+              "label": "Borgu · schematic",
+              "center": [
+                3.94,
+                9.61
+              ],
+              "showInOverview": true
+            },
+            {
+              "label": "Gonja kola markets",
+              "center": [
+                -1.56,
+                8.81
+              ],
+              "showInOverview": true
+            }
+          ],
+          "tradeDirection": true,
+          "tradeRouteUncertain": true,
+          "evidenceClassification": "supported-reconstruction",
+          "citations": [
+            {
+              "title": "The eastern Maghrib and the central Sudan",
+              "author": "H. J. Fisher",
+              "publisher": "Cambridge University Press",
+              "year": 1977,
+              "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=297",
+              "pages": "283",
+              "locator": "Chapter 4 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+              "supports": "Kola introduced into Hausaland in the fifteenth century; the forest beyond Gonja as the main source; merchants from Gonja at Katsina in the third quarter of the fifteenth century; the road to Gonja as a celebrated Hausa trade route."
+            },
+            {
+              "title": "Upper and Lower Guinea",
+              "author": "J. D. Fage",
+              "publisher": "Cambridge University Press",
+              "year": 1977,
+              "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=486",
+              "pages": "472–473",
+              "locator": "Chapter 6 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+              "supports": "The Kano Chronicle suggests that the Hausa trade route to Gonja for kola opened about the middle of the fifteenth century."
+            },
+            {
+              "title": "The Hausa and their neighbours in the central Sudan",
+              "author": "Mahdi Adamu",
+              "publisher": "UNESCO; Heinemann; University of California Press",
+              "year": 1984,
+              "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=323",
+              "pages": "299",
+              "locator": "Chapter 11 in UNESCO General History of Africa, vol. IV: Africa from the Twelfth to the Sixteenth Century, ed. D. T. Niane",
+              "supports": "Kola as the second main commodity from the south; the main trade route from Hausaland to Gonja passed through Zaria and Borgu."
+            },
+            {
+              "title": "From the Niger to the Volta",
+              "author": "M. Izard and J. Ki-Zerbo",
+              "publisher": "UNESCO; Heinemann; University of California Press",
+              "year": 1992,
+              "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=379",
+              "pages": "352",
+              "locator": "Chapter 12 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+              "supports": "Busa as the earliest Borgu kingdom; Wasangari rule over long-established peoples, who in the sixteenth and seventeenth centuries absorbed Mande groups trading between northern Ghana and Hausaland."
+            }
+          ]
         }
       ],
       "languageFamily": "mande",
@@ -114420,7 +116762,11 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
         }
       ],
       "eraHighlights": [
-        {"entry":"gwiriko-wattara","year":1750,"label":"Wattara influence around Sya and Gwiriko"},
+        {
+          "entry": "gwiriko-wattara",
+          "year": 1750,
+          "label": "Wattara influence around Sya and Gwiriko"
+        },
         {
           "entry": "trade-ghadames-gao",
           "year": 1060
@@ -122448,6 +124794,7 @@ function drawLegend(active) {
     note.append(source);
     legend.append(note);
   }
+  appendPossibleRoutesLegend(legend,active.find(entry=>entry.id===selected));
   for (const entry of legacyMarkers(active, currentYear())) {
     legend.append(make('small','Faint earlier marker · ' + entry.mapLegacy.label));
   }
@@ -122984,6 +125331,7 @@ function showRecord(entry) {
     }
     record.append(trade);
   }
+  appendPossibleRoutes(record,entry);
   if (entry.evidence) record.append(make('p',entry.evidence));
   if (entry.continuity) {
     const continuity = make('section','');
@@ -124833,6 +127181,74 @@ function drawDemographicRoute(markers, entry, open) {
   }
 }
 
+const possibleRouteColors = ["#8dd7bc","#f2c46d","#b9a7ff","#ff9e9e","#9fd0ff"];
+const possibleRouteStatus = {proposed:'Proposed by scholars', questioned:'Questioned in the sources', historical:'Historical model', candidate:'Candidate corridor (atlas)', findspots:'Links findspots only'};
+
+// Alternative or debated routes for one record. Each is numbered and colour-coded
+// so the map, legend and record panel can be read together.
+function drawPossibleRoutes(markers, entry, open) {
+  const labelled = new Set();
+  for (const [index, route] of (entry.possibleRoutes || []).entries()) {
+    const variant = index % possibleRouteColors.length;
+    const points = route.points.map(point=>mapPoint(...point));
+    const visible = points.filter(Boolean);
+    if (visible.length < 2) continue;
+    const action = mapRouteAction(markers,(index+1) + '. ' + route.label + ' (possible route)',open);
+    const line = svg('polyline',{points:visible.map(point=>point.join(',')).join(' '),fill:'none',
+      class:['possible-route','outlined-route','possible-route-'+variant,route.status==='questioned' ? 'possible-route-questioned' : ''].filter(Boolean).join(' '),
+      'aria-hidden':'true',...(route.undirected ? {} : {'marker-end':'url(#possible-arrow-'+variant+')'})});
+    appendRouteStroke(action,line);
+    for (const [stop, point] of points.entries()) {
+      const name = route.stops?.[stop];
+      if (!point || !name) continue;
+      const [x,y] = point;
+      markers.append(svg('circle',{cx:x,cy:y,r:3.5*mapPinScale(),class:'trade-stop'}));
+      if (labelled.has(name)) continue;
+      labelled.add(name);
+      const label = svg('text',{class:'map-label',x:x+labelGap(8),y:y+labelGap(4)});
+      label.textContent = name;
+      markers.append(label);
+    }
+    const middle = visible.length > 2 ? visible[Math.floor((visible.length-1)/2)] : visible[0].map((value,axis)=>(value+visible[1][axis])/2);
+    const [mx,my] = middle;
+    action.append(svg('circle',{cx:mx,cy:my,r:7.5,fill:possibleRouteColors[variant],class:'possible-route-badge'}));
+    const number = svg('text',{x:mx,y:my+4,'text-anchor':'middle',class:'possible-route-number'});
+    number.textContent = String(index+1);
+    action.append(number);
+  }
+}
+
+function appendPossibleRoutesLegend(legend, entry) {
+  if (!entry?.possibleRoutes?.length) return;
+  legend.append(make('small','Possible routes · debated or unproven, drawn schematically:'));
+  for (const [index, route] of entry.possibleRoutes.entries()) {
+    const key = make('small',(index+1) + '. ' + route.label);
+    key.prepend(make('i','','trade-legend possible-route-key possible-route-'+(index % possibleRouteColors.length)));
+    legend.append(key);
+  }
+}
+
+function appendPossibleRoutes(record, entry) {
+  if (!entry.possibleRoutes?.length) return;
+  const details = make('details','','possible-routes');
+  details.open = true;
+  details.append(make('summary','Possible routes on the map (' + entry.possibleRoutes.length + ')'));
+  const list = make('ol','');
+  for (const [index, route] of entry.possibleRoutes.entries()) {
+    const item = make('li','');
+    const heading = make('strong',route.label);
+    heading.prepend(make('i','','trade-legend possible-route-key possible-route-'+(index % possibleRouteColors.length)));
+    item.append(heading,' ',make('span','· ' + (possibleRouteStatus[route.status] || 'Possible route'),'possible-route-status muted'),make('p',route.basis));
+    for (const id of route.linked || []) {
+      const target = entries.find(other=>other.id===id);
+      if (target) appendTimelineLink(item,target,Math.max(target.start,Math.min(target.end,route.linkYear?.[id] ?? target.start)));
+    }
+    list.append(item);
+  }
+  details.append(list);
+  record.append(details);
+}
+
 function drawMigrationArrow(markers, from, to, label, tentative, open, waypoints = [], waypointLabels = []) {
   const points = [from,...waypoints.map(center=>mapPoint(...center)),to];
   if (points.some(point=>!point)) return;
@@ -125332,8 +127748,9 @@ const phasedInfluence = [
     areaNote:'Schematic relative scale. Bornu’s first century west of Lake Chad was marked by civil strife, dynastic crises and Bulala attacks. The capitals before Birni Ngazargamu are not securely located.'},
   {recordId:'bornu',name:'Bornu · Birni Ngazargamu',color:'#7de5d1',frame:[13.2,12.9],zoom:6,
     outlineCenter:[12.9,12.9],outline:bornuReach,
-    stages:[[1472,.33,'Birni Ngazargamu founded',[12.3,13]],[1497,.38,'Idris Katakarmabi re-enters Njimi',[12.4,13]],[1561,.42,'Kebbi–Borno war over Agades',[12.5,12.95]],[1576,.7,'Alawoma brings the metropolitan province under control',[12.7,12.9]],[1596,.88,'Bulala defeated in Kanem',[12.9,12.9]]],
-    sources:[['B. M. Barkindo · Kānem-Borno: its relations with the Mediterranean Sea, Bagirmi and other states in the Chad basin, UNESCO General History of Africa V (1992), pp. 492–497, 504','https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=519'],['D. Lange · The kingdoms and peoples of Chad, UNESCO General History of Africa IV (1984), p. 260','https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=284']],
+    stages:[[1472,.33,'Birni Ngazargamu founded',[12.3,13]],[1497,.38,'Idris Katakarmabi re-enters Njimi',[12.4,13]],[1555,.4,'treaty with Ottoman Tripoli',[12.45,12.97]],[1561,.42,'Kebbi–Borno war over Agades',[12.5,12.95]],[1576,.7,'Alawoma brings the metropolitan province under control',[12.7,12.9]],[1596,.88,'Bulala defeated in Kanem',[12.9,12.9]]],
+    sources:[['B. M. Barkindo · Kānem-Borno: its relations with the Mediterranean Sea, Bagirmi and other states in the Chad basin, UNESCO General History of Africa V (1992), pp. 492–497, 504','https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=519'],
+      ['H. J. Fisher · The eastern Maghrib and the central Sudan, Cambridge History of Africa 3 (1977), pp. 291–292, 313','https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=305'],['D. Lange · The kingdoms and peoples of Chad, UNESCO General History of Africa IV (1984), p. 260','https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=284']],
     areaNote:'Schematic relative scale. Njimi was re-entered around 1497 but never reoccupied. The growth from the 1560s follows Idris Alawoma’s campaigns in the metropolitan province and in Kanem. Satellite states such as Mandara and Bagirmi are not included.'},
   {recordId:'bornu-seventeenth-century',name:'Borno · seventeenth and eighteenth centuries',color:'#7de5d1',frame:[13.2,12.9],zoom:6,
     outlineCenter:[12.9,12.9],outline:bornuReach,
@@ -125535,9 +127952,10 @@ const phasedInfluence = [
     areaNote:'Schematic sphere from Abomey to the coast. Dahomey accepted Oyo’s authority after 1730 and broke away in the nineteenth century. Changes after 1727 are not yet mapped in detail.'},
   {recordId:'borgu-busa-early-kingdom',name:'Borgu kingdoms',color:'#a9cbe8',frame:[3.7,10.3],zoom:7,
     outlineCenter:[3.7,10.3],
-    stages:[[1450,.5,'early Borgu kingdoms',[4.1,10.25]],[1550,1,'Busa at its height',[3.9,10.3]],[1600,.85,'Busa begins to decline',[3.7,10.3]]],
+    stages:[[1450,.5,'early Borgu kingdoms',[4.1,10.25]],[1504,.8,'Borgu defeats Askia Muhammad',[4,10.27]],[1550,1,'Busa at its height',[3.9,10.3]],[1600,.85,'Busa begins to decline',[3.7,10.3]]],
     outline:[[2.6,9.5],[2.7,10.8],[3.4,11.4],[4.3,11.0],[4.8,10.3],[4.4,9.6],[3.4,9.3]],
-    sources:[['M. Izard and J. Ki-Zerbo · UNESCO General History of Africa V (1992), pp. 352–353','https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=379'],['A. F. C. Ryder · UNESCO General History of Africa IV (1984), p. 351','https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=375']],
+    sources:[['M. Izard and J. Ki-Zerbo · UNESCO General History of Africa V (1992), pp. 352–353','https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=379'],
+      ['Nehemia Levtzion · The western Maghrib and Sudan, Cambridge History of Africa 3 (1977), pp. 426, 432, 437','https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=440'],['A. F. C. Ryder · UNESCO General History of Africa IV (1984), p. 351','https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=375']],
     areaNote:'Schematic sphere of several Borgu kingdoms, not a single state. Busa appears to have been the earliest and reached its height in the sixteenth century, while Nikki and other kingdoms developed as offshoots.'},
   {recordId:'nupe-middle-niger',name:'Nupe kingdom',color:'#c8d79a',frame:[5.85,9.05],zoom:7,
     stages:[[1500,.5,'Nupe communities on the Middle Niger'],[1531,.8,'Tsoede tradition of a united kingdom (dates disputed)'],[1535,1,'Nupe forces take Ọ̀yọ́-Ilé'],[1575,1,'before defeat by Oyo'],[1585,.8,'defeat by Oyo under Ajiboyede']],
@@ -126859,6 +129277,7 @@ function drawMapEntries() {
     for (const route of visibleMigrationRoutes(active)) drawTimelineMigration(markers,route,route===selectedEntry,route===visibleSelection);
     if (selectedEntry?.culturalConnection) drawTimelineMigration(markers,selectedEntry,true,selectedEntry===visibleSelection,selectedEntry.culturalConnection);
     if (selectedEntry?.demographicRoute) drawDemographicRoute(markers,selectedEntry);
+    if (selectedEntry?.possibleRoutes) drawPossibleRoutes(markers,selectedEntry);
     for (const entry of [...visibleAncestryLinks(active),...visibleInfluenceRoutes(active)]) {
       if (entry!==selectedEntry) drawDemographicRoute(markers,entry,()=>selectEntry(entry.id));
     }
@@ -130607,6 +133026,7 @@ const guidedJourneys = [
       {entry:'kanem-cavalry',year:1240,text:'Kanem’s cavalry operated around Lake Chad. Follow the mapped caravan corridor north toward Fezzan.'},
       {entry:'kano-kanajeji-cavalry',year:1400,text:'Kano’s court chronicle credits Kanajeji with introducing protective equipment for his forces. It also records an exchange of horses for enslaved people.'},
       {entry:'bornu-horse-trade',year:1550,text:'Bornu supplied its cavalry through regional horse breeding and imports along the Fezzan–Lake Chad corridor.'},
+      {entry:'bornu-alawoma-army-campaigns',year:1570,text:'Idris Alawoma reorganised Bornu’s cavalry, the core of his army, alongside a corps of Turkish gunmen. Fisher cautions that the impact of firearms is often overstated.'},
       {entry:'bornu-kukawa-mounted-reception',year:1823,text:'At Kukawa, mounted charges and sudden halts formed part of a diplomatic reception. Al-Kanemi rode a bay horse from Mandara.'},
       {entry:'kano-durbar-1925',year:1925,text:'The 1925 Kano Durbar is a documented example of courtly display. In the living Eid tradition, horsemen process with musicians and pay homage to the emir.'}
     ]
@@ -130639,6 +133059,7 @@ const guidedJourneys = [
     id:'horses-oyo-benin-borgu',title:'Oyo, Edo Benin, and Borgu',branchOnly:true,layers:['political-influence','trade-routes'],
     stops:[
       {entry:'trade-kano-oyo',year:1510,text:'Begin with a trading corridor that connected Hausa markets with Oyo. Later sources document Oyo’s dependence on supplies of horses from northern markets.'},
+      {entry:'oyo-exile-borgu',year:1545,text:'In exile among the Borgu, Fage suggests, Oyo’s kings may have learnt the tactics and obtained the horses behind their later cavalry.'},
       {entry:'edo-equestrian-oba-plaque',year:1555,text:'A mounted ruler dominates this Edo palace plaque. Attendants of different sizes signal ranks at court.'},
       {entry:'oyo-imperial-cavalry',year:1735,text:'Maintaining large cavalry forces was expensive. Their mobility helped Oyo extend its influence toward Dahomey.'},
       {entry:'nikki-gaani-mounted-rites',year:2025,text:'At Nikki’s Gaani festival, the royal ride and mounted displays honor ancestors and affirm the ties of Baatonu communities to the court.'}
@@ -130876,7 +133297,9 @@ const guidedJourneys = [
       {entry:'kanem-cairo-school',year:1250,frame:[[12,10],[33,32]],text:'Scholars from Kanem established a Maliki school in Cairo. This was a connection between Lake Chad and the Nile through study and travel.'},
       {entry:'sayfawa-kanem-bornu-relocation',year:1390,text:'The Sayfawa court moved west of Lake Chad under pressure from Bulala rivals. Follow the court’s relocation from Kanem to Bornu.'},
       {entry:'bornu',year:1472,text:'Ali Gaji established a fortified capital at Birni Ngazargamu. Kanuri became widely used in the sultanate, while Old Kanembu remained important in Qur’anic scholarship.'},
+      {entry:'bornu-ali-gaji-caliphate',year:1484,text:'From Ali Gaji’s reign Bornu’s mais called themselves caliphs. Barkindo reports an investiture during a pilgrimage in about 1484, and Fisher sees the title as a counter to Askia Muhammad’s.'},
       {entry:'wandala-kerawa-refuge',year:1570,text:'Residents of the Wandala capital took refuge on the rocky heights above Kerawa when a Bornu army approached. The episode documents local flight from military subjugation.'},
+      {entry:'bornu-alawoma-pilgrimage-reforms',year:1571,text:'Idris Alawoma made the pilgrimage in about 1571. On his return he set up a court of appeal for scholars and is said to have replaced reed mosques with mud-brick ones.'},
       {entry:'baguirmi-muslim-court',year:1575,text:'In neighboring Baguirmi, Mbang Abdullah adopted Islam. The court drew on Fulɓe scholarship and shared some political practices with Bornu.'},
       {entry:'borno-old-kanembu-ajami',year:1669,text:'Old Kanembu glosses show how Bornu’s scholars used Arabic-derived writing to explain the Qur’an. A commentary dated 1669 anchors evidence for a tradition that began earlier.'},
       {entry:'borno-ngazargamu-jihad-1808',year:1808,text:'The Sokoto jihad reached Borno. The mujahidun took Birni Ngazargamu but could not hold it, and the mai turned to the scholar al-Kanemi, who fought the jihad with Islamic arguments of his own.'},
@@ -131014,6 +133437,7 @@ const guidedJourneys = [
     layers:['trade-routes','people-migration-layer'],
     stops:[
       {entry:'hausa-medieval-kola-contact',year:1450,text:'Akan kola reached Hausaland through trade associated with Wangara networks. This establishes early commercial contact.'},
+      {entry:'borgu-kola-route',year:1460,text:'The road to Gonja opened about the mid-fifteenth century. Its main route ran through Zaria and Borgu, where Mande traders were absorbed into local communities.'},
       {entry:'hausa-borgu-caravan-diaspora',year:1800,text:'Hausa merchants established communities along the trade corridor through Borgu toward Djougou.'},
       {entry:'hausa-salaga-caravan-diaspora',year:1835,text:'At Salaga, Hausa caravans traded through networks that included Gonja brokers and Asante, Juula, and Yarse merchants.'},
       {entry:'hausa-kumasi-zongo-diaspora',year:1896,text:'The Kumasi zongo brought together people of several origins. Hausa became a shared language in the quarter.'},
@@ -131290,6 +133714,7 @@ const guidedJourneys = [
       {entry:'songhai',year:1468,crossovers:['rise-and-fall-mossi-kingdoms'],text:'Songhai expanded from Gao and took Timbuktu as Mali’s authority contracted. The two states still overlapped in time. Branch to the Mossi journey to follow Songhai’s wars with the Mossi kingdoms.'},
       {"entry":"sunni-ali-djenne-siege","year":1473,"text":"Sunni Ali’s river fleet besieged Djenné, which surrendered only when starving. Timbuktu, Djenné and the lakes region made Songhay an empire along the Niger."},
       {entry:'songhai-agadez-tribute',year:1500,text:'Askia Muhammad sent expeditions against Aïr in about 1500 and again in 1515–16, deposing its ruler and making Agadez tributary. The books differ on the exact years.'},
+      {entry:'songhay-borgu-wars',year:1504,frame:[[-1.5,9],[6,17]],text:'To the south-east, Borgu held Songhay off. Sunni Ali failed to subdue it, and in 1504 Askia Muhammad was badly defeated there.'},
       {"entry":"askia-hausaland-campaign","year":1514,"branches":["islam-hausa"],"text":"Askia Muhammad pushed east. Historians disagree on whether he conquered the Hausa states or only sent an expedition against Katsina in 1514."},
       {"entry":"kebbi-kanta-independence","year":1516,"text":"Kanta of Kebbi broke with Songhay after a quarrel over booty from Agadez. Songhay never brought Kebbi back, and its eastern frontier stopped there."},
       {entry:'mali',year:1525,text:'Compare Mali’s later western heartland with Songhai’s wider reach. Mali retained a political core after losing much of its former influence.'},
