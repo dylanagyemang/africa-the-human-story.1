@@ -349,6 +349,17 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
 #journey-panel.journey-overlay .journey-compact{display:block;position:absolute;top:.45rem;right:.55rem;font:inherit;font-size:.78rem;color:#c9d1cc;background:rgba(24,37,43,.85);border:1px solid #566465;border-radius:.35rem;padding:.18rem .5rem;cursor:pointer}
 #journey-panel.journey-overlay .journey-compact:hover,#journey-panel.journey-overlay .journey-compact:focus-visible{color:var(--gold);border-color:#a68750}
 #journey-panel.journey-overlay.compact :is(#journey-description,#journey-guide-key){display:none}
+/* Peoples overview events with the details panel collapsed: a see-through caption over the
+   bottom of the map, so the event's markers stay visible behind it. */
+.event-caption{position:absolute;left:.65rem;right:.65rem;bottom:.55rem;z-index:3;padding:.45rem .8rem .5rem;
+  border:1px solid rgba(166,135,80,.5);border-radius:.6rem;background:rgba(9,14,17,.48);-webkit-backdrop-filter:blur(1.5px);backdrop-filter:blur(1.5px);
+  color:rgba(236,233,224,.9);text-shadow:0 1px 2px rgba(0,0,0,.9);pointer-events:none}
+.event-caption[hidden]{display:none}
+.event-caption h3{margin:0 7rem .1rem 0;font-size:1rem;color:var(--gold)}
+.event-caption .event-caption-meta{margin:0;font-size:.8rem;color:rgba(205,212,207,.85)}
+.event-caption .event-caption-summary{margin:.2rem 0 0;font-size:.88rem;line-height:1.38;display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.event-caption button{position:absolute;top:.4rem;right:.55rem;pointer-events:auto;font:inherit;font-size:.78rem;color:#c9d1cc;background:rgba(24,37,43,.8);border:1px solid #566465;border-radius:.35rem;padding:.18rem .5rem;cursor:pointer;text-shadow:none}
+.event-caption button:hover,.event-caption button:focus-visible{color:var(--gold);border-color:#a68750}
 /* Phones: the journey sits on the map in a smaller box. The title keeps to one line, long
    stop text scrolls inside the box, and the buttons form one row that scrolls sideways. */
 @media (max-width:1060px), (max-height:500px) and (pointer:coarse){
@@ -933,7 +944,7 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
 <button id="fit-map-record" type="button" hidden>Fit route</button>
 <span id="destination" hidden></span></div>
 <div class="map-player" id="map-player" role="group" aria-label="Step through events"><button id="map-prev-event" type="button" aria-label="Previous event" title="Previous event"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 4.5v11"/><path class="fill" d="M15.5 4.8 7.6 10l7.9 5.2z"/></svg></button><div class="map-date" id="map-date" aria-hidden="true"></div><button id="map-play-events" type="button" aria-pressed="false" aria-label="Play through events" title="Play through events"><svg class="icon-play" viewBox="0 0 20 20" aria-hidden="true"><path class="fill" d="M6.2 4.4 15.8 10l-9.6 5.6z"/></svg><svg class="icon-pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.2 4.6v10.8M12.8 4.6v10.8"/></svg></button><button id="map-next-event" type="button" aria-label="Next event" title="Next event"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="fill" d="M4.5 4.8 12.4 10l-7.9 5.2z"/><path d="M15 4.5v11"/></svg></button></div>
-<div class="rail-tip" id="rail-tip" role="tooltip" hidden></div><div class="map-popup" id="map-popup" role="dialog" aria-labelledby="map-popup-title" hidden><button class="map-popup-close" id="map-popup-close" type="button" aria-label="Close popup">×</button><h3 id="map-popup-title"></h3><p class="map-popup-date" id="map-popup-date"></p><p class="map-popup-summary" id="map-popup-summary"></p><div class="map-popup-actions"><button class="map-popup-open" id="map-popup-zoom" type="button" hidden>Zoom in</button><button class="map-popup-open" id="map-popup-open" type="button">Open full record</button></div></div><div class="map-side"><div class="map-controls" role="group" aria-label="Map view"><button id="map-tools-toggle" type="button" aria-expanded="true" aria-label="Hide map tools" title="Hide map tools"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.2 10 9.7l4.5-4.5M5.5 10.3l4.5 4.5 4.5-4.5"/></svg></button><button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button><button id="reset-map" type="button" aria-label="Reset view" title="Reset view: show all of Africa"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.5 10 3.5l7 6M5.2 8v8h3.6v-4.6h2.4V16h3.6V8"/></svg></button><button id="map-fit-record" type="button" aria-label="Zoom to site" title="Zoom to site" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="5.6"/><circle class="dot" cx="10" cy="10" r="1.7"/><path d="M10 1.8v3.1M10 15.1v3.1M1.8 10h3.1M15.1 10h3.1"/></svg></button><button id="map-era-overview" type="button" aria-label="Show era overview" title="Show era overview: all sites in this era, at this zoom" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 5.6V10l3 1.9"/><circle class="dot" cx="3.2" cy="3.4" r="1.3"/><circle class="dot" cx="16.8" cy="3.4" r="1.3"/><circle class="dot" cx="16.8" cy="16.6" r="1.3"/><circle class="dot" cx="3.2" cy="16.6" r="1.3"/></svg></button><button id="map-compare-dates" type="button" aria-haspopup="dialog" aria-label="Compare dates" title="Compare dates"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.6" y="4" width="14.8" height="12" rx="1.6"/><path d="M10 2.4v15.2M7.2 8 5.2 10l2 2M12.8 8l2 2-2 2"/></svg></button><button id="map-back-view" type="button" aria-label="Back to previous view" title="Back to previous view" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4 3.5 8l4 4"/><path d="M3.8 8h7.7a4.8 4.8 0 0 1 0 9.6H8"/></svg></button><button id="map-copy-link" type="button" aria-label="Copy link" title="Copy a link that opens this era, date, record and map view"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.7 11.3a3.1 3.1 0 0 0 4.4 0l2.7-2.7a3.1 3.1 0 0 0-4.4-4.4l-1.1 1.1"/><path d="M11.3 8.7a3.1 3.1 0 0 0-4.4 0l-2.7 2.7a3.1 3.1 0 0 0 4.4 4.4l1.1-1.1"/></svg></button></div><span class="map-copy-note" id="map-copy-note" role="status" hidden></span></div>
+<div class="rail-tip" id="rail-tip" role="tooltip" hidden></div><div class="event-caption" id="event-caption" role="status" hidden></div><div class="map-popup" id="map-popup" role="dialog" aria-labelledby="map-popup-title" hidden><button class="map-popup-close" id="map-popup-close" type="button" aria-label="Close popup">×</button><h3 id="map-popup-title"></h3><p class="map-popup-date" id="map-popup-date"></p><p class="map-popup-summary" id="map-popup-summary"></p><div class="map-popup-actions"><button class="map-popup-open" id="map-popup-zoom" type="button" hidden>Zoom in</button><button class="map-popup-open" id="map-popup-open" type="button">Open full record</button></div></div><div class="map-side"><div class="map-controls" role="group" aria-label="Map view"><button id="map-tools-toggle" type="button" aria-expanded="true" aria-label="Hide map tools" title="Hide map tools"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.2 10 9.7l4.5-4.5M5.5 10.3l4.5 4.5 4.5-4.5"/></svg></button><button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button><button id="reset-map" type="button" aria-label="Reset view" title="Reset view: show all of Africa"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.5 10 3.5l7 6M5.2 8v8h3.6v-4.6h2.4V16h3.6V8"/></svg></button><button id="map-fit-record" type="button" aria-label="Zoom to site" title="Zoom to site" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="5.6"/><circle class="dot" cx="10" cy="10" r="1.7"/><path d="M10 1.8v3.1M10 15.1v3.1M1.8 10h3.1M15.1 10h3.1"/></svg></button><button id="map-era-overview" type="button" aria-label="Show era overview" title="Show era overview: all sites in this era, at this zoom" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 5.6V10l3 1.9"/><circle class="dot" cx="3.2" cy="3.4" r="1.3"/><circle class="dot" cx="16.8" cy="3.4" r="1.3"/><circle class="dot" cx="16.8" cy="16.6" r="1.3"/><circle class="dot" cx="3.2" cy="16.6" r="1.3"/></svg></button><button id="map-compare-dates" type="button" aria-haspopup="dialog" aria-label="Compare dates" title="Compare dates"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.6" y="4" width="14.8" height="12" rx="1.6"/><path d="M10 2.4v15.2M7.2 8 5.2 10l2 2M12.8 8l2 2-2 2"/></svg></button><button id="map-back-view" type="button" aria-label="Back to previous view" title="Back to previous view" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4 3.5 8l4 4"/><path d="M3.8 8h7.7a4.8 4.8 0 0 1 0 9.6H8"/></svg></button><button id="map-copy-link" type="button" aria-label="Copy link" title="Copy a link that opens this era, date, record and map view"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.7 11.3a3.1 3.1 0 0 0 4.4 0l2.7-2.7a3.1 3.1 0 0 0-4.4-4.4l-1.1 1.1"/><path d="M11.3 8.7a3.1 3.1 0 0 0-4.4 0l-2.7 2.7a3.1 3.1 0 0 0 4.4 4.4l1.1-1.1"/></svg></button></div><span class="map-copy-note" id="map-copy-note" role="status" hidden></span></div>
 <span id="map-status" role="status"></span>
 <div id="map-marker-tooltip" class="map-marker-tooltip" aria-hidden="true" hidden></div>
 <div class="map-canvas"><svg viewBox="0 0 650 640" tabindex="0" role="group" aria-label="Historical atlas of Africa" aria-describedby="map-desc">
@@ -129154,6 +129165,7 @@ byId('map-inset').addEventListener('click',event=>{
 
 let markersGeneration = 0;
 function renderMapEntries() {
+  updateEventCaption();
   markersGeneration++;
   drawMapEntries();
   drawBatchMarkers();
@@ -131823,7 +131835,46 @@ function mapCameraKey() {
 }
 function journeyOverlayHeight() {
   const panel = byId('journey-panel');
-  return panel.classList.contains('journey-overlay') && !panel.hidden ? panel.offsetHeight + 12 : 0;
+  if (panel.classList.contains('journey-overlay') && !panel.hidden) return panel.offsetHeight + 12;
+  const caption = byId('event-caption');
+  return caption && !caption.hidden ? caption.offsetHeight + 12 : 0;
+}
+
+// With the details panel collapsed, the Peoples overview event or the profile chapter being
+// stepped through is summarised over the map.
+function captionItem() {
+  if (!peopleView) return;
+  if (peopleOverview) {
+    const event = groupEventList[activeGroupEvent];
+    if (!event) return;
+    const record = event.merged ? event.entry : event.chapter ?? event.entry;
+    const names = (event.people ?? [event.person]).filter(Boolean).map(member=>member.name).join(', ');
+    return {key:'event|'+activeGroupEvent+'|'+event.label+'|'+event.date,label:event.label,meta:[event.date,names],summary:record?.summary};
+  }
+  if (!profile || profileOverview) return;
+  const index = Number(slider.value);
+  const chapter = profile.chapters[index];
+  if (!chapter) return;
+  return {key:'chapter|'+profile.id+'|'+index,label:chapter.label,
+    meta:[chapter.date,profile.name,chapter.place,'Chapter '+(index+1)+' of '+profile.chapters.length],summary:chapter.summary};
+}
+function updateEventCaption() {
+  const caption = byId('event-caption');
+  const item = detailPanelFolded() && byId('journey-panel').hidden ? captionItem() : undefined;
+  const show = Boolean(item);
+  const key = show ? item.key : '';
+  if (caption.dataset.key === key) return;
+  caption.dataset.key = key;
+  caption.hidden = !show;
+  if (!show) { caption.replaceChildren(); map.style.setProperty('--journey-h',journeyOverlayHeight()+'px'); return; }
+  const open = make('button','Show details');
+  open.type = 'button';
+  open.title = 'Expand the details panel';
+  open.addEventListener('click',()=>setSidePanel('detail',false));
+  caption.replaceChildren(make('h3',item.label),make('p',item.meta.filter(Boolean).join(' · '),'event-caption-meta'));
+  if (item.summary) caption.append(make('p',item.summary,'event-caption-summary'));
+  caption.append(open);
+  map.style.setProperty('--journey-h',journeyOverlayHeight()+'px');
 }
 
 const guidedJourneys = [
@@ -135101,6 +135152,7 @@ byId('copy-view-link').addEventListener('click',copyViewLink);
     map.style.setProperty('--journey-h',journeyOverlayHeight()+'px');
   };
   new ResizeObserver(measure).observe(panel);
+  new ResizeObserver(measure).observe(byId('event-caption'));
   new MutationObserver(measure).observe(panel,{attributes:true,attributeFilter:['hidden']});
   narrow.addEventListener('change',place);
   place();
