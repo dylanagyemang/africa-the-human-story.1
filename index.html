@@ -356,9 +356,13 @@ kbd{display:inline-block;min-width:1.6em;padding:.05rem .35rem;text-align:center
   color:rgba(236,233,224,.9);text-shadow:0 1px 2px rgba(0,0,0,.9);pointer-events:none}
 .event-caption[hidden]{display:none}
 .event-caption h3{margin:0 7rem .1rem 0;font-size:1rem;color:var(--gold)}
+.event-caption.connection-preview h3{margin-right:12.5rem}
+.event-caption .event-caption-actions{position:absolute;top:.4rem;right:.55rem;display:flex;gap:.3rem;pointer-events:auto}
+body.phone-app .event-caption{left:.35rem;right:.35rem;bottom:calc(.35rem + var(--sheet-peek,6.5rem))}
+body.phone-app .event-caption.connection-preview h3{margin-right:0;padding-top:1.9rem}
 .event-caption .event-caption-meta{margin:0;font-size:.8rem;color:rgba(205,212,207,.85)}
 .event-caption .event-caption-summary{margin:.2rem 0 0;font-size:.88rem;line-height:1.38;display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.event-caption button{position:absolute;top:.4rem;right:.55rem;pointer-events:auto;font:inherit;font-size:.78rem;color:#c9d1cc;background:rgba(24,37,43,.8);border:1px solid #566465;border-radius:.35rem;padding:.18rem .5rem;cursor:pointer;text-shadow:none}
+.event-caption button{pointer-events:auto;font:inherit;font-size:.78rem;color:#c9d1cc;background:rgba(24,37,43,.8);border:1px solid #566465;border-radius:.35rem;padding:.18rem .5rem;cursor:pointer;text-shadow:none}
 .event-caption button:hover,.event-caption button:focus-visible{color:var(--gold);border-color:#a68750}
 /* Phones: the journey sits on the map in a smaller box. The title keeps to one line, long
    stop text scrolls inside the box, and the buttons form one row that scrolls sideways. */
@@ -5386,7 +5390,22 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
           "entry": "borgu-kola-route",
           "year": 1500
         }
-      ]
+      ],
+      "demographicRoute": {
+        "kind": "administration",
+        "label": "Nikki and other Borgu kingdoms develop as offshoots of Busa under Wasangari rulers. Political spread, not population replacement.",
+        "points": [
+          [
+            4.475,
+            10.23
+          ],
+          [
+            3.21,
+            9.94
+          ]
+        ],
+        "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=379"
+      }
     },
     {
       "id": "songhay-borgu-wars",
@@ -22576,6 +22595,10 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
           "entry": "tacky-revolt-jamaica",
           "year": 1760,
           "label": "See Tacky’s Revolt in Jamaica"
+        },
+        {
+          "entry": "accompong-town-leeward-maroons",
+          "year": 1735
         }
       ],
       "era": "modern",
@@ -22608,6 +22631,116 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
           "supports": "Cudjoe’s leadership of the Leeward Maroons and the military stalemate preceding the treaties."
         }
       ]
+    },
+    {
+      "id": "accompong-town-leeward-maroons",
+      "reviewStatus": "Pending",
+      "evidenceClassification": "supported-reconstruction",
+      "name": "Accompong Town and the Leeward Maroons",
+      "era": "modern",
+      "kind": "site",
+      "start": 1730,
+      "end": 1739,
+      "center": [
+        -77.73,
+        18.22
+      ],
+      "mapLabel": "Accompong Town",
+      "region": "Northern St Elizabeth, Cockpit Country, western Jamaica · approximate site location",
+      "period": "1730s, before the 1739 treaty · colonial accounts",
+      "milestoneDate": "1730s CE",
+      "summary": "R. C. Dallas, writing in 1803, describes how Cudjoe, chosen as chief of the Leeward Maroons in Clarendon, made his brothers Accompong and Johnny leaders under him. During the war of the 1730s Cudjoe enlarged a body under Accompong and established it on the northern borders of St Elizabeth, above the mountains of Nassau, “where there is still a town called Accompong after his name.” The treaty concluded with the Leeward Maroons of Trelawny Town, dated 1 March 1738 in the colonial calendar (1739 in modern reckoning), names Captain Accompong among Cudjoe’s captains, as his brother and as next in command after him. Dallas calls Cudjoe’s original followers Coromantees. He reports that other groups joined them while keeping their own names: the Cottawoods from St George’s parish, and a people called the Madagascars, who said they had escaped from estates near Lacovia and whose elders remembered their parents speaking a language of their own.",
+      "researchCaution": "Both sources are colonial publications, not academic histories, so the record is not cross-verified in published academic books. Coromantee was an Atlantic trade label for captives shipped from the Gold Coast; it cannot identify anyone’s precise birthplace, Akan subgroup or ancestry, and the dotted line marks a documented label and cultural link, not a genealogy. Dallas himself doubted that the Madagascars came from Madagascar, and their origin is not established, so no link to Madagascar is drawn. Dallas gives no founding year for the town; the date bracket is the decade of the war before the treaty. Accompong community tradition places the treaty signing at Accompong, while the written treaty refers to the Maroons of Trelawny Town. The marker is approximate.",
+      "sourceLabel": "R. C. Dallas · The History of the Maroons, vol. 1 (1803), pp. 29–33, 45",
+      "source": "https://archive.org/details/historymaroonsf01dallgoog",
+      "additionalSources": [
+        [
+          "The Proceedings of the Governor and Assembly of Jamaica, in Regard to the Maroon Negroes (London, 1796), pp. xvi–xxii · treaty text",
+          "https://archive.org/details/proceedingsofgov00jama"
+        ]
+      ],
+      "demographicRoute": {
+        "kind": "ancestry",
+        "undirected": true,
+        "label": "Coromantee captives from the Gold Coast among Cudjoe’s Leeward Maroons. The dotted line marks a documented trade label and the Akan elements of Kromanti heritage, not a family line or a voyage.",
+        "points": [
+          [
+            -1,
+            5.27
+          ],
+          [
+            -77.73,
+            18.22
+          ]
+        ],
+        "source": "https://archive.org/details/historymaroonsf01dallgoog"
+      },
+      "peopleContext": [
+        "jamaican-maroons",
+        "akan"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "cudjoe-first-maroon-war",
+          "year": 1730
+        },
+        {
+          "entry": "cudjoe-maroon-treaty",
+          "year": 1739
+        },
+        {
+          "entry": "jamaica-windward-maroons-1739",
+          "year": 1739
+        },
+        {
+          "entry": "moore-town-maroon-heritage-2008",
+          "year": 2008
+        }
+      ],
+      "citations": [
+        {
+          "title": "The History of the Maroons, from their Origin to the Establishment of their Chief Tribe at Sierra Leone, vol. 1",
+          "author": "R. C. Dallas",
+          "publisher": "T. N. Longman and O. Rees, London",
+          "year": 1803,
+          "url": "https://archive.org/details/historymaroonsf01dallgoog",
+          "pages": "29–31",
+          "locator": "Ch. 2",
+          "supports": "Cudjoe chosen as chief, with his brothers Accompong and Johnny as leaders under him; Cudjoe’s people described as Coromantees; the Cottawoods join him and keep their name."
+        },
+        {
+          "title": "The History of the Maroons, from their Origin to the Establishment of their Chief Tribe at Sierra Leone, vol. 1",
+          "author": "R. C. Dallas",
+          "publisher": "T. N. Longman and O. Rees, London",
+          "year": 1803,
+          "url": "https://archive.org/details/historymaroonsf01dallgoog",
+          "pages": "32–33",
+          "locator": "Ch. 2",
+          "supports": "The group called Madagascars joins Cudjoe; Dallas doubts any slaves came from Madagascar."
+        },
+        {
+          "title": "The History of the Maroons, from their Origin to the Establishment of their Chief Tribe at Sierra Leone, vol. 1",
+          "author": "R. C. Dallas",
+          "publisher": "T. N. Longman and O. Rees, London",
+          "year": 1803,
+          "url": "https://archive.org/details/historymaroonsf01dallgoog",
+          "pages": "45",
+          "locator": "Ch. 2",
+          "supports": "Cudjoe establishes a body under his brother Accompong in northern St Elizabeth, “where there is still a town called Accompong after his name.”"
+        },
+        {
+          "title": "The Proceedings of the Governor and Assembly of Jamaica, in Regard to the Maroon Negroes, with an Introductory Account",
+          "author": "Jamaica, Assembly",
+          "publisher": "John Stockdale, London",
+          "year": 1796,
+          "url": "https://archive.org/details/proceedingsofgov00jama",
+          "pages": "xvi–xxii",
+          "locator": "Articles of pacification with the Maroons of Trelawney Town, 1738",
+          "supports": "The treaty names Captain Accompong among the Leeward captains and, as Cudjoe’s brother, his successor in command."
+        }
+      ],
+      "lastReviewed": "2026-12-12",
+      "editorialReviewNote": "Drafted from two colonial publications (Dallas 1803; Proceedings 1796). Academic histories of the Leeward Maroons (e.g. Campbell 1988; Kopytoff 1978, 1979; Bilby 2005) have not yet been consulted for this record."
     },
     {
       "id": "tacky-revolt-jamaica",
@@ -46541,7 +46674,10 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
     },
     {
       "id": "kanem-kawar-fezzan-expansion",
-      "peopleContext": ["kanembu","toubou"],
+      "peopleContext": [
+        "kanembu",
+        "toubou"
+      ],
       "name": "Kanem extends influence through Kawar and Fezzan",
       "kind": "region",
       "start": 1221,
@@ -46571,7 +46707,26 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
           "label": "See Islamic patronage under Dunama Dibalemi"
         }
       ],
-      "era": "kingdoms"
+      "era": "kingdoms",
+      "demographicRoute": {
+        "kind": "administration",
+        "label": "Kanem influence extends north through the Kawar oases to Fezzan under Dunama Dibalemi.",
+        "points": [
+          [
+            15.55,
+            14.1
+          ],
+          [
+            12.92,
+            18.69
+          ],
+          [
+            14.43,
+            25.93
+          ]
+        ],
+        "source": "https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/kanem-bornu-and-the-fazzn-notes-on-the-political-history-of-a-trade-route/2472FC74F3B7C178F5994EDD38AAF92E"
+      }
     },
     {
       "id": "sunjata-battle-kirina",
@@ -55608,12 +55763,17 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
       ["early-southeastern-african-farmers","matola-early-coastal-farmers","Matola | early farming and pottery in southern Mozambique",[]],
       ["aksumites","first-hijra-aksum","Early Muslim refugees cross to the Aksumite kingdom",[]],
       ["hausa","fulbe-hausa-country","Fulɓe settlement in Hausa country",[]],
-      ["kanuri","alawoma-kanem-resettlement","Idris Alawoma’s Kanem campaigns and the resettlement of Kanem groups",["kanembu","bulala"]],
+      ["kanuri","alawoma-kanem-resettlement","Idris Alawoma’s Kanem campaigns and the resettlement of Kanem groups · Barkindo links these movements and intermarriage to the emergence of the Kanuri",["kanembu","bulala"]],
       ["kanuri","borno-late-eighteenth-century-movements","Borno’s late-eighteenth-century crisis and population movements",["fulbe"]],
       ["fon-dahomey","allada-abomey-migration","Migrants from Allada found the Abomey kingdom",[]],
       ["edo","benin-niger-kingdom-migrations","Migrants from Benin found kingdoms on the Niger",["igbo-onitsha","igbo"]]
     ],
     "connection": [
+      ["jamaican-maroons","accompong-town-leeward-maroons","Coromantee (Gold Coast) captives among Cudjoe’s Leeward Maroons at Accompong · a trade label and Kromanti heritage, not a genealogy",["akan"]],
+      ["windward-jamaican-maroons","jamaica-windward-maroons-1739","Windward Maroons joined “principally” by captives from the “Coromantee country” (Dallas 1803, p. 29)",["akan"]],
+      ["baatombu","borgu-busa-early-kingdom","Wasangari rule over long-established Borgu peoples, who absorbed Mande traders in the sixteenth and seventeenth centuries",["boko","wangara-juula"]],
+      ["baatombu","borgu-busa-early-kingdom","Wasangari chiefs’ claimed dynastic origins in Borno · tradition",["kanuri"]],
+      ["tuareg","air-sultanate-origins","Tuareg groups settle in Aïr among Hausa-speaking communities; traditions describe Hausa-speaking groups moving south, some founding Gobir",["hausa"]],
       ["anyi","anyi-kingdoms-formation","Anyi formation · Akan migrants and established communities",["akan","baule"]],
       ["anyi","sanwi-kingdom-founding","Sanwi rule over Aqua, Aboisse, Abakulo, Ekuebo and Eotile communities",[]],
       ["anyi","ndenye-diabe-founding","Ndenye and Diabe settle among Agwa, Abure and lagoon communities",[]],
@@ -56990,6 +57150,7 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
   },
   "thematicMilestones": {
     "Resistance to slavery": [
+      ["modern",1735,"accompong-town-leeward-maroons","Accompong Town established under Cudjoe’s brother Accompong"],
       ["modern",1650,"rio-cacheu-slave-raiding","Rivières du Sud peoples withdraw into the mangroves to escape raids"],
       ["modern",1673,"jamaica-lobbys-revolt-1673","Revolt at Lobby’s estate"],
       ["modern",1675,"barbados-conspiracy-1675","Reported conspiracy against slavery in Barbados"],
@@ -57551,7 +57712,20 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
       ["modern",1735,"oyo-dahomey-tribute","Dahomey enters a tributary relationship with Oyo"],
       ["modern",1723,"asante-conquers-bono-manso","Asante conquers Bono Manso"],
       ["modern",1772,"dagbon-asante-exchange","Dagbon and Asante trade and tribute debate"],
-      ["modern",1867,"kaabu-kansala-fall","The fall of Kansala and Kaabu"]
+      ["modern",1867,"kaabu-kansala-fall","The fall of Kansala and Kaabu"],
+      ["kingdoms",698,"al-kahina-aures-resistance","Al-Kahina resists the Arab armies in the Aurès"],
+      ["kingdoms",1054,"almoravid-awdaghust-1054","Almoravids take Awdaghust"],
+      ["kingdoms",642,"egypt-early-islam","Arab armies end Byzantine rule in Egypt"],
+      ["kingdoms",670,"kairouan-islam","Arab campaigns reach Ifriqiya; Kairouan founded"],
+      ["kingdoms",1285,"mansa-sakura-expansion","Sakura seizes power and expands Mali (tradition)"],
+      ["kingdoms",1545,"songhay-occupy-mali-capital","Songhay forces occupy Mali’s capital"],
+      ["kingdoms",647,"sufetula-647-exarch-gregory","Arab victory over Exarch Gregory at Sufetula"],
+      ["kingdoms",711,"tariq-ibn-ziyad-iberia-711","Tariq ibn Ziyad crosses to Iberia"],
+      ["kingdoms",681,"uqba-atlantic-expedition-681","ʿUqba ibn Nafiʿ’s expedition to the Atlantic"],
+      ["modern",1818,"maasina-jihad-1818","Maasina jihad begins"],
+      ["modern",1804,"sokoto-jihad-hausa-states-1804","Sokoto jihad against the Hausa states"],
+      ["modern",1857,"umarian-medine-siege-1857","ʿUmar Tall besieges Médine"],
+      ["modern",1861,"segou-umarian-conquest","ʿUmar Tall takes Ségou"]
     ],
     "Climate & environments": [
       ["farmers",-7200,"gobero-early-holocene-cemetery","Gobero · early Holocene lakeshore occupation"],
@@ -62006,7 +62180,24 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
         1594,
         "ahmad-baba-timbuktu-exile",
         "Ahmad Baba and other Timbuktu scholars are deported"
-      ]
+      ],
+      ["kingdoms",1570,"alawoma-kanem-resettlement","Kanem groups resettled in Borno"],
+      ["kingdoms",1517,"benin-niger-kingdom-migrations","Migrants from Benin found kingdoms on the Niger (tradition)"],
+      ["kingdoms",1481,"denianke-fulani-invasion","Denianke Fulani move into Futa Toro (disputed)"],
+      ["kingdoms",100,"matola-early-coastal-farmers","Early farmers at Matola, southern Mozambique"],
+      ["kingdoms",1535,"oyo-court-exile-movement","Oyo court in exile toward Borgu (tradition)"],
+      ["kingdoms",1450,"temne-futa-jallon-rokel","Temne settlement along the Rokel (tradition)"],
+      ["modern",1620,"allada-abomey-migration","Allada dynasty migrants found Abomey"],
+      ["modern",1680,"ga-akwamu-accra-conquest","Akwamu conquest displaces the Ga court"],
+      ["modern",1731,"akwamu-relocation-akwamufie","Akwamu move to Akwamufie"],
+      ["modern",1750,"temne-yoni-banta","Yoni Temne movement toward Banta"],
+      ["modern",1759,"borno-late-eighteenth-century-movements","Manga and Fulbe movements in Borno"],
+      ["modern",1787,"granville-town-black-poor","London settlers at Granville Town"],
+      ["modern",1609,"morisco-refuge-morocco","Morisco exiles settle in Morocco"],
+      ["modern",1609,"morisco-refuge-tunisia","Morisco exiles settle in Tunisia"],
+      ["modern",1800,"kono-kuranko-refuge-tradition","Kono refuge in Kuranko country (tradition)"],
+      ["modern",1825,"griqua-philippolis-settlement","Griqua settle at Philippolis"],
+      ["modern",1836,"oyo-new-capital","Oyo court moves to New Ọ̀yọ́"]
     ],
     "Religion": [
       ["kingdoms",1484,"bornu-ali-gaji-caliphate","Bornu’s mais claim the caliphate"],
@@ -67736,7 +67927,13 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
     {
       "id": "maghrebi-arabic-communities",
       "name": "Maghrebi Arabic",
-      "aliases": ["Maghrebi Arabic","Darija","Maghreb dialects","Western Arabic","Maghrebi Arabic communities"],
+      "aliases": [
+        "Maghrebi Arabic",
+        "Darija",
+        "Maghreb dialects",
+        "Western Arabic",
+        "Maghrebi Arabic communities"
+      ],
       "profileType": "Regional overview",
       "regions": [
         "north",
@@ -67870,6 +68067,28 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
           ],
           "destinationLabel": "Western Sahara and Mauritanian interior",
           "migrationTentative": true
+        },
+        {
+          "id": "maghreb-arabic-administration",
+          "date": "8th–10th centuries CE",
+          "label": "Arabic in Maghrebi administration and towns",
+          "place": "Ifriqiya and the wider Maghreb · Kairouan reference",
+          "center": [
+            10.1,
+            35.68
+          ],
+          "mapLabel": "Arabic in Ifriqiya",
+          "summary": "Arabic became increasingly visible in official documents and currency from the early eighth century. By the tenth century it served as a common language across some Muslim, Christian and Jewish communities. Amazigh languages continued in daily use.",
+          "note": "The pace and reach of language change varied between towns and rural populations.",
+          "atlasEntry": "maghreb-arabic-administration",
+          "atlasEra": "kingdoms",
+          "atlasYear": 710,
+          "sources": [
+            [
+              "Oxford University Press · Languages and Communities in Late Antique and Early Medieval North Africa",
+              "https://doi.org/10.1093/oso/9780198888956.003.0002"
+            ]
+          ]
         }
       ],
       "context": [
@@ -78434,7 +78653,10 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
           "summary": "In April 1760, enslaved people led by Tacky rose in St. Mary. Further uprisings followed, including one in Westmoreland led in part by Apongo, also known as Wager. Akan-speaking and other Africans took part. British forces, colonial militia and some treaty-bound Maroons suppressed the risings, but resistance continued into 1761. Executions and forced deportations followed.",
           "note": "Coromantee was an Atlantic label associated with the Gold Coast. It cannot identify a person’s exact birthplace, Akan subgroup or ancestry. These uprisings were separate from the Second Maroon War of 1795–1796. The arrow summarizes forced crossings from the Gold Coast to Jamaica before the uprising. Its endpoints are regional references. The event date marks the revolt and the line represents multiple voyages, with no specific port or family assigned.",
           "sources": [
-            ["Vincent Brown · Tacky’s Revolt, excerpt on Apongo and suppression","https://time.com/5766781/slave-insurrection-atlantic-world/"],
+            [
+              "Vincent Brown · Tacky’s Revolt, excerpt on Apongo and suppression",
+              "https://time.com/5766781/slave-insurrection-atlantic-world/"
+            ],
             [
               "Vincent Brown, Slave Revolt in Jamaica, 1760–1761",
               "https://digitalhumanities.fas.harvard.edu/projects/slave-revolt-in-jamaica/"
@@ -78475,7 +78697,10 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
           "summary": "In 1795, the flogging of two Trelawny Town Maroons intensified existing disputes over land and colonial authority and helped spark the Second Maroon War. The Maroons surrendered after negotiations that included an assurance against deportation. Governor Balcarres treated the missed surrender deadline as grounds for expulsion, and the colonial government deported the community to Nova Scotia in 1796.",
           "note": "The arrow connects community and landing areas. The deportation concerned the Trelawny Town community. Other Jamaican Maroon towns had distinct histories. Colonial policy in Nova Scotia also affected Black Loyalist settlements and Indigenous Mi’kmaq communities in different ways.",
           "sources": [
-            ["After the Treaties · The Second Maroon War and surrender","https://eprints.soton.ac.uk/423482/1/LIBRARY_COPY_After_The_Treaties_Final.pdf#page=163"],
+            [
+              "After the Treaties · The Second Maroon War and surrender",
+              "https://eprints.soton.ac.uk/423482/1/LIBRARY_COPY_After_The_Treaties_Final.pdf#page=163"
+            ],
             [
               "Parks Canada, The Jamaican Maroons in Nova Scotia",
               "https://parks.canada.ca/culture/designation/evenement-event/marrons-maroons"
@@ -78578,6 +78803,65 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
               "UNESCO, Maroon Heritage of Moore Town",
               "https://ich.unesco.org/en/RL/maroon-heritage-of-moore-town-00053"
             ]
+          ]
+        },
+        {
+          "id": "accompong-town-leeward-maroons",
+          "atlasEntry": "accompong-town-leeward-maroons",
+          "atlasEra": "modern",
+          "atlasYear": 1735,
+          "date": "1730s, before the 1739 treaty · colonial accounts",
+          "label": "Accompong Town and the Leeward Maroons",
+          "place": "Northern St Elizabeth, Cockpit Country, western Jamaica · approximate site location",
+          "center": [
+            -77.73,
+            18.22
+          ],
+          "mapLabel": "Accompong Town",
+          "summary": "R. C. Dallas, writing in 1803, describes how Cudjoe, chosen as chief of the Leeward Maroons in Clarendon, made his brothers Accompong and Johnny leaders under him. During the war of the 1730s Cudjoe enlarged a body under Accompong and established it on the northern borders of St Elizabeth, above the mountains of Nassau, “where there is still a town called Accompong after his name.” The treaty concluded with the Leeward Maroons of Trelawny Town, dated 1 March 1738 in the colonial calendar (1739 in modern reckoning), names Captain Accompong among Cudjoe’s captains, as his brother and as next in command after him. Dallas calls Cudjoe’s original followers Coromantees. He reports that other groups joined them while keeping their own names: the Cottawoods from St George’s parish, and a people called the Madagascars, who said they had escaped from estates near Lacovia and whose elders remembered their parents speaking a language of their own.",
+          "note": "Both sources are colonial publications, not academic histories, so the record is not cross-verified in published academic books. Coromantee was an Atlantic trade label for captives shipped from the Gold Coast; it cannot identify anyone’s precise birthplace, Akan subgroup or ancestry, and the dotted line marks a documented label and cultural link, not a genealogy. Dallas himself doubted that the Madagascars came from Madagascar, and their origin is not established, so no link to Madagascar is drawn. Dallas gives no founding year for the town; the date bracket is the decade of the war before the treaty. Accompong community tradition places the treaty signing at Accompong, while the written treaty refers to the Maroons of Trelawny Town. The marker is approximate.",
+          "evidenceClassification": "supported-reconstruction",
+          "citations": [
+            {
+              "title": "The History of the Maroons, from their Origin to the Establishment of their Chief Tribe at Sierra Leone, vol. 1",
+              "author": "R. C. Dallas",
+              "publisher": "T. N. Longman and O. Rees, London",
+              "year": 1803,
+              "url": "https://archive.org/details/historymaroonsf01dallgoog",
+              "pages": "29–31",
+              "locator": "Ch. 2",
+              "supports": "Cudjoe chosen as chief, with his brothers Accompong and Johnny as leaders under him; Cudjoe’s people described as Coromantees; the Cottawoods join him and keep their name."
+            },
+            {
+              "title": "The History of the Maroons, from their Origin to the Establishment of their Chief Tribe at Sierra Leone, vol. 1",
+              "author": "R. C. Dallas",
+              "publisher": "T. N. Longman and O. Rees, London",
+              "year": 1803,
+              "url": "https://archive.org/details/historymaroonsf01dallgoog",
+              "pages": "32–33",
+              "locator": "Ch. 2",
+              "supports": "The group called Madagascars joins Cudjoe; Dallas doubts any slaves came from Madagascar."
+            },
+            {
+              "title": "The History of the Maroons, from their Origin to the Establishment of their Chief Tribe at Sierra Leone, vol. 1",
+              "author": "R. C. Dallas",
+              "publisher": "T. N. Longman and O. Rees, London",
+              "year": 1803,
+              "url": "https://archive.org/details/historymaroonsf01dallgoog",
+              "pages": "45",
+              "locator": "Ch. 2",
+              "supports": "Cudjoe establishes a body under his brother Accompong in northern St Elizabeth, “where there is still a town called Accompong after his name.”"
+            },
+            {
+              "title": "The Proceedings of the Governor and Assembly of Jamaica, in Regard to the Maroon Negroes, with an Introductory Account",
+              "author": "Jamaica, Assembly",
+              "publisher": "John Stockdale, London",
+              "year": 1796,
+              "url": "https://archive.org/details/proceedingsofgov00jama",
+              "pages": "xvi–xxii",
+              "locator": "Articles of pacification with the Maroons of Trelawney Town, 1738",
+              "supports": "The treaty names Captain Accompong among the Leeward captains and, as Cudjoe’s brother, his successor in command."
+            }
           ]
         }
       ],
@@ -80941,7 +81225,9 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
     },
     {
       "id": "maninka",
-      "languages": ["Maninka"],
+      "languages": [
+        "Maninka"
+      ],
       "name": "Maninka",
       "profileType": "Community",
       "regions": [
@@ -81484,6 +81770,155 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
           "atlasEra": "kingdoms",
           "atlasYear": 1200,
           "note": "The timeline covers the succession and alliance context. The chronology of Mema’s rulers and the details of the alliance depend partly on oral traditions."
+        },
+        {
+          "id": "sunjata-campaigns-after-kirina",
+          "date": "c. 1235–1255 CE (traditional)",
+          "label": "Sunjata’s campaigns after Kirina",
+          "place": "Kita and Diafunu, western Mali (approximate)",
+          "center": [
+            -9.49,
+            13.05
+          ],
+          "mapLabel": "Sunjata’s campaigns after Kirina",
+          "summary": "After the victory at Kirina, Niane writes, Sunjata Keita himself defeated the kings of Diaghan (Diafunu) and Kita, who had been allies of Sumaoro Kanté of Sosso. His general Fakoli Koroma subdued the southern lands bordering the forest and conquered the upper Senegal valley. In this way, Niane concludes, Sunjata rebuilt the unity of the western Sudan, and his son and generals went on to annex Gao and Takrur. Levtzion likewise writes that the commanders of Sunjata’s army conquered territories in all directions after Kirina, “though we are not certain how far they reached.”",
+          "note": "The general expansion after Kirina is cross-verified: Niane (UNESCO IV, p. 157) and Levtzion (Cambridge History of Africa 3, p. 378) both describe it. The named campaigns against Diafunu and Kita, and Fakoli’s conquests, come from Manden oral traditions reported by Niane alone. The dates are conventional. Fakoli’s campaigns toward the forest are not drawn, because the source names no places. The route is schematic.",
+          "atlasEntry": "sunjata-campaigns-after-kirina",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1235,
+          "evidenceClassification": "historical-tradition",
+          "sources": [
+            [
+              "Djibril Tamsir Niane · Le Mali et la deuxième expansion manden, UNESCO Histoire générale de l’Afrique IV (French ed.), p. 157",
+              "https://bokundoli.org/wp-content/uploads/2021/12/T4-10.pdf#page=17"
+            ],
+            [
+              "Nehemia Levtzion · The western Maghrib and Sudan, The Cambridge History of Africa, vol. 3, p. 378",
+              "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=392"
+            ]
+          ]
+        },
+        {
+          "id": "mansa-sakura-expansion",
+          "date": "Late 13th century CE · approximate",
+          "label": "Sakura seizes the throne and expands Mali",
+          "place": "Manden heartland, Upper Niger",
+          "center": [
+            -8.43,
+            11.94
+          ],
+          "mapLabel": "Sakura · usurpation and expansion",
+          "summary": "Ibn Khaldun records that Sakura, a freed slave of the royal household, seized power after the reigns of Sunjata’s immediate successors. He reports that Mali’s dominions expanded under Sakura, including over Gao. Sakura performed the hajj and was killed on the return journey at Tajura, near Tripoli. Levtzion suggests the conquest of Gao was probably a reconquest. Songhay had broken away earlier, perhaps in the reign of the weak king Khalifa, when ʿAli Kolon, a Songhay prince held as a hostage at Mali’s court, escaped home and made himself king. Niane adds that Sakura resumed the conquests, subdued Tuareg groups and strengthened Mali’s hold over the Niger valley.",
+          "note": "The dates of Sakura’s reign are approximate. They rest on Ibn Khaldun’s account, written about a century later from informants. The pin marks the Manden heartland. The conquest of Gao under Sakura is cross-verified: Niane (UNESCO IV, p. 171) and Levtzion (Cambridge History of Africa 3, p. 380) both report it. The ʿAli Kolon episode rests on al-Saʿdi’s chronicle as reported by Levtzion. The campaign route is schematic.",
+          "atlasEntry": "mansa-sakura-expansion",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1285,
+          "evidenceClassification": "historical-tradition",
+          "citations": [
+            {
+              "title": "Corpus of Early Arabic Sources for West African History",
+              "author": "N. Levtzion and J. F. P. Hopkins (editors)",
+              "publisher": "Cambridge University Press",
+              "year": 1981,
+              "supports": "Translation of Ibn Khaldun’s account of the rulers of Mali."
+            },
+            {
+              "title": "Ancient Ghana and Mali",
+              "author": "Nehemia Levtzion",
+              "publisher": "Methuen",
+              "year": 1973,
+              "url": "https://sahistory.org.za/sites/default/files/archive-files3/nehemia_levtzion_ancient_ghana_and_malibook4you.pdf",
+              "supports": "Reconstruction of the succession and chronology of Mali’s rulers."
+            }
+          ]
+        },
+        {
+          "id": "saran-manjan-musa-campaigns",
+          "date": "Early reign of Mansa Musa, before 1324 CE",
+          "label": "Saran Manjan reasserts Mali’s authority on the Niger and in the Sahel",
+          "place": "Middle Niger from Timbuktu to Gao, and the southern Sahara",
+          "center": [
+            -0.05,
+            16.27
+          ],
+          "mapLabel": "Mali reasserts authority over Gao",
+          "summary": "Niane writes that on taking the throne Mansa Musa first set out to consolidate his inheritance and enforce the authority of the centre. His general Saran Manjan strengthened the mansa’s authority along the Niger valley beyond Gao and across the Sahel, and obtained the submission of Saharan nomads given to raiding and revolt. Niane links this to Musa’s plans for the pilgrimage, since Sakura had been killed by Saharan raiders on his way back from Mecca. Levtzion writes that Mansa Musa reasserted Mali’s authority over Gao, a remote and rebellious tributary. Under Musa, Muli, downstream of Gao, was regarded as Mali’s easternmost province; some veiled Sanhaja of the southern Sahara paid tribute and served in Mali’s armies; and in the west Mali’s rule reached the Gambia and the lower Senegal.",
+          "note": "Cross-verified for the reassertion of authority over Gao: Niane (UNESCO IV, p. 173) and Levtzion (Cambridge History of Africa 3, p. 381). Saran Manjan is named by Niane alone. The sources give Musa’s reign differently: Niane 1307–1332, Levtzion “perhaps 1312–37”. The atlas uses 1312 for his accession. Muli is not mapped because its location is uncertain. The route is schematic.",
+          "atlasEntry": "saran-manjan-musa-campaigns",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1312,
+          "evidenceClassification": "supported-reconstruction",
+          "sources": [
+            [
+              "Djibril Tamsir Niane · Le Mali et la deuxième expansion manden, UNESCO Histoire générale de l’Afrique IV (French ed.), p. 173",
+              "https://bokundoli.org/wp-content/uploads/2021/12/T4-10.pdf#page=33"
+            ],
+            [
+              "Nehemia Levtzion · The western Maghrib and Sudan, The Cambridge History of Africa, vol. 3, p. 381",
+              "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=395"
+            ]
+          ]
+        },
+        {
+          "id": "mali-vizier-eastern-campaign",
+          "date": "c. 1374–1387 CE",
+          "label": "The vizier Mari Jata’s campaign in Mali’s eastern provinces",
+          "place": "From Gao toward Tadmekka (Essouk) or Takedda, eastern Mali and Niger",
+          "center": [
+            1.175,
+            18.75
+          ],
+          "mapLabel": "Mali’s eastern campaign (target disputed)",
+          "summary": "Mansa Musa II (1374–1387) reigned in name only. Real power lay with his vizier, also called Mari Jata, who restored an empire weakened by civil war and the misrule of the previous king. Levtzion writes that the vizier mobilised the army to subdue the eastern provinces, which were presumably in revolt, and advanced beyond Gao to besiege Tadmekka. He did not take the town, which remained outside Mali’s rule from then on, and Gao probably also won complete independence during the struggles for the throne that followed. Niane writes instead that the general put down an uprising at Tiggida (Takedda), the copper-producing town.",
+          "note": "Scholarly disagreement over the target: Levtzion (Cambridge History of Africa 3, p. 383) names Tadmekka, in the Adrar des Ifoghas; Niane (UNESCO IV, p. 172) names Takedda, a different town to the east. Both describe a campaign in the east under the vizier, so the campaign itself is cross-verified. The route ends at Tadmekka, Levtzion’s reading; Takedda is not mapped. The route is schematic.",
+          "atlasEntry": "mali-vizier-eastern-campaign",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1374,
+          "evidenceClassification": "disputed-interpretation",
+          "sources": [
+            [
+              "Nehemia Levtzion · The western Maghrib and Sudan, The Cambridge History of Africa, vol. 3, p. 383",
+              "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=397"
+            ],
+            [
+              "Djibril Tamsir Niane · Le Mali et la deuxième expansion manden, UNESCO Histoire générale de l’Afrique IV (French ed.), pp. 171–172",
+              "https://bokundoli.org/wp-content/uploads/2021/12/T4-10.pdf#page=32"
+            ]
+          ]
+        },
+        {
+          "id": "songhay-occupy-mali-capital",
+          "date": "1545–1546 CE",
+          "label": "Songhay forces occupy Mali’s capital",
+          "place": "Manden heartland, Upper Niger",
+          "center": [
+            -8.43,
+            11.94
+          ],
+          "mapLabel": "Songhay raid on Mali’s capital",
+          "summary": "Al-Saʿdi records that Askia Ishaq I sent the future Askia Dawud against Mali. Mali’s ruler fled, and the Songhay army occupied the capital for several days before withdrawing. The raid showed how far power on the Niger had shifted from Mali to Songhai. Levtzion places the raid within a wider change of strategy: from the 1540s Askia Ishaq and Askia Dawud attacked Mali’s provinces on the Bani and the Niger, which guarded the way to its heartland. The Songhay preferred to wear Mali down by repeated attacks rather than conquer its hilly, wooded heartland, which their river fleet could not reach past the Sotuba falls.",
+          "note": "The location of Mali’s capital at this date is uncertain. The pin marks the Manden heartland. The raid was not a lasting occupation. Preliminary: Levtzion (Cambridge History of Africa 3, p. 455) has been consulted; al-Saʿdi in Hunwick’s translation has not. The route starts from the Niger Bend as a reference point and is schematic.",
+          "atlasEntry": "songhay-occupy-mali-capital",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1545,
+          "evidenceClassification": "historical-tradition",
+          "citations": [
+            {
+              "title": "Timbuktu and the Songhay Empire: Al-Saʿdī’s Taʾrīkh al-sūdān down to 1613 and Other Contemporary Documents",
+              "author": "John O. Hunwick",
+              "publisher": "Brill",
+              "year": 1999,
+              "supports": "Translation of al-Saʿdi’s account of the Songhay campaign against Mali."
+            },
+            {
+              "title": "Ancient Ghana and Mali",
+              "author": "Nehemia Levtzion",
+              "publisher": "Methuen",
+              "year": 1973,
+              "url": "https://sahistory.org.za/sites/default/files/archive-files3/nehemia_levtzion_ancient_ghana_and_malibook4you.pdf",
+              "supports": "Relations between Songhai and Mali in the sixteenth century."
+            }
+          ]
         }
       ],
       "context": [
@@ -85214,6 +85649,41 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
               "locator": "Chapter 8 in UNESCO General History of Africa, vol. IV: Africa from the Twelfth to the Sixteenth Century, ed. D. T. Niane",
               "supports": "Askia Muhammad unsuccessfully attacked the southern peoples, the Bariba, Mossi and Dogon."
             }
+          ]
+        },
+        {
+          "id": "borgu-busa-early-kingdom",
+          "date": "15th–16th century CE · Busa at its height in the 16th century",
+          "label": "Busa (Bussa) and the early Borgu kingdoms",
+          "place": "Busa (Bussa) and Borgu, Nigeria and Benin · approximate reference",
+          "center": [
+            4.475,
+            10.23
+          ],
+          "mapLabel": "Busa and the early Borgu kingdoms",
+          "summary": "Borgu comprised several kingdoms, of which Busa appears to have been the earliest. Wasangari warriors spread from Busa and ruled over long-established communities, and their chiefs claimed dynastic origins in Borno. Busa reached its height in the sixteenth century and then declined, while Nikki and other kingdoms developed as offshoots. Ryder includes Borgu among the northern kingdoms formed or reconstituted in the fifteenth and sixteenth centuries, whose expansion may help explain upheavals among their southern neighbours. Oyo traditions remember Borgu both as a refuge and as an enemy. Busa also checked Songhay: Sunni Ali failed to subdue the Bariba, and in 1504 Askia Muhammad was badly defeated in Borgu.",
+          "note": "Borgu traditions link the founding of Busa, Nikki and Illo to sons of a figure named Kisra. Akinwumi shows that these traditions were revised for political reasons from the mid-1950s, and the order in which the Borgu states were founded is disputed. The shading is an approximate reference, not a boundary.",
+          "atlasEntry": "borgu-busa-early-kingdom",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1450,
+          "evidenceClassification": "supported-reconstruction",
+          "sources": [
+            [
+              "M. Izard and J. Ki-Zerbo · From the Niger to the Volta, UNESCO General History of Africa V (1992), pp. 352–353",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=379"
+            ],
+            [
+              "A. F. C. Ryder · From the Volta to Cameroon, UNESCO General History of Africa IV (1984), p. 351",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=375"
+            ],
+            [
+              "Olayemi Akinwumi · Oral Tradition in Changing Political Contexts: The Kisra Legend in Northern Borgu, History in Africa 25 (1998), pp. 1–7 · opening extract consulted",
+              "https://doi.org/10.2307/3172177"
+            ],
+            [
+              "Nehemia Levtzion · The western Maghrib and Sudan, Cambridge History of Africa 3 (1977), pp. 426, 432",
+              "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=440"
+            ]
           ]
         }
       ],
@@ -95390,8 +95860,20 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
             26.5
           ],
           "tradeStops": [
-            {"label":"Gulf of Oman","center":[58.7,24.4]},
-            {"label":"Western Indian Ocean","center":[56,10]},
+            {
+              "label": "Gulf of Oman",
+              "center": [
+                58.7,
+                24.4
+              ]
+            },
+            {
+              "label": "Western Indian Ocean",
+              "center": [
+                56,
+                10
+              ]
+            },
             {
               "label": "Unguja Ukuu, Zanzibar, Tanzania",
               "center": [
@@ -95794,6 +96276,54 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
           "atlasEra": "kingdoms",
           "atlasYear": 800,
           "connectionDirection": "forward"
+        },
+        {
+          "id": "khota-khota-jumbe",
+          "date": "19th century CE, before 1880",
+          "label": "Jumbe’s Muslim trading community at Khota Khota",
+          "place": "Khota Khota (Nkhotakota), western shore of Lake Malawi",
+          "center": [
+            34.3,
+            -12.93
+          ],
+          "mapLabel": "Khota Khota",
+          "summary": "Arab and Swahili traders linked to Zanzibar’s plantation economy set up some permanent communities in the interior, as Jumbe did at Khota Khota on Lake Malawi. Jumbe’s Chewa subjects took aspects of Islam into their religion, adopted Swahili names, began speaking Kiswahili and saw their social system change. Many Yao traders also adopted Islam and coastal ways through trade with Arab merchants.",
+          "note": "Preliminary: from one published synthesis and not yet cross-verified against a second independent book. The chapter covers 1800–1880 and does not date Jumbe’s settlement; the 1850–1880 window is a placement within that period. These were changes in religion, names and language among people who stayed in place, not a population replacement. The trade included the slave trade.",
+          "atlasEntry": "khota-khota-jumbe",
+          "atlasEra": "modern",
+          "atlasYear": 1850,
+          "sources": [
+            [
+              "Allen F. Isaacman · Les pays du bassin du Zambèze, UNESCO Histoire générale de l’Afrique VI (French ed.), pp. 219, 231",
+              "https://bokundoli.org/wp-content/uploads/2021/12/T6-11.pdf#page=9"
+            ],
+            [
+              "Allen F. Isaacman · Les pays du bassin du Zambèze, UNESCO Histoire générale de l’Afrique VI (French ed.), p. 231",
+              "https://bokundoli.org/wp-content/uploads/2021/12/T6-11.pdf#page=21"
+            ]
+          ]
+        },
+        {
+          "id": "tippu-tip-kasongo-1875",
+          "date": "From 1875 CE",
+          "label": "Tippu Tip’s trading state at Kasongo",
+          "place": "Kasongo, Maniema, eastern DR Congo",
+          "center": [
+            26.66,
+            -4.45
+          ],
+          "mapLabel": "Tippu Tip at Kasongo",
+          "summary": "In the 1870s the Swahili trading network in central Africa, long based on small caravans staying at chiefs’ courts, gave rise to trading principalities. The best known was Tippu Tip’s, based at Kasongo from 1875. It dominated long-distance trade in the Sankuru and Luba lands. This Swahili zone later became the first base for colonial penetration into eastern central Africa.",
+          "note": "Preliminary: from one published synthesis and not yet cross-verified against a second independent book. The source describes trade and political power. It does not document religious change, so the spread of Islam in Maniema needs separate evidence. The end year is a placement, not a documented date.",
+          "atlasEntry": "tippu-tip-kasongo-1875",
+          "atlasEra": "modern",
+          "atlasYear": 1875,
+          "sources": [
+            [
+              "Jean-Luc Vellut · Le bassin du Congo et l’Angola, UNESCO Histoire générale de l’Afrique VI (French ed.), p. 345",
+              "https://bokundoli.org/wp-content/uploads/2021/12/T6-15.pdf#page=15"
+            ]
+          ]
         }
       ],
       "eraHighlights": [
@@ -99933,6 +100463,50 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
           "atlasEntry": "uqba-atlantic-expedition-681",
           "atlasYear": 681,
           "atlasEra": "kingdoms"
+        },
+        {
+          "id": "sufetula-647-exarch-gregory",
+          "date": "647–649 CE",
+          "label": "Arab victory over the exarch Gregory near Sufetula",
+          "place": "Sufetula (Sbeitla), central Tunisia",
+          "center": [
+            9.12,
+            35.24
+          ],
+          "mapLabel": "Sufetula, 647",
+          "summary": "In 647 an army sent by ʿAbd Allah ibn Saʿd, governor of Egypt, met the forces of Gregory, the Byzantine exarch of Africa, near Sufetula. Gregory’s army included mercenaries and Berbers. Gregory was killed and Sufetula occupied. Many Byzantines withdrew to Carthage and other ports, and many left Africa. The local population paid a large ransom, and the Arab army withdrew to Egypt by 649.",
+          "note": "Preliminary: from one published synthesis and not yet cross-verified against a second independent book. This campaign was a raid followed by withdrawal, not lasting rule. Muslim government in Ifriqiya came later, with the founding of Kairouan in 670.",
+          "atlasEntry": "sufetula-647-exarch-gregory",
+          "atlasEra": "kingdoms",
+          "atlasYear": 647,
+          "sources": [
+            [
+              "Hussain Monès · La conquête de l’Afrique du Nord et la résistance berbère, UNESCO Histoire générale de l’Afrique III (French ed.), p. 259",
+              "https://bokundoli.org/wp-content/uploads/2021/12/T3-12.pdf#page=9"
+            ]
+          ]
+        },
+        {
+          "id": "tariq-ibn-ziyad-iberia-711",
+          "date": "711–712 CE",
+          "label": "Tariq ibn Ziyad crosses to Iberia",
+          "place": "Strait of Gibraltar to Toledo",
+          "center": [
+            -5.35,
+            36.14
+          ],
+          "mapLabel": "Tariq ibn Ziyad, 711",
+          "summary": "Tariq ibn Ziyad, a Berber general whose grandfather had adopted Islam under ʿUqba, governed Tangier with an army of about 17,000 men, mostly Sanhaja. In 711 he crossed the strait with them and some Arab troops, landing at the rock later named Jabal Tariq (Gibraltar). He defeated the Visigothic king Roderic and took Toledo within weeks. Thousands of Berbers followed across the strait. Monès describes Muslim Iberia as the joint work of Arabs and Berbers.",
+          "note": "Preliminary: from one published synthesis and not yet cross-verified against a second independent book. Monès dates the battle to August 711; many accounts place it in July. The route line shows the main stages and does not trace the army’s path.",
+          "atlasEntry": "tariq-ibn-ziyad-iberia-711",
+          "atlasEra": "kingdoms",
+          "atlasYear": 711,
+          "sources": [
+            [
+              "Hussain Monès · La conquête de l’Afrique du Nord et la résistance berbère, UNESCO Histoire générale de l’Afrique III (French ed.), pp. 268–269",
+              "https://bokundoli.org/wp-content/uploads/2021/12/T3-12.pdf#page=18"
+            ]
+          ]
         }
       ],
       "regions": [
@@ -100809,6 +101383,28 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
           "atlasEntry": "wattasid-fez",
           "atlasEra": "kingdoms",
           "atlasYear": 1490
+        },
+        {
+          "id": "al-kahina-aures-resistance",
+          "date": "696–701 CE",
+          "label": "Al-Kahina’s resistance in the Aurès",
+          "place": "Aurès mountains, northeastern Algeria",
+          "center": [
+            6.6,
+            35.3
+          ],
+          "mapLabel": "Al-Kahina in the Aurès",
+          "summary": "A woman leader of the Jarawa of the Aurès, known to Arab writers as al-Kahina (“the prophetess”), united the Zanata of the region against the Arab governor Hassan ibn al-Nuʿman. In 696 her forces defeated Hassan near the Miskiyana river and drove him back to Barqa. She adopted a scorched-earth strategy that turned settled farmers against her. Hassan returned with a larger army that included thousands of Berbers. Al-Kahina was killed in battle in 701. Her two sons and 12,000 fighters then joined the Arab army and adopted Islam.",
+          "note": "Preliminary: from one published synthesis and not yet cross-verified against a second independent book. Arabic sources describe al-Kahina in legendary terms. Dates differ between accounts; many give 698–703 for her final defeat. The marker locates the Aurès broadly.",
+          "atlasEntry": "al-kahina-aures-resistance",
+          "atlasEra": "kingdoms",
+          "atlasYear": 696,
+          "sources": [
+            [
+              "Hussain Monès · La conquête de l’Afrique du Nord et la résistance berbère, UNESCO Histoire générale de l’Afrique III (French ed.), pp. 265–266",
+              "https://bokundoli.org/wp-content/uploads/2021/12/T3-12.pdf#page=15"
+            ]
+          ]
         }
       ],
       "languageBranch": "Historical confederations"
@@ -105020,6 +105616,50 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
               "supports": "Pilgrimage about 1571; attempts to separate judiciary and administration; the court of appeal; mud-brick mosques replacing reed ones; North African scholars at court."
             }
           ]
+        },
+        {
+          "id": "kanem-kawar-fezzan-expansion",
+          "date": "Mid-13th century CE",
+          "label": "Kanem extends influence through Kawar and Fezzan",
+          "place": "Kawar oases, Niger, and Fezzan, Libya",
+          "center": [
+            12.92,
+            18.69
+          ],
+          "mapLabel": "Kawar oases",
+          "summary": "Under Dunama Dibalemi, Kanem extended its influence north through the Kawar oases to Fezzan. Caravan revenues included duties, and the corridor carried salt, ivory, imported goods and people forcibly transported through the slave trade.",
+          "note": "Authority over individual oasis settlements and the northern frontier varied. The pin is a regional reference near Bilma.",
+          "atlasEntry": "kanem-kawar-fezzan-expansion",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1221,
+          "sources": [
+            [
+              "Kanem, Bornu, and the Fazzan: Notes on the Political History of a Trade Route",
+              "https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/kanem-bornu-and-the-fazzn-notes-on-the-political-history-of-a-trade-route/2472FC74F3B7C178F5994EDD38AAF92E"
+            ]
+          ]
+        },
+        {
+          "id": "kanem-cairo-school",
+          "date": "c. 1242–1252 CE",
+          "label": "Kanem scholars establish a school in Cairo",
+          "place": "Cairo, Egypt (city reference)",
+          "center": [
+            31.25,
+            30.05
+          ],
+          "mapLabel": "Cairo",
+          "summary": "Muslims from Kanem founded a Maliki school in Cairo during Dunama Dibalemi’s reign. It illustrates enduring ties between the Lake Chad region and centers of Islamic learning in Egypt.",
+          "note": "The date is approximate. The pin marks Cairo; the school’s precise location is uncertain.",
+          "atlasEntry": "kanem-cairo-school",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1242,
+          "sources": [
+            [
+              "Encyclopaedia of Islam, Kanem",
+              "https://isamveri.org/pdfdkm/11/DKM110303.pdf#page=3"
+            ]
+          ]
         }
       ],
       "languageFamily": "saharan",
@@ -107275,6 +107915,75 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
               "supports": "Askia Muhammad unsuccessfully attacked the southern peoples, the Bariba, Mossi and Dogon."
             }
           ]
+        },
+        {
+          "id": "askia-mali-western-sahel",
+          "date": "1500–1507 CE",
+          "label": "Askia Muhammad’s campaigns against Mali in the western Sahel",
+          "place": "Diara (Jara) or Diala in Kaarta, and Galam on the upper Senegal, western Mali and eastern Senegal",
+          "center": [
+            -9.5,
+            15.3
+          ],
+          "mapLabel": "Askia Muhammad against Mali in the west",
+          "summary": "Songhay’s first conquests under Sunni Ali took territories that were already independent of Mali. Askia Muhammad and his lieutenant ʿUmar Komdiagha then attacked Mali’s northwestern provinces beyond the upper Senegal. Levtzion writes that in 1500/1 Diala, in Kaarta, was conquered and a royal residence of Mali was pillaged there; in 1506/7 Askia Muhammad raided Galam on the Senegal, which was said still to be under Mali. Ly-Tall describes the same campaign of 1500–1501 in the Manden kingdom of Jara (Diara): the askia came to the help of his brother Omar Komzagho, defeated the mansa’s representative and stayed in the region for a long time to reorganise it. In Levtzion’s words, Askia Muhammad “wiped away the last vestiges of Mali’s rule in the Sahel.”",
+          "note": "Cross-verified for a Songhay conquest of a Mali position in the western Sahel in 1500–1501: Ly-Tall (UNESCO IV, p. 207) and Levtzion (Cambridge History of Africa 3, pp. 431, 455). The sources differ on the details. Ly-Tall calls the place Jara (Diara); Levtzion calls it Diala, in Kaarta. Elsewhere Levtzion writes that Diara had already broken away from Mali early in the fifteenth century, when the Diawara killed Mali’s representative there (p. 384). The Galam raid rests on Levtzion alone. The route is schematic.",
+          "atlasEntry": "askia-mali-western-sahel",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1500,
+          "evidenceClassification": "supported-reconstruction",
+          "sources": [
+            [
+              "Madina Ly-Tall · Le déclin de l’empire du Mali, UNESCO Histoire générale de l’Afrique IV (French ed.), p. 207",
+              "https://bokundoli.org/wp-content/uploads/2021/12/T4-11.pdf#page=11"
+            ],
+            [
+              "Nehemia Levtzion · The western Maghrib and Sudan, The Cambridge History of Africa, vol. 3, p. 431",
+              "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=445"
+            ],
+            [
+              "Nehemia Levtzion · The western Maghrib and Sudan, The Cambridge History of Africa, vol. 3, p. 455",
+              "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=469"
+            ],
+            [
+              "Nehemia Levtzion · The western Maghrib and Sudan, The Cambridge History of Africa, vol. 3, p. 384",
+              "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=398"
+            ]
+          ]
+        },
+        {
+          "id": "songhay-occupy-mali-capital",
+          "date": "1545–1546 CE",
+          "label": "Songhay forces occupy Mali’s capital",
+          "place": "Manden heartland, Upper Niger",
+          "center": [
+            -8.43,
+            11.94
+          ],
+          "mapLabel": "Songhay raid on Mali’s capital",
+          "summary": "Al-Saʿdi records that Askia Ishaq I sent the future Askia Dawud against Mali. Mali’s ruler fled, and the Songhay army occupied the capital for several days before withdrawing. The raid showed how far power on the Niger had shifted from Mali to Songhai. Levtzion places the raid within a wider change of strategy: from the 1540s Askia Ishaq and Askia Dawud attacked Mali’s provinces on the Bani and the Niger, which guarded the way to its heartland. The Songhay preferred to wear Mali down by repeated attacks rather than conquer its hilly, wooded heartland, which their river fleet could not reach past the Sotuba falls.",
+          "note": "The location of Mali’s capital at this date is uncertain. The pin marks the Manden heartland. The raid was not a lasting occupation. Preliminary: Levtzion (Cambridge History of Africa 3, p. 455) has been consulted; al-Saʿdi in Hunwick’s translation has not. The route starts from the Niger Bend as a reference point and is schematic.",
+          "atlasEntry": "songhay-occupy-mali-capital",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1545,
+          "evidenceClassification": "historical-tradition",
+          "citations": [
+            {
+              "title": "Timbuktu and the Songhay Empire: Al-Saʿdī’s Taʾrīkh al-sūdān down to 1613 and Other Contemporary Documents",
+              "author": "John O. Hunwick",
+              "publisher": "Brill",
+              "year": 1999,
+              "supports": "Translation of al-Saʿdi’s account of the Songhay campaign against Mali."
+            },
+            {
+              "title": "Ancient Ghana and Mali",
+              "author": "Nehemia Levtzion",
+              "publisher": "Methuen",
+              "year": 1973,
+              "url": "https://sahistory.org.za/sites/default/files/archive-files3/nehemia_levtzion_ancient_ghana_and_malibook4you.pdf",
+              "supports": "Relations between Songhai and Mali in the sixteenth century."
+            }
+          ]
         }
       ],
       "regions": [
@@ -107633,6 +108342,28 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
           ],
           "atlasYear": 1585,
           "atlasEntry": "luba"
+        },
+        {
+          "id": "tippu-tip-kasongo-1875",
+          "date": "From 1875 CE",
+          "label": "Tippu Tip’s trading state at Kasongo",
+          "place": "Kasongo, Maniema, eastern DR Congo",
+          "center": [
+            26.66,
+            -4.45
+          ],
+          "mapLabel": "Tippu Tip at Kasongo",
+          "summary": "In the 1870s the Swahili trading network in central Africa, long based on small caravans staying at chiefs’ courts, gave rise to trading principalities. The best known was Tippu Tip’s, based at Kasongo from 1875. It dominated long-distance trade in the Sankuru and Luba lands. This Swahili zone later became the first base for colonial penetration into eastern central Africa.",
+          "note": "Preliminary: from one published synthesis and not yet cross-verified against a second independent book. The source describes trade and political power. It does not document religious change, so the spread of Islam in Maniema needs separate evidence. The end year is a placement, not a documented date.",
+          "atlasEntry": "tippu-tip-kasongo-1875",
+          "atlasEra": "modern",
+          "atlasYear": 1875,
+          "sources": [
+            [
+              "Jean-Luc Vellut · Le bassin du Congo et l’Angola, UNESCO Histoire générale de l’Afrique VI (French ed.), p. 345",
+              "https://bokundoli.org/wp-content/uploads/2021/12/T6-15.pdf#page=15"
+            ]
+          ]
         }
       ],
       "regions": [
@@ -111902,7 +112633,9 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
     },
     {
       "id": "mandinka",
-      "languages": ["Mandinka"],
+      "languages": [
+        "Mandinka"
+      ],
       "name": "Mandinka",
       "profileType": "Community",
       "intro": "Mandinka communities of Senegambia and Guinea-Bissau took shape through westward movement, local settlement, commerce and political ties to Kaabu. Their speech belongs to the Manding continuum and is closely related to Maninka.",
@@ -112247,6 +112980,37 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
           "atlasEntry": "rio-cacheu-slave-raiding",
           "atlasYear": 1650,
           "atlasEra": "modern"
+        },
+        {
+          "id": "tiramakhan-western-campaigns",
+          "date": "Mid-13th century CE (traditional, undated)",
+          "label": "Tiramakhan Traoré’s western campaigns and the origins of Kaabu",
+          "place": "Jolof, Senegambia, Casamance and the Kaabu uplands (Gambia, Senegal, Guinea-Bissau)",
+          "center": [
+            -14.19,
+            12.54
+          ],
+          "mapLabel": "Tiramakhan’s western campaigns",
+          "summary": "In Manden tradition, Sunjata sent his general Tiramakhan (Tiramaghan) Traoré against the king of Jolof, who had seized a caravan of traders sent to buy horses. After defeating the king of Jolof, Tiramakhan fought across Senegambia and conquered the Casamance and the uplands of present-day Guinea-Bissau, known as Kaabu (Gabu). Niane writes that under Sunjata’s son Mansa Wulen (Uli) the Maninka consolidated these conquests and settled the region. Levtzion connects the extension of Mali’s authority to this region with a westward migration of Malinke traders, peasants and warriors. Many chiefly houses there trace their origin to Tiramakhan and to the kingdom of Kaabu he is said to have founded. By the mid-fifteenth century Mali had vassal kingdoms between the Gambia and the Rio Grande, and the farim of Kaabu represented the mansa in the west.",
+          "note": "Cross-verified that Manden and Kaabu traditions credit Tiramakhan with the western conquests and the founding of Kaabu: Niane (UNESCO IV, p. 157) and Levtzion (Cambridge History of Africa 3, p. 456) both report it. The events themselves rest on oral tradition and epic. Niane notes that some Gangaran traditions say Tiramakhan returned to Mali and that several Kaabu villages claim his grave. No source dates the campaigns; the span shown is an approximate display anchor. Levtzion dates the rise of an independent Jolof kingdom to the second half of the fourteenth century, so how the epic’s king of Jolof relates to that later state is unclear. The sources describe Malinke settlement; they do not describe the displacement or replacement of earlier populations. The route is schematic.",
+          "atlasEntry": "tiramakhan-western-campaigns",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1240,
+          "evidenceClassification": "historical-tradition",
+          "sources": [
+            [
+              "Djibril Tamsir Niane · Le Mali et la deuxième expansion manden, UNESCO Histoire générale de l’Afrique IV (French ed.), p. 157",
+              "https://bokundoli.org/wp-content/uploads/2021/12/T4-10.pdf#page=17"
+            ],
+            [
+              "Nehemia Levtzion · The western Maghrib and Sudan, The Cambridge History of Africa, vol. 3, p. 456",
+              "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=470"
+            ],
+            [
+              "Djibril Tamsir Niane · Le Mali et la deuxième expansion manden, UNESCO Histoire générale de l’Afrique IV (French ed.), p. 171",
+              "https://bokundoli.org/wp-content/uploads/2021/12/T4-10.pdf#page=31"
+            ]
+          ]
         }
       ],
       "eraHighlights": [
@@ -112264,7 +113028,6 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
           "year": 1982
         }
       ],
-      "languageBranch": "Manding",
       "context": [
         {
           "profile": "vai",
@@ -112688,7 +113451,9 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
     },
     {
       "id": "soninke",
-      "languages": ["Soninke"],
+      "languages": [
+        "Soninke"
+      ],
       "name": "Soninke",
       "profileType": "Community",
       "intro": "A Mande-speaking people with histories in the western Sahel, the upper Senegal River valley, and diasporas farther afield.",
@@ -113239,6 +114004,28 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
           "atlasEra": "kingdoms",
           "atlasYear": 1200,
           "note": "The timeline covers the succession and alliance context. The chronology of Mema’s rulers and the details of the alliance depend partly on oral traditions."
+        },
+        {
+          "id": "western-sahel-islam-contact",
+          "date": "Late 8th–10th centuries CE · documentary context",
+          "label": "Early reported Muslim contacts in the western Sahel",
+          "place": "Western Sahel · Wagadu area reference",
+          "center": [
+            -7.9,
+            15.8
+          ],
+          "mapLabel": "Early Muslim contacts",
+          "summary": "Written sources connect Ibadi merchants from Tahert in the central Maghreb to trading centers in the western Sahel from about the late eighth century. Their accounts and later interpretations refer to both Ghana and Gao.",
+          "note": "The first encounter and the destination of individual merchants are uncertain. Material evidence for early Muslim presence is limited.",
+          "atlasEntry": "western-sahel-islam-contact",
+          "atlasEra": "kingdoms",
+          "atlasYear": 780,
+          "sources": [
+            [
+              "Timothy Insoll · The Islamic Archaeology of West Africa",
+              "https://www.academia.edu/44511819/Insoll_T_2020_Chapter_4_4_The_Islamic_Archaeology_of_West_Africa_In_Walker_B_Insoll_T_and_Fenwick_C_eds_The_Oxford_Handbook_of_Islamic_Archaeology_Oxford_Oxford_University_Press_pp_447_479"
+            ]
+          ]
         }
       ],
       "eraHighlights": [
@@ -114890,6 +115677,65 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
           "atlasEntry": "anyi-kingdoms-formation",
           "atlasYear": 1700,
           "atlasEra": "modern"
+        },
+        {
+          "id": "accompong-town-leeward-maroons",
+          "atlasEntry": "accompong-town-leeward-maroons",
+          "atlasEra": "modern",
+          "atlasYear": 1735,
+          "date": "1730s, before the 1739 treaty · colonial accounts",
+          "label": "Coromantee captives among the Leeward Maroons at Accompong",
+          "place": "Northern St Elizabeth, Cockpit Country, western Jamaica · approximate site location",
+          "center": [
+            -77.73,
+            18.22
+          ],
+          "mapLabel": "Accompong Town",
+          "summary": "R. C. Dallas, writing in 1803, describes how Cudjoe, chosen as chief of the Leeward Maroons in Clarendon, made his brothers Accompong and Johnny leaders under him. During the war of the 1730s Cudjoe enlarged a body under Accompong and established it on the northern borders of St Elizabeth, above the mountains of Nassau, “where there is still a town called Accompong after his name.” The treaty concluded with the Leeward Maroons of Trelawny Town, dated 1 March 1738 in the colonial calendar (1739 in modern reckoning), names Captain Accompong among Cudjoe’s captains, as his brother and as next in command after him. Dallas calls Cudjoe’s original followers Coromantees. He reports that other groups joined them while keeping their own names: the Cottawoods from St George’s parish, and a people called the Madagascars, who said they had escaped from estates near Lacovia and whose elders remembered their parents speaking a language of their own.",
+          "note": "Both sources are colonial publications, not academic histories, so the record is not cross-verified in published academic books. Coromantee was an Atlantic trade label for captives shipped from the Gold Coast; it cannot identify anyone’s precise birthplace, Akan subgroup or ancestry, and the dotted line marks a documented label and cultural link, not a genealogy. Dallas himself doubted that the Madagascars came from Madagascar, and their origin is not established, so no link to Madagascar is drawn. Dallas gives no founding year for the town; the date bracket is the decade of the war before the treaty. Accompong community tradition places the treaty signing at Accompong, while the written treaty refers to the Maroons of Trelawny Town. The marker is approximate.",
+          "evidenceClassification": "supported-reconstruction",
+          "citations": [
+            {
+              "title": "The History of the Maroons, from their Origin to the Establishment of their Chief Tribe at Sierra Leone, vol. 1",
+              "author": "R. C. Dallas",
+              "publisher": "T. N. Longman and O. Rees, London",
+              "year": 1803,
+              "url": "https://archive.org/details/historymaroonsf01dallgoog",
+              "pages": "29–31",
+              "locator": "Ch. 2",
+              "supports": "Cudjoe chosen as chief, with his brothers Accompong and Johnny as leaders under him; Cudjoe’s people described as Coromantees; the Cottawoods join him and keep their name."
+            },
+            {
+              "title": "The History of the Maroons, from their Origin to the Establishment of their Chief Tribe at Sierra Leone, vol. 1",
+              "author": "R. C. Dallas",
+              "publisher": "T. N. Longman and O. Rees, London",
+              "year": 1803,
+              "url": "https://archive.org/details/historymaroonsf01dallgoog",
+              "pages": "32–33",
+              "locator": "Ch. 2",
+              "supports": "The group called Madagascars joins Cudjoe; Dallas doubts any slaves came from Madagascar."
+            },
+            {
+              "title": "The History of the Maroons, from their Origin to the Establishment of their Chief Tribe at Sierra Leone, vol. 1",
+              "author": "R. C. Dallas",
+              "publisher": "T. N. Longman and O. Rees, London",
+              "year": 1803,
+              "url": "https://archive.org/details/historymaroonsf01dallgoog",
+              "pages": "45",
+              "locator": "Ch. 2",
+              "supports": "Cudjoe establishes a body under his brother Accompong in northern St Elizabeth, “where there is still a town called Accompong after his name.”"
+            },
+            {
+              "title": "The Proceedings of the Governor and Assembly of Jamaica, in Regard to the Maroon Negroes, with an Introductory Account",
+              "author": "Jamaica, Assembly",
+              "publisher": "John Stockdale, London",
+              "year": 1796,
+              "url": "https://archive.org/details/proceedingsofgov00jama",
+              "pages": "xvi–xxii",
+              "locator": "Articles of pacification with the Maroons of Trelawney Town, 1738",
+              "supports": "The treaty names Captain Accompong among the Leeward captains and, as Cudjoe’s brother, his successor in command."
+            }
+          ]
         }
       ],
       "context": [
@@ -116748,6 +117594,41 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
               "locator": "Chapter 12 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
               "supports": "Busa as the earliest Borgu kingdom; Wasangari rule over long-established peoples, who in the sixteenth and seventeenth centuries absorbed Mande groups trading between northern Ghana and Hausaland."
             }
+          ]
+        },
+        {
+          "id": "borgu-busa-early-kingdom",
+          "date": "15th–16th century CE · Busa at its height in the 16th century",
+          "label": "Busa (Bussa) and the early Borgu kingdoms",
+          "place": "Busa (Bussa) and Borgu, Nigeria and Benin · approximate reference",
+          "center": [
+            4.475,
+            10.23
+          ],
+          "mapLabel": "Busa and the early Borgu kingdoms",
+          "summary": "Borgu comprised several kingdoms, of which Busa appears to have been the earliest. Wasangari warriors spread from Busa and ruled over long-established communities, and their chiefs claimed dynastic origins in Borno. Busa reached its height in the sixteenth century and then declined, while Nikki and other kingdoms developed as offshoots. Ryder includes Borgu among the northern kingdoms formed or reconstituted in the fifteenth and sixteenth centuries, whose expansion may help explain upheavals among their southern neighbours. Oyo traditions remember Borgu both as a refuge and as an enemy. Busa also checked Songhay: Sunni Ali failed to subdue the Bariba, and in 1504 Askia Muhammad was badly defeated in Borgu.",
+          "note": "Borgu traditions link the founding of Busa, Nikki and Illo to sons of a figure named Kisra. Akinwumi shows that these traditions were revised for political reasons from the mid-1950s, and the order in which the Borgu states were founded is disputed. The shading is an approximate reference, not a boundary.",
+          "atlasEntry": "borgu-busa-early-kingdom",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1450,
+          "evidenceClassification": "supported-reconstruction",
+          "sources": [
+            [
+              "M. Izard and J. Ki-Zerbo · From the Niger to the Volta, UNESCO General History of Africa V (1992), pp. 352–353",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=379"
+            ],
+            [
+              "A. F. C. Ryder · From the Volta to Cameroon, UNESCO General History of Africa IV (1984), p. 351",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=375"
+            ],
+            [
+              "Olayemi Akinwumi · Oral Tradition in Changing Political Contexts: The Kisra Legend in Northern Borgu, History in Africa 25 (1998), pp. 1–7 · opening extract consulted",
+              "https://doi.org/10.2307/3172177"
+            ],
+            [
+              "Nehemia Levtzion · The western Maghrib and Sudan, Cambridge History of Africa 3 (1977), pp. 426, 432",
+              "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=440"
+            ]
           ]
         }
       ],
@@ -126003,6 +126884,7 @@ function setView(isPeople) {
 }
 
 function openProfile(person, chapterIndex, returningSection) {
+  connectionPreview = undefined;
   if (!profile) profileTrail = [];
   if (profile && profile !== person && !returningSection) {
     profileTrail.push({person:profile,chapter:Number(slider.value),section:selectedProfileSection});
@@ -126046,6 +126928,7 @@ function openProfile(person, chapterIndex, returningSection) {
 }
 
 function restoreAtlas() {
+  connectionPreview = undefined;
   if (!peopleView) return;
   showEra(atlasPosition.era);
   eraChapter = atlasPosition.eraChapter;
@@ -126093,6 +126976,7 @@ function appendPeopleMilestones(container, peopleIds, currentEntry) {
 }
 
 function openPeopleChapter(index) {
+  connectionPreview = undefined;
   profileOverview = false;
   slider.value = index;
   render();
@@ -129718,6 +130602,7 @@ function togglePeopleSelection(person) {
 }
 
 function openPeopleOverview() {
+  connectionPreview = undefined;
   activeGroupEvent = -1;
   if (!peopleView) atlasPosition = {era:era.id, year:currentYear(), selected, eraOverview, eraChapter};
   peopleView = true;
@@ -130308,23 +131193,26 @@ function mappedPeopleMigration(person, chapter) {
 }
 
 function drawPeopleOverviewLayers(markers, layers, selectedConnection = false) {
-  for (const {kind,chapter,person,label} of layers) {
+  for (const {kind,chapter,person,label,related} of layers) {
     const open = selectedConnection ? undefined : ()=>openProfile(person,person.chapters.indexOf(chapter));
     const routeLabel = label || chapter.migrationLabel || chapter.label;
+    // Descent, migration and campaign or influence routes open a summary tab over the map rather than leaving the overview.
+    const act = ['connection','migration','influence'].includes(kind) && !selectedConnection
+      ? ()=>showConnectionPreview(person,chapter,routeLabel,related) : open;
     if (kind === 'trade') {
       drawTradeRoute(markers,chapter,false,open);
       continue;
     }
     if (kind === 'influence') {
       const record = peopleInfluenceEntry(chapter);
-      if (record) drawDemographicRoute(markers,record,open);
+      if (record) drawDemographicRoute(markers,record,act);
       continue;
     }
     if (kind === 'migration') {
       const route = peopleMigrationRoute(chapter);
       const from = route && mapPoint(...route.from);
       const to = route && mapPoint(...route.to);
-      if (from && to) drawMigrationArrow(markers,from,to,routeLabel,route.tentative,open,route.waypoints,route.waypointLabels);
+      if (from && to) drawMigrationArrow(markers,from,to,routeLabel,route.tentative,act,route.waypoints,route.waypointLabels);
       continue;
     }
     const start = mapPoint(...chapter.center);
@@ -130335,12 +131223,12 @@ function drawPeopleOverviewLayers(markers, layers, selectedConnection = false) {
       const linked = kind==='connection' && peopleConnectionRoute(chapter)?.map(point=>mapPoint(...point));
       if (linked && linked.every(Boolean)) {
         const line = svg('polyline',{class:routeClass,points:linked.map(point=>point.join(',')).join(' '),fill:'none','aria-hidden':'true'});
-        appendRouteStroke(mapRouteAction(markers,routeLabel,open),line);
+        appendRouteStroke(mapRouteAction(markers,routeLabel,act),line);
         continue;
       }
       if (kind==='connection') {
         const ring = svg('circle',{class:routeClass,cx:start[0],cy:start[1],r:(selectedConnection ? 16 : 13)/(globeMode ? 1 : flat.zoom),'aria-hidden':'true'});
-        appendRouteStroke(mapRouteAction(markers,routeLabel,open),ring);
+        appendRouteStroke(mapRouteAction(markers,routeLabel,act),ring);
       }
       continue;
     }
@@ -130350,7 +131238,7 @@ function drawPeopleOverviewLayers(markers, layers, selectedConnection = false) {
     const [from,to] = direction==='reverse' ? [end,start] : [start,end];
     const line = svg('line',{class:routeClass,x1:from[0],y1:from[1],x2:to[0],y2:to[1],'aria-hidden':'true'});
     if (direction) line.setAttribute('marker-end','url(#connection-arrow)');
-    appendRouteStroke(mapRouteAction(markers,routeLabel,open),line);
+    appendRouteStroke(mapRouteAction(markers,routeLabel,act),line);
   }
 }
 
@@ -131092,6 +131980,9 @@ byId('map-popup-open').addEventListener('click',()=>{
 });
 document.addEventListener('keydown',event=>{
   if (event.key==='Escape' && (mapPopupEntry || mapPopupCluster) && !document.querySelector('dialog[open]')) closeMapPopup();
+});
+document.addEventListener('keydown',event=>{
+  if (event.key==='Escape' && connectionPreview && !document.querySelector('dialog[open]')) closeConnectionPreview();
 });
 
 // Mobile bottom sheet. On phones the details panel and the timeline list move into a sheet
@@ -131842,6 +132733,17 @@ function journeyOverlayHeight() {
 
 // With the details panel collapsed, the Peoples overview event or the profile chapter being
 // stepped through is summarised over the map.
+let connectionPreview;
+function showConnectionPreview(person, chapter, label, related = []) {
+  connectionPreview = {person,chapter,label,related};
+  updateEventCaption();
+  byId('event-caption').querySelector('button')?.focus({preventScroll:true});
+}
+function closeConnectionPreview() {
+  if (!connectionPreview) return;
+  connectionPreview = undefined;
+  updateEventCaption();
+}
 function captionItem() {
   if (!peopleView) return;
   if (peopleOverview) {
@@ -131858,22 +132760,51 @@ function captionItem() {
   return {key:'chapter|'+profile.id+'|'+index,label:chapter.label,
     meta:[chapter.date,profile.name,chapter.place,'Chapter '+(index+1)+' of '+profile.chapters.length],summary:chapter.summary};
 }
+function connectionCaptionItem() {
+  if (!peopleView || !connectionPreview || !byId('journey-panel').hidden) return;
+  const {person,chapter,label,related} = connectionPreview;
+  // Profile overviews draw routes without their related peoples, so fall back to the recorded links.
+  const recorded = Object.values(peopleMapConnections).flat().filter(([id,chapterId])=>chapterId===chapter.id && (id===person.id || people.find(member=>member.id===id)?.chapters.includes(chapter)))
+    .flatMap(([id,,,others=[]])=>[id,...others]);
+  const context = entries.find(entry=>entry.id===chapter.atlasEntry)?.peopleContext ?? [];
+  const ids = related?.length ? related : recorded.length ? recorded : context;
+  const names = [person,...ids.map(id=>people.find(member=>member.id===id))].filter(Boolean).map(member=>member.name);
+  return {key:'connection|'+person.id+'|'+chapter.id+'|'+label,label,meta:[chapter.date,[...new Set(names)].join(', ')],
+    summary:chapter.summary,connection:true};
+}
 function updateEventCaption() {
   const caption = byId('event-caption');
-  const item = detailPanelFolded() && byId('journey-panel').hidden ? captionItem() : undefined;
+  const item = connectionCaptionItem() || (detailPanelFolded() && byId('journey-panel').hidden ? captionItem() : undefined);
   const show = Boolean(item);
   const key = show ? item.key : '';
   if (caption.dataset.key === key) return;
   caption.dataset.key = key;
   caption.hidden = !show;
-  if (!show) { caption.replaceChildren(); map.style.setProperty('--journey-h',journeyOverlayHeight()+'px'); return; }
-  const open = make('button','Show details');
-  open.type = 'button';
-  open.title = 'Expand the details panel';
-  open.addEventListener('click',()=>setSidePanel('detail',false));
+  if (!show) { caption.classList.remove('connection-preview'); caption.replaceChildren(); map.style.setProperty('--journey-h',journeyOverlayHeight()+'px'); return; }
+  const actions = make('div','','event-caption-actions');
+  if (item.connection) {
+    const {person,chapter} = connectionPreview;
+    const open = make('button','Open chapter');
+    open.type = 'button';
+    open.title = 'Open this dated chapter in the ' + person.name + ' profile';
+    open.addEventListener('click',()=>openProfile(person,person.chapters.indexOf(chapter)));
+    const close = make('button','×');
+    close.type = 'button';
+    close.title = 'Close';
+    close.setAttribute('aria-label','Close the route summary');
+    close.addEventListener('click',closeConnectionPreview);
+    actions.append(open,close);
+  } else {
+    const open = make('button','Show details');
+    open.type = 'button';
+    open.title = 'Expand the details panel';
+    open.addEventListener('click',()=>setSidePanel('detail',false));
+    actions.append(open);
+  }
+  caption.classList.toggle('connection-preview',Boolean(item.connection));
   caption.replaceChildren(make('h3',item.label),make('p',item.meta.filter(Boolean).join(' · '),'event-caption-meta'));
   if (item.summary) caption.append(make('p',item.summary,'event-caption-summary'));
-  caption.append(open);
+  caption.append(actions);
   map.style.setProperty('--journey-h',journeyOverlayHeight()+'px');
 }
 
