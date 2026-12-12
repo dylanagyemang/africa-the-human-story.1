@@ -118519,7 +118519,7 @@ function drawMajorLakes(markers,year) {
     if ((globeMode ? sphere.zoom : flat.zoom)<2) continue;
     const outer = projected[0];
     const [x,y] = outer.reduce(([x,y],[px,py])=>[x+px/outer.length,y+py/outer.length],[0,0]);
-    const label = svg('text',{class:'map-label comparison-region-label',x,y:y-5,'text-anchor':'middle'});
+    const label = svg('text',{class:'map-label comparison-region-label',x,y:y-labelGap(5),'text-anchor':'middle'});
     label.textContent = name;
     markers.append(label);
   }
@@ -119117,6 +119117,9 @@ function approximateLocation(entry) {
   }
   return approximateLocationCache.get(entry.id);
 }
+// Label offsets are given in screen-sized units. The flat map magnifies its drawing with the
+// zoom, so an offset of n units would sit n × zoom units away; divide it back down.
+function labelGap(n) { return globeMode ? n : n/flat.zoom; }
 function drawMarker(entry, opacity = 1, legacy = false, overviewPoint) {
   const point = mapPoint(...entry.center);
   if (!point) return;
@@ -119160,10 +119163,10 @@ function drawMarker(entry, opacity = 1, legacy = false, overviewPoint) {
     group.prepend(svg('circle',{class:'approx-ring',cx:x,cy:y,r:18*scale,'aria-hidden':'true'}));
     if (group.hasAttribute('aria-label')) group.setAttribute('aria-label',entry.name + ' (approximate location)');
   }
-  const labelOffset = (showHalo ? rx : 5*scale) + 6;
+  const labelOffset = (showHalo ? rx : 5*scale) + labelGap(6);
   const labelOnLeft = !globeMode && !map.classList.contains('zoomed') && x > 610;
   const text = svg('text',{class:'map-label',x:x+(labelOnLeft ? -labelOffset : labelOffset),
-    y:y+(entry.labelDrop || 4),'text-anchor':labelOnLeft ? 'end' : 'start'});
+    y:y+labelGap(entry.labelDrop || 4),'text-anchor':labelOnLeft ? 'end' : 'start'});
   text.textContent = showGeography ? entry.geographyStudy || entry.mapLabel : entry.mapLabel;
   if (eraOverview || entry.pinEra === era.id || showGeography || map.classList.contains('zoomed') || entry.id === selected) group.append(text);
   if (legacy) {
@@ -121058,7 +121061,7 @@ function drawTradeRoute(markers, chapter, showLabels = true, open) {
   if (previous && chapter.tradeOriginLabel) {
     const [x,y] = previous;
     markers.append(svg('circle',{cx:x,cy:y,r:4*mapPinScale(),class:'trade-stop'}));
-    const label = svg('text',{class:'map-label',x:x+8,y:y+4});
+    const label = svg('text',{class:'map-label',x:x+labelGap(8),y:y+labelGap(4)});
     label.textContent = chapter.tradeOriginLabel;
     markers.append(label);
   }
@@ -121077,7 +121080,7 @@ function drawTradeRoute(markers, chapter, showLabels = true, open) {
       const marker = svg('circle',{cx:x,cy:y,r:4*mapPinScale(),class:'trade-stop'});
       markers.append(marker);
       if (showLabels || stop.showInOverview) {
-        const label = svg('text',{class:'map-label',x:x+8,y:y+4});
+        const label = svg('text',{class:'map-label',x:x+labelGap(8),y:y+labelGap(4)});
         label.textContent = stop.mapLabel || stop.label;
         markers.append(label);
       }
@@ -121131,7 +121134,7 @@ function drawMigrationArrow(markers, from, to, label, tentative, open, waypoints
     const point = points[index+1];
     if (!name || !point) continue;
     const [x,y] = point;
-    const caption = svg('text',{class:'map-label',x:x-8,y:y-8,'text-anchor':'end'});
+    const caption = svg('text',{class:'map-label',x:x-labelGap(8),y:y-labelGap(8),'text-anchor':'end'});
     caption.textContent = name;
     markers.append(svg('circle',{class:'story-dot',cx:x,cy:y,r:3}),caption);
   }
@@ -121151,7 +121154,7 @@ function drawTimelineMigration(markers, entry, showLabels = true, visibleMarker 
     if (visibleMarker && label===entry.mapLabel && center.every((coordinate,index)=>coordinate===entry.center[index])) continue;
     const [x,y] = point;
     const onLeft = separateLabels && x < other[0];
-    const text = svg('text',{class:'map-label',x:x+(onLeft ? -9 : 9),y:y-8,
+    const text = svg('text',{class:'map-label',x:x+labelGap(onLeft ? -9 : 9),y:y-labelGap(8),
       'text-anchor':onLeft ? 'end' : 'start'});
     text.textContent = label;
     markers.append(svg('circle',{class:'story-dot',cx:x,cy:y,r:4}),text);
@@ -121227,7 +121230,7 @@ function drawComparisonRegions(markers, regions) {
     markers.append(svg('polygon',{class:'comparison-region'+(separate ? ' separate' : ''),
       points:points.map(point=>point.join(',')).join(' '),'aria-hidden':'true'}));
     const [x,y] = mapPoint(lon,lat);
-    const text = svg('text',{class:'map-label comparison-region-label',x,y:y-9,'text-anchor':'middle'});
+    const text = svg('text',{class:'map-label comparison-region-label',x,y:y-labelGap(9),'text-anchor':'middle'});
     text.textContent = label;
     markers.append(text);
   }
@@ -121244,7 +121247,7 @@ function drawGeographicReferences(markers,visibleEntries) {
     const pin = svg('g',{class:'marker','data-geographic-reference':'','data-entry':feature.id,
       tabindex:0,role:'button','aria-label':feature.name,'aria-pressed':selectedGeography===feature});
     pin.append(svg('rect',{class:'pin',x:x-size/2,y:y-size/2,width:size,height:size,transform:'rotate(45 '+x+' '+y+')'}));
-    const label = svg('text',{class:'map-label',x:x+size+4,y:y-5*scale});
+    const label = svg('text',{class:'map-label',x:x+size+labelGap(4),y:y-5*scale});
     label.textContent = feature.mapLabel;
     pin.append(label);
     const select = ()=>{
@@ -122321,8 +122324,8 @@ function drawPoliticalInfluence(markers,sites,snapshot) {
     if (independent) pin.setAttribute('transform',`rotate(45 ${x} ${y})`);
     const onLeft = index===0 && sites.length>1;
     const above = Boolean(owner.zoom) && sites.length > 2 && index > 0 && index < sites.length - 1;
-    const text = svg('text',{class:'map-label',x:above ? x : x+(onLeft ? -1 : 1)*(half+6),
-      y:above ? y-half-7 : y+4,'text-anchor':above ? 'middle' : onLeft ? 'end' : 'start'});
+    const text = svg('text',{class:'map-label',x:above ? x : x+(onLeft ? -1 : 1)*(half+labelGap(6)),
+      y:above ? y-half-labelGap(7) : y+labelGap(4),'text-anchor':above ? 'middle' : onLeft ? 'end' : 'start'});
     text.textContent = label;
     marker.append(pin,text);
   }
@@ -122774,8 +122777,9 @@ function placeMapLabels() {
         flip = true;
       }
     }
-    // A selected label too long for either side goes below its pin, moved sideways to fit.
-    if (priority===2 && pin && rect.width && clipped(rect)) {
+    // A selected label too long for either side goes below its pin, moved sideways to fit,
+    // but only when the pin itself is on screen: a label pulled in for an off-screen pin would float far from it.
+    if (priority===2 && pin && rect.width && clipped(rect) && pin.right>viewport.left && pin.left<viewport.right) {
       const left = Math.max(viewport.left+2,Math.min(viewport.right-2-rect.width,(pin.left+pin.right-rect.width)/2));
       const top = pin.bottom+2;
       shift = [left-rect.left,top-rect.top];
@@ -123018,7 +123022,7 @@ function drawMapEntries() {
       if (center) {
         const [x,y] = center;
         markers.append(svg('circle',{class:'story-dot',cx:x,cy:y,r:6*mapPinScale()}));
-        const label = svg('text',{class:'map-label',x:x+9,y:y-8});
+        const label = svg('text',{class:'map-label',x:x+labelGap(9),y:y-labelGap(8)});
         label.textContent = record.mapLabel || event.label;
         markers.append(label);
       }
@@ -123107,7 +123111,7 @@ function drawMapEntries() {
       continue;
     }
     const marker = svg('circle',{cx:x,cy:y,r:5,class:'story-presence'});
-    const label = svg('text',{class:'map-label',x:x+8,y:y+4});
+    const label = svg('text',{class:'map-label',x:x+labelGap(8),y:y+labelGap(4)});
     label.textContent = location.label;
     markers.append(marker,label);
   }
@@ -123118,7 +123122,7 @@ function drawMapEntries() {
       drawMigrationArrow(markers,point,destination,chapter.migrationLabel || chapter.label,chapter.migrationTentative,undefined,chapter.migrationWaypoints,chapter.migrationWaypointLabels);
     }
     markers.append(svg('circle',{cx:destination[0],cy:destination[1],r:5,class:'story-dot'}));
-    const label=svg('text',{class:'map-label',x:destination[0]+8,y:destination[1]+4});
+    const label=svg('text',{class:'map-label',x:destination[0]+labelGap(8),y:destination[1]+labelGap(4)});
     label.textContent=chapter.destination;
     markers.append(label);
   }
@@ -123130,7 +123134,7 @@ function drawMapEntries() {
     group.append(svg('ellipse',{cx:x,cy:y,rx,ry,class:'story-halo'}));
   } else group.append(svg('circle',{cx:x,cy:y,r:13,class:'story-halo'}));
   group.append(svg('circle',{cx:x,cy:y,r:4,class:'story-dot'}));
-  const label=svg('text',{class:'map-label',x:x+17,y:y+5});
+  const label=svg('text',{class:'map-label',x:x+labelGap(17),y:y+labelGap(5)});
   label.textContent=chapter.mapLabel;
   group.append(label);
   markers.append(group);
@@ -124185,7 +124189,7 @@ function drawIndividualPeopleOverview(markers,person) {
     marker.classList.add('marker','people-overview-marker');
     if (cx!==x || cy!==y) marker.append(svg('line',{class:'people-overview-leader',x1:x,y1:y,x2:cx,y2:cy}));
     marker.append(svg('circle',{class:'people-overview-pin',cx,cy,r:5*mapPinScale()}));
-    const label = svg('text',{class:'map-label',x:cx+8,y:cy+4});
+    const label = svg('text',{class:'map-label',x:cx+labelGap(8),y:cy+labelGap(4)});
     label.textContent = chapter.mapLabel;
     marker.append(label);
   }
@@ -124224,7 +124228,7 @@ function drawPeopleOverview(markers) {
     if (peopleMultiSelect) item.setAttribute('aria-pressed',selectedPeople.has(person.id));
     if (markerX !== x || markerY !== y) item.append(svg('line',{class:'people-overview-leader',x1:x,y1:y,x2:markerX,y2:markerY}));
     item.append(svg('circle',{class:'people-overview-pin',cx:markerX,cy:markerY,r:radius,style:'--people-color:'+peopleColor(person)}));
-    const label = svg('text',{class:'map-label',x:markerX+8,y:markerY+4});
+    const label = svg('text',{class:'map-label',x:markerX+labelGap(8),y:markerY+labelGap(4)});
     label.textContent = person.name;
     item.append(label);
     const open = () => {
