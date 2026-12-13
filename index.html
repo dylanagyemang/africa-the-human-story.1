@@ -132998,6 +132998,10 @@ function showTimelineEventInView(button) {
   const focus = currentMapFocus();
   const point = focus?.points?.find(point=>point?.length===2 && point.every(Number.isFinite));
   if (!point) return;
+  if (playStepToGlobe(focus.points)) {
+    fitMapRecord(focus);
+    return;
+  }
   if (globeMode) {
     const projected = mapPoint(...point);
     if (!projected || projected[0]<40 || projected[0]>610 || projected[1]<40 || projected[1]>600) Object.assign(sphere,{lon:point[0],lat:point[1]});
@@ -133030,7 +133034,9 @@ function stepComparison(delta) {
   const entry = entries.find(item=>item.id===target);
   showComparisonRecord(target);
   const point = entry.center;
-  if (globeMode) {
+  if (playStepToGlobe([point])) {
+    Object.assign(sphere,{lon:point[0],lat:point[1]});
+  } else if (globeMode) {
     const projected = mapPoint(...point);
     if (!projected || projected[0]<40 || projected[0]>610 || projected[1]<40 || projected[1]>600) Object.assign(sphere,{lon:point[0],lat:point[1]});
   } else {
@@ -133038,8 +133044,18 @@ function stepComparison(delta) {
     if (Math.abs(x-flat.x)>290/flat.zoom || Math.abs(y-flat.y)>280/flat.zoom) clampFlatCenter(x,y);
   }
   scheduleMap();
-  openMapPopup(target);
+  if (!detailPanelShowsRecord()) openMapPopup(target);
+  else closeMapPopup();
   syncMapPlayer();
+  return true;
+}
+// While the player is auto-playing on the 2D map, a step whose site lies outside the 2D map's
+// Africa frame switches the map to the 3D globe, which can show it. Stepping by hand keeps 2D.
+function playStepToGlobe(points = []) {
+  if (!eventPlayTimer || dimensionSelect.value==='globe') return false;
+  if (!points.some(point=>point?.length===2 && point.every(Number.isFinite) && !withinAfricaMap(point))) return false;
+  dimensionSelect.value = 'globe';
+  flat.extended = false;
   return true;
 }
 function stopEventPlay() {
@@ -133065,11 +133081,13 @@ function stepEventPlay() {
   const next = nextTimelineEvent();
   if (!next) { stopEventPlay(); return; }
   showTimelineEventInView(next);
+  if (!detailPanelShowsRecord()) openMapPopup(next.dataset.milestoneEntry);
   if (!nextTimelineEvent()) stopEventPlay();
 }
 byId('map-play-events').addEventListener('click',()=>{
   if (eventPlayTimer) { stopEventPlay(); return; }
   stopTimelinePlay();
+  if (!peopleView && !dateComparisonActive()) eventWalk = true;
   eventPlayTimer = setInterval(stepEventPlay,3500);
   syncMapPlayer();
   stepEventPlay();
@@ -136312,6 +136330,10 @@ function phoneSheetRaised() {
   const sheet = byId('mobile-sheet');
   return !sheet.hidden && sheet.dataset.state!=='peek';
 }
+// The expanded details panel on wide screens already shows the record, so the player skips the map card.
+function detailPanelShowsRecord() {
+  return innerWidth>=1061 && !document.querySelector('.atlas').classList.contains('detail-collapsed');
+}
 function detailPanelFolded() {
   return innerWidth>=1061 && document.querySelector('.atlas').classList.contains('detail-collapsed');
 }
@@ -138888,6 +138910,7 @@ async function refreshMap(panOnly = false, settled = false) {
   if (!globeMode && flat.extended) showFlatWorldContext();
   const zoom = globeMode ? sphere.zoom : flat.zoom;
   map.classList.toggle('zoomed',zoom>=1.45);
+  if (eventWalk) updateEventCaption();
   setMapLabelScale();
   mapSvg.style.setProperty('--map-pin-scale',mapPinScale());
   mapSvg.setAttribute('viewBox',globeMode?'0 0 650 640':`${flat.x-325/zoom} ${flat.y-320/zoom} ${650/zoom} ${640/zoom}`);
@@ -139114,7 +139137,9 @@ function mapFocusForRecord(record,chapter) {
 // Side-panel selections frame the chosen record the same way as the Zoom to site button.
 function zoomToSelection() {
   const focus = currentMapFocus();
-  if (focus) fitMapRecord(focus);
+  if (!focus) return;
+  if (peopleView) playStepToGlobe(focus.points);
+  fitMapRecord(focus);
 }
 function withinAfricaMap(point) {
   const [x,y] = flatMapPoint(...point);
@@ -139218,15 +139243,37 @@ function connectionCaptionItem() {
   return {key:'connection|'+person.id+'|'+chapter.id+'|'+label,label,meta:[chapter.date,[...new Set(names)].join(', ')],
     summary:chapter.summary,connection:true};
 }
+// Playing through the timeline's events opens each event's map card, as compare dates does.
+// When the map is zoomed in, the current event's text is also shown along the bottom, like a journey stop.
+var eventWalk = false;
+function walkCaptionItem() {
+  if (!eventWalk) return;
+  if (peopleView || profile || dateComparisonActive() || !byId('journey-panel').hidden) { eventWalk = false; return; }
+  const buttons = [...byId('milestones').querySelectorAll('button[data-milestone-entry]')];
+  if (!buttons.length) return;
+  const year = currentYear();
+  const current = eraOverview ? -1 : buttons.findIndex(button=>button.dataset.milestoneEntry===selected && Number(button.dataset.year)===year);
+  const button = buttons[current];
+  const entry = button && entries.find(item=>item.id===button.dataset.milestoneEntry);
+  if (!entry || !map.classList.contains('zoomed')) return;
+  return {key:['walk',era.id,current,entry.id].join('|'),label:entry.name,
+    meta:[button.querySelector('time')?.textContent,'Event '+(current+1)+' of '+buttons.length],
+    summary:entry.summary,walk:true};
+}
+function closeEventWalk() {
+  eventWalk = false;
+  stopEventPlay();
+  updateEventCaption();
+}
 function updateEventCaption() {
   const caption = byId('event-caption');
-  const item = connectionCaptionItem() || (detailPanelFolded() && byId('journey-panel').hidden ? captionItem() : undefined);
+  const item = connectionCaptionItem() || walkCaptionItem() || (detailPanelFolded() && byId('journey-panel').hidden ? captionItem() : undefined);
   const show = Boolean(item);
   const key = show ? item.key : '';
   if (caption.dataset.key === key) return;
   caption.dataset.key = key;
   caption.hidden = !show;
-  if (!show) { caption.classList.remove('connection-preview'); caption.replaceChildren(); map.style.setProperty('--journey-h',journeyOverlayHeight()+'px'); return; }
+  if (!show) { caption.classList.remove('connection-preview','event-walk'); caption.replaceChildren(); map.style.setProperty('--journey-h',journeyOverlayHeight()+'px'); return; }
   const actions = make('div','','event-caption-actions');
   if (item.connection) {
     const {person,chapter} = connectionPreview;
@@ -139240,6 +139287,13 @@ function updateEventCaption() {
     close.setAttribute('aria-label','Close the route summary');
     close.addEventListener('click',closeConnectionPreview);
     actions.append(open,close);
+  } else if (item.walk) {
+    const close = make('button','×');
+    close.type = 'button';
+    close.title = 'Close the event text';
+    close.setAttribute('aria-label','Close the event text');
+    close.addEventListener('click',closeEventWalk);
+    actions.append(close);
   } else {
     const open = make('button','Show details');
     open.type = 'button';
@@ -139248,6 +139302,7 @@ function updateEventCaption() {
     actions.append(open);
   }
   caption.classList.toggle('connection-preview',Boolean(item.connection));
+  caption.classList.toggle('event-walk',Boolean(item.walk));
   caption.replaceChildren(make('h3',item.label),make('p',item.meta.filter(Boolean).join(' · '),'event-caption-meta'));
   if (item.summary) caption.append(make('p',item.summary,'event-caption-summary'));
   caption.append(actions);
