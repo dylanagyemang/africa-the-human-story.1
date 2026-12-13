@@ -227,8 +227,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 .outlined-route.possible-route{stroke-dasharray:7 5}
 .outlined-route.possible-route.possible-route-questioned{stroke-dasharray:2 6}
 .possible-route-key{border-top-style:dashed!important;border-top-width:3px!important}
-.possible-route-number{font:700 11px/1 system-ui,sans-serif;fill:#152830;pointer-events:none}
-.possible-route-badge{stroke:#152830;stroke-width:1.2}
+.possible-route-number{font:700 11px/1 system-ui,sans-serif;font-size:calc(11px * var(--map-label-scale,1));fill:#152830;pointer-events:none}
+.possible-route-badge{stroke:#152830;stroke-width:1.2;vector-effect:non-scaling-stroke}
 .possible-routes li{margin:.45rem 0}
 .possible-routes .possible-route-status{font-style:italic}
 .trade-legend{display:inline-block;width:1rem;border-top:2px dashed #d7addf;margin:0 .25rem .15rem 0}
@@ -134436,8 +134436,8 @@ function drawPossibleRoutes(markers, entry, open) {
     }
     const middle = visible.length > 2 ? visible[Math.floor((visible.length-1)/2)] : visible[0].map((value,axis)=>(value+visible[1][axis])/2);
     const [mx,my] = middle;
-    action.append(svg('circle',{cx:mx,cy:my,r:7.5,fill:possibleRouteColors[variant],class:'possible-route-badge'}));
-    const number = svg('text',{x:mx,y:my+4,'text-anchor':'middle',class:'possible-route-number'});
+    action.append(svg('circle',{cx:mx,cy:my,r:labelGap(7.5),fill:possibleRouteColors[variant],class:'possible-route-badge'}));
+    const number = svg('text',{x:mx,y:my+labelGap(4),'text-anchor':'middle',class:'possible-route-number'});
     number.textContent = String(index+1);
     action.append(number);
   }
@@ -134491,7 +134491,7 @@ function drawMigrationArrow(markers, from, to, label, tentative, open, waypoints
     const [x,y] = point;
     const caption = svg('text',{class:'map-label',x:x-labelGap(8),y:y-labelGap(8),'text-anchor':'end'});
     caption.textContent = name;
-    markers.append(svg('circle',{class:'story-dot',cx:x,cy:y,r:3}),caption);
+    markers.append(svg('circle',{class:'story-dot',cx:x,cy:y,r:3*mapPinScale()}),caption);
   }
 }
 
@@ -134526,7 +134526,7 @@ function drawTimelineMigration(markers, entry, showLabels = true, visibleMarker 
     const text = svg('text',{class:'map-label',x:x+labelGap(onLeft ? -9 : 9),y:y-labelGap(8),
       'text-anchor':onLeft ? 'end' : 'start'});
     text.textContent = label;
-    markers.append(svg('circle',{class:'story-dot',cx:x,cy:y,r:4}),text);
+    markers.append(svg('circle',{class:'story-dot',cx:x,cy:y,r:4*mapPinScale()}),text);
   }
 }
 
