@@ -68,7 +68,7 @@ h2,h3{font:1.35rem/1.13 Georgia,serif;margin:0}
 .pin{fill:currentColor;stroke:#14232b;stroke-width:calc(2px * var(--map-pin-scale, 1))}
 /* Pins keep their drawn size in map units. While a zoom is in progress, this factor keeps
    them at their final screen size until the markers are redrawn. */
-.pin,.people-overview-pin,.trade-stop,.story-dot{transform-box:fill-box;transform-origin:center;transform:scale(var(--pin-zoom-correction,1))}
+.pin,.people-overview-pin,.trade-stop,.story-dot,.story-halo,.story-presence{transform-box:fill-box;transform-origin:center;transform:scale(var(--pin-zoom-correction,1))}
 .era-overview-leader{stroke:currentColor;stroke-width:1;vector-effect:non-scaling-stroke;pointer-events:none}
 .marker:hover .region,.marker[aria-pressed=true] .region,.marker:focus-visible .region{fill-opacity:.67;stroke-width:2.5}
 .marker:focus-visible .pin,.marker[aria-pressed=true] .pin{stroke:#fff3d0;stroke-width:calc(3px * var(--map-pin-scale, 1))}
@@ -120,9 +120,9 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 .map-options label,.map-options span{border-radius:.4rem;background:#10191eec;border:1px solid #566064;padding:.28rem .48rem;color:var(--ink);font-size:.73rem}
 .map-options input{accent-color:var(--gold);vertical-align:middle}
 .map:not(.show-borders) .land{stroke:none}
-.story-halo{fill:#efca7655;stroke:var(--gold);stroke-width:1.5}
-.story-dot{fill:var(--people-color,var(--gold));stroke:#1e211b;stroke-width:1.6}
-.story-presence{fill:#14232b;stroke:var(--people-color,var(--gold));stroke-width:2;pointer-events:none}
+.story-halo{fill:#efca7655;stroke:var(--gold);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.story-dot{fill:var(--people-color,var(--gold));stroke:#1e211b;stroke-width:1.6;vector-effect:non-scaling-stroke}
+.story-presence{fill:#14232b;stroke:var(--people-color,var(--gold));stroke-width:2;vector-effect:non-scaling-stroke;pointer-events:none}
 .story-presence-ring{fill:none}
 .people-overview-pin{fill:var(--people-color,var(--gold));stroke:#17232b;stroke-width:calc(2px * var(--map-pin-scale,1))}
 .people-language-key{display:inline-flex;align-items:center;gap:.25rem}
@@ -136621,11 +136621,11 @@ function drawMapEntries() {
     if (!point) continue;
     const [x,y] = point;
     if (location.featured) {
-      markers.append(svg('circle',{cx:x,cy:y,r:9,class:'story-presence story-presence-ring'}));
+      markers.append(svg('circle',{cx:x,cy:y,r:9*mapPinScale(),class:'story-presence story-presence-ring'}));
       continue;
     }
-    const marker = svg('circle',{cx:x,cy:y,r:5,class:'story-presence'});
-    const label = svg('text',{class:'map-label',x:x+labelGap(8),y:y+labelGap(4)});
+    const marker = svg('circle',{cx:x,cy:y,r:5*mapPinScale(),class:'story-presence'});
+    const label = svg('text',{class:'map-label',x:x+5*mapPinScale()+labelGap(3),y:y+labelGap(4)});
     label.textContent = location.label;
     markers.append(marker,label);
   }
@@ -136635,20 +136635,21 @@ function drawMapEntries() {
     if (!connection) {
       drawMigrationArrow(markers,point,destination,chapter.migrationLabel || chapter.label,chapter.migrationTentative,undefined,chapter.migrationWaypoints,chapter.migrationWaypointLabels,migrationIsForced(chapter));
     }
-    markers.append(svg('circle',{cx:destination[0],cy:destination[1],r:5,class:'story-dot'}));
-    const label=svg('text',{class:'map-label',x:destination[0]+labelGap(8),y:destination[1]+labelGap(4)});
+    markers.append(svg('circle',{cx:destination[0],cy:destination[1],r:5*mapPinScale(),class:'story-dot'}));
+    const label=svg('text',{class:'map-label',x:destination[0]+5*mapPinScale()+labelGap(3),y:destination[1]+labelGap(4)});
     label.textContent=chapter.destination;
     markers.append(label);
   }
   if (!point) return;
   const [x,y]=point;
   const group=svg('g',{class:'story-site'});
+  const pinScale=mapPinScale();
   if (chapter.coreRegion) {
-    const [rx,ry]=chapter.coreRegion;
+    const [rx,ry]=chapter.coreRegion.map(r=>r*pinScale);
     group.append(svg('ellipse',{cx:x,cy:y,rx,ry,class:'story-halo'}));
-  } else group.append(svg('circle',{cx:x,cy:y,r:13,class:'story-halo'}));
-  group.append(svg('circle',{cx:x,cy:y,r:4,class:'story-dot'}));
-  const label=svg('text',{class:'map-label',x:x+labelGap(17),y:y+labelGap(5)});
+  } else group.append(svg('circle',{cx:x,cy:y,r:13*pinScale,class:'story-halo'}));
+  group.append(svg('circle',{cx:x,cy:y,r:4*pinScale,class:'story-dot'}));
+  const label=svg('text',{class:'map-label',x:x+(chapter.coreRegion?.[0] ?? 13)*pinScale+labelGap(7),y:y+labelGap(5)});
   label.textContent=chapter.mapLabel;
   group.append(label);
   markers.append(group);
