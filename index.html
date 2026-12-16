@@ -135,7 +135,9 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 .people-overview-leader{stroke:var(--gold);stroke-width:1;pointer-events:none}
 .people-overview-marker .map-label{display:none}
 .map.show-local-labels .people-overview-marker:not(.has-marker-tooltip) .map-label{display:block}
-.map-label[data-label-hidden]{visibility:hidden}
+.map-label[data-label-hidden],
+.map.globe-in-motion .map-label{visibility:hidden}
+.map.globe-in-motion .marker:is([aria-pressed="true"],:focus) .map-label:not([data-label-hidden]){visibility:visible}
 .people-overview-marker[aria-pressed=true]:not(.has-marker-tooltip) .map-label{display:block}
 .record details{margin-top:.75rem}
 .record summary{color:var(--gold);cursor:pointer}
@@ -148392,6 +148394,24 @@ function comparisonLayers({start,end,items}) {
     influence:records.filter(entry=>['campaign','contact','administration'].includes(entry.demographicRoute?.kind))
   };
 }
+function comparisonDifferenceMask(id,paintedRings,excludedPaths,scale) {
+  let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
+  for (const ring of paintedRings) {
+    for (const [x,y] of ring) {
+      left = Math.min(left,x);
+      top = Math.min(top,y);
+      right = Math.max(right,x);
+      bottom = Math.max(bottom,y);
+    }
+  }
+  // Include the outline stroke and antialiasing without allocating a map-wide mask.
+  const padding = 4*scale;
+  const bounds = {x:left-padding,y:top-padding,width:right-left+2*padding,height:bottom-top+2*padding};
+  const mask = svg('mask',{id,maskUnits:'userSpaceOnUse',...bounds});
+  mask.append(svg('rect',{...bounds,fill:'#fff'}));
+  for (const d of excludedPaths) mask.append(svg('path',{d,fill:'#000'}));
+  return mask;
+}
 function drawDateComparison(markers) {
   const comparison = dateComparison;
   const date = year=>formatYear(year,'BCE');
@@ -148402,39 +148422,38 @@ function drawDateComparison(markers) {
     svg('line',{x1:0,y1:0,x2:0,y2:6*scale,stroke:'#ef8a77','stroke-width':2.2*scale,'stroke-opacity':.8}));
   defs.append(hatch);
   markers.append(defs);
-  const layers = comparisonLayers(comparison);
+  const layers = comparison.layers;
   if (byId('compare-layer-rivers').checked) {
     drawMajorWaterways(markers,comparison.end);
     for (const entry of layers.formerRivers) drawHistoricalRiver(markers,entry);
   }
   // Each ring becomes its own path so overlapping rings combine as a union.
-  const ringPaths = zones=>zones.flatMap(([,,points])=>{
+  const projectRings = zones=>zones.flatMap(([,,points])=>{
     const projected = points.map(([lon,lat])=>mapPoint(lon,lat));
-    return projected.some(point=>!point) ? [] : ['M'+projected.map(point=>point.join(',')).join('L')+'Z'];
+    return projected.some(point=>!point) ? [] : [projected];
   });
+  const ringPath = ring=>'M'+ring.map(point=>point.join(',')).join('L')+'Z';
   const titled = (element,text)=>{ const title = svg('title',{}); title.textContent = text; element.append(title); return element; };
-  const shapes = comparisonPolityShapes(comparison);
-  shapes.forEach((shape,index)=>{
+  comparison.shapes.forEach((shape,index)=>{
     const group = svg('g',{class:'compare-polity'});
     group.style.setProperty('--political-color',shape.color);
-    const first = ringPaths(shape.first), second = ringPaths(shape.second);
+    const firstRings = projectRings(shape.first), secondRings = projectRings(shape.second);
+    const first = firstRings.map(ringPath), second = secondRings.map(ringPath);
     const id = 'compare-'+index;
     if (first.length && second.length) {
-      const clip = svg('clipPath',{id:id+'-first'});
-      for (const d of first) clip.append(svg('path',{d}));
-      const notFirst = svg('mask',{id:id+'-not-first',maskUnits:'userSpaceOnUse',x:-5000,y:-5000,width:12000,height:12000});
-      const notSecond = svg('mask',{id:id+'-not-second',maskUnits:'userSpaceOnUse',x:-5000,y:-5000,width:12000,height:12000});
-      for (const mask of [notFirst,notSecond]) mask.append(svg('rect',{x:-5000,y:-5000,width:12000,height:12000,fill:'#fff'}));
-      for (const d of first) notFirst.append(svg('path',{d,fill:'#000'}));
-      for (const d of second) notSecond.append(svg('path',{d,fill:'#000'}));
-      defs.append(clip,notFirst,notSecond);
-      const same = first.join()===second.join();
-      for (const d of second) group.append(titled(svg('path',{d,class:'compare-retained','clip-path':`url(#${id}-first)`}),
+      const same = first.length===second.length && first.every((path,i)=>path===second[i]);
+      const clipAttributes = same ? {} : {'clip-path':'url(#'+id+'-first)'};
+      for (const d of second) group.append(titled(svg('path',{d,class:'compare-retained',...clipAttributes}),
         shape.name+': mapped at '+(shape.firstYear===shape.secondYear ? date(shape.firstYear) : date(shape.firstYear)+' and '+date(shape.secondYear))+' (approximate outline)'));
       if (!same) {
-        for (const d of second) group.append(titled(svg('path',{d,class:'compare-expanded',mask:`url(#${id}-not-first)`}),
+        const clip = svg('clipPath',{id:id+'-first'});
+        for (const d of first) clip.append(svg('path',{d}));
+        defs.append(clip);
+        defs.append(comparisonDifferenceMask(id+'-not-first',secondRings,first,scale));
+        defs.append(comparisonDifferenceMask(id+'-not-second',firstRings,second,scale));
+        for (const d of second) group.append(titled(svg('path',{d,class:'compare-expanded',mask:'url(#'+id+'-not-first)'}),
           shape.name+': mapped area added by '+date(shape.secondYear)+' (approximate outline)'));
-        for (const d of first) group.append(titled(svg('path',{d,class:'compare-contracted',mask:`url(#${id}-not-second)`}),
+        for (const d of first) group.append(titled(svg('path',{d,class:'compare-contracted',mask:'url(#'+id+'-not-second)'}),
           shape.name+': mapped area no longer included by '+date(shape.secondYear)+' (approximate outline)'));
         for (const d of first) group.append(svg('path',{d,class:'compare-edge first'}));
         for (const d of second) group.append(svg('path',{d,class:'compare-edge'}));
@@ -148447,7 +148466,7 @@ function drawDateComparison(markers) {
     }
     // A larger outline in between shows a rise and fall that the two ends alone would hide.
     if (shape.peak) {
-      for (const d of ringPaths(shape.peak.zones)) group.append(titled(svg('path',{d,class:'compare-peak'}),
+      for (const d of projectRings(shape.peak.zones).map(ringPath)) group.append(titled(svg('path',{d,class:'compare-peak'}),
         shape.name+': largest mapped extent between the dates, c. '+date(shape.peak.year)+' (approximate outline)'));
     }
     markers.append(group);
@@ -148506,7 +148525,7 @@ function drawDateComparisonLegend(legend) {
     key(dot(comparisonGroupColors.end),date(comparison.end)+' only');
     if (comparison.items.some(item=>item.group==='between')) key(dot(comparisonGroupColors.between),'Only between the dates (faded)');
   } else legend.append(make('small','Marker colours show region'));
-  const layers = comparisonLayers(comparison);
+  const layers = comparison.layers;
   if (byId('compare-layer-rivers').checked) {
     const rivers = make('small','Major rivers and lakes · modern reference courses; reservoirs shown only if filled by '+date(comparison.end));
     rivers.prepend(make('i','','legend-line'));
@@ -148578,7 +148597,7 @@ function showDateComparisonOnMap() {
   dateComparison.oneDate = shapes.some(shape=>!shape.first.length || !shape.second.length);
   dateComparison.peak = shapes.some(shape=>shape.peak);
   dateComparison.shapes = shapes;
-  const layers = comparisonLayers(dateComparison);
+  const layers = dateComparison.layers = comparisonLayers(dateComparison);
   byId('compare-trade-count').textContent = '('+layers.trade.length+')';
   byId('compare-migration-count').textContent = '('+layers.migration.length+')';
   byId('compare-influence-count').textContent = '('+layers.influence.length+')';
@@ -151030,12 +151049,17 @@ byId('map-inset').addEventListener('click',event=>{
 });
 
 let markersGeneration = 0;
-function renderMapEntries() {
-  updateEventCaption();
+function renderMapEntries(cameraMoving = false) {
+  map.classList.toggle('globe-in-motion',cameraMoving);
+  if (!cameraMoving) updateEventCaption();
   markersGeneration++;
   drawMapEntries();
   drawBatchMarkers();
   drawJourneyGuides();
+  if (cameraMoving) {
+    if (overviewPreview || mapPopupEntry || mapPopupCluster) placeMapPopup();
+    return;
+  }
   placeMapLabels();
   renderJourney();
   const focus = currentMapFocus();
@@ -153328,15 +153352,11 @@ function fitGlobeCanvas() {
   layer.setAttribute('width',650+2*padX); layer.setAttribute('height',640+2*padY);
   canvas.width = 650+2*padX; canvas.height = 640+2*padY;
 }
-function drawSphere(texture) {
+function drawSphere(texture,cameraMoving) {
   fitGlobeCanvas();
   const {width,height} = canvas;
   // Paint at half resolution while the globe is moving, then once more at full resolution.
-  const moving = performance.now()-globeMovedAt < 180;
-  if (moving) {
-    clearTimeout(globeSettle);
-    globeSettle = setTimeout(scheduleMap,200);
-  }
+  const moving = cameraMoving && performance.now()-globeMovedAt < 180;
   const step = moving ? 2 : 1;
   const geometry = sphereGeometryFor(Math.ceil(width/step),Math.ceil(height/step),sphereRadius()/step);
   const {pixels,nx,ny,z,out} = geometry;
@@ -153346,7 +153366,7 @@ function drawSphere(texture) {
   const sinLat = Math.sin(lat), cosLat = Math.cos(lat);
   // Zoomed in, one texture pixel covers several screen pixels: blend the four nearest
   // texture pixels so the image softens instead of breaking into blocks.
-  if (sphere.zoom>5) {
+  if (!moving && sphere.zoom>5) {
     for (let i=0;i<pixels.length;i++) {
       const phi = Math.asin(Math.max(-1,Math.min(1,ny[i]*cosLat+z[i]*sinLat)));
       const lambda = lon+Math.atan2(nx[i],z[i]*cosLat-ny[i]*sinLat);
@@ -153375,8 +153395,8 @@ function drawSphere(texture) {
   if (step===1) {
     globeContext.putImageData(geometry.image,0,0);
   } else {
-    globeLowRes.width = geometry.width;
-    globeLowRes.height = geometry.height;
+    if (globeLowRes.width!==geometry.width) globeLowRes.width = geometry.width;
+    if (globeLowRes.height!==geometry.height) globeLowRes.height = geometry.height;
     globeLowRes.getContext('2d').putImageData(geometry.image,0,0);
     globeContext.clearRect(0,0,width,height);
     globeContext.drawImage(globeLowRes,0,0,width,height);
@@ -153438,8 +153458,7 @@ function moveMapGesture() {
   const scale = flat.zoom/mapGesture.zoom;
   mapGesture.transform = [(mapGesture.x-flat.x)*unit,(mapGesture.y-flat.y)*unit,scale];
   mapSvg.style.transform = 'translate(' + mapGesture.transform[0] + 'px,' + mapGesture.transform[1] + 'px) scale(' + scale + ')';
-  updateMapOrientation();
-  placeMapPopup();
+  if (overviewPreview || mapPopupEntry || mapPopupCluster) placeMapPopup();
   clearTimeout(mapGestureTimer);
   // A zoom settles through its own timer, which redraws the markers.
   mapGestureTimer = setTimeout(()=>{
@@ -153488,12 +153507,17 @@ async function refreshMap(panOnly = false, settled = false) {
   zoomSettleTimer = undefined;
   drawnPinScale = mapPinScale();
   mapSvg.style.removeProperty('--pin-zoom-correction');
-  renderMapEntries();
+  const globeMoving = globeMode && panOnly;
+  if (globeMoving) {
+    clearTimeout(globeSettle);
+    globeSettle = setTimeout(()=>scheduleMap(),200);
+  }
+  renderMapEntries(globeMoving);
   if (!globeMode || loadingTexture) return;
   loadingTexture=true;
   try {
     const texture=await loadTexture(base);
-    if (globeMode && base===baseSelect.value) drawSphere(texture);
+    if (globeMode && base===baseSelect.value) drawSphere(texture,globeMoving);
   } catch {
     byId('map-status').textContent='Globe imagery could not load.';
   } finally {
@@ -153554,6 +153578,7 @@ function zoomMap(factor,anchor) {
   const camera=globeMode?sphere:flat;
   const previous=camera.zoom;
   camera.zoom=Math.max(!globeMode && flat.extended ? .2 : 1,Math.min(globeMode?MAX_GLOBE_ZOOM:MAX_FLAT_ZOOM,previous*factor));
+  if (camera.zoom===previous) return;
   if (globeMode) globeMovedAt = performance.now();
   if (!globeMode) {
     const delta=1/previous-1/flat.zoom;
@@ -153567,17 +153592,20 @@ function zoomMap(factor,anchor) {
     scheduleMap(true);
     return;
   }
-  scheduleMap();
+  scheduleMap(true);
 }
 function moveMap(dx,dy) {
+  if (!dx && !dy) return;
   if (globeMode) {
     globeMovedAt = performance.now();
     sphere.lon-=dx*.23/sphere.zoom;
     sphere.lat=Math.max(-80,Math.min(80,sphere.lat+dy*.23/sphere.zoom));
-  } else if (flat.zoom>1 || flat.extended) {
-    clampFlatCenter(flat.x-dx/flat.zoom,flat.y-dy/flat.zoom);
+  } else {
+    const {x,y} = flat;
+    clampFlatCenter(x-dx/flat.zoom,y-dy/flat.zoom);
+    if (flat.x===x && flat.y===y) return;
   }
-  scheduleMap(!globeMode);
+  scheduleMap(true);
 }
 
 function peopleOverviewCenter(person,region,polity) {
