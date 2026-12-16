@@ -34950,7 +34950,8 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
           "wangara-juula"
         ],
         "summary": "Begho and forest-side gold markets participated in long-distance exchange with Middle Niger merchants."
-      }
+      },
+      "tradeDirection": true
     },
     {
       "id": "gold-akan-elmina",
@@ -59322,28 +59323,48 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
       "name": "Early Begho · exchange and possible artisan movement",
       "era": "kingdoms",
       "kind": "trade",
-      "start": 1101,
+      "start": 1001,
       "end": 1300,
-      "center": [-2.48, 7.85],
-      "mapLabel": "Early Begho",
+      "center": [
+        -2.48,
+        7.85
+      ],
+      "mapLabel": "Early Begho contact",
       "region": "Bono Manso, Begho and the northern Volta approaches",
-      "period": "12th–13th centuries CE · approximate context",
-      "summary": "Early settlement at Begho’s Nyarko quarter and material finds from Bono Manso support a picture of regional exchange. Archaeological finds from nearby sites have also been interpreted in connection with Mande-speaking Numu artisans. These are possible early links, distinct in date from the better-documented Wangara and Juula commerce of the 15th–16th centuries.",
-      "researchCaution": "The trade line links two early centers as a plausible exchange connection. The dotted arrow represents possible movement toward the Begho area from the north. Its starting point is illustrative. The evidence leaves the date, departure point and route of any movement uncertain.",
+      "period": "11th–13th centuries CE · tentative regional context",
+      "summary": "Early occupation in Begho’s Bono-associated Nyarko quarter and evidence from Bono Manso suggest local exchange. Sites north of Begho with activity dated to the 11th–12th centuries have been associated with Mande-speaking Numu artisans. The map shows a possible regional connection south toward Begho and a separate exchange link with Bono Manso.",
+      "researchCaution": "The early date range covers archaeological activity and possible contact. The dotted arrow starts at an illustrative point north of Begho. The evidence leaves the direction and timing of any artisan movement uncertain, and the trade line shows a possible connection between nearby settlements.",
       "sourceLabel": "Amanda Logan · Archaeology of early exchange at Begho and Bono Manso",
       "source": "https://deepblue.lib.umich.edu/bitstream/handle/2027.42/96047/allogan_1.pdf?isAllowed=y&sequence=1#page=168",
       "evidenceLabel": "B. Marie Perinbam · Archaeological evidence and early Numu sites, notes 61–64",
       "evidenceSource": "https://www.cambridge.org/core/journals/history-in-africa/article/abs/perceptions-of-bondukus-contribution-to-the-western-sudanese-gold-trade-an-assessment-of-the-evidence/DFEBD7F73230B52EF3AB1A9C6F357E6C",
       "tradeHypothesis": true,
-      "tradeOriginCenter": [-1.85, 7.7],
+      "tradeOriginCenter": [
+        -1.85,
+        7.7
+      ],
       "tradeOriginLabel": "Bono Manso",
-      "tradeStops": [{"label": "Begho", "center": [-2.48, 7.85]}],
+      "tradeStops": [
+        {
+          "label": "Begho",
+          "center": [
+            -2.48,
+            7.85
+          ]
+        }
+      ],
       "migration": {
         "label": "Possible artisan movement toward Begho",
         "origin": "Northern approach · illustrative",
-        "originCenter": [-2.9, 9.5],
+        "originCenter": [
+          -2.9,
+          9.5
+        ],
         "destination": "Begho area",
-        "destinationCenter": [-2.48, 7.85],
+        "destinationCenter": [
+          -2.48,
+          7.85
+        ],
         "tentative": true
       }
     },
@@ -62965,7 +62986,10 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
       ],
       "tradePartners": "Wangara and Juula merchants connected Begho to Djenné. Begho also traded with Bono Manso and other nearby markets.",
       "relatedTrade": [
-        {"entry": "bono-begho-early-exchange", "year": 1200},
+        {
+          "entry": "bono-begho-early-exchange",
+          "year": 1200
+        },
         {
           "entry": "trade-bono-begho",
           "year": 1500
@@ -62973,12 +62997,33 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
         {
           "entry": "trade-wangara-forest-trade",
           "year": 1500
+        },
+        {
+          "entry": "gold-akan-begho-niger",
+          "year": 1500
         }
       ],
       "religiousHistory": [
         {
           "entry": "begho-muslim-quarters",
           "year": 1500
+        }
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "bono-begho-early-exchange",
+          "year": 1100,
+          "label": "Possible early artisan movement and local exchange"
+        },
+        {
+          "entry": "mande-begho-fourteenth-century",
+          "year": 1375,
+          "label": "Possible late 14th-century Mande merchant movement"
+        },
+        {
+          "entry": "dyula-upper-niger-begho",
+          "year": 1500,
+          "label": "Wangara and Juula settlement at Begho"
         }
       ]
     },
@@ -146282,18 +146327,18 @@ function selectEntry(id) {
     showComparisonRecord(id);
     return;
   }
-  selectedGeography = undefined;
-  selected = id;
   const entry = entries.find(entry=>entry.id===id);
-  if (eraOverview || timelineScrubbing) {
-    if (!eraOverview) {
-      setYear(Math.max(entry.start,Math.min(entry.end,currentYear())));
-      return;
-    }
+  if (eraOverview && !peopleView && entry) {
     const [start,end] = timelineRange(currentYear());
     const stop = landmarks[era.id]?.find(stop=>stop.entry===id && stop.year>=Math.max(start,entry.start)
       && stop.year<=Math.min(end,entry.end));
-    setYear(stop?.year ?? Math.max(start,entry.start));
+    previewTimelineEvent(entry,stop?.year ?? Math.max(start,entry.start));
+    return;
+  }
+  selectedGeography = undefined;
+  selected = id;
+  if (timelineScrubbing) {
+    setYear(Math.max(entry.start,Math.min(entry.end,currentYear())));
     return;
   }
   render();
@@ -146437,6 +146482,7 @@ function renderTimelineMilestones() {
     const date=entry?.milestoneDate || (entry?.kind==='event' ? entry.period : formatYear(stop.year, entry?.dateSystem));
     button.append(make('time',date), document.createTextNode(stop.label));
     button.addEventListener('click',()=>{
+      if (eraOverview && entry) { previewTimelineEvent(entry,stop.year); return; }
       jumpToTimelineRecord(entry,stop.year);
       if (!entry?.culturalConnection) zoomToSelection();
       const publication = batchPublications.get(stop.entry);
@@ -146710,7 +146756,7 @@ function appendArchaeologicalChronology(container, chronology) {
   container.append(details);
 }
 
-function showRecord(entry) {
+function showRecord(entry, year = currentYear()) {
   const record = byId('record');
   record.replaceChildren();
   if (!entry) {
@@ -146722,7 +146768,7 @@ function showRecord(entry) {
   if (entry.summary) record.append(make('p',entry.summary));
   if (entry.researchCaution) record.append(make('p',entry.researchCaution,'muted'));
   appendArchaeologicalChronology(record,entry.chronology);
-  appendEventJourneys(record,entry,currentYear());
+  appendEventJourneys(record,entry,year);
   appendMilestoneImpact(record,entry.peopleMilestone);
   if (entry.orientation) {
     const facts = make('dl','','polity-facts');
@@ -146853,13 +146899,15 @@ function render() {
     if (clusterFocus) {
       button.append(make('small',entry.period || formatYear(clusterSiteYear(entry),entry.dateSystem)),entry.name);
       button.addEventListener('click',()=>{
+        if (eraOverview) { previewTimelineEvent(entry,clusterSiteYear(entry)); return; }
         jumpToTimelineRecord(entry,clusterSiteYear(entry));
         zoomToSelection();
       });
     } else {
       button.addEventListener('click', () => {
+        const wasOverview = eraOverview;
         selectEntry(entry.id);
-        zoomToSelection();
+        if (!wasOverview) zoomToSelection();
       });
     }
     byId('active').append(button);
@@ -146877,7 +146925,7 @@ function render() {
   drawLegend(active);
   const geographicFeature = byId('paleogeography').checked && selectedGeography;
   if (eraOverview && !geographicFeature) {
-    showOverviewCard(active,start,end);
+    if (!renderOverviewPreviewInPanel()) showOverviewCard(active,start,end);
     return;
   }
   showRecord(geographicFeature || current);
@@ -147524,7 +147572,19 @@ function appendPeopleMilestones(container, peopleIds, currentEntry) {
   container.append(details);
 }
 
-function openPeopleChapter(index) {
+function openPeopleChapter(index, fullRecord = false) {
+  const chapter = profile?.chapters[index];
+  if (profileOverview && chapter && !fullRecord) {
+    openOverviewPreview({title:chapter.label,date:chapter.date,place:chapter.place,summary:chapter.summary,
+      point:chapter.center,open:()=>openPeopleChapter(index,true),renderDetail:record=>{
+        record.replaceChildren(make("h3",chapter.label),make("p",chapter.date,"muted"));
+        if (chapter.place) record.append(make("p",chapter.place));
+        if (chapter.summary) record.append(make("p",chapter.summary));
+        if (chapter.note) record.append(make("p",chapter.note,"muted"));
+        appendCitations(record,chapter.sources || []);
+      }});
+    return;
+  }
   connectionPreview = undefined;
   profileOverview = false;
   slider.value = index;
@@ -147666,6 +147726,7 @@ function renderProfile() {
       appendRelatedPeople(record,[profile]);
     }
     appendProfileOverviewEvents(record,profile);
+    renderOverviewPreviewInPanel();
     renderMapEntries();
     const legend = byId('legend');
     legend.replaceChildren(make('small','● Approximate chapter locations'));
@@ -150229,7 +150290,7 @@ function drawPoliticalInfluence(markers,sites,snapshot) {
     const {entry,label,independent,snapshot:owner} = site;
     const [x,y] = positions.get(site) ?? site.point;
     const eventYear = politicalSiteYear(entry,owner,era,eraOverview ? owner.year : currentYear());
-    const marker = mapRouteAction(markers,label,()=>jumpToTimelineRecord(entry,eventYear));
+    const marker = mapRouteAction(markers,label,()=>eraOverview ? previewTimelineEvent(entry,eventYear) : jumpToTimelineRecord(entry,eventYear));
     marker.querySelector('title')?.remove();
     marker.classList.add('marker','political-site');
     if (eraOverview) marker.classList.add('era-overview-marker');
@@ -150751,7 +150812,52 @@ function placeMapLabels() {
 }
 // A small card beside a marker chosen on the map, with a button to the full record.
 // On phones the card shows while the record sheet is lowered; raising the sheet closes it.
-var mapPopupEntry, mapPopupCluster, mapPopupPoint;
+var mapPopupEntry, mapPopupCluster, mapPopupPoint, overviewPreview;
+function overviewPreviewView() {
+  return peopleView ? (profileOverview ? profile : null) : (eraOverview ? eraChapter ?? era : null);
+}
+function openOverviewPreview({title,date,place,summary,point,entry,open,renderDetail}) {
+  closeMapPopup();
+  if (phoneSheetRaised()) mobileSheet.setState('peek');
+  overviewPreview = {view:overviewPreviewView(),open,renderDetail};
+  mapPopupEntry = entry;
+  mapPopupPoint = point;
+  setMapPopupMode();
+  byId('map-popup-title').textContent = title;
+  byId('map-popup-date').textContent = [date,place].filter(Boolean).join(' · ');
+  setMapPopupSummary(summary);
+  renderOverviewPreviewInPanel();
+  placeMapPopup();
+}
+function previewTimelineEvent(entry,year) {
+  openOverviewPreview({title:entry.name,date:entry.period || formatYear(year,entry.dateSystem),
+    place:entry.region,summary:entry.summary,point:entry.center,entry:entry.id,
+    open:()=>{ jumpToTimelineRecord(entry,year); zoomToSelection(); },renderDetail:record=>{
+      showRecord(entry,year);
+      appendLinkedPeople(record,entry);
+    }});
+}
+function renderOverviewPreviewInPanel() {
+  const preview = overviewPreview;
+  if (!preview?.view || preview.view!==overviewPreviewView() || !detailPanelShowsRecord()) return false;
+  const record = byId('record');
+  preview.renderDetail(record);
+  const open = make('button','Open full record','profile-link');
+  const back = make('button','Back to overview','profile-link');
+  open.type = back.type = 'button';
+  open.addEventListener('click',()=>{
+    closeMapPopup();
+    preview.open();
+  });
+  back.addEventListener('click',()=>{
+    closeMapPopup();
+    render();
+  });
+  const actions = make('div','','map-popup-actions');
+  actions.append(open,back);
+  record.children[0].after(actions);
+  return true;
+}
 function phoneSheetRaised() {
   const sheet = byId('mobile-sheet');
   return !sheet.hidden && sheet.dataset.state!=='peek';
@@ -150764,6 +150870,7 @@ function detailPanelFolded() {
   return innerWidth>=1061 && document.querySelector('.atlas').classList.contains('detail-collapsed');
 }
 function closeMapPopup() {
+  overviewPreview = undefined;
   mapPopupEntry = undefined;
   mapPopupCluster = undefined;
   mapPopupPoint = undefined;
@@ -150791,6 +150898,7 @@ function comparisonPopupNote(id) {
 }
 function openMapPopup(id, point) {
   const entry = entries.find(item=>item.id===id);
+  if (overviewPreview) return;
   if (!entry || phoneSheetRaised() || peopleView || mapPopupSelection()!==id) { closeMapPopup(); return; }
   mapPopupCluster = undefined;
   mapPopupEntry = id;
@@ -150800,18 +150908,20 @@ function openMapPopup(id, point) {
   const note = comparisonPopupNote(id);
   byId('map-popup-date').textContent = (note ? 'Comparison: ' + note + ' · ' : '') + (entry.period || 'c. ' + formatYear(entry.start,entry.dateSystem) + ' – ' +
     formatYear(entry.end,entry.dateSystem)) + (entry.region ? ' · ' + entry.region : '');
-  const summary = entry.summary || '';
+  setMapPopupSummary(entry.summary);
+  placeMapPopup();
+}
+function setMapPopupSummary(summary = '') {
   const sentence = summary.match(/^.+?[.!?](?=\s|$)/)?.[0] || summary;
   byId('map-popup-summary').textContent = sentence.length>170 ? sentence.slice(0,sentence.lastIndexOf(' ',165)) + '…' : sentence;
   byId('map-popup-summary').hidden = !sentence;
-  placeMapPopup();
 }
 // A cluster popup is anchored at the members' average position, and closes when the era
 // or date changes, since the cluster no longer describes what is on the map.
 function openClusterPopup(ids) {
   const members = ids.map(id=>entries.find(entry=>entry.id===id)).filter(Boolean);
   if (!members.length) return;
-  mapPopupEntry = undefined;
+  closeMapPopup();
   mapPopupCluster = {ids:members.map(entry=>entry.id),era:era.id,position:slider.value,overview:eraOverview,
     center:[members.reduce((sum,entry)=>sum+entry.center[0],0)/members.length,
       members.reduce((sum,entry)=>sum+entry.center[1],0)/members.length]};
@@ -150827,14 +150937,16 @@ function openClusterPopup(ids) {
 }
 function placeMapPopup() {
   const popup = byId('map-popup');
-  if (!mapPopupEntry && !mapPopupCluster) { popup.hidden = true; return; }
+  if (!overviewPreview && !mapPopupEntry && !mapPopupCluster) { popup.hidden = true; return; }
   const cluster = mapPopupCluster;
-  if (peopleView || phoneSheetRaised() || (cluster && dateComparisonActive()) ||
-      (cluster ? cluster.era!==era.id || cluster.position!==slider.value || cluster.overview!==eraOverview
-        : mapPopupSelection()!==mapPopupEntry || (eraOverview && !dateComparisonActive()))) {
+  const invalidView = overviewPreview ? overviewPreview.view!==overviewPreviewView() || !overviewPreview.view
+    : peopleView || (cluster ? dateComparisonActive() || cluster.era!==era.id || cluster.position!==slider.value || cluster.overview!==eraOverview
+      : mapPopupSelection()!==mapPopupEntry || (eraOverview && !dateComparisonActive()));
+  if (phoneSheetRaised() || invalidView) {
     closeMapPopup();
     return;
   }
+  if (overviewPreview && detailPanelShowsRecord()) { popup.hidden = true; return; }
   const view = mapViewportRect(), mapBox = map.getBoundingClientRect();
   let box;
   if (cluster || mapPopupPoint) {
@@ -150844,12 +150956,13 @@ function placeMapPopup() {
       const half = cluster ? 12 : 4;
       box = {left:x-half,right:x+half,top:y-half,bottom:y+half,width:2*half};
     }
-  } else {
+  } else if (mapPopupEntry) {
     box = byId('markers').querySelector('.marker[data-entry="'+CSS.escape(mapPopupEntry)+'"] .pin')?.getBoundingClientRect();
   }
   if (!box || !box.width || box.right<view.left || box.left>view.right || box.bottom<view.top || box.top>view.bottom) {
-    popup.hidden = true;
-    return;
+    if (!overviewPreview) { popup.hidden = true; return; }
+    const y = (view.top+view.bottom)/2;
+    box = {left:view.right-6,right:view.right-6,top:y,bottom:y};
   }
   popup.hidden = false;
   const width = popup.offsetWidth, height = popup.offsetHeight, gap = 14;
@@ -152864,7 +152977,9 @@ byId('map-popup-zoom').addEventListener('click',()=>{
 });
 byId('map-popup-open').addEventListener('click',()=>{
   if (mapPopupCluster) { listClusterRecords(mapPopupCluster.ids); return; }
+  const preview = overviewPreview;
   closeMapPopup();
+  preview?.open();
   if (!byId('mobile-sheet').hidden) {
     mobileSheet.setPane('details');
     mobileSheet.setState('half');
@@ -152881,7 +152996,10 @@ byId('map-popup-open').addEventListener('click',()=>{
   heading.focus({preventScroll:true});
 });
 document.addEventListener('keydown',event=>{
-  if (event.key==='Escape' && (mapPopupEntry || mapPopupCluster) && !document.querySelector('dialog[open]')) closeMapPopup();
+  if (event.key!=='Escape' || !(overviewPreview || mapPopupEntry || mapPopupCluster) || document.querySelector('dialog[open]')) return;
+  const showingPanelPreview = overviewPreview && detailPanelShowsRecord();
+  closeMapPopup();
+  if (showingPanelPreview) render();
 });
 document.addEventListener('keydown',event=>{
   if (event.key==='Escape' && connectionPreview && !document.querySelector('dialog[open]')) closeConnectionPreview();
@@ -157911,7 +158029,10 @@ byId('show-liberian-atlantic-route').addEventListener('click',()=>{
   dimensionSelect.value = 'globe';
   Object.assign(sphere,{lon:-42,lat:23,zoom:1.65});
   if (profileOverview) byId('people-migration-layer').checked = true;
-  if (!peopleView && eraOverview) selectEntry('americo-liberian-atlantic-migration');
+  if (!peopleView && eraOverview) {
+    const entry = entries.find(item=>item.id==='americo-liberian-atlantic-migration');
+    jumpToTimelineRecord(entry,entry.start);
+  }
   scheduleMap();
 });
 byId('borders').addEventListener('change',scheduleMap);
@@ -158593,6 +158714,7 @@ function setSidePanel(name,collapsed,{remember = true} = {}) {
   toggle.title = label;
   toggle.textContent = (name==='rail') === collapsed ? '»' : '«';
   if (name==='rail' && !collapsed) byId('rail-tip').hidden = true;
+  if (name==='detail' && !collapsed && renderOverviewPreviewInPanel()) byId('map-popup').hidden = true;
   if (remember) {
     try {
       localStorage.setItem('atlas-panels',JSON.stringify({rail:atlasGrid.classList.contains('rail-collapsed'),
