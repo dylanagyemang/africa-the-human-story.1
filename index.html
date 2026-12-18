@@ -149188,7 +149188,8 @@ const politicalSnapshots = [
   {id:'wagadu-contraction',recordId:'ghana',year:1200,start:1100,end:1240,influence:'ghana',label:'Wagadu · contraction and Sosso ascendancy, c. 1200 CE'},
   {id:'kanem-early-core',recordId:'kanem',year:900,start:850,end:1049,influence:'kanem',frame:[15.55,14.8],zoom:5.5,label:'Kanem · early Lake Chad core, c. 900 CE'},
   {id:'kanem-expansion',recordId:'kanem',year:1100,start:1050,end:1199,influence:'kanem',label:'Kanem · Sayfawa expansion, c. 1100 CE'},
-  {id:'kanem-contraction',recordId:'kanem',year:1375,start:1300,end:1379,influence:'kanem',frame:[15.55,16],zoom:4.5,label:'Kanem · narrowing Sayfawa influence, c. 1375 CE'},
+  {id:'kanem-contraction',recordId:'kanem',year:1375,start:1300,end:1379,influence:'kanem',frame:[15.55,16],zoom:4.5,label:'Kanem · narrowing Sayfawa influence, c. 1375 CE',
+    areaNote:'Schematic. Scholars disagree on when Kanem lost the Fezzan. Fisher writes that after Dunama Dibbalemi’s death (c. 1248) “Fezzan slipped from Kanemi control” (Cambridge History of Africa 3, p. 290). Lange, citing al-ʿUmari, writes that Kanem “still dominated the Fezzan” in the mid-fourteenth century and lost exclusive control of the caravan route in the dynastic troubles of the later fourteenth century (UNESCO General History of Africa IV, pp. 254–255). The shrinking outline does not resolve this disagreement.'},
   {id:'dmt-yeha',year:-700,start:-800,end:-651,influence:'dmt',
     label:'Dʿmt around Yeha · c. 700 BCE',frame:[39,14.3],zoom:7},
   {id:'dmt-wider-highlands',recordId:'dmt-yeha',year:-550,start:-650,end:-451,influence:'dmt',
@@ -149639,9 +149640,13 @@ const phasedInfluence = [
     areaNote:'Schematic relative scale. Njimi was re-entered around 1497 but never reoccupied. The growth from the 1560s follows Idris Alawoma’s campaigns in the metropolitan province and in Kanem. Satellite states such as Mandara and Bagirmi are not included.'},
   {recordId:'bornu-seventeenth-century',name:'Borno · seventeenth and eighteenth centuries',color:'#7de5d1',frame:[13.2,12.9],zoom:6,
     outlineCenter:[12.9,12.9],outline:bornuReach,
+    // Preliminary, from one source: Barkindo names Borno the controller of the Bilma salt under
+    // ʿAli b. ʿUmar (c. 1639–77) and dates its loss to the Tuareg of Agades to about 1759.
+    extension:{name:'Borno · Bilma salt workings in Kawar (preliminary)',center:[12.9,18.85],end:1758,
+      outline:[[12.72,19.25],[13.05,19.25],[13.12,18.85],[13.08,18.5],[12.78,18.5],[12.7,18.85]],stages:[[1639,1],[1758,1]]},
     stages:[[1600,.88,'conquests consolidated after Alawoma',[12.9,12.9]],[1639,1,'galadima at Nguru and alifa of Mao established',[12.9,12.9]],[1677,1,'dominant power under Ali b. Umar',[12.9,12.9]],[1742,.97,'the classical Sayfawa system',[12.9,12.9]],[1759,.88,'Bilma salt mines lost to the Tuareg of Agades',[12.8,12.85]],[1781,.78,'Mandara defeats Borno',[12.7,12.95]],[1785,.72,'Sosebalki states and Gobir revolt',[12.7,12.95]],[1807,.66,'before the jihad',[12.7,12.95]],[1808,.4,'jihadists sack Birni Ngazargamu',[13,12.7]]],
     sources:[['B. M. Barkindo · Kānem-Borno: its relations with the Mediterranean Sea, Bagirmi and other states in the Chad basin, UNESCO General History of Africa V (1992), pp. 504, 511–513','https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=538'],['Martin Verlet · Bornou: le XIXe siècle, Encyclopædia Universalis','https://www.universalis.fr/encyclopedie/bornou/4-le-xixe-siecle/']],
-    areaNote:'Schematic outline of the metropolitan province with Kanem and the western and desert-fringe vassals. Barkindo treats the seventeenth century as Borno’s golden age and the late eighteenth century as a time of crisis. Control of Bilma and the Saharan routes is not shaded.'},
+    areaNote:'Schematic outline of the metropolitan province with Kanem and the western and desert-fringe vassals. Barkindo treats the seventeenth century as Borno’s golden age and the late eighteenth century as a time of crisis. The small northern area marks the Bilma salt workings in Kawar. Barkindo writes that under ʿAli b. ʿUmar (c. 1639–77) Borno was “the controller of all the easily accessible sources of mineral salts – at Muniyo, Bilma and around Lake Chad” (p. 512), and that Tuareg raids from Agades led to “the loss, in about 1759, of the important Bilma salt” (pp. 512–513). Preliminary: this comes from one source and is not cross-verified. Lange says only that controlling Kawar was a prime objective for the kings of Kanem and Bornu (UNESCO IV, p. 249). The desert routes between Borno and Kawar are not shaded, and the outline of the oases is approximate.'},
   {recordId:'bulala-kanem',name:'Bulala Kanem',color:'#d9bced',frame:[16.6,13.4],zoom:6,
     outlineCenter:[16.5,13.6],outline:bulalaReach,
     stages:[[1380,.4,'Lake Fitri base',[17.4,12.85]],[1400,.85,'Bulala rule in Kanem',[16.5,13.6]],[1485,1,'Kanem stronger than Bornu',[16.5,13.6]],[1497,.8,'Bornu forces re-enter Njimi',[16.8,13.4]]],
@@ -150037,6 +150042,9 @@ const nileReach = [
   [32.52,25.61],[32.88,24.00],[32.69,23.05],[32.10,22.60],[31.09,21.61],
   [30.34,20.79],[30.30,19.83],[30.43,19.19],[30.76,18.19],[31.77,18.54]
 ];
+// Approximate Mediterranean edge of the Delta, east to west: Pelusium, Port Said, the Damietta
+// mouth, Lake Burullus, the Rosetta mouth, Abu Qir and Alexandria.
+const nileDeltaCoast = [[32.57,31.04],[32.3,31.26],[31.83,31.52],[31.1,31.6],[30.9,31.58],[30.36,31.47],[30.07,31.32],[29.92,31.2]];
 
 function influenceAtYear(stages,year) {
   const next = stages.findIndex(([date])=>date>year);
@@ -150064,7 +150072,10 @@ function nileCorridor(path,start,end) {
     const width = (lat>29.5 ? 1.15 : .34)*side/Math.hypot(dx,dy);
     return [lon+dy*width,lat-dx*width];
   });
-  return [...bank(axis,1),...bank([...axis].reverse(),1)];
+  // A corridor that begins at the head of nileReach closes along the Delta coast, east to west,
+  // so the Delta reaches the Mediterranean instead of ending in a straight line near 31° N.
+  const coast = path===nileReach && start===0 ? nileDeltaCoast : [];
+  return [...bank(axis,1),...bank([...axis].reverse(),1),...coast];
 }
 
 const classicalNorthAfrica = [
