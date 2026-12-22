@@ -886,6 +886,8 @@ body{top:0!important}
 .goog-text-highlight,.VIpgJd-yAWNEb-OQ8Gfd-hSRGPd{background:none!important;box-shadow:none!important}
 .map-translation-layer{position:fixed;z-index:3;overflow:hidden;pointer-events:none}
 .map-translation-layer>.map-popup{pointer-events:auto}
+/* Kept within the visible area, since the translator only translates text on screen, but unseen. */
+.map-label-translations{position:fixed;left:0;top:0;width:100vw;height:100vh;overflow:hidden;opacity:0;pointer-events:none;z-index:-1;font-size:2px;line-height:2px}
 </style>
 </head>
 <body>
@@ -177182,6 +177184,90 @@ openAtlasFromLocation();
     new ResizeObserver(place).observe(dialog);
     addEventListener('resize',place);
   }
+})();
+</script>
+<script>
+// Map labels are SVG text inside the map, which Google's translator skips. While the page is
+// translated, every label's text is also kept in a hidden list outside the map, which Google does
+// translate, and labels take their text from that list as they are drawn, so the label layout
+// measures the translated text. The map is redrawn when new translations arrive.
+(() => {
+  const native = Object.getOwnPropertyDescriptor(Node.prototype,'textContent');
+  const translations = new Map();
+  let list, observer, redraw = 0;
+  function translated(text) {
+    return translations.get(text)?.textContent.trim() || text;
+  }
+  function request(text) {
+    if (!text || translations.has(text)) return;
+    const item = document.createElement('span');
+    native.set.call(item,text);
+    translations.set(text,item);
+    list.append(item,' · ');
+  }
+  const labelText = {configurable:true,
+    get() { return native.get.call(this); },
+    set(value) {
+      if (list && this.classList.contains('map-label')) {
+        const text = String(value ?? '');
+        this.dataset.atlasOriginal = text;
+        request(text);
+        value = translated(text);
+      }
+      native.set.call(this,value);
+    }};
+  function relabel() {
+    redraw = 0;
+    for (const label of document.querySelectorAll('.map svg text.map-label')) {
+      const text = label.dataset.atlasOriginal ?? (label.dataset.atlasOriginal = native.get.call(label));
+      request(text);
+      const value = translated(text);
+      if (native.get.call(label)!==value) native.set.call(label,value);
+    }
+    // Ocean names are two lines (ATLANTIC / OCEAN): translate each name whole, then split it again.
+    const water = [...document.querySelectorAll('.map svg .water text')];
+    for (let i=0; i+1<water.length; i+=2) {
+      const lines = water.slice(i,i+2).map(text=>text.dataset.atlasOriginal ??= native.get.call(text));
+      const name = lines.join(' ');
+      request(name);
+      const value = translated(name).toLocaleUpperCase();
+      const cut = value.indexOf(' ');
+      const parts = value===name || cut<0 ? lines : [value.slice(0,cut),value.slice(cut+1)];
+      water.slice(i,i+2).forEach((text,j)=>{ if (native.get.call(text)!==parts[j]) native.set.call(text,parts[j]); });
+    }
+    if (typeof scheduleMap==='function') scheduleMap();
+  }
+  function update() {
+    const on = /\btranslated-(ltr|rtl)\b/.test(document.documentElement.className);
+    if (on && !list) {
+      list = document.createElement('div');
+      list.className = 'map-label-translations';
+      list.setAttribute('aria-hidden','true');
+      document.body.append(list);
+      Object.defineProperty(SVGTextElement.prototype,'textContent',labelText);
+      // Only the translator's changes inside the list count; new entries added here do not.
+      observer = new MutationObserver(records=>{
+        if (!redraw && records.some(record=>record.target!==list)) redraw = setTimeout(relabel,250);
+      });
+      observer.observe(list,{subtree:true,childList:true,characterData:true});
+      relabel();
+    } else if (!on && list) {
+      delete SVGTextElement.prototype.textContent;
+      observer.disconnect();
+      clearTimeout(redraw);
+      redraw = 0;
+      for (const label of document.querySelectorAll('.map svg [data-atlas-original]')) {
+        native.set.call(label,label.dataset.atlasOriginal);
+        delete label.dataset.atlasOriginal;
+      }
+      list.remove();
+      list = undefined;
+      translations.clear();
+      if (typeof scheduleMap==='function') scheduleMap();
+    }
+  }
+  new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+  update();
 })();
 </script>
 <script>
