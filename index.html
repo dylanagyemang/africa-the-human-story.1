@@ -878,7 +878,12 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
 .more-language-title,.more-language-note{grid-column:1/-1;margin:0 .15rem;font-size:.72rem;color:var(--muted)}
 .more-language-title{letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
 .more-menu .more-language :is(.more-language-title,.more-language-note){display:block}
-.more-menu .more-language a[aria-current]{color:var(--gold);border-color:#9c8250;cursor:default}
+.more-menu .more-language button[aria-pressed=true]{color:var(--gold);border-color:#9c8250;cursor:default}
+/* Google's translation widget: the atlas's own Language menu replaces its bar, which would push the page down. */
+.google-translate-element{position:absolute!important;left:-9999px;top:0;width:1px;height:1px;overflow:hidden}
+body>.skiptranslate,iframe.goog-te-banner-frame,.VIpgJd-ZVi9od-ORHb-OEVmcd,#goog-gt-tt,.VIpgJd-yAWNEb-L7lbkb{display:none!important}
+body{top:0!important}
+.goog-text-highlight,.VIpgJd-yAWNEb-OQ8Gfd-hSRGPd{background:none!important;box-shadow:none!important}
 .map-translation-layer{position:fixed;z-index:3;overflow:hidden;pointer-events:none}
 .map-translation-layer>.map-popup{pointer-events:auto}
 </style>
@@ -900,7 +905,7 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
 <button id="phone-copy-link" class="phone-menu-action" type="button">Copy link</button>
 <div id="phone-menu-bottom"></div>
 </nav>
-<header class="mast"><button class="top-menu" id="top-menu" type="button" aria-expanded="true" aria-label="Hide the era tabs and timeline controls" title="Hide the era tabs and timeline controls"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><h1 class="brand"><a id="atlas-home" href="index.html" aria-label="Africa: The Human Story home">AFRICA<span>THE HUMAN STORY</span></a></h1><div class="view-controls" aria-label="Atlas views"><button id="atlas-view" type="button" aria-pressed="true">Timeline</button><button id="people-view" type="button" aria-pressed="false">Peoples</button><button id="atlas-search-open" type="button" aria-haspopup="dialog">Search</button><button id="journeys-open" type="button" aria-haspopup="dialog">Guided journeys</button><button id="batch-open" type="button" aria-haspopup="dialog">Archaeology catalog</button><button id="more-open" type="button" aria-expanded="false" aria-controls="more-menu">More ▾</button></div><div class="more-menu" id="more-menu" hidden><button id="books-open" type="button">Books &amp; references</button><a href="about.html">About the Atlas</a><a href="feedback.html" aria-haspopup="dialog">Feedback</a><button id="shortcuts-open" type="button" aria-haspopup="dialog">Keyboard shortcuts</button><a class="more-tutorial" href="https://www.youtube.com/watch?v=nBc3v-dM8OE&amp;t=4s" target="_blank" rel="noopener">Website tutorial (YouTube)</a><div class="more-language" role="group" aria-labelledby="more-language-title" translate="no"><p class="more-language-title" id="more-language-title">Language</p><a data-lang="en" lang="en" href="https://rioocode.github.io/africa-the-human-story/">English</a><a data-lang="fr" lang="fr" dir="auto" href="https://rioocode-github-io.translate.goog/africa-the-human-story/?_x_tr_sl=en&amp;_x_tr_tl=fr&amp;_x_tr_hl=fr">Français</a><a data-lang="ar" lang="ar" dir="auto" href="https://rioocode-github-io.translate.goog/africa-the-human-story/?_x_tr_sl=en&amp;_x_tr_tl=ar&amp;_x_tr_hl=ar">العربية</a><a data-lang="es" lang="es" dir="auto" href="https://rioocode-github-io.translate.goog/africa-the-human-story/?_x_tr_sl=en&amp;_x_tr_tl=es&amp;_x_tr_hl=es">Español</a><a data-lang="pt" lang="pt" dir="auto" href="https://rioocode-github-io.translate.goog/africa-the-human-story/?_x_tr_sl=en&amp;_x_tr_tl=pt&amp;_x_tr_hl=pt">Português</a><p class="more-language-note">Other languages use Google Translate</p></div></div></header>
+<header class="mast"><button class="top-menu" id="top-menu" type="button" aria-expanded="true" aria-label="Hide the era tabs and timeline controls" title="Hide the era tabs and timeline controls"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><h1 class="brand"><a id="atlas-home" href="index.html" aria-label="Africa: The Human Story home">AFRICA<span>THE HUMAN STORY</span></a></h1><div class="view-controls" aria-label="Atlas views"><button id="atlas-view" type="button" aria-pressed="true">Timeline</button><button id="people-view" type="button" aria-pressed="false">Peoples</button><button id="atlas-search-open" type="button" aria-haspopup="dialog">Search</button><button id="journeys-open" type="button" aria-haspopup="dialog">Guided journeys</button><button id="batch-open" type="button" aria-haspopup="dialog">Archaeology catalog</button><button id="more-open" type="button" aria-expanded="false" aria-controls="more-menu">More ▾</button></div><div class="more-menu" id="more-menu" hidden><button id="books-open" type="button">Books &amp; references</button><a href="about.html">About the Atlas</a><a href="feedback.html" aria-haspopup="dialog">Feedback</a><button id="shortcuts-open" type="button" aria-haspopup="dialog">Keyboard shortcuts</button><a class="more-tutorial" href="https://www.youtube.com/watch?v=nBc3v-dM8OE&amp;t=4s" target="_blank" rel="noopener">Website tutorial (YouTube)</a><div class="more-language" role="group" aria-labelledby="more-language-title" translate="no"><p class="more-language-title" id="more-language-title">Language</p><button type="button" data-lang="en" lang="en" aria-pressed="true">English</button><button type="button" data-lang="fr" lang="fr" aria-pressed="false">Français</button><button type="button" data-lang="ar" lang="ar" dir="rtl" aria-pressed="false">العربية</button><button type="button" data-lang="es" lang="es" aria-pressed="false">Español</button><button type="button" data-lang="pt" lang="pt" aria-pressed="false">Português</button><p class="more-language-note">Other languages are translated automatically by Google</p></div></div></header>
 <p class="atlas-tutorial">New to the atlas? <a href="https://www.youtube.com/watch?v=nBc3v-dM8OE&amp;t=4s" target="_blank" rel="noopener">Watch the website tutorial on YouTube</a></p>
 <section id="people-search" hidden><label for="people-region">Region</label><select id="people-region"><option value="west">West Africa</option><option value="north">North Africa</option><option value="central">Central Africa</option><option value="east">East Africa</option><option value="southern">Southern Africa</option><option value="all">All regions</option></select><label for="people-browse">Browse by</label><select id="people-browse"><option value="language">Language family</option><option value="polity">Kingdoms &amp; empires</option><option value="prehistoric">Prehistoric peoples &amp; hominins</option></select><label for="people-family" id="people-family-label">Language family</label><select id="people-family"></select><label for="people-group" id="people-group-label">Group</label><select id="people-group"></select><label for="people-polity" id="people-polity-label" hidden>Kingdom or state</label><select id="people-polity" hidden></select><label for="people-branch" id="people-branch-label" hidden>Within group</label><select id="people-branch" hidden></select><button id="people-region-map" type="button">Show overview map</button><button id="people-multi-select" type="button" aria-pressed="false">Select multiple peoples</button><small id="people-selection-count" role="status"></small><label for="people-query">Find a people</label><input id="people-query" type="search" placeholder="Search names, places, or kingdoms"><details id="people-directory"><summary id="people-directory-label">Browse profiles</summary><small id="people-site-key" class="muted" hidden>(H) Historical center or archaeological site</small><div id="people-results"></div></details></section>
 <nav class="eras" id="eras" aria-label="Historical eras"></nav>
@@ -177180,42 +177185,93 @@ openAtlasFromLocation();
 })();
 </script>
 <script>
-// Language links. Other languages open this page through Google Translate's proxy, and English
-// returns from the proxy to the original address. Both keep the current view in the address.
+// Language menu. Other languages are translated in the page by Google's translation widget, which
+// is loaded only once someone picks a language. The choice is kept in Google's googtrans cookie, so
+// the widget translates again on the next visit; English clears it and reloads the current view.
 (() => {
   const group = document.querySelector('.more-language');
   if (!group) return;
-  const suffix = '.translate.goog', proxied = location.hostname.endsWith(suffix);
-  const web = /^https?:$/.test(location.protocol) && !/^(localhost|127\.|\[)/.test(location.hostname);
-  // The proxy writes a host with "-" for "." and "--" for "-".
-  const host = proxied ? location.hostname.slice(0,-suffix.length).replace(/--/g,'\0').replace(/-/g,'.').replace(/\0/g,'-')
-    : web ? location.hostname : 'rioocode.github.io';
-  const path = proxied || web ? location.pathname : '/africa-the-human-story/';
-  const proxyHost = host.replace(/-/g,'--').replace(/\./g,'-')+suffix;
-  const current = proxied ? new URLSearchParams(location.search).get('_x_tr_tl') : 'en';
-  function address(lang) {
-    const params = new URLSearchParams(location.search);
-    for (const key of [...params.keys()]) if (key.startsWith('_x_tr_')) params.delete(key);
-    if (lang==='en') return 'https://'+host+path+(String(params) ? '?'+params : '')+location.hash;
-    params.set('_x_tr_sl','en'); params.set('_x_tr_tl',lang); params.set('_x_tr_hl',lang);
-    return 'https://'+proxyHost+path+'?'+params+location.hash;
+  const buttons = [...group.querySelectorAll('button[data-lang]')];
+  const languages = buttons.map(button=>button.dataset.lang).filter(lang=>lang!=='en');
+  let current = 'en', loading;
+  function mark(lang) {
+    current = languages.includes(lang) ? lang : 'en';
+    for (const button of buttons) button.setAttribute('aria-pressed',String(button.dataset.lang===current));
   }
-  function refresh() {
-    for (const link of group.querySelectorAll('a[data-lang]')) {
-      link.href = address(link.dataset.lang);
-      link.toggleAttribute('aria-current',link.dataset.lang===current);
+  // Older links opened the atlas through Google's page proxy, which blocks the atlas's checkboxes and
+  // menus. From there, every choice returns to the original address, asking it for the language.
+  const suffix = '.translate.goog';
+  if (location.hostname.endsWith(suffix)) {
+    // The proxy writes a host with "-" for "." and "--" for "-".
+    const host = location.hostname.slice(0,-suffix.length).replace(/--/g,'\0').replace(/-/g,'.').replace(/\0/g,'-');
+    mark(new URLSearchParams(location.search).get('_x_tr_tl'));
+    group.addEventListener('click',event=>{
+      const button = event.target.closest('button[data-lang]');
+      if (!button) return;
+      const params = new URLSearchParams(location.search);
+      for (const key of [...params.keys()]) if (key.startsWith('_x_tr_')) params.delete(key);
+      if (button.dataset.lang==='en') params.delete('lang'); else params.set('lang',button.dataset.lang);
+      location.href = 'https://'+host+location.pathname+(String(params) ? '?'+params : '')+location.hash;
+    });
+    return;
+  }
+  function setCookie(value,expires='') {
+    for (const domain of ['',location.hostname,'.'+location.hostname]) {
+      document.cookie = 'googtrans='+value+';path=/'+(domain ? ';domain='+domain : '')+expires;
     }
   }
-  refresh();
-  group.addEventListener('pointerenter',refresh);
-  group.addEventListener('focusin',refresh);
-  // The proxy rewrites links inside the page, so navigate from the address worked out here.
+  const savedLanguage = () => document.cookie.match(/(?:^|;\s*)googtrans=\/[^/;]*\/([^;]+)/)?.[1];
+  function loadWidget() {
+    loading ??= new Promise((resolve,reject)=>{
+      const host = document.createElement('div');
+      host.id = 'google-translate-element';
+      host.className = 'google-translate-element';
+      host.setAttribute('aria-hidden','true');
+      document.body.append(host);
+      window.atlasTranslateReady = () => {
+        new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:languages.join(','),autoDisplay:false},host.id);
+        resolve();
+      };
+      const script = document.createElement('script');
+      script.src = 'https://translate.google.com/translate_a/element.js?cb=atlasTranslateReady';
+      script.onerror = () => { loading = undefined; host.remove(); reject(new Error('Translation unavailable')); };
+      document.head.append(script);
+    });
+    return loading;
+  }
+  async function translateTo(lang) {
+    setCookie('/en/'+lang);
+    mark(lang);
+    try { await loadWidget(); } catch { mark('en'); setCookie('',';expires=Thu, 01 Jan 1970 00:00:00 GMT'); return; }
+    // The widget fills its own language list a moment after it loads.
+    for (let tries=0; tries<80; tries++) {
+      const combo = document.querySelector('.goog-te-combo');
+      if (combo && [...combo.options].some(option=>option.value===lang)) {
+        combo.value = lang;
+        combo.dispatchEvent(new Event('change'));
+        return;
+      }
+      await new Promise(resolve=>setTimeout(resolve,100));
+    }
+  }
+  function showOriginal() {
+    setCookie('',';expires=Thu, 01 Jan 1970 00:00:00 GMT');
+    if (typeof currentViewLink==='function') history.replaceState(history.state,'',currentViewLink());
+    location.reload();
+  }
   group.addEventListener('click',event=>{
-    const link = event.target.closest('a[data-lang]');
-    if (!link || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    if (link.dataset.lang!==current) location.href = address(link.dataset.lang);
+    const button = event.target.closest('button[data-lang]');
+    if (!button || button.dataset.lang===current) return;
+    if (button.dataset.lang==='en') showOriginal(); else translateTo(button.dataset.lang);
   });
+  // A ?lang= address (from the old proxy links) or a saved choice translates the page on arrival.
+  const params = new URLSearchParams(location.search), requested = params.get('lang');
+  if (params.has('lang')) {
+    params.delete('lang');
+    history.replaceState(history.state,'',location.pathname+(String(params) ? '?'+params : '')+location.hash);
+  }
+  if (languages.includes(requested)) translateTo(requested);
+  else if (languages.includes(savedLanguage())) { mark(savedLanguage()); loadWidget().catch(()=>mark('en')); }
 })();
 </script>
 <script>
