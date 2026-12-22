@@ -873,6 +873,17 @@ body.phone-app .map.date-comparison .map-player .map-date{max-width:5.2rem;paddi
  footer{padding:.2rem .9rem .25rem;font-size:.72rem;border-top:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
 </style>
+<style>
+.atlas-language{position:fixed;right:max(.75rem,env(safe-area-inset-right));bottom:max(.75rem,env(safe-area-inset-bottom));z-index:39;color:var(--ink);font-size:.85rem}
+.atlas-language summary,.atlas-language-panel{background:var(--panel);border:1px solid var(--line);border-radius:.5rem;box-shadow:0 .25rem .9rem #0007}
+.atlas-language summary{padding:.55rem .7rem;color:var(--gold);cursor:pointer}
+.atlas-language-panel{position:absolute;right:0;bottom:calc(100% + .4rem);width:13rem;padding:.35rem}
+.atlas-language-panel a{display:block;padding:.45rem .6rem;border-radius:.3rem;color:var(--ink);text-decoration:none}
+.atlas-language-panel a:hover,.atlas-language-panel a:focus-visible{color:var(--gold);background:#18252b}
+.atlas-language-panel p{margin:.3rem .6rem;color:var(--muted);font-size:.75rem}
+body.has-mobile-sheet .atlas-language{bottom:calc(var(--sheet-peek,6.5rem) + .75rem)}
+body.phone-app .atlas-language{bottom:calc(var(--sheet-peek,6.5rem) + var(--journey-h,0px) + 3.75rem)}
+</style>
 </head>
 <body>
 <div class="shell">
@@ -177163,5 +177174,15 @@ openAtlasFromLocation();
   }
 })();
 </script>
+<details class="atlas-language" translate="no">
+  <summary>Language</summary>
+  <nav class="atlas-language-panel" aria-label="Automatic translation">
+    <a href="https://rioocode-github-io.translate.goog/africa-the-human-story/?_x_tr_sl=en&amp;_x_tr_tl=fr&amp;_x_tr_hl=fr" lang="fr" dir="auto" target="_blank" rel="noopener">Français</a>
+    <a href="https://rioocode-github-io.translate.goog/africa-the-human-story/?_x_tr_sl=en&amp;_x_tr_tl=ar&amp;_x_tr_hl=ar" lang="ar" dir="auto" target="_blank" rel="noopener">العربية</a>
+    <a href="https://rioocode-github-io.translate.goog/africa-the-human-story/?_x_tr_sl=en&amp;_x_tr_tl=es&amp;_x_tr_hl=es" lang="es" dir="auto" target="_blank" rel="noopener">Español</a>
+    <a href="https://rioocode-github-io.translate.goog/africa-the-human-story/?_x_tr_sl=en&amp;_x_tr_tl=pt&amp;_x_tr_hl=pt" lang="pt" dir="auto" target="_blank" rel="noopener">Português</a>
+    <p>Opens in Google Translate</p>
+  </nav>
+</details>
 </body>
 </html>
