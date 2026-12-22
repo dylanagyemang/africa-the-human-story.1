@@ -177187,7 +177187,7 @@ openAtlasFromLocation();
 })();
 </script>
 <script>
-// Map labels are SVG text inside the map, which Google's translator skips. While the page is
+// Map labels, and the hover titles of routes, are SVG text inside the map, which Google's translator skips. While the page is
 // translated, every label's text is also kept in a hidden list outside the map, which Google does
 // translate, and labels take their text from that list as they are drawn, so the label layout
 // measures the translated text. The map is redrawn when new translations arrive.
@@ -177208,7 +177208,7 @@ openAtlasFromLocation();
   const labelText = {configurable:true,
     get() { return native.get.call(this); },
     set(value) {
-      if (list && this.classList.contains('map-label')) {
+      if (list && (this instanceof SVGTitleElement || this.classList.contains('map-label'))) {
         const text = String(value ?? '');
         this.dataset.atlasOriginal = text;
         request(text);
@@ -177218,7 +177218,7 @@ openAtlasFromLocation();
     }};
   function relabel() {
     redraw = 0;
-    for (const label of document.querySelectorAll('.map svg text.map-label')) {
+    for (const label of document.querySelectorAll('.map svg text.map-label, .map svg title')) {
       const text = label.dataset.atlasOriginal ?? (label.dataset.atlasOriginal = native.get.call(label));
       request(text);
       const value = translated(text);
@@ -177245,6 +177245,7 @@ openAtlasFromLocation();
       list.setAttribute('aria-hidden','true');
       document.body.append(list);
       Object.defineProperty(SVGTextElement.prototype,'textContent',labelText);
+      Object.defineProperty(SVGTitleElement.prototype,'textContent',labelText);
       // Only the translator's changes inside the list count; new entries added here do not.
       observer = new MutationObserver(records=>{
         if (!redraw && records.some(record=>record.target!==list)) redraw = setTimeout(relabel,250);
@@ -177253,6 +177254,7 @@ openAtlasFromLocation();
       relabel();
     } else if (!on && list) {
       delete SVGTextElement.prototype.textContent;
+      delete SVGTitleElement.prototype.textContent;
       observer.disconnect();
       clearTimeout(redraw);
       redraw = 0;
