@@ -204,6 +204,12 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 .slave-raid-note{border-left:3px solid #e0857d;padding-left:.55rem}
 .raided-area{fill:#e0857d;fill-opacity:.16;stroke:#e0857d;stroke-width:1.6;stroke-dasharray:4 3;vector-effect:non-scaling-stroke;pointer-events:none}
 .captive-destination{fill:#152830;stroke:#e0857d;stroke-width:2;vector-effect:non-scaling-stroke;pointer-events:none}
+.map-route-action .raided-area,.map-route-action .captive-destination{pointer-events:visiblePainted;cursor:pointer}
+.map-route-action:hover .raided-area,.map-route-action:focus-visible .raided-area{fill-opacity:.34;stroke-dasharray:none}
+.map-route-action:hover .captive-destination,.map-route-action:focus-visible .captive-destination{fill:#5a2f2b}
+[data-area-record]{cursor:pointer}
+.comparison-region[data-area-record]{pointer-events:visiblePainted}
+.comparison-region[data-area-record]:hover,.comparison-region[data-area-record]:focus-visible{fill-opacity:.34}
 .demographic-route.captive-route:not(.route-outline){stroke:#e0857d}
 .demographic-route.captive-route.tentative:not(.route-outline){stroke-dasharray:2 6}
 .raided-key{display:inline-block;width:.8rem;height:.8rem;border:1.5px dashed #e0857d;border-radius:50%;background:#e0857d29;margin-right:.35rem;vertical-align:-.1rem}
@@ -267,6 +273,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 .outlined-route.people-connection{stroke:#9af3e3;stroke-width:3.5;stroke-dasharray:3 6}
 .outlined-route.people-connection.language-contact{stroke:#ffd27a;stroke-dasharray:1 6;stroke-linecap:round}
 .outlined-route.people-connection.route-outline{stroke:#152830;stroke-width:6.5}
+.outlined-route.people-connection.raid-connection:not(.route-outline){stroke:#e0857d;stroke-dasharray:9 4 2 4}
+.people-route-key.connection.raid{border-color:#e0857d;border-top-style:dashed}
 .people-route-key.migration{border-color:#f5c0ff}
 .people-route-key.migration.forced{border-color:#e0857d}
 .people-route-key.connection{border-color:#6bd6c3}
@@ -993,7 +1001,7 @@ body{top:0!important}
 <div id="map-marker-tooltip" class="map-marker-tooltip" aria-hidden="true" hidden></div>
 <div class="map-canvas"><svg viewBox="0 0 650 640" tabindex="0" role="group" aria-label="Historical atlas of Africa" aria-describedby="map-desc">
 <desc id="map-desc">Colored markers show approximate regions or documented sites at the selected time. Optional overlays show modern rivers and sourced studies of past landscapes and climate. Dashed outlines indicate approximate study areas.</desc>
-<defs><linearGradient id="land-tone" x1="0" y1="24.6" x2="0" y2="615" gradientUnits="userSpaceOnUse"><stop stop-color="#a68856"/><stop offset=".42" stop-color="#766946"/><stop offset=".66" stop-color="#3c5e3e"/><stop offset="1" stop-color="#6d6341"/></linearGradient><marker id="demographic-arrow-campaign" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#ff9e80" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-slave-raid" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-administration" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#d7b8ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-contact" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#7de8bc" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="trade-arrow" viewBox="-1 -1 12 12" refX="15" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#d7addf" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="trade-arrow-captives" viewBox="-1 -1 12 12" refX="15" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-0" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#8dd7bc" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-1" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#f2c46d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-2" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#b9a7ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-3" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#ff9e9e" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-4" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#9fd0ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow-forced" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#f5c0ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="connection-arrow" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#9af3e3" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker></defs>
+<defs><linearGradient id="land-tone" x1="0" y1="24.6" x2="0" y2="615" gradientUnits="userSpaceOnUse"><stop stop-color="#a68856"/><stop offset=".42" stop-color="#766946"/><stop offset=".66" stop-color="#3c5e3e"/><stop offset="1" stop-color="#6d6341"/></linearGradient><marker id="demographic-arrow-campaign" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#ff9e80" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-slave-raid" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-administration" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#d7b8ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-contact" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#7de8bc" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="trade-arrow" viewBox="-1 -1 12 12" refX="15" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#d7addf" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="trade-arrow-captives" viewBox="-1 -1 12 12" refX="15" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-0" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#8dd7bc" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-1" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#f2c46d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-2" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#b9a7ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-3" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#ff9e9e" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-4" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#9fd0ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow-forced" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#f5c0ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="connection-arrow-raid" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="connection-arrow" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#9af3e3" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker></defs>
 <g class="flat-layer"><defs><clipPath id="land-mask"><path d="M474.8,335.8L476.2,336.7L505.9,353.4L506.5,358.2L518.3,366.3L514.5,376.4L515.0,381.1L520.2,384.1L520.4,386.2L518.2,391.2L518.7,393.7L518.1,397.6L521.0,402.7L524.4,410.8L527.4,412.6L520.9,417.3L511.9,420.5L507.0,420.4L504.1,422.9L498.4,423.1L496.2,424.1L486.3,421.8L480.2,422.5L477.9,411.3L475.1,407.5L473.5,405.2L465.4,403.7L460.8,401.2L455.6,399.8L452.3,398.5L448.9,396.4L444.4,386.1L439.7,381.5L438.1,376.7L438.9,372.4L437.4,364.9L440.8,364.5L443.8,361.5L446.9,357.3L449.0,355.5L448.9,352.9L447.1,351.0L446.6,347.8L449.0,346.8L449.5,341.9L446.2,337.3L449.1,336.3L458.1,336.4L474.8,335.8Z"/>
 <path d="M125.7,101.2L125.8,101.8L125.6,103.4L125.6,115.8L98.7,115.3L98.9,136.3L91.2,137.1L89.2,141.3L90.8,153.1L58.7,153.1L56.9,155.8L57.2,152.3L57.4,152.4L75.8,151.7L76.8,148.7L80.2,145.1L82.9,133.7L94.3,124.9L98.2,114.6L100.7,113.9L103.4,107.6L110.3,106.7L113.2,107.7L117.0,107.7L119.6,105.9L124.7,105.6L124.5,101.2L125.7,101.2Z"/>
 <path d="M437.4,364.9L438.9,372.4L438.1,376.7L439.7,381.5L444.4,386.1L448.9,396.4L445.6,395.6L434.6,396.9L432.4,397.9L430.1,403.1L431.9,406.8L430.5,416.5L429.5,424.7L431.7,426.2L437.4,429.4L439.6,427.9L440.3,436.7L434.1,436.6L430.7,432.1L427.7,428.6L421.4,427.5L419.5,423.2L414.5,425.8L408.0,424.6L405.2,420.9L400.0,420.2L396.2,420.4L395.7,417.8L392.9,417.6L389.1,417.1L384.1,418.3L380.5,418.1L378.5,418.9L378.9,409.1L376.2,406.1L375.6,401.1L376.8,396.1L375.1,392.9L375.0,387.8L365.0,387.9L365.7,384.9L361.5,384.9L361.1,386.4L356.0,386.7L354.0,391.4L352.7,393.5L348.2,392.4L345.5,393.5L340.1,394.2L336.9,389.9L335.1,387.2L332.7,382.3L330.7,376.2L306.5,376.1L303.6,377.1L301.2,376.9L297.8,378.0L296.7,375.5L298.8,374.6L299.0,371.0L300.4,368.9L303.4,367.2L305.5,368.0L308.3,364.9L312.8,365.0L313.3,367.3L316.4,368.8L321.2,363.6L326.0,359.6L328.1,357.0L327.8,350.2L331.3,342.3L335.1,338.1L340.5,334.1L341.4,331.5L341.6,328.5L343.0,325.6L342.6,321.0L343.6,313.7L345.2,308.6L347.6,304.2L348.1,299.3L348.8,293.5L352.0,289.4L356.4,286.7L363.2,289.5L368.4,292.5L374.4,293.4L380.5,295.0L383.0,290.0L384.1,289.4L387.8,290.2L397.0,286.1L400.2,287.8L402.9,287.6L404.1,285.6L407.1,284.9L413.3,285.8L418.6,286.0L421.3,285.1L426.2,291.9L429.9,292.8L432.1,291.5L435.9,292.0L440.5,290.3L442.4,293.8L449.6,299.2L449.2,308.8L452.4,309.9L449.8,312.8L446.6,315.0L443.5,319.3L441.8,323.1L441.3,329.7L439.4,332.8L439.4,339.0L437.0,341.3L436.7,346.2L435.6,346.8L434.8,351.3L436.9,355.0L437.4,364.9Z"/>
@@ -2581,6 +2589,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         {
           "entry": "arguin-portuguese-trading-post",
           "year": 1448
+        },
+        {
+          "entry": "portuguese-slave-imports-gold-coast",
+          "year": 1510
         }
       ],
       "peopleContext": [],
@@ -2924,6 +2936,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         {
           "entry": "sao-tome-early-portuguese-administration",
           "year": 1518
+        },
+        {
+          "entry": "portuguese-slave-imports-gold-coast",
+          "year": 1515
         }
       ],
       "peopleContext": [
@@ -6067,6 +6083,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         {
           "entry": "birim-earthworks-debate",
           "year": 1550
+        },
+        {
+          "entry": "portuguese-slave-imports-gold-coast",
+          "year": 1510
         }
       ],
       "citations": [
@@ -6101,7 +6121,34 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "supports": "Imported slaves believed to have cleared the forest; at least 10,000 slaves brought into the Pra–Ofin basin between 1500 and 1550 (Kea’s estimate); Wilks’s production teams and the emergence of matriclans in the sixteenth century, reported from Wilks."
         }
       ],
-      "editorialReviewNote": "Wilks (1993) consulted directly; Chouin and DeCorse (2010) consulted for the opposing chronology. Kea (1982) consulted: he repeats the model from Wilks, so he is not independent confirmation of it. The model is one author’s and is not cross-verified."
+      "editorialReviewNote": "Wilks (1993) consulted directly; Chouin and DeCorse (2010) consulted for the opposing chronology. Kea (1982) consulted: he repeats the model from Wilks, so he is not independent confirmation of it. The model is one author’s and is not cross-verified.",
+      "captiveLayers": {
+        "captiveRoute": {
+          "points": [
+            [
+              -1.35,
+              5.08
+            ],
+            [
+              -1.55,
+              6.35
+            ]
+          ],
+          "label": "Enslaved labour taken inland from Elmina to the forest between the Pra and the Ofin (Kea’s estimate). Tentative; the path is schematic.",
+          "tentative": true
+        },
+        "captiveDestinations": [
+          {
+            "label": "Pra–Ofin basin (approximate)",
+            "mapLabel": "Pra–Ofin basin",
+            "center": [
+              -1.55,
+              6.35
+            ]
+          }
+        ],
+        "captiveNote": "Kea estimates that at least 10,000 enslaved people were brought into the Pra–Ofin basin between 1500 and 1550, and believes they cleared the forest. Where they were bought is shown on the record of Portuguese slave imports to the Gold Coast (Benin coast, Kongo through São Tomé, the Grain Coast and Arguim). The inland arrow is tentative because the sources assume, rather than document, where imported captives went."
+      }
     },
     {
       "id": "akan-farmers-coastal-settlement",
@@ -6182,7 +6229,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "region": "From the Benin coast, later through São Tomé, to Elmina and other Gold Coast ports, Ghana",
       "period": "1479 to about 1540 CE, with smaller numbers later · documentary evidence",
       "summary": "From the late 1470s Portuguese ships carried enslaved Africans to the Gold Coast and sold them for gold. Eustache de la Fosse, trading at Shama and Elmina in December 1479, reported that two Portuguese caravels had bought 400 captives in the “Slave rivers” for sale at those ports. Under João II and Manuel I, ships bought captives at Benin and carried them to Elmina, and from about 1515 São Tomé and Príncipe served as depots, where captives from Benin joined others from Kongo. Kea estimates imports of 150 to 700 people a year between 1485 and 1540, and more than 12,000 between 1475 and 1540; DeCorse gives up to 673 a year from São Tomé. Most were bought by gold merchants: Kea names the Enkassa and Ahanta west of the Pra, the Abrem and Etsi of the southern forest towns, the Tafo of the upper Birim valley, the Akani of the Pra–Ofin basin and Malian Dyula. Many were taken inland; a few were kept at the castle. Imports fell sharply after about 1535–40.",
-      "researchCaution": "Cross-verified in three independent books (Kea 1982; Wilks 1993; DeCorse 2001): Portuguese ships carried enslaved Africans from the Benin coast, and later through São Tomé, to Elmina from the late fifteenth century until about 1540. The numbers are estimates and differ between the authors; Kea dates the decline after 1540, DeCorse after 1535. The captives are known only by where they were bought, and DeCorse notes that they probably came from many language groups, so no people profile is linked as their origin. Kea and DeCorse also mention captives bought on the Grain Coast (modern Liberia), and DeCorse at Arguim; those routes are not drawn. The arrow follows the Benin–São Tomé–Elmina corridor that all three books describe; early voyages sailed directly from Benin before São Tomé became a depot. Where the captives went inland is uncertain: Kea assumes most went to the mining districts of the Pra–Ofin basin.",
+      "researchCaution": "Cross-verified in three independent books (Kea 1982; Wilks 1993; DeCorse 2001): Portuguese ships carried enslaved Africans from the Benin coast, and later through São Tomé, to Elmina from the late fifteenth century until about 1540. The numbers are estimates and differ between the authors; Kea dates the decline after 1540, DeCorse after 1535. The captives are known only by where they were bought, and DeCorse notes that they probably came from many language groups, so no people profile is linked as their origin. Kea and DeCorse also mention captives bought on the Grain Coast (modern Liberia), and DeCorse at Arguim; those routes are drawn as separate arrows when this record is selected, the Arguim route as tentative because it rests on DeCorse alone. The arrow follows the Benin–São Tomé–Elmina corridor that all three books describe; early voyages sailed directly from Benin before São Tomé became a depot. Where the captives went inland is uncertain: Kea assumes most went to the mining districts of the Pra–Ofin basin, shown by a dotted arrow inland.",
       "sourceLabel": "R. A. Kea (1982), pp. 197–198, 200–201; I. Wilks (1993), pp. 23–24; C. R. DeCorse (2001), p. 34",
       "source": "https://search.worldcat.org/search?q=bn:0801823102",
       "peopleContext": [
@@ -6209,6 +6256,22 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         {
           "entry": "gold-coast-gold-to-slave-exports",
           "year": 1650
+        },
+        {
+          "entry": "akani-trading-organization",
+          "year": 1520
+        },
+        {
+          "entry": "kongo",
+          "year": 1510
+        },
+        {
+          "entry": "grain-coast-pepper-trade",
+          "year": 1510
+        },
+        {
+          "entry": "arguin-portuguese-fort-and-factory",
+          "year": 1510
         }
       ],
       "citations": [
@@ -6267,6 +6330,156 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         "label": "Benin coast → São Tomé → Elmina · captives sold for gold",
         "year": 1500,
         "forced": true
+      },
+      "captiveLayers": {
+        "originPrefix": "Captives from · ",
+        "originKey": "Where captives were bought (approximate)",
+        "raidedFrom": [
+          {
+            "label": "Benin coast",
+            "center": [
+              5.3,
+              5.78
+            ],
+            "entry": "benin-river-to-sao-tome-forced"
+          },
+          {
+            "label": "Kongo, through the São Tomé depot",
+            "mapLabel": "Kongo",
+            "center": [
+              12.35,
+              -6.12
+            ],
+            "entry": "kongo"
+          },
+          {
+            "label": "Grain Coast (modern Liberia)",
+            "mapLabel": "Grain Coast",
+            "center": [
+              -9.4,
+              5.6
+            ],
+            "entry": "grain-coast-pepper-trade"
+          },
+          {
+            "label": "Arguim (DeCorse)",
+            "mapLabel": "Arguim",
+            "center": [
+              -16.48,
+              20.6
+            ],
+            "entry": "arguin-portuguese-fort-and-factory"
+          }
+        ],
+        "captiveRoutes": [
+          {
+            "points": [
+              [
+                12.35,
+                -6.12
+              ],
+              [
+                6.73,
+                0.34
+              ]
+            ],
+            "label": "Captives from Kongo taken to the São Tomé depot and on to Elmina with captives from Benin (Wilks). The path is schematic."
+          },
+          {
+            "points": [
+              [
+                -9.4,
+                5.6
+              ],
+              [
+                -5,
+                4.3
+              ],
+              [
+                -1.35,
+                5.08
+              ]
+            ],
+            "label": "Captives bought on the Grain Coast and sold at Elmina (Kea; DeCorse). The path is schematic."
+          },
+          {
+            "points": [
+              [
+                -16.48,
+                20.6
+              ],
+              [
+                -18.2,
+                14.5
+              ],
+              [
+                -14,
+                8
+              ],
+              [
+                -8,
+                4
+              ],
+              [
+                -1.35,
+                5.08
+              ]
+            ],
+            "label": "Captives from Arguim, mentioned by DeCorse alone. The sea path is schematic.",
+            "tentative": true
+          },
+          {
+            "points": [
+              [
+                -1.35,
+                5.08
+              ],
+              [
+                -1.55,
+                6.35
+              ]
+            ],
+            "label": "Most imported captives probably taken inland to the mining districts of the Pra–Ofin basin (Kea). Tentative.",
+            "tentative": true
+          }
+        ],
+        "captiveDestinations": [
+          {
+            "label": "Pra–Ofin basin mining districts (Kea, approximate)",
+            "mapLabel": "Pra–Ofin basin",
+            "center": [
+              -1.55,
+              6.35
+            ],
+            "entry": "akan-estates-matrilineage-model"
+          },
+          {
+            "label": "Akani merchants of Assin",
+            "mapLabel": "Akani (Assin)",
+            "center": [
+              -1.35,
+              5.68
+            ],
+            "entry": "akani-trading-organization"
+          },
+          {
+            "label": "Ahanta, west of the Pra (approximate)",
+            "mapLabel": "Ahanta",
+            "center": [
+              -2,
+              4.95
+            ]
+          },
+          {
+            "label": "Tafo of the upper Birim valley (approximate)",
+            "mapLabel": "Tafo (upper Birim)",
+            "center": [
+              -0.75,
+              6.15
+            ]
+          }
+        ],
+        "captiveNote": "Captives were bought on the Benin coast and, through the São Tomé depot, in Kongo (Wilks; Kea; DeCorse); Kea and DeCorse add the Grain Coast, and DeCorse alone Arguim. At Elmina gold merchants bought most of them. Kea names the Akani of the Pra–Ofin basin, the Ahanta and Enkassa west of the Pra, the Abrem and Etsi of the southern forest towns, the Tafo of the upper Birim valley and Malian Dyula; Enkassa, Abrem, Etsi and the Dyula are not located on the map. Kea assumes that most captives went inland to the mining districts of the Pra–Ofin basin, and elsewhere estimates that at least 10,000 enslaved people were brought into the basin between 1500 and 1550; the inland arrow is therefore tentative. The buyers’ squares mark approximate homelands, not where individual captives settled."
       }
     },
     {
@@ -10227,6 +10440,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         {
           "entry": "ndongo-kingdom",
           "year": 1621
+        },
+        {
+          "entry": "yaka-raids-kwilu-flight",
+          "year": 1825
         }
       ],
       "citations": [
@@ -12538,6 +12755,14 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         {
           "entry": "lunda-kwango-yaka-conquest",
           "year": 1760
+        },
+        {
+          "entry": "loango-kingdom",
+          "year": 1820
+        },
+        {
+          "entry": "kasanje-kingdom",
+          "year": 1825
         }
       ],
       "citations": [
@@ -12566,6 +12791,47 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         ],
         "label": "People flee Yaka raids from the Kwango toward the Kwilu, late eighteenth and nineteenth centuries",
         "forced": true
+      },
+      "captiveLayers": {
+        "raidedFrom": [
+          {
+            "label": "Peoples between the Kwango and the Kwilu (approximate)",
+            "mapLabel": "Kwango–Kwilu",
+            "center": [
+              17.7,
+              -5.9
+            ]
+          }
+        ],
+        "captiveDestinations": [
+          {
+            "label": "Zombo traders (Zombo plateau, approximate)",
+            "mapLabel": "Zombo traders",
+            "center": [
+              15.12,
+              -6.05
+            ]
+          },
+          {
+            "label": "Vili traders of the Loango coast",
+            "mapLabel": "Vili (Loango)",
+            "center": [
+              11.84,
+              -4.65
+            ],
+            "entry": "loango-kingdom"
+          },
+          {
+            "label": "Imbangala of Kasanje",
+            "mapLabel": "Imbangala (Kasanje)",
+            "center": [
+              17.4,
+              -9.5
+            ],
+            "entry": "kasanje-kingdom"
+          }
+        ],
+        "captiveNote": "Vansina writes that large numbers of captives from the Yaka conquests were sold to Zombo, Soso and Vili traders, the Imbangala and passing caravans. The squares mark the buyers’ home areas as reference points; the Soso are not located on the map, and the sources do not say where the captives were finally taken. One source; not cross-verified."
       }
     },
     {
@@ -13460,7 +13726,8 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
               46.32,
               -15.72
             ],
-            "mapLabel": "Sakalava farms"
+            "mapLabel": "Sakalava farms",
+            "entry": "sakalava-kingdoms"
           }
         ],
         "captiveNote": "Kent links the raids to the Sakalava states’ need for people to plant and harvest, so captives were brought back to Sakalava country. Where they were settled is not recorded; the square at Iboina is a reference point. The raids on south-eastern Africa are not drawn."
@@ -18796,6 +19063,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "entry": "wadai-baguirmi-1805",
           "year": 1805,
           "label": "Wadai campaign against Baguirmi"
+        },
+        {
+          "entry": "borno-southern-satellites",
+          "year": 1596
         }
       ]
     },
@@ -23411,6 +23682,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         {
           "entry": "kongo",
           "year": 1576
+        },
+        {
+          "entry": "yaka-raids-kwilu-flight",
+          "year": 1820
         }
       ],
       "groups": [
@@ -25990,6 +26265,12 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ],
       "peopleContext": [
         "hausa"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "hausa-bauchi-southward",
+          "year": 1545
+        }
       ]
     },
     {
@@ -27991,6 +28272,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         {
           "entry": "fernao-gomes-guinea-trade-lease",
           "year": 1469
+        },
+        {
+          "entry": "portuguese-slave-imports-gold-coast",
+          "year": 1510
         }
       ]
     },
@@ -34379,7 +34664,8 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
               -0.05,
               16.27
             ],
-            "mapLabel": "Gao market"
+            "mapLabel": "Gao market",
+            "entry": "songhai"
           },
           {
             "label": "Royal farms, lake region south of Timbuktu (approximate)",
@@ -42485,7 +42771,13 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "sourceLabel": "Christian Seignobos · Atlas du lac Tchad, ch. 15",
       "source": "https://horizon.documentation.ird.fr/exl-doc/pleins_textes/divers21-02/010064578.pdf#page=64",
       "evidenceLabel": "Ryan Ruff · Lagwan Phonology",
-      "evidenceSource": "https://orthographyclearinghouse.org/papers/phonologyofLagwan.pdf#page=6"
+      "evidenceSource": "https://orthographyclearinghouse.org/papers/phonologyofLagwan.pdf#page=6",
+      "relatedTimeline": [
+        {
+          "entry": "borno-southern-satellites",
+          "year": 1548
+        }
+      ]
     },
     {
       "id": "mokrani-kabylia-uprising",
@@ -45600,6 +45892,12 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "Walter Hawthorne - From Upper Guinea to Amazonia",
           "https://www.cambridge.org/core/books/abs/from-africa-to-brazil/from-upper-guinea-to-amazonia/B36A0597B3E0A1BD1CFDA9573565013F"
         ]
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "rio-cacheu-slave-raiding",
+          "year": 1788
+        }
       ]
     },
     {
@@ -45889,8 +46187,20 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "Glottolog - Efik",
           "https://glottolog.org/resource/languoid/id/efik1245"
         ],
-        ["E. J. Alagoa · Les Fon et les Yoruba, du delta du Niger au Cameroun, UNESCO Histoire générale de l’Afrique V (French ed.), p. 501","https://bokundoli.org/wp-content/uploads/2021/12/T5-18.pdf#page=19"],
-        ["E. J. Alagoa (with L. Z. Elango and N. Metegue N’Nah) · Le delta du Niger et le Cameroun, UNESCO Histoire générale de l’Afrique VI (French ed.), pp. 785–786","https://bokundoli.org/wp-content/uploads/2021/12/T6-30.pdf#page=15"]
+        [
+          "E. J. Alagoa · Les Fon et les Yoruba, du delta du Niger au Cameroun, UNESCO Histoire générale de l’Afrique V (French ed.), p. 501",
+          "https://bokundoli.org/wp-content/uploads/2021/12/T5-18.pdf#page=19"
+        ],
+        [
+          "E. J. Alagoa (with L. Z. Elango and N. Metegue N’Nah) · Le delta du Niger et le Cameroun, UNESCO Histoire générale de l’Afrique VI (French ed.), pp. 785–786",
+          "https://bokundoli.org/wp-content/uploads/2021/12/T6-30.pdf#page=15"
+        ]
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "ibibio-cross-river-communities",
+          "year": 1775
+        }
       ]
     },
     {
@@ -46355,7 +46665,16 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "sourceLabel": "The Egba at Abeokuta, 1830-1870",
       "source": "https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/egba-at-abeokuta-acculturation-and-political-change-18301870/AE5E6B8329BF3720B1C9714C089B24F2",
       "additionalSources": [
-        ["A. I. Asiwaju · Dahomey, pays yoruba, Borgu (Borgou) et Bénin au XIXe siècle, UNESCO Histoire générale de l’Afrique VI (French ed.), pp. 754, 756–757","https://bokundoli.org/wp-content/uploads/2021/12/T6-29.pdf#page=10"]
+        [
+          "A. I. Asiwaju · Dahomey, pays yoruba, Borgu (Borgou) et Bénin au XIXe siècle, UNESCO Histoire générale de l’Afrique VI (French ed.), pp. 754, 756–757",
+          "https://bokundoli.org/wp-content/uploads/2021/12/T6-29.pdf#page=10"
+        ]
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "dahomey-abeokuta-wars",
+          "year": 1854
+        }
       ]
     },
     {
@@ -46852,6 +47171,14 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         {
           "entry": "salaga-scholars-dispersal-1892",
           "year": 1892
+        },
+        {
+          "entry": "tongo-hills-raiding-refuge",
+          "year": 1837
+        },
+        {
+          "entry": "gwollu-defensive-walls",
+          "year": 1862
         }
       ],
       "citations": [
@@ -59552,7 +59879,9 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
     },
     {
       "id": "abomey-royal-palaces",
-      "peopleContext": ["fon-dahomey"],
+      "peopleContext": [
+        "fon-dahomey"
+      ],
       "name": "Royal palaces of Abomey",
       "era": "modern",
       "kind": "site",
@@ -59569,7 +59898,13 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "sourceLabel": "UNESCO World Heritage Centre · Royal Palaces of Abomey",
       "source": "https://whc.unesco.org/en/list/323/",
       "mapLabel": "Royal palaces of Abomey",
-      "milestoneDate": "c. 1650 CE"
+      "milestoneDate": "c. 1650 CE",
+      "relatedTimeline": [
+        {
+          "entry": "dahomey-abeokuta-wars",
+          "year": 1854
+        }
+      ]
     },
     {
       "id": "koy-komboro-conversion",
@@ -62884,7 +63219,8 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
             "center": [
               2.15,
               7.78
-            ]
+            ],
+            "profile": "mahi"
           }
         ],
         "captiveRoute": {
@@ -63144,7 +63480,8 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
               3.35,
               7.15
             ],
-            "mapLabel": "Abeokuta"
+            "mapLabel": "Abeokuta",
+            "entry": "egba-abeokuta"
           },
           {
             "label": "Egbado towns, e.g. Iṣaga 1862 (approximate)",
@@ -63175,7 +63512,8 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
               1.99,
               7.18
             ],
-            "mapLabel": "Abomey"
+            "mapLabel": "Abomey",
+            "entry": "abomey-royal-palaces"
           },
           {
             "label": "Whydah · export",
@@ -63201,6 +63539,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         {
           "entry": "dahomey-allada-ouidah-conquest",
           "year": 1727
+        },
+        {
+          "entry": "abomey-royal-palaces",
+          "year": 1854
         }
       ],
       "citations": [
@@ -64535,7 +64877,45 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "entry": "old-calabar-efik-trade",
           "year": 1750
         }
-      ]
+      ],
+      "captiveLayers": {
+        "raidedFrom": [
+          {
+            "label": "Ibibio country, raided for captives",
+            "mapLabel": "Ibibio country",
+            "center": [
+              7.9,
+              5
+            ],
+            "profile": "ibibio"
+          }
+        ],
+        "captiveRoute": {
+          "points": [
+            [
+              7.9,
+              5
+            ],
+            [
+              8.32,
+              4.97
+            ]
+          ],
+          "label": "Captives sold at Calabar (Alagoa). The path is schematic."
+        },
+        "captiveDestinations": [
+          {
+            "label": "Calabar · Atlantic sale",
+            "mapLabel": "Calabar",
+            "center": [
+              8.32,
+              4.97
+            ],
+            "entry": "old-calabar-efik-trade"
+          }
+        ],
+        "captiveNote": "Alagoa counts Ibibio country among the main areas raided for captives and writes that most people sold at Calabar were Ibibio or came from other Cross River groups and neighbouring Cameroon. He does not say who carried out the raids. One author; not cross-verified."
+      }
     },
     {
       "id": "bonny-pepple-exile-1854",
@@ -66098,6 +66478,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         {
           "entry": "chamba-benue-grassfields-raids",
           "year": 1800
+        },
+        {
+          "entry": "sokoto",
+          "year": 1829
         }
       ],
       "demographicRoute": {
@@ -66123,7 +66507,8 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
               9.78,
               7.87
             ],
-            "mapLabel": "Jukun towns near Kororofa"
+            "mapLabel": "Jukun towns near Kororofa",
+            "entry": "kwararafa-wukari"
           }
         ],
         "captiveRoute": {
@@ -66146,7 +66531,8 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
               5.25,
               13.06
             ],
-            "mapLabel": "Sokoto"
+            "mapLabel": "Sokoto",
+            "entry": "sokoto"
           },
           {
             "label": "Muri · Wukari’s tribute in slaves, 1854",
@@ -66662,6 +67048,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         {
           "entry": "bijago-island-raiders",
           "year": 1600
+        },
+        {
+          "entry": "rio-cacheu-slave-raiding",
+          "year": 1600
         }
       ]
     },
@@ -66735,7 +67125,8 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
               -15.4,
               12.05
             ],
-            "mapLabel": "Balanta"
+            "mapLabel": "Balanta",
+            "entry": "rivieres-du-sud-rice-communities"
           }
         ],
         "captiveNote": "Wondji names the mainland Nalu and Balanta as the Bijagó’s targets. Barry writes that the Portuguese reduced the Bijagó to slave raiders or brokers in the Atlantic trade, but the sources consulted do not say where Bijagó captives were sold, so no destination is drawn. The rings mark approximate homelands, not boundaries."
@@ -66840,7 +67231,8 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
               -15.85,
               12.2
             ],
-            "mapLabel": "Rio Cacheu peoples"
+            "mapLabel": "Rio Cacheu peoples",
+            "entry": "rivieres-du-sud-rice-communities"
           }
         ],
         "captiveDestinations": [
@@ -66870,7 +67262,8 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
             "center": [
               -15.6,
               11.86
-            ]
+            ],
+            "entry": "bissau-papel-fort"
           }
         ],
         "captiveNote": "Wondji writes that Kaabu controlled the trade of the Gambia, Casamance, Cacheu and Geba rivers, on which stood the European trading stations of Cacheu, Farim, Ziguinchor, Bissau, Geba, Albreda and Fort James, and that at the end of the seventeenth century Mansa Biram was selling 600 slaves a year. The squares mark four of those stations; the sources do not say which station received which captives. Some captives shipped from Cacheu went on to Santiago in Cabo Verde (see that record)."
@@ -66905,6 +67298,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         {
           "entry": "cabo-verde-cacheu-atlantic-networks",
           "year": 1590
+        },
+        {
+          "entry": "rivieres-du-sud-rice-communities",
+          "year": 1600
         }
       ],
       "citations": [
@@ -69952,7 +70349,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "mapLabel": "Refuge from slave raiding in the Tongo Hills",
       "period": "19th century CE · broad regional context",
       "summary": "Talensi histories recall people sheltering among the rocks and caves of the Tongo Hills during slave raids. The hills were already home to communities and ancestral shrines. The same landscape later sheltered people resisting British expansion.",
-      "researchCaution": "The marker locates the hills where oral histories place the refuge.",
+      "researchCaution": "The marker locates the hills where oral histories place the refuge. The raiders are attributed regionally: Agamba names Babatu’s Zabarma for the north-east but not for Tongo itself.",
       "sourceLabel": "Ghana · Tenzug, Tallensi settlements",
       "source": "https://whc.unesco.org/en/tentativelists/1392/",
       "peopleMilestone": {
@@ -69968,17 +70365,107 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "entry": "talensi-tonnaab-pilgrimage",
           "year": 1935,
           "label": "Explore the later pilgrimage history of Tonna’ab"
+        },
+        {
+          "entry": "salaga-gonja-trade-hub",
+          "year": 1837
         }
       ],
       "additionalSources": [
         [
-          "University of California · Northern Ghana oral histories and landscape",
-          "https://escholarship.org/content/qt53f1j6qm/qt53f1j6qm.pdf?t=mnq1mn#page=26"
+          "Joachim Jack Agamba · Beyond Elmina: the slave trade in northern Ghana, Ufahamu 32 (2006), p. 63",
+          "https://escholarship.org/content/qt53f1j6qm/qt53f1j6qm.pdf#page=26"
         ]
       ],
       "peopleContext": [
         "talensi"
-      ]
+      ],
+      "citations": [
+        {
+          "title": "Beyond Elmina: the slave trade in northern Ghana (Ufahamu: A Journal of African Studies 32, 1–2)",
+          "author": "Joachim Jack Agamba",
+          "publisher": "UCLA",
+          "year": "2006",
+          "url": "https://escholarship.org/content/qt53f1j6qm/qt53f1j6qm.pdf#page=26",
+          "pages": "63",
+          "locator": "",
+          "supports": "The Tengzug shrine of the Talensi of Tongo remembered for sheltering people during slave raids: refuge in the cave while men shot at raiders from the rocks."
+        },
+        {
+          "title": "Beyond Elmina: the slave trade in northern Ghana (Ufahamu: A Journal of African Studies 32, 1–2)",
+          "author": "Joachim Jack Agamba",
+          "publisher": "UCLA",
+          "year": "2006",
+          "url": "https://escholarship.org/content/qt53f1j6qm/qt53f1j6qm.pdf#page=6",
+          "pages": "43–44",
+          "locator": "",
+          "supports": "Dagomba chiefs recruited Zabarma mercenaries; after a failed campaign in 1856 the Zabarma stayed in Grunshi country; Babatu controlled most of the present Upper East and parts of the Upper West, Samori parts of the north-west and Upper West; Zabarma slave markets in Grunshi country supplied Salaga; the Sisala, Kasena and others among the raided peoples grouped as “Gurunsi”."
+        },
+        {
+          "title": "Beyond Elmina: the slave trade in northern Ghana (Ufahamu: A Journal of African Studies 32, 1–2)",
+          "author": "Joachim Jack Agamba",
+          "publisher": "UCLA",
+          "year": "2006",
+          "url": "https://escholarship.org/content/qt53f1j6qm/qt53f1j6qm.pdf#page=17",
+          "pages": "54",
+          "locator": "",
+          "supports": "Oral account from Chiana naming Léo, in present-day Burkina Faso, as one of the Zabarma stations, and the Zabarma leaders Alfa Hano, Gazari and Babatu."
+        }
+      ],
+      "demographicRoute": {
+        "kind": "campaign",
+        "label": "Zabarma raiding into the north-east from their station at Léo. Regional attribution; the path is schematic.",
+        "points": [
+          [
+            -2.1,
+            11.1
+          ],
+          [
+            -0.8,
+            10.71
+          ]
+        ],
+        "source": "Joachim Jack Agamba · Beyond Elmina, Ufahamu 32 (2006), pp. 43–44, 54, 63",
+        "slaveRaid": true,
+        "slaveRaidNote": "Agamba credits the Zabarma under Babatu, who controlled most of the present Upper East, with the slave raiding of the later nineteenth century in the north-east. His Talensi account does not name the raiders of Tongo, so this is a regional attribution.",
+        "raidedFrom": [
+          {
+            "label": "Talensi of the Tongo Hills",
+            "mapLabel": "Talensi (Tongo Hills)",
+            "center": [
+              -0.8,
+              10.71
+            ],
+            "profile": "talensi"
+          }
+        ],
+        "captiveRoute": {
+          "points": [
+            [
+              -0.8,
+              10.71
+            ],
+            [
+              -0.52,
+              8.55
+            ]
+          ],
+          "label": "Zabarma slave markets in Grunshi country supplied Salaga (Agamba). The path is schematic and not specific to Tongo.",
+          "tentative": true
+        },
+        "captiveDestinations": [
+          {
+            "label": "Salaga · slave market",
+            "mapLabel": "Salaga",
+            "center": [
+              -0.52,
+              8.55
+            ],
+            "entry": "salaga-gonja-trade-hub"
+          }
+        ],
+        "captiveNote": "Agamba writes that the Zabarma set up local slave markets in Grunshi country that supplied Salaga, and a Builsa informant told him that people captured nearby were taken to Salaga. He does not trace captives from Tongo, so the arrow is tentative. Léo, named in an oral account as a Zabarma station, is a reference point, not a documented base for raids on Tongo. One journal article; not cross-verified."
+      }
     },
     {
       "id": "bassar-raiding-settlement-change",
@@ -70048,7 +70535,8 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
             "center": [
               0.78,
               9.25
-            ]
+            ],
+            "profile": "bassar"
           }
         ],
         "captiveNote": "The source consulted does not say where Bassar captives were taken, so no destination is drawn."
@@ -70069,7 +70557,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "region": "Gwollu, Upper West Ghana",
       "period": "c. 1850–1899 CE",
       "summary": "Sisala communities at Gwollu used earth walls and other defenses during a period of nineteenth-century slave raiding. Archaeological research treats the walls as evidence of cooperation, defense and changing settlement patterns. Nearby hilltop sites offered other forms of refuge.",
-      "researchCaution": "The date marks the broader period in which the defenses were used.",
+      "researchCaution": "The date marks the broader period in which the defenses were used. The raiders are attributed regionally: Agamba names both Babatu’s Zabarma and Samori for the Upper West, and the map draws only the Zabarma arrow.",
       "sourceLabel": "Natalie Swanepoel · The walls of Gwollu",
       "source": "https://doi.org/10.1080/15740773.2025.2535965",
       "additionalSources": [
@@ -70086,7 +70574,98 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         ],
         "impact": "Sisala communities at Gwollu used earth walls and other defenses during a period of nineteenth-century slave raiding. Archaeological research treats the walls as evidence of cooperation, defense and changing settlement patterns. Nearby hilltop sites offered other forms of refuge."
       },
-      "relatedTimeline": []
+      "relatedTimeline": [
+        {
+          "entry": "salaga-gonja-trade-hub",
+          "year": 1862
+        }
+      ],
+      "citations": [
+        {
+          "title": "Beyond Elmina: the slave trade in northern Ghana (Ufahamu: A Journal of African Studies 32, 1–2)",
+          "author": "Joachim Jack Agamba",
+          "publisher": "UCLA",
+          "year": "2006",
+          "url": "https://escholarship.org/content/qt53f1j6qm/qt53f1j6qm.pdf#page=23",
+          "pages": "60–61",
+          "locator": "",
+          "supports": "The Sisala of Gwollu built inner and outer walls, commissioned by chief Tengie, against slave raiders; warriors behind the inner wall shot at raiders who climbed the outer wall; warnings from neighbours."
+        },
+        {
+          "title": "Beyond Elmina: the slave trade in northern Ghana (Ufahamu: A Journal of African Studies 32, 1–2)",
+          "author": "Joachim Jack Agamba",
+          "publisher": "UCLA",
+          "year": "2006",
+          "url": "https://escholarship.org/content/qt53f1j6qm/qt53f1j6qm.pdf#page=6",
+          "pages": "43–44",
+          "locator": "",
+          "supports": "Dagomba chiefs recruited Zabarma mercenaries; after a failed campaign in 1856 the Zabarma stayed in Grunshi country; Babatu controlled most of the present Upper East and parts of the Upper West, Samori parts of the north-west and Upper West; Zabarma slave markets in Grunshi country supplied Salaga; the Sisala, Kasena and others among the raided peoples grouped as “Gurunsi”."
+        },
+        {
+          "title": "Beyond Elmina: the slave trade in northern Ghana (Ufahamu: A Journal of African Studies 32, 1–2)",
+          "author": "Joachim Jack Agamba",
+          "publisher": "UCLA",
+          "year": "2006",
+          "url": "https://escholarship.org/content/qt53f1j6qm/qt53f1j6qm.pdf#page=17",
+          "pages": "54",
+          "locator": "",
+          "supports": "Oral account from Chiana naming Léo, in present-day Burkina Faso, as one of the Zabarma stations, and the Zabarma leaders Alfa Hano, Gazari and Babatu."
+        }
+      ],
+      "demographicRoute": {
+        "kind": "campaign",
+        "label": "Zabarma raiding from their station at Léo toward Gwollu. Regional attribution; Samori’s forces, also active in the Upper West, are not drawn. The path is schematic.",
+        "points": [
+          [
+            -2.1,
+            11.1
+          ],
+          [
+            -2.37,
+            10.99
+          ]
+        ],
+        "source": "Joachim Jack Agamba · Beyond Elmina, Ufahamu 32 (2006), pp. 43–44, 54, 60–61",
+        "slaveRaid": true,
+        "slaveRaidNote": "Agamba lists the Sisala among the peoples raided in the later nineteenth century and names Babatu’s Zabarma and Samori as the powers raiding in the Upper West. He does not say which of them attacked Gwollu.",
+        "raidedFrom": [
+          {
+            "label": "Sisala of Gwollu",
+            "mapLabel": "Sisala (Gwollu)",
+            "center": [
+              -2.37,
+              10.99
+            ],
+            "profile": "sisala"
+          }
+        ],
+        "captiveRoute": {
+          "points": [
+            [
+              -2.37,
+              10.99
+            ],
+            [
+              -0.52,
+              8.55
+            ]
+          ],
+          "label": "Zabarma slave markets in Grunshi country supplied Salaga (Agamba). The path is schematic and not specific to Gwollu.",
+          "tentative": true
+        },
+        "captiveDestinations": [
+          {
+            "label": "Salaga · slave market",
+            "mapLabel": "Salaga",
+            "center": [
+              -0.52,
+              8.55
+            ],
+            "entry": "salaga-gonja-trade-hub"
+          }
+        ],
+        "captiveNote": "Agamba writes that Zabarma slave markets in Grunshi country supplied Salaga. Gwollu’s walls held, and he does not trace captives taken from the Gwollu area, so the arrow is tentative. Léo is a reference point named in an oral account as a Zabarma station. One journal article; not cross-verified. Swanepoel’s study of the walls has not been consulted on this point."
+      }
     },
     {
       "id": "seereer-takrur-southward-traditions",
@@ -70171,6 +70750,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         },
         {
           "entry": "bornu-alawoma-army-campaigns",
+          "year": 1570
+        },
+        {
+          "entry": "borno-southern-satellites",
           "year": 1570
         }
       ],
@@ -71263,7 +71846,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "region": "Kasashen bauchi: present-day Bauchi, Plateau, southern Kaduna, northern Niger and southern Sokoto · Bauchi town reference",
       "period": "14th–16th centuries CE",
       "summary": "Hausa called the lands due south of Hausaland kasashen bauchi. In the fourteenth century the armies of Kano, Katsina and Zaria attacked peoples in present-day Bauchi and Gongola, such as the Kudawa, Warjawa and Kwararafa (Jukun). In the fifteenth and sixteenth centuries the campaigns intensified, reaching the plateau, southern Zaria and Yawuri. The Kano Chronicle records that many non-soldiers followed the armies to trade and work, and many never returned. Traders and refugees also moved south. Adamu writes that some settlers kept the Hausa language, while the descendants of others were assimilated by host peoples such as the Kambari, Gungawa, Dakarawa, Gwari, Kamuku and Warjawa. Movement also ran the other way: Kano and Zazzau raided the region for slaves, bringing many local people into Hausaland.",
-      "researchCaution": "Preliminary: one source consulted (Adamu). Not cross-verified. Adamu stresses that the sources for these relations are meagre. Campaigns, settlement and assimilation are described separately here; none of them amounts to evidence of replacing the peoples of the region. The line from Kano is schematic.",
+      "researchCaution": "Preliminary: one source consulted (Adamu). Not cross-verified. Adamu stresses that the sources for these relations are meagre. Campaigns, settlement and assimilation are described separately here; none of them amounts to evidence of replacing the peoples of the region. The line from Kano is schematic. The red arrows north show Kano and Zazzau slave raiding, which ran against the southward movement.",
       "sourceLabel": "M. Adamu · UNESCO General History of Africa IV (1984), pp. 284, 288–289",
       "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=312",
       "peopleContext": [
@@ -71281,6 +71864,14 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         {
           "entry": "zazzau-turunku-kufena",
           "year": 1500
+        },
+        {
+          "entry": "hausa-kano",
+          "year": 1450
+        },
+        {
+          "entry": "zazzau-kingdom",
+          "year": 1545
         }
       ],
       "migration": {
@@ -71320,7 +71911,67 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "supports": "Fourteenth-century campaigns against the Kudawa, Warjawa and Kwararafa; intensified fifteenth- and sixteenth-century campaigns; camp-followers who never returned."
         }
       ],
-      "editorialReviewNote": "One source consulted. Not cross-verified against a second independent book."
+      "editorialReviewNote": "One source consulted. Not cross-verified against a second independent book.",
+      "captiveLayers": {
+        "raidedFrom": [
+          {
+            "label": "Kasashen bauchi, the lands south of Hausaland",
+            "mapLabel": "Lands to the south",
+            "center": [
+              9.84,
+              10.31
+            ]
+          }
+        ],
+        "captiveRoutes": [
+          {
+            "points": [
+              [
+                9.84,
+                10.31
+              ],
+              [
+                8.52,
+                12
+              ]
+            ],
+            "label": "Captives from slave raids brought north into Kano (Adamu). The path is schematic."
+          },
+          {
+            "points": [
+              [
+                9.84,
+                10.31
+              ],
+              [
+                7.72,
+                11.07
+              ]
+            ],
+            "label": "Captives from slave raids brought north into Zazzau (Adamu). The path is schematic."
+          }
+        ],
+        "captiveDestinations": [
+          {
+            "label": "Kano",
+            "center": [
+              8.52,
+              12
+            ],
+            "entry": "hausa-kano"
+          },
+          {
+            "label": "Zazzau (Zaria)",
+            "mapLabel": "Zazzau",
+            "center": [
+              7.72,
+              11.07
+            ],
+            "entry": "zazzau-kingdom"
+          }
+        ],
+        "captiveNote": "Adamu writes that, against the southward movement of soldiers, traders and settlers, Kano and Zazzau raided the lands to the south for slaves and brought many local people into Hausaland. He does not name the raided peoples one by one or give numbers. One source; not cross-verified."
+      }
     },
     {
       "id": "hausaland-immigrants-15c",
@@ -72087,6 +72738,18 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         {
           "entry": "wandala-kerawa-refuge",
           "year": 1570
+        },
+        {
+          "entry": "kotoko-logone-birni",
+          "year": 1548
+        },
+        {
+          "entry": "baguirmi-between-borno-wadai",
+          "year": 1600
+        },
+        {
+          "entry": "bornu",
+          "year": 1548
         }
       ],
       "demographicRoute": {
@@ -72136,7 +72799,91 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "supports": "Mandara abandons its agreements; Alawoma’s mostly unsuccessful expeditions; ʿAbdullah of Bagirmi; Alawoma said to have been assassinated by a Gamergu."
         }
       ],
-      "editorialReviewNote": "One source consulted. Not cross-verified against a second independent book."
+      "editorialReviewNote": "One source consulted. Not cross-verified against a second independent book.",
+      "captiveLayers": {
+        "originPrefix": "Slaves from · ",
+        "originKey": "Where slaves came from (tribute and trade, approximate)",
+        "raidedFrom": [
+          {
+            "label": "Mandara",
+            "center": [
+              13.92,
+              11.18
+            ],
+            "entry": "wandala-kerawa-refuge"
+          },
+          {
+            "label": "Kotoko states",
+            "mapLabel": "Kotoko",
+            "center": [
+              14.99,
+              11.56
+            ],
+            "entry": "kotoko-logone-birni"
+          },
+          {
+            "label": "Bagirmi",
+            "center": [
+              16.667,
+              11.55
+            ],
+            "entry": "baguirmi-between-borno-wadai"
+          }
+        ],
+        "captiveRoutes": [
+          {
+            "points": [
+              [
+                13.92,
+                11.18
+              ],
+              [
+                12.227,
+                13.047
+              ]
+            ],
+            "label": "Iron and slaves from Mandara to Borno (Barkindo). The path is schematic."
+          },
+          {
+            "points": [
+              [
+                14.99,
+                11.56
+              ],
+              [
+                12.227,
+                13.047
+              ]
+            ],
+            "label": "Skins, ivory and slaves from the Kotoko states to Borno (Barkindo). The path is schematic."
+          },
+          {
+            "points": [
+              [
+                16.667,
+                11.55
+              ],
+              [
+                12.227,
+                13.047
+              ]
+            ],
+            "label": "Skins, ivory and slaves from Bagirmi to Borno (Barkindo). The path is schematic."
+          }
+        ],
+        "captiveDestinations": [
+          {
+            "label": "Borno · Birni Ngazargamu",
+            "mapLabel": "Borno",
+            "center": [
+              12.227,
+              13.047
+            ],
+            "entry": "bornu"
+          }
+        ],
+        "captiveNote": "Barkindo writes that Borno drew iron and slaves from Mandara, and skins, ivory and slaves from the Kotoko and Bagirmi. He describes these as tribute and trade between rulers, not as Borno raids, and does not say how the southern states obtained the slaves. One source; not cross-verified."
+      }
     },
     {
       "id": "funj-amara-dunqas-islam",
@@ -75557,6 +76304,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         {
           "entry": "alawoma-kanem-resettlement",
           "year": 1575
+        },
+        {
+          "entry": "borno-southern-satellites",
+          "year": 1548
         }
       ],
       "additionalSources": [
@@ -76314,6 +77065,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "entry": "early-hausaland-centres",
           "year": 1100,
           "label": "See early Kano and the seven-state tradition"
+        },
+        {
+          "entry": "hausa-bauchi-southward",
+          "year": 1450
         }
       ]
     },
@@ -78238,6 +78993,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         {
           "entry": "kongo-afonso-slave-trade-letters-1526",
           "year": 1526
+        },
+        {
+          "entry": "portuguese-slave-imports-gold-coast",
+          "year": 1510
         }
       ],
       "relatedTrade": [
@@ -79643,7 +80402,8 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
             "center": [
               25.59,
               -7.08
-            ]
+            ],
+            "entry": "luba"
           }
         ],
         "captiveRoute": {
@@ -79889,7 +80649,9 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "end": 1903,
       "period": "1804–1903",
       "era": "modern",
-      "groups": ["modern"],
+      "groups": [
+        "modern"
+      ],
       "orientation": "Nigeria, Niger, Cameroon",
       "trade": "Agriculture, textiles, livestock, taxation",
       "change": "British colonial conquest",
@@ -79897,7 +80659,16 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "sourceLabel": "UNESCO · General History of Africa (series index)",
       "source": "https://www.unesco.org/en/general-history-africa",
       "additionalSources": [
-        ["M. Hiskett · The nineteenth-century jihads in West Africa, The Cambridge History of Africa, vol. 5, p. 141","https://sahistory.org.za/sites/default/files/archive-files3/john_e._flint_the_cambridge_history_of_africa_vbook4you.pdf#page=156"]
+        [
+          "M. Hiskett · The nineteenth-century jihads in West Africa, The Cambridge History of Africa, vol. 5, p. 141",
+          "https://sahistory.org.za/sites/default/files/archive-files3/john_e._flint_the_cambridge_history_of_africa_vbook4you.pdf#page=156"
+        ]
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "jukun-chamba-fulani-conquests",
+          "year": 1829
+        }
       ]
     },
     {
@@ -85031,6 +85802,9 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ["luba-people","luba-shila-tradition","Kiambi → Shila, Lake Mweru · tradition of the Shila ruling group, not a population movement",[]],
       ["luba-people","luba-kanyok-immigrants","Luba heartland → Kanyok · immigrant rulers organise a Kanyok kingdom, tradition",[]],
       ["luba-people","luba-bena-coofa-kuba","Central Kasai → Kuba · Bena Coofa immigrants, just after 1800",["kuba"]],
+      ["talensi","talensi-captives-salaga","Talensi country → Salaga · captives, forced (tentative)",[]],
+      ["sisala","sisala-captives-salaga","Sisala country → Salaga · captives, forced (tentative)",[]],
+      ["mahi","mahi-captives-whydah","Mahi country → Whydah · captives sold into the Atlantic trade, forced",["fon-dahomey"]],
       ["luba-people","luba-captives-ujiji","Luba heartland → Ujiji · captives sold across Lake Tanganyika, forced",["swahili-coastal-communities"]],
       ["hula","hula-pla-coast-settlements","Great Popo → Glehue and Jakin · Hula settlement along the coast east of Popo, undated (Law)",[]],
       ["gun","gun-refugee-states-1720s","Allada → Aklon (Porto-Novo) · royal refugees after Dahomey’s conquest of 1724 (Law)",["aja"]],
@@ -85040,6 +85814,13 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ["aja","allada-fall-1724","Allada → Whydah · about 3,000 refugees after the Dahomian conquest of 1724 (Law)",["fon-dahomey"]]
     ],
     "connection": [
+      ["dagomba","dagomba-raids-bassar","Dagomba → Bassar district · slave raiding by Dagomba forces, nineteenth century",["bassar"]],
+      ["kotoko","kotoko-borno-tribute-slaves","Kotoko states → Borno · skins, ivory and slaves in tribute and trade, sixteenth century",["kanuri"]],
+      ["wandala","wandala-borno-tribute-slaves","Mandara → Borno · iron and slaves in tribute and trade, sixteenth century",["kanuri"]],
+      ["barma","barma-borno-tribute-slaves","Bagirmi → Borno · skins, ivory and slaves in tribute and trade, sixteenth century",["kanuri"]],
+      ["efik","efik-calabar-cross-river-captives","Ibibio country → Calabar · captives sold to Efik merchants, seventeenth to nineteenth centuries",["ibibio"]],
+      ["jukun","jukun-hausa-southern-campaigns","Kano → Kwararafa · Hausa campaigns, fourteenth to sixteenth centuries",["hausa"]],
+      ["bassar","bassar-dagomba-tyokossi-raiders","Dagomba → Bassar district · slave raiding by Dagomba and Tyokossi forces, nineteenth century",["dagomba"]],
       ["nafusa-amazigh","saharan-captive-trade-north-africa","Kanem and Jebel Nefusa · the Ijnawun, a Black Ibadi community whose shaykh spoke the language of Kanem · possible origin (Levtzion), not demonstrated descent",["kanembu"]],
       ["nyankore","hinda-dynasties-from-karagwe","Karagwe → Nkore · Hinda dynastic tradition of origin, not a population movement",[]],
       ["lozi","lozi-kololo-language","Kololo → Bulozi · the Lozi adopt the Kololo language after conquest, language not descent",["basotho"]],
@@ -98909,6 +99690,28 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
               "supports": "English and French ships on the Loango coast from 1660–1665; the slave trade, initially favoured by the troubles in Kongo, developed essentially through purchase; Vili caravans supplied far more captives than prisoners of war."
             }
           ]
+        },
+        {
+          "id": "vili-buyers-yaka-captives",
+          "label": "Vili traders buy captives from the Yaka conquests",
+          "date": "Late 18th–19th century CE",
+          "place": "Loango coast · home area of the Vili traders",
+          "center": [
+            11.84,
+            -4.65
+          ],
+          "mapLabel": "Vili traders and Yaka captives",
+          "summary": "Vansina writes that large numbers of captives from the Yaka conquests east toward the Kwilu were sold to Zombo, Soso and Vili traders, the Imbangala and passing caravans.",
+          "note": "One source (Vansina); not cross-verified. Vansina names the Vili among the buyers but does not say where they took the captives, so no line is drawn. The captives were not Vili; buying captives is not evidence of population change among the Vili.",
+          "sources": [
+            [
+              "J. Vansina, based on a contribution by T. Obenga · UNESCO General History of Africa V, p. 587",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=614"
+            ]
+          ],
+          "atlasEntry": "yaka-raids-kwilu-flight",
+          "atlasEra": "modern",
+          "atlasYear": 1800
         }
       ]
     },
@@ -100903,21 +101706,60 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
             10.71
           ],
           "mapLabel": "Refuge from slave raiding in the Tongo Hills",
-          "summary": "Talensi histories recall people sheltering among the rocks and caves of the Tongo Hills during slave raids. The hills were already home to communities and ancestral shrines. The same landscape later sheltered people resisting British expansion.",
+          "summary": "Talensi histories recall people sheltering among the rocks and caves of the Tongo Hills during slave raids. The hills were already home to communities and ancestral shrines. The same landscape later sheltered people resisting British expansion. Agamba records how people took refuge in the Tengzug cave while the men shot at raiders from the rocks. He credits the Zabarma under Babatu with the slave raiding of the later nineteenth century in the north-east, though his Talensi account does not name the raiders of Tongo.",
           "sources": [
             [
               "Ghana · Tenzug, Tallensi settlements",
               "https://whc.unesco.org/en/tentativelists/1392/"
             ],
             [
-              "University of California · Northern Ghana oral histories and landscape",
-              "https://escholarship.org/content/qt53f1j6qm/qt53f1j6qm.pdf?t=mnq1mn#page=26"
+              "Joachim Jack Agamba · Beyond Elmina: the slave trade in northern Ghana, Ufahamu 32 (2006), p. 63",
+              "https://escholarship.org/content/qt53f1j6qm/qt53f1j6qm.pdf#page=26"
+            ],
+            [
+              "Joachim Jack Agamba · Beyond Elmina: the slave trade in northern Ghana, Ufahamu 32 (2006), pp. 43–44",
+              "https://escholarship.org/content/qt53f1j6qm/qt53f1j6qm.pdf#page=6"
             ]
           ],
           "atlasEntry": "tongo-hills-raiding-refuge",
           "atlasEra": "modern",
           "atlasYear": 1885,
-          "note": "The marker locates the hills where oral histories place the refuge."
+          "note": "The marker locates the hills where oral histories place the refuge. The raiders are attributed regionally, not from a Tongo account."
+        },
+        {
+          "id": "talensi-captives-salaga",
+          "label": "Captives taken toward the Salaga market",
+          "date": "Later 19th century CE · regional attribution",
+          "place": "Tongo Hills → Salaga (schematic)",
+          "center": [
+            -0.8,
+            10.71
+          ],
+          "mapLabel": "Captives taken toward the Salaga market",
+          "summary": "Agamba writes that the Zabarma, who stayed in Grunshi country after a failed Dagomba campaign of 1856, set up local slave markets that supplied Salaga, the great market of the north. Under Babatu they controlled most of the present Upper East, where the Tongo Hills lie. A Builsa informant told him that people captured in his area were taken to Salaga.",
+          "note": "From one journal article (Agamba 2006), drawing on Holden (1965) and oral interviews; not cross-verified. Agamba does not trace captives from this community, so the line is tentative. Numbers are not known. Raiding and enslavement are not evidence of population replacement, and none is implied.",
+          "sources": [
+            [
+              "Joachim Jack Agamba · Beyond Elmina: the slave trade in northern Ghana, Ufahamu 32 (2006), pp. 43–44",
+              "https://escholarship.org/content/qt53f1j6qm/qt53f1j6qm.pdf#page=6"
+            ],
+            [
+              "Joachim Jack Agamba · Beyond Elmina: the slave trade in northern Ghana, Ufahamu 32 (2006), p. 47",
+              "https://escholarship.org/content/qt53f1j6qm/qt53f1j6qm.pdf#page=10"
+            ]
+          ],
+          "atlasEntry": "tongo-hills-raiding-refuge",
+          "atlasEra": "modern",
+          "atlasYear": 1885,
+          "destination": "Salaga",
+          "destinationCenter": [
+            -0.52,
+            8.55
+          ],
+          "destinationLabel": "Salaga (slave market)",
+          "migrationForced": true,
+          "migrationTentative": true,
+          "migrationLabel": "Talensi country → Salaga · captives, forced (tentative)"
         }
       ],
       "context": [
@@ -108059,6 +108901,45 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "atlasEntry": "dahomey-mahi-invasions-1820s",
           "atlasEra": "modern",
           "atlasYear": 1825
+        },
+        {
+          "id": "mahi-captives-whydah",
+          "label": "Mahi captives sold at Whydah",
+          "date": "Mid-18th century CE · 1750 list",
+          "place": "Mahi country → Abomey → Whydah (schematic)",
+          "center": [
+            2.15,
+            7.78
+          ],
+          "mapLabel": "Mahi captives sold at Whydah",
+          "summary": "Law writes that in the mid-eighteenth century the Mahi and the Nago were the main victims of Dahomian slave raids, and a 1750 list of the nationalities sold at Whydah, Dahomey’s port since 1727, names the Mahi. Captives taken in these raids were sold to European traders for the Atlantic crossing.",
+          "note": "From one academic book (Law), drawing on a contemporary list; not cross-verified. Numbers are not given. The line passes Abomey schematically. Enslavement is kept distinct from settlement: Mahi communities continued in their own country, and no population replacement is implied.",
+          "sources": [
+            [
+              "Robin Law · The Slave Coast of West Africa, 1550–1750 (Clarendon Press, 1991), p. 190",
+              "https://archive.org/details/slavecoastofwestafrica"
+            ]
+          ],
+          "atlasEntry": "mahi-dahomey-wars",
+          "atlasEra": "modern",
+          "atlasYear": 1750,
+          "destination": "Whydah",
+          "destinationCenter": [
+            2.08,
+            6.36
+          ],
+          "destinationLabel": "Whydah (Atlantic sale)",
+          "migrationWaypoints": [
+            [
+              1.99,
+              7.18
+            ]
+          ],
+          "migrationWaypointLabels": [
+            "Abomey"
+          ],
+          "migrationForced": true,
+          "migrationLabel": "Mahi country → Whydah · captives sold into the Atlantic trade, forced"
         }
       ],
       "context": [
@@ -114264,7 +115145,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
             10.99
           ],
           "mapLabel": "Gwollu’s defenses against slave raiding",
-          "summary": "Sisala communities at Gwollu used earth walls and other defenses during a period of nineteenth-century slave raiding. Archaeological research treats the walls as evidence of cooperation, defense and changing settlement patterns. Nearby hilltop sites offered other forms of refuge.",
+          "summary": "Sisala communities at Gwollu used earth walls and other defenses during a period of nineteenth-century slave raiding. Archaeological research treats the walls as evidence of cooperation, defense and changing settlement patterns. Nearby hilltop sites offered other forms of refuge. Agamba writes that chief Tengie commissioned an inner wall and then an outer wall to protect the water sources, and that warriors behind the inner wall shot at raiders who climbed the outer one. He lists the Sisala among the peoples raided in the later nineteenth century and names Babatu’s Zabarma and Samori as the raiding powers in the Upper West, without saying which attacked Gwollu.",
           "note": "The date marks the broader period in which the defenses were used.",
           "sources": [
             [
@@ -114274,11 +115155,54 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
             [
               "Edmund Saboro · The Burden of Memory",
               "https://jpanafrican.org/docs/vol9no4/JuneJuly-8-Saboro.pdf#page=12"
+            ],
+            [
+              "Joachim Jack Agamba · Beyond Elmina: the slave trade in northern Ghana, Ufahamu 32 (2006), pp. 60–61",
+              "https://escholarship.org/content/qt53f1j6qm/qt53f1j6qm.pdf#page=23"
+            ],
+            [
+              "Joachim Jack Agamba · Beyond Elmina: the slave trade in northern Ghana, Ufahamu 32 (2006), pp. 43–44",
+              "https://escholarship.org/content/qt53f1j6qm/qt53f1j6qm.pdf#page=6"
             ]
           ],
           "atlasEntry": "gwollu-defensive-walls",
           "atlasEra": "modern",
           "atlasYear": 1880
+        },
+        {
+          "id": "sisala-captives-salaga",
+          "label": "Captives taken toward the Salaga market",
+          "date": "Later 19th century CE · regional attribution",
+          "place": "Gwollu → Salaga (schematic)",
+          "center": [
+            -2.37,
+            10.99
+          ],
+          "mapLabel": "Captives taken toward the Salaga market",
+          "summary": "Agamba lists the Sisala among the peoples of the north-west raided in the later nineteenth century and grouped by outsiders as “Gurunsi”. He writes that Zabarma slave markets in Grunshi country supplied Salaga, and that Babatu’s Zabarma and Samori were the powers raiding in the Upper West. Gwollu’s walls held, but the wider Sisala country was a raiding ground.",
+          "note": "From one journal article (Agamba 2006), drawing on Holden (1965) and oral interviews; not cross-verified. Agamba does not trace captives from this community, so the line is tentative. Numbers are not known. Raiding and enslavement are not evidence of population replacement, and none is implied.",
+          "sources": [
+            [
+              "Joachim Jack Agamba · Beyond Elmina: the slave trade in northern Ghana, Ufahamu 32 (2006), pp. 43–44",
+              "https://escholarship.org/content/qt53f1j6qm/qt53f1j6qm.pdf#page=6"
+            ],
+            [
+              "Joachim Jack Agamba · Beyond Elmina: the slave trade in northern Ghana, Ufahamu 32 (2006), p. 47",
+              "https://escholarship.org/content/qt53f1j6qm/qt53f1j6qm.pdf#page=10"
+            ]
+          ],
+          "atlasEntry": "gwollu-defensive-walls",
+          "atlasEra": "modern",
+          "atlasYear": 1880,
+          "destination": "Salaga",
+          "destinationCenter": [
+            -0.52,
+            8.55
+          ],
+          "destinationLabel": "Salaga (slave market)",
+          "migrationForced": true,
+          "migrationTentative": true,
+          "migrationLabel": "Sisala country → Salaga · captives, forced (tentative)"
         }
       ]
     },
@@ -116739,6 +117663,39 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "atlasEntry": "wandala-kerawa-refuge",
           "atlasEra": "kingdoms",
           "atlasYear": 1570
+        },
+        {
+          "id": "wandala-borno-tribute-slaves",
+          "label": "Iron and slaves for Borno, then war with Idris Alawoma",
+          "date": "16th century CE",
+          "place": "Mandara → Borno (schematic)",
+          "center": [
+            13.92,
+            11.18
+          ],
+          "mapLabel": "Mandara and Borno",
+          "summary": "Barkindo writes that Borno drew iron and slaves from Mandara, one of the small kingdoms on its southern border. Late in Idris Alawoma’s reign Mandara abandoned its agreements with him, and Alawoma led several expeditions against it, most of them unsuccessful.",
+          "note": "One source (Barkindo); not cross-verified. He describes tribute and trade between rulers and does not say how Mandara obtained the slaves or who they were; the slaves are not assumed to have been Wandala. The line is schematic.",
+          "sources": [
+            [
+              "B. M. Barkindo · Kānem-Borno: its relations with the Mediterranean Sea, Bagirmi and other states in the Chad basin, UNESCO General History of Africa V, p. 494",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=521"
+            ],
+            [
+              "B. M. Barkindo · Kānem-Borno: its relations with the Mediterranean Sea, Bagirmi and other states in the Chad basin, UNESCO General History of Africa V, p. 499",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=526"
+            ]
+          ],
+          "atlasEntry": "borno-southern-satellites",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1580,
+          "destination": "Borno",
+          "destinationCenter": [
+            12.227,
+            13.047
+          ],
+          "destinationLabel": "Birni Ngazargamu (Borno)",
+          "connectionDirection": "forward"
         }
       ]
     },
@@ -117229,6 +118186,39 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
               ]
             }
           ]
+        },
+        {
+          "id": "barma-borno-tribute-slaves",
+          "label": "Skins, ivory and slaves sent to Borno",
+          "date": "16th century CE",
+          "place": "Bagirmi → Borno (schematic)",
+          "center": [
+            16.667,
+            11.55
+          ],
+          "mapLabel": "Bagirmi and Borno",
+          "summary": "Barkindo writes that Borno drew skins, ivory and slaves from the Kotoko and Bagirmi, two of the small kingdoms on its southern border by the early 1500s. Later ʿAbdullah b. Lubetko of Bagirmi turned against Borno, and Idris Alawoma is said to have been assassinated by a Gamergu while campaigning against him.",
+          "note": "One source (Barkindo); not cross-verified. He describes tribute and trade between rulers and does not say how Bagirmi obtained the slaves or who they were; the slaves are not assumed to have been Barma. The line is schematic.",
+          "sources": [
+            [
+              "B. M. Barkindo · Kānem-Borno: its relations with the Mediterranean Sea, Bagirmi and other states in the Chad basin, UNESCO General History of Africa V, p. 494",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=521"
+            ],
+            [
+              "B. M. Barkindo · Kānem-Borno: its relations with the Mediterranean Sea, Bagirmi and other states in the Chad basin, UNESCO General History of Africa V, p. 504",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=531"
+            ]
+          ],
+          "atlasEntry": "borno-southern-satellites",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1580,
+          "destination": "Borno",
+          "destinationCenter": [
+            12.227,
+            13.047
+          ],
+          "destinationLabel": "Birni Ngazargamu (Borno)",
+          "connectionDirection": "forward"
         }
       ],
       "context": [
@@ -117435,6 +118425,39 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
               ]
             }
           ]
+        },
+        {
+          "id": "kotoko-borno-tribute-slaves",
+          "label": "Skins, ivory and slaves sent to Borno",
+          "date": "16th century CE",
+          "place": "Kotoko states → Borno (schematic)",
+          "center": [
+            14.99,
+            11.56
+          ],
+          "mapLabel": "Kotoko states and Borno",
+          "summary": "Barkindo writes that the Kotoko states were among the small kingdoms on Borno’s southern border by the early 1500s, and that Borno drew skins, ivory and slaves from the Kotoko and Bagirmi. The Sefuwa more often sought peaceful relations, encouraging these states to trade with Borno, and the states absorbed much of Borno’s culture.",
+          "note": "One source (Barkindo); not cross-verified. He describes tribute and trade between rulers, not Borno raids, and does not say how the Kotoko states obtained the slaves or who they were; the slaves are not assumed to have been Kotoko. The line is schematic.",
+          "sources": [
+            [
+              "B. M. Barkindo · Kānem-Borno: its relations with the Mediterranean Sea, Bagirmi and other states in the Chad basin, UNESCO General History of Africa V, p. 494",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=521"
+            ],
+            [
+              "B. M. Barkindo · Kānem-Borno: its relations with the Mediterranean Sea, Bagirmi and other states in the Chad basin, UNESCO General History of Africa V, p. 499",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=526"
+            ]
+          ],
+          "atlasEntry": "borno-southern-satellites",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1580,
+          "destination": "Borno",
+          "destinationCenter": [
+            12.227,
+            13.047
+          ],
+          "destinationLabel": "Birni Ngazargamu (Borno)",
+          "connectionDirection": "forward"
         }
       ],
       "eraHighlights": [
@@ -122775,6 +123798,35 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "atlasEntry": "calabar-scottish-mission-1846",
           "atlasYear": 1846,
           "atlasEra": "modern"
+        },
+        {
+          "id": "efik-calabar-cross-river-captives",
+          "label": "Captives from Ibibio country sold at Calabar",
+          "date": "17th–19th century CE",
+          "place": "Ibibio country → Calabar (schematic)",
+          "center": [
+            8.32,
+            4.97
+          ],
+          "mapLabel": "Ibibio captives sold at Calabar",
+          "summary": "Alagoa counts Ibibio country among the main areas raided for captives, and writes that most people sold at Calabar were Ibibio or came from other Cross River groups and neighbouring Cameroon.",
+          "note": "One author (Alagoa); not cross-verified. Alagoa does not say who carried out the raids, so the line is a trade connection, not a raid line. The line is schematic and numbers are not known.",
+          "sources": [
+            [
+              "E. J. Alagoa · Les Fon et les Yoruba, du delta du Niger au Cameroun, UNESCO Histoire générale de l’Afrique V (French ed.), p. 500",
+              "https://bokundoli.org/wp-content/uploads/2021/12/T5-18.pdf#page=18"
+            ]
+          ],
+          "atlasEntry": "ibibio-cross-river-communities",
+          "atlasEra": "modern",
+          "atlasYear": 1750,
+          "destination": "Ibibio country",
+          "destinationCenter": [
+            7.9,
+            5
+          ],
+          "destinationLabel": "Ibibio country (approximate)",
+          "connectionDirection": "reverse"
         }
       ],
       "aliases": [
@@ -127582,6 +128634,36 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "atlasEra": "modern",
           "atlasYear": 1850,
           "note": "The archaeological evidence is regional. Individual routes remain uncertain."
+        },
+        {
+          "id": "bassar-dagomba-tyokossi-raiders",
+          "label": "Raiders from Dagomba and the Tyokossi",
+          "date": "19th century CE · broad regional context",
+          "place": "Yendi (Dagomba) → Bassar district (schematic)",
+          "center": [
+            0.78,
+            9.25
+          ],
+          "mapLabel": "Raiders from Dagomba and the Tyokossi",
+          "summary": "The Bassar case study attributes nineteenth-century slave raiding in the district to Dagomba and Tyokossi forces. The line runs from Yendi, the Dagomba capital, as a reference point; the Tyokossi (Anufo), whose centre was Sansanné-Mango to the north, have no profile in the atlas and are shown on the record’s map.",
+          "note": "The source attributes the raids to the two powers without tracing particular raids or saying where Bassar captives were taken. Yendi and Sansanné-Mango are reference points. Raiding and the abandonment of sites are not evidence of population replacement, and none is implied.",
+          "sources": [
+            [
+              "Historical Archaeology in Sub-Saharan Africa · Bassar case study",
+              "https://cur.ac.rw/mis/main/library/documents/book_file/digital-62722b69f17d28.83858061.pdf#page=567"
+            ]
+          ],
+          "atlasEntry": "bassar-raiding-settlement-change",
+          "atlasEra": "modern",
+          "atlasYear": 1850,
+          "destination": "Yendi",
+          "destinationCenter": [
+            -0.01,
+            9.44
+          ],
+          "destinationLabel": "Yendi (Dagomba) · raiders’ reference point",
+          "connectionDirection": "reverse",
+          "raidConnection": true
         }
       ],
       "context": [
@@ -138388,6 +139470,28 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           ],
           "tradeOriginLabel": "Lunda (from about 1680)",
           "tradeDirection": true
+        },
+        {
+          "id": "imbangala-buyers-yaka-captives",
+          "label": "Imbangala buyers of captives from the Yaka conquests",
+          "date": "Late 18th–19th century CE",
+          "place": "Kasanje · home area of the Imbangala buyers",
+          "center": [
+            17.4,
+            -9.5
+          ],
+          "mapLabel": "Imbangala and Yaka captives",
+          "summary": "Vansina writes that large numbers of captives from the Yaka conquests east toward the Kwilu were sold to Zombo, Soso and Vili traders, the Imbangala and passing caravans.",
+          "note": "One source (Vansina); not cross-verified. Vansina names the Imbangala among the buyers but does not say where the captives were taken, so no line is drawn.",
+          "sources": [
+            [
+              "J. Vansina, based on a contribution by T. Obenga · UNESCO General History of Africa V, p. 587",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=614"
+            ]
+          ],
+          "atlasEntry": "yaka-raids-kwilu-flight",
+          "atlasEra": "modern",
+          "atlasYear": 1800
         }
       ],
       "context": [
@@ -167740,12 +168844,16 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
             9.44
           ],
           "mapLabel": "Dagbon and Asante trade and tribute debate",
-          "summary": "Dagbon and Asante exchanged goods and enslaved people. Some accounts describe remittances as imposed tribute. A historical reassessment questions the reported invasions and whether the transfers around 1770 represented tribute, trade or debt.",
-          "note": "Dagbon’s tributary status is disputed. The range represents historical episodes discussed in this debate.",
+          "summary": "Dagbon and Asante exchanged goods and enslaved people. Some accounts describe remittances as imposed tribute. A historical reassessment questions the reported invasions and whether the transfers around 1770 represented tribute, trade or debt. Agamba, following Holden (1965), gives the older account: Asante invaded Dagomba in 1744 and demanded slaves as tribute, and Dagomba chiefs, who bore the responsibility, met the demand by raiding the less well-armed segmentary peoples of the region. The reassessment above questions both the invasion and the tribute.",
+          "note": "Dagbon’s tributary status is disputed. The range represents historical episodes discussed in this debate. Agamba’s account and the reassessment disagree; neither is preferred here.",
           "sources": [
             [
               "A View From the Periphery - Asante-Dagbamba Relations",
               "https://songsofafaajura.com/wp-content/uploads/2020/02/Haas-A-View-from-the-Periphery.pdf#page=1"
+            ],
+            [
+              "Joachim Jack Agamba · Beyond Elmina: the slave trade in northern Ghana, Ufahamu 32 (2006), p. 42",
+              "https://escholarship.org/content/qt53f1j6qm/qt53f1j6qm.pdf#page=5"
             ]
           ],
           "atlasEntry": "dagbon-asante-exchange",
@@ -167777,6 +168885,58 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "atlasEntry": "gonja-dagomba-wars",
           "atlasYear": 1713,
           "atlasEra": "modern"
+        },
+        {
+          "id": "dagomba-zabarma-mercenaries",
+          "label": "Zabarma mercenaries in Dagomba slave raiding",
+          "date": "Mid-19th century CE · campaign of 1856",
+          "place": "Yendi and the Grunshi country to the north-west",
+          "center": [
+            -0.01,
+            9.44
+          ],
+          "mapLabel": "Zabarma mercenaries in Dagomba slave raiding",
+          "summary": "Agamba writes that Dagomba chiefs, not used to raiding for captives to sell, recruited Zabarma horsemen, immigrants escaping the wars of the Fulani jihad, as mercenaries in their slave-raiding expeditions. After one such campaign failed in 1856, the Zabarma stayed in Grunshi country, hired themselves out to local chiefs, and soon raided and sold captives on their own account, under leaders including Babatu. Their slave markets in Grunshi country supplied Salaga.",
+          "note": "From one journal article (Agamba 2006), drawing on Holden (1965) and Tamakloe (1931); not cross-verified. The 1856 campaign is not located, so no line is drawn.",
+          "sources": [
+            [
+              "Joachim Jack Agamba · Beyond Elmina: the slave trade in northern Ghana, Ufahamu 32 (2006), pp. 43–44",
+              "https://escholarship.org/content/qt53f1j6qm/qt53f1j6qm.pdf#page=6"
+            ]
+          ],
+          "atlasEntry": "tongo-hills-raiding-refuge",
+          "atlasEra": "modern",
+          "atlasYear": 1856
+        },
+        {
+          "id": "dagomba-raids-bassar",
+          "label": "Dagomba raiding in the Bassar district",
+          "date": "19th century CE · broad regional context",
+          "place": "Yendi → Bassar district, northern Togo (schematic)",
+          "center": [
+            -0.01,
+            9.44
+          ],
+          "mapLabel": "Dagomba raiding in the Bassar district",
+          "summary": "The Bassar case study attributes nineteenth-century slave raiding in the Bassar district, east of Dagbon, to Dagomba and Tyokossi forces. Archaeologists link the raiding to the abandonment of some habitation and iron-smelting sites and to the later concentration of settlements near mountains that offered refuge.",
+          "note": "The source does not trace particular raids or say where captives were taken. Yendi is a reference point for Dagomba; the line is schematic.",
+          "sources": [
+            [
+              "Historical Archaeology in Sub-Saharan Africa · Bassar case study",
+              "https://cur.ac.rw/mis/main/library/documents/book_file/digital-62722b69f17d28.83858061.pdf#page=567"
+            ]
+          ],
+          "atlasEntry": "bassar-raiding-settlement-change",
+          "atlasEra": "modern",
+          "atlasYear": 1850,
+          "destination": "Bassar district",
+          "destinationCenter": [
+            0.78,
+            9.25
+          ],
+          "destinationLabel": "Bassar district · raided",
+          "raidConnection": true,
+          "connectionDirection": "forward"
         }
       ],
       "languageFamily": "gur",
@@ -168174,6 +169334,35 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "destinationLabel": "Muri emirate (approximate reference point)",
           "migrationForced": true,
           "migrationLabel": "Tribute of captives, mostly Tiv, from Wukari to Muri (Baikie, 1854)"
+        },
+        {
+          "id": "jukun-hausa-southern-campaigns",
+          "label": "Hausa campaigns against Kwararafa",
+          "date": "14th–16th century CE",
+          "place": "Kano → Kwararafa (schematic)",
+          "center": [
+            9.78,
+            7.87
+          ],
+          "mapLabel": "Hausa campaigns against Kwararafa",
+          "summary": "Adamu writes that in the fourteenth century the armies of Kano, Katsina and Zaria attacked peoples in the lands south of Hausaland, among them the Kudawa, Warjawa and Kwararafa (Jukun), and that the campaigns intensified in the fifteenth and sixteenth centuries. Kano and Zazzau also raided these lands for slaves.",
+          "note": "One source (Adamu); not cross-verified. Adamu names Kwararafa among the peoples attacked but does not say that the slave raids took Jukun captives in particular, so the line is drawn as a campaign connection, not a raid line. Kwararafa also fought Kano later; see the Kwararafa–Kano wars.",
+          "sources": [
+            [
+              "M. Adamu · The Hausa and their neighbours in the central Sudan, UNESCO General History of Africa IV, pp. 288–289",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=312"
+            ]
+          ],
+          "atlasEntry": "hausa-bauchi-southward",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1400,
+          "destination": "Kano",
+          "destinationCenter": [
+            8.52,
+            12
+          ],
+          "destinationLabel": "Kano · reference point",
+          "connectionDirection": "reverse"
         }
       ],
       "context": [
@@ -174773,13 +175962,17 @@ function appendSlaveRaidKey(legend, records) {
   key.prepend(make('i','','trade-legend religion-route-key slave-raid'));
   legend.append(key);
   const raid = records.find(record=>record?.id===selected)?.demographicRoute;
-  if (!raid?.slaveRaid) return;
+  if (raid?.slaveRaid) appendCaptiveKey(legend, raid);
+}
+
+function appendCaptiveKey(legend, raid) {
+  if (!raid || legend.querySelector('.raided-key,.captive-destination-key')) return;
   if (raid.raidedFrom?.length) {
-    const raided = make('small','Raided community or polity (approximate location)');
+    const raided = make('small',raid.originKey ?? 'Raided community or polity (approximate location)');
     raided.prepend(make('i','','raided-key'));
     legend.append(raided);
   }
-  if (raid.captiveRoute) {
+  if (raid.captiveRoute || raid.captiveRoutes?.length) {
     const route = make('small','Where captives were taken (forced, schematic)');
     route.prepend(make('i','','trade-legend migration-key forced captive-key'));
     legend.append(route);
@@ -174800,6 +175993,7 @@ function appendLayerLegend(legend, active = []) {
     legend.append(key);
   }
   appendSlaveRaidKey(legend, visibleInfluenceRoutes(active));
+  appendCaptiveKey(legend, active.find(entry=>entry.id===selected)?.captiveLayers);
   if (visibleAncestryLinks(active).length) {
     const key = make('small','Shared ancestry from ancient DNA · schematic link, no direction (Migration routes layer)');
     key.prepend(make('i','','trade-legend religion-route-key ancestry'));
@@ -175455,7 +176649,7 @@ function appendEvidenceDetails(container,entry,chapter) {
     container.append(make('p','Slave raid · '+(raid.slaveRaidNote || 'The sources describe this campaign as taking captives.'),'slave-raid-note'));
     if (raid.raidedFrom?.length) container.append(make('p','Raided · '+raid.raidedFrom.map(target=>target.label).join('; '),'slave-raid-note'));
     if (raid.captiveNote) container.append(make('p','Where captives went · '+raid.captiveNote,'slave-raid-note'));
-  }
+  } else if (entry?.captiveLayers?.captiveNote) container.append(make('p','Where captives came from and went · '+entry.captiveLayers.captiveNote,'slave-raid-note'));
   const details = make('details','');
   details.append(make('summary',classification ? 'Evidence · '+classification[0] : 'Evidence and review'));
   if (classification) details.append(make('p',classification[1],'muted'));
@@ -176546,9 +177740,9 @@ function renderProfile() {
     legend.append(red);
   }
   if (connection) {
-    const key = make('small',chapter.languageContact ? 'Language contact · shared words or ritual languages, not descent'
+    const key = make('small',chapter.raidConnection ? 'Red · slave raiding (schematic)' : chapter.languageContact ? 'Language contact · shared words or ritual languages, not descent'
       : chapter.destinationCenter ? 'Schematic relationship' : 'Ancestry or integration evidence near ' + chapter.mapLabel);
-    key.prepend(make('i','','trade-legend people-route-key connection' + (chapter.languageContact ? ' language' : '')));
+    key.prepend(make('i','','trade-legend people-route-key connection' + (chapter.languageContact ? ' language' : '') + (chapter.raidConnection ? ' raid' : '')));
     legend.append(key);
   }
   if (chapter.tradeStops?.length) {
@@ -176692,6 +177886,15 @@ function jumpToTimelineRecord(entry, year) {
   }
   selected = entry?.id;
   setYear(year);
+}
+
+// Open a record from the map at the year nearest the one in view, changing era when the
+// record lies outside the current one.
+function openRecordFromMap(entry) {
+  const year = Math.max(entry.start,Math.min(entry.end,currentYear()));
+  const target = timelineEra(entry,year);
+  if (target && target!==era) showEra(target.id);
+  jumpToTimelineRecord(entry,year);
 }
 
 // Trade records tied to a polity. Documented links come from the trade record's own
@@ -177562,20 +178765,48 @@ function drawDemographicRoute(markers, entry, open) {
 
 // For the selected slave raid: rings mark who was raided, squares and red arrows where the sources say captives were taken.
 function drawCaptiveLayers(markers, route) {
-  const labelAt = (x,y,text,dx,dy,centred = false)=>{
-    const label = svg('text',{class:'map-label raid-map-label',x:x+labelGap(dx),y:y+labelGap(dy),...(centred ? {'text-anchor':'middle'} : {})});
+  // Raid labels are tried at several positions and take the first that stays inside the map
+  // and clear of the other raid labels, so none is hidden behind another.
+  const frame = markers.ownerSVGElement?.getBoundingClientRect();
+  const placed = [...markers.querySelectorAll('.marker[aria-pressed="true"] .map-label')].map(label=>label.getBoundingClientRect()).filter(box=>box.width);
+  const overlaps = box=>placed.some(other=>box.left<other.right && box.right>other.left && box.top<other.bottom && box.bottom>other.top);
+  const labelAt = (parent,x,y,text,candidates)=>{
+    const label = svg('text',{class:'map-label raid-map-label'});
     label.textContent = text;
-    markers.append(label);
-    // Labels that would run off the right edge go on the left of their point.
-    const box = label.getBoundingClientRect(), frame = markers.ownerSVGElement?.getBoundingClientRect();
-    if (!centred && frame && box.width && box.right>frame.right-4) {
-      label.setAttribute('text-anchor','end');
-      label.setAttribute('x',x-labelGap(dx));
-    }
+    parent.append(label);
+    const place = ([dx,dy,anchor = 'start'])=>{
+      label.setAttribute('x',x+labelGap(dx));
+      label.setAttribute('y',y+labelGap(dy));
+      label.setAttribute('text-anchor',anchor);
+      return label.getBoundingClientRect();
+    };
+    label.dataset.spots = JSON.stringify(candidates.map(([dx,dy,anchor = 'start'])=>[x+labelGap(dx),y+labelGap(dy),anchor]));
+    let box;
+    const fits = candidates.find(candidate=>{
+      box = place(candidate);
+      return !box.width || (!overlaps(box) && (!frame || (box.left>frame.left+4 && box.right<frame.right-4)));
+    });
+    if (!fits) box = place(candidates[0]);
+    if (box.width) placed.push(box);
   };
-  const captive = route.captiveRoute;
-  const points = captive?.points.map(point=>mapPoint(...point)) ?? [];
-  if (captive && points.every(Boolean)) {
+  // A raided place or destination with its own atlas record opens that record; a people
+  // without a polity record opens its profile at the chapter on this record. Otherwise
+  // the click opens this record's card, which names the places and their sources.
+  const action = (label,target)=>{
+    const linked = target.entry && entries.find(item=>item.id===target.entry);
+    const person = !linked && target.profile && people.find(item=>item.id===target.profile);
+    const recordId = selected;
+    const open = linked ? ()=>openRecordFromMap(linked)
+      : person ? ()=>{
+        const chapter = person.chapters.findIndex(item=>item.atlasEntry===recordId);
+        openProfile(person,Math.max(0,chapter));
+      }
+      : undefined;
+    return mapRouteAction(markers,label+(linked ? ' · open “'+linked.name+'”' : person ? ' · open the '+person.name+' profile' : ''),open);
+  };
+  for (const captive of [route.captiveRoute,...(route.captiveRoutes ?? [])].filter(Boolean)) {
+  const points = captive.points.map(point=>mapPoint(...point));
+  if (points.every(Boolean)) {
     const [x,y] = points.at(-1);
     const [fromX,fromY] = points.at(-2);
     const distance = Math.hypot(x-fromX,y-fromY);
@@ -177589,24 +178820,29 @@ function drawCaptiveLayers(markers, route) {
       if (!name || !points[index]) continue;
       const [sx,sy] = points[index];
       markers.append(svg('circle',{cx:sx,cy:sy,r:3*mapPinScale(),class:'captive-destination'}));
-      labelAt(sx,sy,name,8,4);
+      labelAt(markers,sx,sy,name,[[8,4],[-8,4,'end'],[0,-9,'middle'],[0,17,'middle']]);
     }
   }
-  for (const target of route.raidedFrom ?? []) {
-    const point = mapPoint(...target.center);
-    if (!point) continue;
-    const [x,y] = point;
-    markers.append(svg('circle',{cx:x,cy:y,r:15*mapPinScale(),class:'raided-area','aria-hidden':'true'}));
-    // Centred below the ring, clear of the selected record's own label.
-    labelAt(x,y,'Raided · '+(target.mapLabel ?? target.label),0,32,true);
   }
   for (const place of route.captiveDestinations ?? []) {
     const point = mapPoint(...place.center);
     if (!point) continue;
     const [x,y] = point;
     const size = 9*mapPinScale();
-    markers.append(svg('rect',{x:x-size/2,y:y-size/2,width:size,height:size,class:'captive-destination','aria-hidden':'true'}));
-    labelAt(x,y,'Captives → '+(place.mapLabel ?? place.label),9,13);
+    const group = action('Where captives were sold or put to work · '+place.label,place);
+    group.append(svg('rect',{x:x-size/2,y:y-size/2,width:size,height:size,class:'captive-destination','aria-hidden':'true'}));
+    labelAt(markers,x,y,'Captives → '+(place.mapLabel ?? place.label),[[9,13],[-9,13,'end'],[9,-6],[-9,-6,'end'],[0,24,'middle']]);
+  }
+  for (const target of route.raidedFrom ?? []) {
+    const point = mapPoint(...target.center);
+    if (!point) continue;
+    const [x,y] = point;
+    const prefix = route.originPrefix ?? 'Raided · ';
+    const group = action(prefix+target.label,target);
+    group.append(svg('circle',{cx:x,cy:y,r:15*mapPinScale(),class:'raided-area','aria-hidden':'true'}));
+    // Below the ring first, clear of the selected record's own label.
+    labelAt(markers,x,y,prefix+(target.mapLabel ?? target.label),[[0,32,'middle'],[0,-23,'middle'],[19,5],[-19,5,'end'],
+      [0,54,'middle'],[0,-45,'middle'],[-10,54,'end'],[-10,-45,'end'],[10,54],[10,-45]]);
   }
 }
 
@@ -177794,14 +179030,16 @@ function drawHistoricalRiver(markers,entry) {
 }
 
 function drawComparisonRegions(markers, regions) {
-  for (const {label,center:[lon,lat],radius:[width,height],separate} of regions) {
+  for (const {label,center:[lon,lat],radius:[width,height],separate,record} of regions) {
     const points = Array.from({length:32},(_,index)=>{
       const angle = index*Math.PI/16;
       return mapPoint(lon+width*Math.cos(angle),lat+height*Math.sin(angle));
     });
     if (points.some(point=>!point)) continue;
-    markers.append(svg('polygon',{class:'comparison-region'+(separate ? ' separate' : ''),
-      points:points.map(point=>point.join(',')).join(' '),'aria-hidden':'true'}));
+    const area = svg('polygon',{class:'comparison-region'+(separate ? ' separate' : ''),
+      points:points.map(point=>point.join(',')).join(' '),'aria-hidden':'true'});
+    markers.append(area);
+    if (record) linkMapArea(area,record,label);
     const [x,y] = mapPoint(lon,lat);
     const text = svg('text',{class:'map-label comparison-region-label',x,y:y-labelGap(9),'text-anchor':'middle'});
     text.textContent = label;
@@ -179824,9 +181062,29 @@ function politicalPolygon(points,className,opacity,label) {
     opacity,tabindex:0,role:'img','aria-label':label});
 }
 
+// A shaded area opens the record it belongs to. Only on the timeline: in the people view
+// the areas stay as context, and a date comparison keeps its own records.
+function linkMapArea(area,recordId,label) {
+  if (peopleView || dateComparisonActive() || !entries.some(item=>item.id===recordId)) return;
+  area.dataset.areaRecord = recordId;
+  area.setAttribute('tabindex',0);
+  area.setAttribute('role','button');
+  area.removeAttribute('aria-hidden');
+  area.setAttribute('aria-label',label+' · open its record');
+}
+
+// Zones from a record's own footprint name it; a zone named after another polity with a
+// record of that exact name opens that record; any other zone opens its snapshot's record.
+function politicalZoneRecord(zone,snapshot) {
+  const [label,,,,ids] = zone;
+  const named = entries.find(item=>item.name===label.split(' · ')[0]);
+  return ids?.[0] ?? named?.id ?? snapshot.recordId ?? snapshot.id;
+}
+
 function drawPoliticalArea(markers,snapshot,opacity) {
   if (snapshot.zones) {
-    for (const [label,color,coordinates] of snapshot.zones) {
+    for (const zone of snapshot.zones) {
+      const [label,color,coordinates] = zone;
       const points = coordinates.map(([lon,lat])=>mapPoint(lon,lat));
       if (points.some(point=>!point)) continue;
       const className = snapshot.zoom ? 'political-area regional-influence' : 'political-area';
@@ -179834,6 +181092,7 @@ function drawPoliticalArea(markers,snapshot,opacity) {
       polygon.setAttribute('data-zone',label);
       polygon.style.setProperty('--political-color',color);
       markers.append(polygon);
+      linkMapArea(polygon,politicalZoneRecord(zone,snapshot),label);
     }
     return;
   }
@@ -179866,7 +181125,9 @@ function drawPoliticalArea(markers,snapshot,opacity) {
   const points = [...edge(1,corridor),...edge(-1,[...corridor].reverse())];
   if (points.some(point=>!point)) return;
   const className = snapshot.area==='egypt' ? 'political-area' : 'political-area kushite';
-  markers.append(politicalPolygon(points,className,opacity,snapshot.label));
+  const polygon = politicalPolygon(points,className,opacity,snapshot.label);
+  markers.append(polygon);
+  linkMapArea(polygon,snapshot.recordId ?? snapshot.id,snapshot.label);
 }
 
 function projectedPoliticalSites(snapshot) {
@@ -180406,18 +181667,48 @@ function placeMapLabels() {
   // Detail labels wait for a closer view once a few major labels are showing.
   const detailZoom = 1.5;
   let majorsPlaced = 0;
-  for (const {label,rect,priority,hits} of labels) {
-    if (priority===0 && zoom<detailZoom && majorsPlaced>=3) {
-      shown.set(label,false);
-      continue;
-    }
+  const fits = (rect,priority,hits)=>{
     const inView = rect.width>0 && rect.height>0 && rect.right>viewport.left &&
       rect.left<viewport.right && rect.bottom>viewport.top && rect.top<viewport.bottom;
     const fullyInView = rect.left>=viewport.left && rect.right<=viewport.right && rect.top>=viewport.top && rect.bottom<=viewport.bottom;
     const overlaps = placed.concat(oceanNames).some(other=>rect.left<other.right+4 && rect.right+4>other.left &&
       rect.top<other.bottom+3 && rect.bottom+3>other.top);
     // An ordinary label that would cover another site's pin stays hidden.
-    const show = inView && (priority===2 || (fullyInView && placed.length<limit && !overlaps && (priority>=1 || !hits)));
+    return inView && (priority===2 || (fullyInView && placed.length<limit && !overlaps && (priority>=1 || !hits)));
+  };
+  for (const item of labels) {
+    const {label,priority,hits} = item;
+    let {rect} = item;
+    if (priority===0 && zoom<detailZoom && majorsPlaced>=3) {
+      shown.set(label,false);
+      continue;
+    }
+    let show = fits(rect,priority,hits);
+    // Raid labels carry other positions around their place; try those before hiding one.
+    if (!show && label.dataset.spots) {
+      const original = ['x','y','text-anchor'].map(name=>label.getAttribute(name));
+      const move = ([x,y,anchor])=>{
+        label.setAttribute('x',x);
+        label.setAttribute('y',y);
+        label.setAttribute('text-anchor',anchor);
+        mapBoxes.delete(label);
+      };
+      // First look for a spot that also leaves other pins uncovered, then for any free spot.
+      const spots = JSON.parse(label.dataset.spots).filter(spot=>!spot.every((value,index)=>String(value)===original[index]));
+      for (const clearOfPins of [true,false]) {
+        for (const spot of spots) {
+          move(spot);
+          const next = measure(label);
+          if (fits(next,priority,hits) && (!clearOfPins || !pinHits(label.parentNode,next))) {
+            rect = next;
+            show = true;
+            break;
+          }
+        }
+        if (show) break;
+      }
+      if (!show) move(original);
+    }
     shown.set(label,show);
     if (show) placed.push(rect);
     if (show && priority===.5) majorsPlaced++;
@@ -180753,7 +182044,7 @@ function drawMapEntries() {
     const zones = historicalFootprints(active,politicalAreas);
     const mapEntries=timelineLayerMarkers(active,zones,politicalAreas).filter(entry=>!politicalIds.has(entry.id));
     if (zones.length) drawPoliticalArea(markers,{zones},1);
-    drawComparisonRegions(markers,visibleRegionalComparisons(active).flatMap(entry=>entry.comparisonRegions));
+    drawComparisonRegions(markers,visibleRegionalComparisons(active).flatMap(entry=>entry.comparisonRegions.map(region=>({...region,record:entry.id}))));
     for (const entry of active) {
       if (entry.historicalRiver && showsHistoricalRiver(entry)) drawHistoricalRiver(markers,entry);
     }
@@ -180794,6 +182085,7 @@ function drawMapEntries() {
     for (const route of visibleMigrationRoutes(active)) drawTimelineMigration(markers,route,route===selectedEntry,route===visibleSelection);
     if (selectedEntry?.culturalConnection) drawTimelineMigration(markers,selectedEntry,true,selectedEntry===visibleSelection,selectedEntry.culturalConnection);
     if (selectedEntry?.demographicRoute) drawDemographicRoute(markers,selectedEntry);
+    if (selectedEntry?.captiveLayers) drawCaptiveLayers(markers,selectedEntry.captiveLayers);
     if (selectedEntry?.possibleRoutes) drawPossibleRoutes(markers,selectedEntry);
     for (const entry of [...visibleAncestryLinks(active),...visibleInfluenceRoutes(active)]) {
       if (entry!==selectedEntry) drawDemographicRoute(markers,entry,()=>selectEntry(entry.id));
@@ -181872,7 +183164,7 @@ function drawPeopleOverviewLayers(markers, layers, selectedConnection = false) {
     const start = mapPoint(...chapter.center);
     if (!start) continue;
     const routeClass = 'people-overview-route people-connection outlined-route'
-      + (chapter.languageContact ? ' language-contact' : '') + (selectedConnection ? ' people-connection-selected' : '');
+      + (chapter.languageContact ? ' language-contact' : '') + (chapter.raidConnection ? ' raid-connection' : '') + (selectedConnection ? ' people-connection-selected' : '');
     if (!chapter.destinationCenter) {
       const linked = kind==='connection' && peopleConnectionRoute(chapter)?.map(point=>mapPoint(...point));
       if (linked && linked.every(Boolean)) {
@@ -181891,7 +183183,7 @@ function drawPeopleOverviewLayers(markers, layers, selectedConnection = false) {
     const direction = chapter.connectionDirection;
     const [from,to] = direction==='reverse' ? [end,start] : [start,end];
     const line = svg('line',{class:routeClass,x1:from[0],y1:from[1],x2:to[0],y2:to[1],'aria-hidden':'true'});
-    if (direction) line.setAttribute('marker-end','url(#connection-arrow)');
+    if (direction) line.setAttribute('marker-end',chapter.raidConnection ? 'url(#connection-arrow-raid)' : 'url(#connection-arrow)');
     appendRouteStroke(mapRouteAction(markers,routeLabel,act),line);
   }
 }
@@ -182604,6 +183896,39 @@ mapSvg.addEventListener('keydown',event=>{
   const box = route.getBBox(), point = box.width || box.height ? mapLonLat(box.x+box.width/2,box.y+box.height/2) : null;
   if (point) setTimeout(()=>mapPopupSelection() && openMapPopup(mapPopupSelection(),point),0);
 },true);
+{
+  let areaDown;
+  // Panning captures the pointer on the map, so the click lands on the map itself:
+  // remember which area the press began on.
+  mapSvg.addEventListener('pointerdown',event=>{
+    areaDown = {x:event.clientX,y:event.clientY,area:event.target.closest?.('[data-area-record]')};
+  },true);
+  const openArea = (area,point)=>{
+    const record = entries.find(item=>item.id===area.dataset.areaRecord);
+    if (!record) return;
+    if (eraOverview) selectEntry(record.id);
+    else openRecordFromMap(record);
+    if (point) setTimeout(()=>mapPopupSelection()===record.id && openMapPopup(record.id,point),0);
+  };
+  const lonLatAt = (x,y)=>{
+    const matrix = byId('markers').getScreenCTM();
+    const local = matrix && new DOMPoint(x,y).matrixTransform(matrix.inverse());
+    return local && mapLonLat(local.x,local.y);
+  };
+  mapSvg.addEventListener('click',event=>{
+    if (event.target.closest?.('.marker,.map-route-action,.pin-cluster,.batch-pin,.map-popup')) return;
+    const area = event.target.closest?.('[data-area-record]') ?? (event.target===mapSvg ? areaDown?.area : null);
+    if (!area?.isConnected || !areaDown || Math.hypot(event.clientX-areaDown.x,event.clientY-areaDown.y)>6) return;
+    openArea(area,lonLatAt(event.clientX,event.clientY));
+  });
+  mapSvg.addEventListener('keydown',event=>{
+    const area = event.target.closest?.('[data-area-record]');
+    if (!area || (event.key!=='Enter' && event.key!==' ')) return;
+    event.preventDefault();
+    const box = area.getBoundingClientRect();
+    openArea(area,lonLatAt(box.left+box.width/2,box.top+box.height/2));
+  });
+}
 byId('map-popup-close').addEventListener('click',()=>{
   const id = mapPopupEntry;
   closeMapPopup();
