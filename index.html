@@ -1138,6 +1138,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
 <label id="people-political-year-option" hidden>Influence year <input id="people-political-year" type="range" step="1"> <output id="people-political-date" for="people-political-year"></output></label>
 <label id="political-opacity-option" hidden>Political shading <input id="political-opacity" type="range" min="15" max="150" value="100"></label>
 <label><input type="checkbox" id="trade-routes"> Trade routes</label><label id="people-migration-option" hidden><input id="people-migration-layer" type="checkbox"> Migration routes</label>
+<label id="migration-kind-option" hidden>Show migrations <select id="migration-kind" aria-label="Filter migration routes"><option value="all">All migrations</option><option value="forced">Forced migrations only</option><option value="other">Other migration and settlement</option></select></label>
 <label id="people-connection-option" hidden><input id="people-connection-layer" type="checkbox"> Descent, integration &amp; language ties</label>
 <label id="people-influence-option" hidden><input id="people-influence-layer" type="checkbox"> Campaigns &amp; religious influence</label>
 <label id="prehistoric-routes-option" hidden><input id="prehistoric-routes" type="checkbox" checked> Prehistoric connections</label>
@@ -2949,6 +2950,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "sourceLabel": "David Wheat: The Uncertain Atlantic",
       "source": "https://cultureandhistory.revistas.csic.es/index.php/cultureandhistory/article/download/304/846/3079#page=3",
       "relatedTimeline": [
+        {
+          "entry": "sao-tome-slave-revolts",
+          "year": 1574
+        },
         {
           "entry": "sao-tome-early-portuguese-administration",
           "year": 1520
@@ -6344,8 +6349,8 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ],
       "region": "Forest between the Ofin and Pra rivers, Ghana · regional reference point",
       "period": "15th–17th centuries CE · historical model from oral traditions and documents",
-      "summary": "Ivor Wilks proposes that Akan political society grew out of forest estates. A founder (ɔberempɔn) cleared forest with unfree labour obtained through the gold trade, and the estate then had to attract free settlers, who came because of the pressure on arable land. Settlers obtained land by negotiating with the founder; membership of a matriclan gave no right to settle, so the settlers of one estate came from different matriclans. Their claims rested on heritable rights granted by the founder, and the matrilineages that arose were tied to particular tracts of land. In Wilks’s model the descendants of free settlers became citizens, those of the proprietors became the nobility, and the unfree labourers became the gyaasefo, the third main element of an oman. One tradition he cites tells how Adu Gyamfi, from Adansemanso, founded Aboforumu about 12 miles north-west of later Kumase and sold part of the estate to new settlers.",
-      "researchCaution": "Disputed interpretation. This is one historian’s model, built mainly from oral traditions and early European accounts, not from excavated estates. Wilks dates the shift from foraging to farming in this forest to the fifteenth to seventeenth centuries. Chouin and DeCorse (2010) dispute that chronology: radiocarbon dates from Akrokrowa and other earthworks show farming communities in the southern forest centuries earlier. Kea (1982) reports the model from Wilks and estimates that at least 10,000 enslaved people were brought into the Pra–Ofin basin between 1500 and 1550. The import of enslaved labour to the Gold Coast is cross-verified (see the record on Portuguese slave imports), but the claim that matriclans grew out of it remains Wilks’s alone. The model explains how lineages, land rights and offices were organized; it does not show where the settlers came from, so no migration is mapped. The dates are the model’s range and the pin is a regional reference.",
+      "summary": "Ivor Wilks proposes that Akan political society grew out of forest estates. A founder (ɔberempɔn) cleared forest with unfree labour obtained through the gold trade, and the estate then had to attract free settlers, who came because of the pressure on arable land. Settlers obtained land by negotiating with the founder; membership of a matriclan gave no right to settle, so the settlers of one estate came from different matriclans. Their claims rested on heritable rights granted by the founder, and the matrilineages that arose were tied to particular tracts of land. In Wilks’s model the descendants of free settlers became citizens, those of the proprietors became the nobility, and the unfree labourers became the gyaasefo, the third main element of an oman. Wilks argues that the open texture of the matriclan helped assimilate strangers, including the unfree labour drawn into the forest. From later times he cites Rattray: an Asante slave usually became an adopted member of the family, and the descendants intermarried so thoroughly with the owner’s kin “that only a few would know their origin.” Wilks concludes that no slave caste arose in forest Akan society, but says that exactly how the labour forces were absorbed into the matriclans remains a matter for speculation. One tradition he cites tells how Adu Gyamfi, from Adansemanso, founded Aboforumu about 12 miles north-west of later Kumase and sold part of the estate to new settlers.",
+      "researchCaution": "Disputed interpretation. This is one historian’s model, built mainly from oral traditions and early European accounts, not from excavated estates. Wilks dates the shift from foraging to farming in this forest to the fifteenth to seventeenth centuries. Chouin and DeCorse (2010) dispute that chronology: radiocarbon dates from Akrokrowa and other earthworks show farming communities in the southern forest centuries earlier. Kea (1982) reports the model from Wilks and estimates that at least 10,000 enslaved people were brought into the Pra–Ofin basin between 1500 and 1550. The import of enslaved labour to the Gold Coast is cross-verified (see the record on Portuguese slave imports), but the claim that matriclans grew out of it remains Wilks’s alone. Assimilation was not the same as freedom. Kea records “hereditary slaves” serving as soldiers in seventeenth-century Akwamu, and Ajayi notes that in many nineteenth-century African societies people of slave origin made up a quarter to a half of the population, though they rarely formed a distinct class. Some ancestors of later Akan communities may therefore have arrived as captives from elsewhere in Africa, but no source consulted measures their share of later Akan ancestry, and the atlas does not estimate it. The model explains how lineages, land rights and offices were organized; it does not show where the settlers came from, so no migration is mapped. The dates are the model’s range and the pin is a regional reference.",
       "sourceLabel": "I. Wilks · Forests of Gold (1993), pp. 41–42, 94, 97–99",
       "source": "https://search.worldcat.org/search?q=bn:0821411357",
       "peopleContext": [
@@ -6354,6 +6359,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         "adanse"
       ],
       "relatedTimeline": [
+        {
+          "entry": "gold-coast-gold-to-slave-exports",
+          "year": 1650
+        },
         {
           "entry": "akrokrowa-earthwork",
           "year": 800
@@ -6373,14 +6382,34 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ],
       "citations": [
         {
+          "title": "Settlements, Trade, and Polities in the Seventeenth-Century Gold Coast",
+          "author": "Ray A. Kea",
+          "publisher": "Johns Hopkins University Press",
+          "year": 1982,
+          "url": "https://search.worldcat.org/search?q=bn:0801823102",
+          "pages": "162",
+          "locator": "Chapter “The Sociopolitical and Military Order”",
+          "supports": "The Akwamu ruler’s right to the best slaves taken in war; “hereditary slaves” employed extensively as soldiers, around 1700."
+        },
+        {
+          "title": "Conclusion: Africa on the eve of the European conquest",
+          "author": "J. F. A. Ajayi",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1989,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_vi.pdf#page=810",
+          "pages": "783",
+          "locator": "Chapter 29 in UNESCO General History of Africa, vol. VI: Africa in the Nineteenth Century until the 1880s, ed. J. F. Ade Ajayi",
+          "supports": "Slave populations estimated at 25 to 50 per cent of the total in many parts of nineteenth-century Africa; examples of slave revolts; slave populations generally did not form a distinct class."
+        },
+        {
           "title": "Forests of Gold: Essays on the Akan and the Kingdom of Asante",
           "author": "Ivor Wilks",
           "publisher": "Ohio University Press",
           "year": 1993,
           "url": "https://search.worldcat.org/search?q=bn:0821411357",
-          "pages": "41–42, 94, 97–99",
+          "pages": "41–42, 80–81, 94, 97–99",
           "locator": "Chapter 2, Land, Labor, Gold, and the Forest Kingdom of Asante; Chapter 3, Founding the Political Kingdom",
-          "supports": "Forest farming and clearance in the fifteenth to seventeenth centuries with labour imported through the gold trade (pp. 41–42); the “big bang” theses (p. 94); estates attract free settlers; matrifiliation conferred no rights of settlement, so settlers of an estate belonged to different matriclans; matrilineages tied to tracts of land granted by the founder; descendants of free settlers became citizens and those of proprietors nobility; unfree labourers probably became the gyaasefo; the Adu Gyamfi and Aboforumu tradition (pp. 97–99)."
+          "supports": "Forest farming and clearance in the fifteenth to seventeenth centuries with labour imported through the gold trade (pp. 41–42); the “big bang” theses (p. 94); the matriclan as a means of assimilating strangers and unfree labour, Rattray on the descendants of slaves, and no slave caste in forest Akan society (pp. 80–81); estates attract free settlers; matrifiliation conferred no rights of settlement, so settlers of an estate belonged to different matriclans; matrilineages tied to tracts of land granted by the founder; descendants of free settlers became citizens and those of proprietors nobility; unfree labourers probably became the gyaasefo; the Adu Gyamfi and Aboforumu tradition (pp. 97–99)."
         },
         {
           "title": "Prelude to the Atlantic trade: new perspectives on southern Ghana’s pre-Atlantic history (800–1500)",
@@ -6766,6 +6795,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
     },
     {
       "id": "adanse-amanse-to-kwaman-migration",
+      "groups": [
+        "kingdoms",
+        "modern"
+      ],
       "evidenceClassification": "historical-tradition",
       "reviewStatus": "Pending",
       "name": "Wealthy families move north from Adanse–Amanse to Kwaman",
@@ -6780,7 +6813,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ],
       "region": "From the Adanse–Amanse area (Asantemanso) north to the Kwaman, Kwabre, Atwema and Sekyere districts around Kumase, Ghana · regional reference points",
       "period": "16th century to about the mid-17th century CE · traditions and estimates",
-      "summary": "Kea links large-scale forest clearance with the migration of prominent, wealthy (abirempon) families from the Adanse–Amanse area north to the Kwaman, Kwabre, Atwema and Sekyere districts, from the sixteenth century to about the middle of the seventeenth. Their wealth came mainly from trade. They travelled along the main routes; some settled near trading centres, others in sparsely inhabited areas, and they obtained land through warfare or by purchase from local rulers and landowners. Kea records that the site of Kumase cost 25,920 dambas in gold and that of Nsuta 24,830. Asante tradition, as Wilks presents it, tells this story for the Oyoko lineage, descended from Ankyewa Nyame of Asantemanso. Kwabia Amanfi moved his people from Asantemanso to farmland at Kokofu, a few miles away; when that land proved insufficient, his successor Oti Akenten bought a tract in Kwaman from its female owner, Adwowa Nkrawiri, for 30 peredwans (67.5 ounces) of gold. This was Kumase, a small estate among the towns of Tafo, Amakom, Kaase and Domaa, tributary to Denkyira. Wilks dates the Kwaman Purchase to around the middle of the seventeenth century.",
+      "summary": "Kea links large-scale forest clearance with the migration of prominent, wealthy (abirempon) families from the Adanse–Amanse area north to the Kwaman, Kwabre, Atwema and Sekyere districts, from the sixteenth century to about the middle of the seventeenth. Their wealth came mainly from trade. They travelled along the main routes; some settled near trading centres, others in sparsely inhabited areas, and they obtained land through warfare or by purchase from local rulers and landowners. Kea records that the site of Kumase cost 25,920 dambas in gold and that of Nsuta 24,830. Asante tradition, as Wilks presents it, tells this story for the Oyoko lineage, descended from Ankyewa Nyame of Asantemanso. Kwabia Amanfi moved his people from Asantemanso to farmland at Kokofu, a few miles away; when that land proved insufficient, his successor Oti Akenten bought a tract in Kwaman from its female owner, Adwowa Nkrawiri, for 30 peredwans (67.5 ounces) of gold. This was Kumase, a small estate among the towns of Tafo, Amakom, Kaase and Domaa, tributary to Denkyira. Wilks dates the Kwaman Purchase to around the middle of the seventeenth century. Both authors tie this expansion to purchased labour. Kea, following Wilks, writes that clearing the forest needed a large work force, recruited among slaves whom gold dealers bought from Dyula merchants and Portuguese factors, and that gold mining financed the first clearances; he estimates that no fewer than 10,000 slaves were brought into the Pra–Ofin basin between 1500 and 1550. Wilks argues that the emergence of the Asante kingdom at the end of the seventeenth century was predicated on this earlier agrarian transformation, which he holds could be effected only by importing labour from outside the forest. Kea attributes the emergence of Denkyira and Asante to the success of the abirempon families in the political and military contests that followed.",
       "researchCaution": "Historical tradition, cross-verified in two independent books: Kea (1982) and Wilks (1993) both describe families moving north from the Adanse–Amanse area and buying land in Kwaman. Both rely on Asante traditions recorded much later, and the dates are estimates: Kea gives the sixteenth to mid-seventeenth centuries, and Wilks places the Kwaman Purchase around the mid-seventeenth century. They give the price of the Kumase land in different units (25,920 dambas in Kea; 30 peredwans, or 67.5 ounces, in Wilks), and the atlas does not convert between them. This was the movement of particular lineages and their dependants, not the replacement of a population: land was bought from, or won from, existing owners, and Kumase lay among established towns. The dotted arrow joins the atlas’s regional reference points for Asantemanso and Kumase; Kokofu and the other destination districts are not mapped individually.",
       "sourceLabel": "R. A. Kea (1982), p. 90; I. Wilks (1993), pp. 65–66, 100–101, 109",
       "source": "https://search.worldcat.org/search?q=bn:0801823102",
@@ -6818,9 +6851,9 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "publisher": "Johns Hopkins University Press",
           "year": 1982,
           "url": "https://search.worldcat.org/search?q=bn:0801823102",
-          "pages": "90",
+          "pages": "90–93",
           "locator": "Chapter 2, Urban Networks and Central Places",
-          "supports": "Forest clearance associated with the migration of prominent and abirempon families from the Adanse–Amanse area to the Kwaman, Kwabre, Atwema and Sekyere districts, from the sixteenth century to around the mid-seventeenth; trading wealth; travel along arterial routes; land obtained through warfare or purchase; the Kumase site bought for 25,920 dambas and Nsuta for 24,830."
+          "supports": "Slaves bought from Dyula merchants and Portuguese factors used to clear the forest, at least 10,000 brought into the Pra–Ofin basin in 1500–1550 (pp. 91–92); the emergence of Denkyira and Asante attributed to the success of the abirempon families (p. 93). Forest clearance associated with the migration of prominent and abirempon families from the Adanse–Amanse area to the Kwaman, Kwabre, Atwema and Sekyere districts, from the sixteenth century to around the mid-seventeenth; trading wealth; travel along arterial routes; land obtained through warfare or purchase; the Kumase site bought for 25,920 dambas and Nsuta for 24,830."
         },
         {
           "title": "Forests of Gold: Essays on the Akan and the Kingdom of Asante",
@@ -6828,12 +6861,12 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "publisher": "Ohio University Press",
           "year": 1993,
           "url": "https://search.worldcat.org/search?q=bn:0821411357",
-          "pages": "65–66, 100–101, 109",
+          "pages": "41–42, 65–66, 72–78, 100–101, 109",
           "locator": "Chapter 2, From Hunting to Farming: Traditions of the Oyoko; Chapter 3, The Kwaman Purchase",
-          "supports": "Oyoko tradition: descent from Ankyewa Nyame of Asantemanso; Kwabia Amanfi’s move to Kokofu; Okyerefo Baakuma’s village at Kedwenease in Kwaman; Oti Akenten’s purchase of land in Kwaman from Adwowa Nkrawiri for 30 peredwans (67.5 oz. of gold), which became Kumase, tributary to Denkyira (pp. 65–66, 100–101); the Kwaman Purchase dated to around the mid-seventeenth century (p. 109)."
+          "supports": "The Asante kingdom predicated on the agrarian transformation of the fifteenth to seventeenth centuries, which required labour imported from outside the forest (pp. 41–42); unfree labour drawn in from the north by the Wangara and from the south by the Portuguese at Elmina (pp. 72–78). Oyoko tradition: descent from Ankyewa Nyame of Asantemanso; Kwabia Amanfi’s move to Kokofu; Okyerefo Baakuma’s village at Kedwenease in Kwaman; Oti Akenten’s purchase of land in Kwaman from Adwowa Nkrawiri for 30 peredwans (67.5 oz. of gold), which became Kumase, tributary to Denkyira (pp. 65–66, 100–101); the Kwaman Purchase dated to around the mid-seventeenth century (p. 109)."
         }
       ],
-      "editorialReviewNote": "Two independent published books consulted (Kea; Wilks). Both draw on Asante traditions; the dates are estimates.",
+      "editorialReviewNote": "Two independent published books consulted (Kea; Wilks). Both draw on Asante traditions; the dates are estimates. On labour, Kea’s clearance argument follows Wilks’s model, so the two are not independent on that point; Kea’s import estimates rest on separate Portuguese records. The link between particular captives sold at Elmina and the later rise of Denkyira and Asante is an inference from their models, not documented estate by estate.",
       "migration": {
         "origin": "Asantemanso, Adanse–Amanse area (regional reference)",
         "originCenter": [
@@ -6852,6 +6885,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
     },
     {
       "id": "akani-trading-organization",
+      "groups": [
+        "kingdoms",
+        "modern"
+      ],
       "evidenceClassification": "supported-reconstruction",
       "reviewStatus": "Pending",
       "name": "The Akani trading organization · gold merchants of Assin",
@@ -8175,6 +8212,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         "nile-valley"
       ],
       "relatedTimeline": [
+        {
+          "entry": "banu-hilal-sulaym-ifriqiya",
+          "year": 1051
+        },
         {
           "entry": "banu-kanz-aswan-nubia",
           "year": 1004
@@ -10101,6 +10142,14 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         "swahili-coastal-communities"
       ],
       "relatedTimeline": [
+        {
+          "entry": "quelimane-brazil-slave-exports",
+          "year": 1835
+        },
+        {
+          "entry": "kilwa-lake-nyasa-slave-trade",
+          "year": 1850
+        },
         {
           "entry": "nyamwezi-coast-caravan-routes",
           "year": 1840
@@ -13977,6 +14026,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ],
       "relatedTimeline": [
         {
+          "entry": "boina-anjouan-slave-trade",
+          "year": 1614
+        },
+        {
           "entry": "sakalava-kingdoms",
           "year": 1750
         },
@@ -14165,6 +14218,1237 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         ],
         "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_vi.pdf#page=449"
       }
+    },
+    {
+      "evidenceClassification": "direct-evidence",
+      "reviewStatus": "Pending",
+      "id": "banu-hilal-sulaym-ifriqiya",
+      "name": "Banu Hilal and Banu Sulaym move west into Ifriqiya",
+      "mapLabel": "Banu Hilal and Sulaym move west",
+      "era": "kingdoms",
+      "kind": "migration",
+      "start": 1050,
+      "end": 1090,
+      "center": [
+        10.1,
+        35.68
+      ],
+      "region": "From Upper Egypt through Barka (Cyrenaica) to southern Tunisia and the plains of Ifriqiya · Kairouan reference point",
+      "period": "From 1050–1051 CE · Kairouan abandoned 1057",
+      "summary": "In 1050–1051 the Arab nomad confederations of the Banu Hilal and Banu Sulaym, then living in Upper Egypt, began to move west. The Arabic sources say the Fatimid vizier al-Yazuri sent them against the Zirid ruler al-Muʿizz, who had broken with Cairo. The Banu Sulaym stayed for some decades in Barka, while the Banu Hilal went on into southern Tunisia. Al-Muʿizz first tried to take them into his service, but after defeats such as Haydaran he abandoned Kairouan for al-Mahdiyya in 1057, and Kairouan was sacked. The Hammadids of the Qalʿa used some Hilali sections as allies, were defeated at Sabiba in 1065, and in 1090 moved their capital to Bougie. Arriving with their families and herds, the nomads took over much of the plains of Ifriqiya and the central Maghrib and founded small principalities.",
+      "researchCaution": "Cross-verified on the migration and its main stages (Hrbek in UNESCO III; Fisher in Cambridge History of Africa 3). Its causes, size and effects are disputed. Both authors summarise a revisionist view: the nomads may have been fewer and less destructive than Ibn Khaldun’s “locusts”, Ifriqiya’s decline had begun earlier, and the move may have been driven by famine in Egypt or a wider movement of peoples rather than Fatimid revenge. Hrbek still judges the arrival a turning point, with extensive harm to farming and a long shift from fields to pasture. He writes that some Zanata groups, especially the Banu Marin, were forced west to make room. That is one author’s statement, and it does not mean the population was replaced. Language and religion are kept apart. Hrbek traces most present-day rural Arabic dialects of North Africa to the speech of these nomads, but says they added little to Islamization, because the population had been Muslim for centuries. The route links broad regions through approximate reference points.",
+      "sourceLabel": "I. Hrbek, UNESCO III (1988), pp. 332–334; H. J. Fisher, Cambridge History of Africa 3 (1977), pp. 243–245; N. Levtzion, Cambridge History of Africa 3 (1977), p. 342",
+      "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=354",
+      "peopleContext": [
+        "maghrebi-arabic-communities",
+        "amazigh",
+        "zanata"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "maghreb-arabic-rural",
+          "year": 1100
+        },
+        {
+          "entry": "fatimid-egypt",
+          "year": 1051
+        },
+        {
+          "entry": "almohad-conquest-campaigns",
+          "year": 1153
+        }
+      ],
+      "citations": [
+        {
+          "title": "The emergence of the Fāṭimids",
+          "author": "I. Hrbek",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1988,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=354",
+          "pages": "332–334",
+          "locator": "Chapter 12 in UNESCO General History of Africa, vol. III: Africa from the Seventh to the Eleventh Century, ed. M. El Fasi",
+          "supports": "Al-Yazuri’s scheme; the start of the migration in 442/1050–1; the Banu Sulaym in Barka and the Banu Hilal in southern Tunisia; al-Muʿizz’s attempt to recruit them; Haydaran; the move to al-Mahdiyya and the sack of Kairouan in 1057; the Hammadids, Sabiba 1065 and Bougie (pp. 332–333); the revisionist debate, the arrival as a turning point, the Banu Marin forced west, rural Arabic dialects and minimal Islamization (pp. 333–334)."
+        },
+        {
+          "title": "The eastern Maghrib and the central Sudan",
+          "author": "H. J. Fisher",
+          "publisher": "Cambridge University Press",
+          "year": 1977,
+          "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=257",
+          "pages": "243–245",
+          "locator": "Chapter 4 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+          "supports": "The Zirid break with Cairo in 1051; the traditional view that the Fatimids authorised the passage of the Banu Hilal and Banu Sulaym from Upper Egypt; the revisionist view of a general movement of peoples, nomads welcomed as allies by Zirids and Hammadids, and Kairouan’s decline as part of a wider decentralisation; Hilali and other principalities at Gabes and Gafsa."
+        },
+        {
+          "title": "The western Maghrib and Sudan",
+          "author": "N. Levtzion",
+          "publisher": "Cambridge University Press",
+          "year": 1977,
+          "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=356",
+          "pages": "342",
+          "locator": "Chapter 5 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+          "supports": "In 1090, under pressure from the Banu Hilal and related tribes, the Banu Hammad abandoned the Qalʿa for Bougie."
+        }
+      ],
+      "editorialReviewNote": "Two independent books consulted for the movement; its scale and effects are disputed in both.",
+      "migration": {
+        "origin": "Upper Egypt",
+        "originCenter": [
+          31.2,
+          26.56
+        ],
+        "destination": "Plains of Ifriqiya and the central Maghrib",
+        "destinationCenter": [
+          10.1,
+          35.68
+        ],
+        "label": "Banu Hilal and Banu Sulaym from Upper Egypt through Barka into Ifriqiya, from 1050–1051 · reference points approximate",
+        "year": 1052,
+        "waypoints": [
+          [
+            21,
+            32.5
+          ],
+          [
+            10.1,
+            33.9
+          ]
+        ]
+      }
+    },
+    {
+      "evidenceClassification": "direct-evidence",
+      "reviewStatus": "Pending",
+      "id": "almoravid-northern-campaigns",
+      "name": "Almoravid conquests in Morocco and the crossing to al-Andalus",
+      "mapLabel": "Almoravid conquests north",
+      "era": "kingdoms",
+      "kind": "event",
+      "start": 1058,
+      "end": 1086,
+      "center": [
+        -5,
+        34.03
+      ],
+      "region": "From Aghmat and Marrakesh to Fez, Tlemcen, Ceuta and al-Zallaqa (Sagrajas) in Spain · Fez reference point",
+      "period": "1058 to 1086 CE",
+      "summary": "In 1058 the Almoravids gained Aghmat and the Sus, partly by negotiation with the Masmuda; Abu Bakr ibn ʿUmar married Zaynab, a daughter of Aghmat’s chief. About 1070 Abu Bakr began building Marrakesh as a new capital, but was recalled to the desert by a dispute between the Lamtuna and the Massufa. His cousin Yusuf ibn Tashfin led the northern wing, fighting the Zanata, who resisted from Fez and Tlemcen. Fez fell in 1075, Tlemcen and Oran by 1082, and Ceuta in 1083, giving the Almoravids the Strait of Gibraltar. After Toledo fell to Castile in 1085, the Muslim rulers of al-Andalus called on Yusuf. He crossed in 1086 and defeated Alfonso VI at al-Zallaqa (Sagrajas), near Badajoz.",
+      "researchCaution": "Cross-verified (Hrbek and Devisse in UNESCO III; Levtzion in Cambridge History of Africa 3). This is political and military conquest, not a change of population or religion: northern Morocco was already Muslim, and the struggle was between Sanhaja-led Almoravids and Zanata rulers. Marrakesh was long dated to 1062; Hrbek and Devisse follow the critical revision to about 1070, which Levtzion also gives. The route links the named places through approximate reference points and does not trace the army’s marches.",
+      "sourceLabel": "I. Hrbek and J. Devisse, UNESCO III (1988), pp. 348–351; N. Levtzion, Cambridge History of Africa 3 (1977), pp. 333–335",
+      "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=370",
+      "peopleContext": [
+        "sanhaja",
+        "amazigh",
+        "zanata"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "almoravid",
+          "year": 1075
+        },
+        {
+          "entry": "almoravid-awdaghust-1054",
+          "year": 1055
+        }
+      ],
+      "citations": [
+        {
+          "title": "The Almoravids",
+          "author": "I. Hrbek and J. Devisse",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1988,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=370",
+          "pages": "348–351",
+          "locator": "Chapter 13 in UNESCO General History of Africa, vol. III: Africa from the Seventh to the Eleventh Century, ed. M. El Fasi",
+          "supports": "Aghmat and the Sus under Almoravid control in 450/1058; Abu Bakr’s marriage to Zaynab (p. 348); Marrakesh, the revised foundation date and the split into southern and northern wings under Abu Bakr and Yusuf ibn Tashfin (pp. 349–350); Fez in 1075, Tlemcen and Oran, Ceuta in 1083, the crossing of 1086 and al-Zallaqa (p. 351)."
+        },
+        {
+          "title": "The western Maghrib and Sudan",
+          "author": "N. Levtzion",
+          "publisher": "Cambridge University Press",
+          "year": 1977,
+          "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=347",
+          "pages": "333–335",
+          "locator": "Chapter 5 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+          "supports": "Zanata resistance from Fez and Tlemcen (p. 333); Marrakesh begun in 1070 and Abu Bakr’s return to the Sahara (p. 334); Fez conquered in 1075, Tlemcen and Oran by 1082, Ceuta in 1083; the fall of Toledo in 1085, the crossing in 1086 and the victory at Zallaqa (p. 335)."
+        }
+      ],
+      "editorialReviewNote": "Two independent books consulted; cross-verified.",
+      "demographicRoute": {
+        "kind": "campaign",
+        "label": "Almoravid conquests, 1058–1086: Aghmat, Marrakesh, Fez (1075), Tlemcen (1082), Ceuta (1083) and al-Zallaqa (1086). Reference points approximate; the paths are schematic.",
+        "points": [
+          [
+            -7.8,
+            31.42
+          ],
+          [
+            -7.99,
+            31.63
+          ],
+          [
+            -5,
+            34.03
+          ],
+          [
+            -1.32,
+            34.88
+          ],
+          [
+            -5.32,
+            35.89
+          ],
+          [
+            -6.87,
+            38.88
+          ]
+        ],
+        "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=370"
+      }
+    },
+    {
+      "evidenceClassification": "direct-evidence",
+      "reviewStatus": "Pending",
+      "id": "almohad-conquest-campaigns",
+      "name": "Almohad conquest of the Maghrib, from Tinmal to al-Mahdiyya",
+      "mapLabel": "Almohad conquest of the Maghrib",
+      "era": "kingdoms",
+      "kind": "event",
+      "start": 1128,
+      "end": 1160,
+      "center": [
+        5.08,
+        36.75
+      ],
+      "region": "From Tinmal in the High Atlas to Marrakesh, then east to Algiers, Bougie, Setif, Tunis and al-Mahdiyya · Bougie reference point",
+      "period": "1128 to 1160 CE",
+      "summary": "From Tinmal, the Masmuda-based Almohads besieged Marrakesh but were crushed at al-Buhayra in 1128. Under ʿAbd al-Muʾmin they advanced along the Atlas instead of the plains, defeated the Almoravids in 1145 and took Marrakesh in 1146–1147. Levtzion writes that a general massacre of the Lamtuna followed, and that a revolt on the Atlantic plains was suppressed with great bloodshed. In 1152 ʿAbd al-Muʾmin marched east from Ceuta, took Algiers and Bougie, and sacked the old Hammadid capital, the Qalʿa. In 1153 he defeated the Arab nomads of the central Maghrib near Setif. Setting out from Salé in 1159, with a fleet keeping pace along the coast, he took Tunis and then, in 1160, al-Mahdiyya, which the Normans of Sicily had held. Gabes, Gafsa, Sfax and Tripoli also fell, uniting the Maghrib from Morocco to Tripolitania under one ruler.",
+      "researchCaution": "Cross-verified (Saidi in UNESCO IV; Levtzion in Cambridge History of Africa 3). This is political and military conquest. The killings at Marrakesh and the Qalʿa are reported as massacres, not as evidence that the population was replaced. Saidi notes that many towns resisted, and that it took fifteen years to subdue Morocco. The Almohads were a reform movement within Islam, so the conquest did not bring a change of religion. The route links the named places through approximate reference points; the 1152 and 1159 marches are drawn as one line.",
+      "sourceLabel": "O. Saidi, UNESCO IV (1984), pp. 32, 37–38, 41; N. Levtzion, Cambridge History of Africa 3 (1977), pp. 341–342",
+      "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=56",
+      "peopleContext": [
+        "masmuda",
+        "amazigh",
+        "sanhaja",
+        "maghrebi-arabic-communities"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "almohad",
+          "year": 1152
+        },
+        {
+          "entry": "tinmal-masmuda-almohads",
+          "year": 1130
+        },
+        {
+          "entry": "almoravid",
+          "year": 1147
+        }
+      ],
+      "citations": [
+        {
+          "title": "The unification of the Maghrib under the Almohads",
+          "author": "O. Saidi",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1984,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=56",
+          "pages": "32, 37–38, 41",
+          "locator": "Chapter 2 in UNESCO General History of Africa, vol. IV: Africa from the Twelfth to the Sixteenth Century, ed. D. T. Niane",
+          "supports": "Al-Buhayra in 1128 (p. 32); the taking of Marrakesh and the revolts that followed (p. 37); the march east from Ceuta in 1152, Algiers, Bougie and the sack of the Qalʿa (p. 38); the 1159 expedition from Salé with a fleet, Tunis, al-Mahdiyya after a seven-month siege, Gabes, Gafsa, Sfax and Tripoli (p. 41)."
+        },
+        {
+          "title": "The western Maghrib and Sudan",
+          "author": "N. Levtzion",
+          "publisher": "Cambridge University Press",
+          "year": 1977,
+          "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=355",
+          "pages": "341–342",
+          "locator": "Chapter 5 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+          "supports": "The defeat at the gates of Marrakesh in 1128; the advance along the Atlas; victory in 1145; Marrakesh taken in 1146–1147 and the massacre of the Lamtuna (p. 341); Algiers and Bougie in 1151–1152; the battle with the Arab nomads at Setif; al-Mahdiyya taken from the Normans in 1160 (p. 342)."
+        }
+      ],
+      "editorialReviewNote": "Two independent books consulted; cross-verified.",
+      "demographicRoute": {
+        "kind": "campaign",
+        "label": "Almohad conquests, 1128–1160: Tinmal, Marrakesh (1147), Ceuta, Algiers and Bougie (1152), Setif (1153), Tunis (1159) and al-Mahdiyya (1160). Reference points approximate; the paths are schematic.",
+        "points": [
+          [
+            -8.23,
+            30.98
+          ],
+          [
+            -7.99,
+            31.63
+          ],
+          [
+            -5.32,
+            35.89
+          ],
+          [
+            3.06,
+            36.75
+          ],
+          [
+            5.08,
+            36.75
+          ],
+          [
+            5.41,
+            36.19
+          ],
+          [
+            10.18,
+            36.8
+          ],
+          [
+            11.06,
+            35.5
+          ]
+        ],
+        "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=56"
+      }
+    },
+    {
+      "evidenceClassification": "disputed-interpretation",
+      "reviewStatus": "Pending",
+      "id": "almohad-arab-tribes-to-morocco",
+      "name": "Hilali Arab groups moved into Morocco under the Almohads",
+      "mapLabel": "Arab groups moved into Morocco",
+      "era": "kingdoms",
+      "kind": "migration",
+      "start": 1153,
+      "end": 1163,
+      "center": [
+        -6.6,
+        33.3
+      ],
+      "region": "From the central Maghrib into Morocco · reference points only; the sources give no places of settlement",
+      "period": "Reign of ʿAbd al-Muʾmin, after 1153 to 1163 CE · start shown at the battle of Setif",
+      "summary": "After defeating the Arab nomads of the central Maghrib, ʿAbd al-Muʾmin widened his power base beyond the Masmuda to include Hilali Arab groups. He used them as imperial forces and tax collectors and moved some of them west, a transfer that has often been called the “deportation” of the Hilalians. Levtzion writes that under the Almohads Arab nomads entered Morocco. Under the later Marinids, as the Arabs expanded their lands and assimilated many Zanata and other Berbers of the plains, Morocco went through an intensive process of Arabization.",
+      "researchCaution": "Disputed interpretation. Saidi rejects summing up the transfer in one word, whether “deportation” or Le Tourneau’s “calamity”, and links that label to colonial-era prejudice. The atlas therefore does not mark this movement as forced. Neither source gives numbers, routes or places of settlement, so both ends of the line are reference points only. Arabization is a later language change, and Levtzion dates it mainly to the Marinid period; it is not shown as population replacement.",
+      "sourceLabel": "O. Saidi, UNESCO IV (1984), pp. 39–40, 43; N. Levtzion, Cambridge History of Africa 3 (1977), pp. 342, 360",
+      "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=63",
+      "peopleContext": [
+        "maghrebi-arabic-communities"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "banu-hilal-sulaym-ifriqiya",
+          "year": 1070
+        },
+        {
+          "entry": "almohad",
+          "year": 1160
+        },
+        {
+          "entry": "maghreb-arabic-rural",
+          "year": 1200
+        }
+      ],
+      "citations": [
+        {
+          "title": "The unification of the Maghrib under the Almohads",
+          "author": "O. Saidi",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1984,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=63",
+          "pages": "39–40, 43",
+          "locator": "Chapter 2 in UNESCO General History of Africa, vol. IV: Africa from the Twelfth to the Sixteenth Century, ed. D. T. Niane",
+          "supports": "The Hilal Arabs among the new imperial forces (p. 39); ʿAbd al-Muʾmin broadens his base to include the Hilal Arabs (p. 40); Hilalians used to collect the kharaj, and the transfer of the Bedouin often called a “deportation”, which Saidi refuses to reduce to one word (p. 43)."
+        },
+        {
+          "title": "The western Maghrib and Sudan",
+          "author": "N. Levtzion",
+          "publisher": "Cambridge University Press",
+          "year": 1977,
+          "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=356",
+          "pages": "342, 360",
+          "locator": "Chapter 5 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+          "supports": "The Almohad victory over the Arab nomads at Setif (p. 342); the intrusion of Arab nomads into Morocco under the Almohads and the intensive Arabization under the Marinids (p. 360)."
+        }
+      ],
+      "editorialReviewNote": "Two independent books consulted; they agree that Arab groups entered Morocco under the Almohads, but the character of the transfer is disputed.",
+      "migration": {
+        "origin": "Central Maghrib (Setif area, reference)",
+        "originCenter": [
+          5.41,
+          36.19
+        ],
+        "destination": "Morocco (no place of settlement given)",
+        "destinationCenter": [
+          -6.6,
+          33.3
+        ],
+        "label": "Hilali Arab groups moved west into Morocco under ʿAbd al-Muʾmin · both ends are reference points only",
+        "year": 1160,
+        "tentative": true
+      }
+    },
+    {
+      "evidenceClassification": "supported-reconstruction",
+      "reviewStatus": "Pending",
+      "id": "boina-anjouan-slave-trade",
+      "name": "Malagasy captives traded through Anjouan to Malindi and Arabia",
+      "mapLabel": "Boina–Anjouan slave trade",
+      "era": "modern",
+      "kind": "trade",
+      "start": 1614,
+      "end": 1650,
+      "center": [
+        44.53,
+        -12.26
+      ],
+      "region": "From north-western Madagascar (Boina Bay) to Domoni on Anjouan, then to Malindi, Mombasa, Mogadishu and Arabia · markers approximate",
+      "period": "From 1614 to the mid-seventeenth century CE",
+      "summary": "Kent writes that early in the 1600s the Comoro Islands became the place where slaves and goods from Madagascar were gathered for shipment to Malindi, Mombasa, Mogadishu and Arabia, particularly the Gulf of Aden. Traders from Domoni on Anjouan obtained “abundant numbers” of slaves from north-western Madagascar, where rulers were at war. In 1614 slaves bought in Madagascar for nine or ten piasters were resold to the Portuguese for 100. In the same year, Anjouan was reported full of Malagasy men and women waiting to be taken to Arabia and exchanged for Indian cotton and opium. Some thirty years later, a dhow from Boina Bay reached Anjouan with 500 slaves, mostly children and young people. Their price had already quadrupled at Anjouan, rose tenfold at Malindi, and doubled again by the Red Sea.",
+      "researchCaution": "One author (Kent, UNESCO V), drawing on European visitors’ accounts; not cross-verified. The enslaved people were Malagasy; the Comorians were traders, and the record does not treat them as captives. The stops are reference points, and the line to the Gulf of Aden is schematic. The end date is a display limit.",
+      "sourceLabel": "R. K. Kent, UNESCO V (1992), pp. 862–863",
+      "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=889",
+      "peopleContext": [
+        "malagasy",
+        "comorians"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "sakalava-comoros-raids",
+          "year": 1790
+        }
+      ],
+      "citations": [
+        {
+          "title": "Madagascar and the islands of the Indian Ocean",
+          "author": "R. K. Kent",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1992,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=889",
+          "pages": "862–863",
+          "locator": "Chapter 28 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+          "supports": "The Comoros as the collecting point for slaves from Madagascar for trans-shipment to Malindi, Mombasa, Mogadishu and Arabia; Domoni traders and north-western Madagascar; the 1614 prices; Anjouan full of Malagasy slaves bound for Arabia (p. 862); the dhow from Boina Bay with 500 slaves, mostly children and youths, and the rising prices at Anjouan, Malindi and the Red Sea (p. 863)."
+        }
+      ],
+      "editorialReviewNote": "One work consulted (UNESCO General History of Africa); not cross-verified.",
+      "tradeOriginCenter": [
+        46.32,
+        -15.72
+      ],
+      "tradeOriginLabel": "Boina Bay, north-western Madagascar",
+      "tradeStops": [
+        {
+          "label": "Domoni, Anjouan",
+          "center": [
+            44.53,
+            -12.26
+          ]
+        },
+        {
+          "label": "Malindi",
+          "center": [
+            40.12,
+            -3.22
+          ]
+        },
+        {
+          "label": "Gulf of Aden (reference)",
+          "center": [
+            45.03,
+            12.8
+          ]
+        }
+      ],
+      "tradeDirection": true,
+      "captiveTrade": true
+    },
+    {
+      "evidenceClassification": "supported-reconstruction",
+      "reviewStatus": "Pending",
+      "id": "dahomey-egbado-campaigns-1830s",
+      "name": "Dahomey’s campaigns against the Egbado towns",
+      "mapLabel": "Dahomey razes Ijanna and Refurefu",
+      "era": "modern",
+      "kind": "event",
+      "start": 1831,
+      "end": 1836,
+      "center": [
+        3.01,
+        6.89
+      ],
+      "region": "From Abomey to the Egbado towns of Ijanna and Refurefu · Ilaro used as the Egbado reference point",
+      "period": "1831 and 1836 CE",
+      "summary": "Asiwaju writes that after Gezo repudiated Oyo overlordship, Dahomey began systematic invasions of Yoruba country. They were driven by state security and by the demand for slaves for export, for labour and for sacrifice at the annual customs. After campaigns against the Mahi and Porto-Novo in the 1820s, Dahomey turned in the 1830s against the Egbado towns. Ijanna, where the Oyo imperial agent lived and where Egbado tribute was collected, was razed in 1831, and Refurefu in 1836. Okeodan and Sabe were ravaged in the 1840s and again in the 1880s.",
+      "researchCaution": "One source (Asiwaju, UNESCO VI); not cross-verified. Ijanna and Refurefu are not located in the source; the ring marks the Egbado reference point at Ilaro and the line from Abomey is schematic. The source does not say where captives were taken or how many. Destruction of towns is not shown as population replacement.",
+      "sourceLabel": "A. I. Asiwaju, UNESCO VI (1989), pp. 704, 710",
+      "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_vi.pdf#page=731",
+      "peopleContext": [
+        "egbado",
+        "fon-dahomey"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "dahomey-abeokuta-wars",
+          "year": 1851
+        },
+        {
+          "entry": "oyo-porto-novo-export-route",
+          "year": 1800
+        }
+      ],
+      "citations": [
+        {
+          "title": "Dahomey, Yorubaland, Borgu and Benin in the nineteenth century",
+          "author": "A. I. Asiwaju",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1989,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_vi.pdf#page=731",
+          "pages": "704, 710",
+          "locator": "Chapter 26 in UNESCO General History of Africa, vol. VI: Africa in the Nineteenth Century until the 1880s, ed. J. F. Ade Ajayi",
+          "supports": "Oyo officials (ajele) posted at Egbado settlements such as Ilaro and later Ijanna (p. 704); Dahomey’s invasions of Yoruba country and their motives; the Mahi and Porto-Novo in the 1820s; Ijanna razed in 1831 and Refurefu in 1836; Okeodan and Sabe in the 1840s and 1880s (p. 710)."
+        }
+      ],
+      "editorialReviewNote": "One work consulted (UNESCO General History of Africa); not cross-verified.",
+      "demographicRoute": {
+        "kind": "campaign",
+        "label": "Dahomey’s campaigns from Abomey against the Egbado towns, 1831 and 1836. The path is schematic.",
+        "points": [
+          [
+            1.99,
+            7.18
+          ],
+          [
+            3.01,
+            6.89
+          ]
+        ],
+        "slaveRaid": true,
+        "slaveRaidNote": "Asiwaju names the demand for slaves for export, for labour and for sacrifice at the annual customs among the motives of Dahomey’s invasions of Yoruba country.",
+        "raidedFrom": [
+          {
+            "label": "Ijanna (1831) and Refurefu (1836), Egbado towns · not located; Ilaro reference point",
+            "center": [
+              3.01,
+              6.89
+            ],
+            "mapLabel": "Ijanna and Refurefu",
+            "profile": "egbado"
+          }
+        ],
+        "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_vi.pdf#page=731"
+      }
+    },
+    {
+      "evidenceClassification": "supported-reconstruction",
+      "reviewStatus": "Pending",
+      "id": "kilwa-lake-nyasa-slave-trade",
+      "name": "Captives from the Lake Nyasa region through Kilwa to Zanzibar",
+      "mapLabel": "Lake Nyasa–Kilwa–Zanzibar slave trade",
+      "era": "modern",
+      "kind": "trade",
+      "start": 1780,
+      "end": 1880,
+      "center": [
+        39.4,
+        -8.75
+      ],
+      "region": "From Yao country east and south of Lake Nyasa to Kilwa Kivinje and Zanzibar · markers approximate",
+      "period": "Late eighteenth century to about 1880 CE",
+      "summary": "Kimambo writes that the Kilwa hinterland routes were probably the oldest leading into the East African interior, and that late-eighteenth-century demand for slaves on the French-held islands stimulated them. The Yao carried ivory, wax and slaves from the Lake Nyasa region to Kilwa. Salim writes that the Bisa and the Yao brought ivory and slaves to Kilwa, from where they were shipped to Zanzibar. By 1850 Kilwa Kivinje was the most important town on the coast between Mozambique and Zanzibar. Captives were usually taken in wars or raids, often changed hands several times, and were gathered at the centres of Yao chiefs such as Mponda, Makanjila and Mataka before going down to the coast. Isaacman writes that Zanzibar was the main destination for captives from these ports: its imports rose from about 10,000 a year in 1810 to at least 20,000 in 1850. Kimambo adds that the slave trade was prohibited on the mainland in 1876, but neither the sultan nor the British could enforce the ban.",
+      "researchCaution": "Three chapters of UNESCO VI by different authors, all in one work; not cross-verified in an independent book. Salim names Yao, Bisa, Makua and Ngindu among the peoples who were enslaved, often from groups that themselves traded slaves; the record does not attach the trade to any one people. The Zanzibar import figures are Isaacman’s and are estimates. The stops are reference points; the routes between them are drawn schematically.",
+      "sourceLabel": "I. N. Kimambo, UNESCO VI (1989), pp. 238, 264; A. I. Salim, UNESCO VI (1989), p. 222; A. F. Isaacman, UNESCO VI (1989), p. 186",
+      "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_vi.pdf#page=265",
+      "peopleContext": [
+        "swahili-coastal-communities"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "busaidi-zanzibar",
+          "year": 1850
+        },
+        {
+          "entry": "khota-khota-jumbe",
+          "year": 1860
+        }
+      ],
+      "citations": [
+        {
+          "title": "The East African coast and hinterland, 1845–80",
+          "author": "I. N. Kimambo",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1989,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_vi.pdf#page=265",
+          "pages": "238, 264",
+          "locator": "Chapter 10 in UNESCO General History of Africa, vol. VI: Africa in the Nineteenth Century until the 1880s, ed. J. F. Ade Ajayi",
+          "supports": "The Kilwa hinterland routes stimulated by late-eighteenth-century demand for slaves in the French-dominated islands; the Yao carrying ivory, wax and slaves from Lake Nyasa to Kilwa (p. 238); smuggling after the 1876 prohibition (p. 264)."
+        },
+        {
+          "title": "The East African coast and hinterland, 1800–45",
+          "author": "A. I. Salim",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1989,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_vi.pdf#page=249",
+          "pages": "222",
+          "locator": "Chapter 9 in UNESCO General History of Africa, vol. VI: Africa in the Nineteenth Century until the 1880s, ed. J. F. Ade Ajayi",
+          "supports": "The Bisa and Yao bring ivory and slaves to Kilwa for shipment to Zanzibar; Kilwa Kivinje by 1850; enslaved people from the Yao, Bisa, Makua and Ngindu; captives assembled at the centres of Mponda, Makanjila and Mataka."
+        },
+        {
+          "title": "The countries of the Zambezi basin",
+          "author": "A. F. Isaacman",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1989,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_vi.pdf#page=213",
+          "pages": "186",
+          "locator": "Chapter 8 in UNESCO General History of Africa, vol. VI: Africa in the Nineteenth Century until the 1880s, ed. J. F. Ade Ajayi",
+          "supports": "Bisa, Yao and Chikunda networks linking the interior to Kilwa, Mozambique Island and Quelimane; Zanzibar the principal recipient of captives, with imports rising from 10,000 a year in 1810 to at least 20,000 in 1850."
+        }
+      ],
+      "editorialReviewNote": "Three chapters of one work (UNESCO VI); preliminary.",
+      "tradeOriginCenter": [
+        35.6,
+        -13.5
+      ],
+      "tradeOriginLabel": "Yao country, east and south of Lake Nyasa (reference)",
+      "tradeStops": [
+        {
+          "label": "Kilwa Kivinje",
+          "center": [
+            39.4,
+            -8.75
+          ]
+        },
+        {
+          "label": "Zanzibar",
+          "center": [
+            39.19,
+            -6.16
+          ]
+        }
+      ],
+      "tradeDirection": true,
+      "captiveTrade": true
+    },
+    {
+      "evidenceClassification": "supported-reconstruction",
+      "reviewStatus": "Pending",
+      "id": "quelimane-brazil-slave-exports",
+      "name": "Captives shipped from Quelimane to Brazil",
+      "mapLabel": "Quelimane to Brazil",
+      "era": "modern",
+      "kind": "migration",
+      "start": 1800,
+      "end": 1850,
+      "center": [
+        36.89,
+        -17.88
+      ],
+      "region": "From Quelimane, Mozambique, around the Cape to Brazil · Rio de Janeiro used as a reference point",
+      "period": "1800 to about 1850 CE",
+      "summary": "Isaacman writes that by the middle of the nineteenth century Central Africa had become a major supplier of slaves: annual exports from Quelimane to Brazil grew by 400 per cent between 1800 and 1835. Boahen, citing Curtin’s figures, notes that most of the slaves taken to Brazil in this period came from Mozambique and Angola, through the trade “south of the line” that remained legal. Daget writes that Brazil’s slave imports went on rising after its 1826 treaty with Britain and stopped only in 1851.",
+      "researchCaution": "Three chapters of UNESCO VI; not cross-verified in an independent book. Isaacman gives a rate of growth, not the number of people. The sources name Brazil but not the ports where the captives landed, so Rio de Janeiro is only a reference point, and the line around the Cape is schematic. The people carried are not identified.",
+      "sourceLabel": "A. F. Isaacman, UNESCO VI (1989), p. 186; A. A. Boahen, UNESCO VI (1989), p. 37; S. Daget, UNESCO VI (1989), p. 68",
+      "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_vi.pdf#page=213",
+      "relatedTimeline": [
+        {
+          "entry": "busaidi-zanzibar",
+          "year": 1835
+        }
+      ],
+      "citations": [
+        {
+          "title": "The countries of the Zambezi basin",
+          "author": "A. F. Isaacman",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1989,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_vi.pdf#page=213",
+          "pages": "186",
+          "locator": "Chapter 8 in UNESCO General History of Africa, vol. VI: Africa in the Nineteenth Century until the 1880s, ed. J. F. Ade Ajayi",
+          "supports": "Central Africa a major supplier of slaves by the mid-nineteenth century; annual exports from Quelimane to Brazil up 400 per cent between 1800 and 1835."
+        },
+        {
+          "title": "New trends and processes in Africa in the nineteenth century",
+          "author": "A. A. Boahen",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1989,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_vi.pdf#page=64",
+          "pages": "37",
+          "locator": "Chapter 3 in UNESCO General History of Africa, vol. VI: Africa in the Nineteenth Century until the 1880s, ed. J. F. Ade Ajayi",
+          "supports": "Note 44: Curtin’s figures show that most slaves imported into Brazil came from Mozambique and Angola; Cuba and Brazil drew on the trade still permitted south of the line."
+        },
+        {
+          "title": "The abolition of the slave trade",
+          "author": "S. Daget",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1989,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_vi.pdf#page=95",
+          "pages": "68",
+          "locator": "Chapter 4 in UNESCO General History of Africa, vol. VI: Africa in the Nineteenth Century until the 1880s, ed. J. F. Ade Ajayi",
+          "supports": "Brazil’s slave trade increased after the 1826 suppression treaty until 1850 and stopped the following year."
+        }
+      ],
+      "editorialReviewNote": "Three chapters of one work (UNESCO VI); preliminary.",
+      "migration": {
+        "origin": "Quelimane",
+        "originCenter": [
+          36.89,
+          -17.88
+        ],
+        "destination": "Brazil (reference point: Rio de Janeiro)",
+        "destinationCenter": [
+          -43.17,
+          -22.91
+        ],
+        "label": "Captives shipped from Quelimane to Brazil, 1800–1850 · forced · the sea route is schematic",
+        "year": 1835,
+        "forced": true,
+        "tentative": true,
+        "waypoints": [
+          [
+            33.5,
+            -30.5
+          ],
+          [
+            19.5,
+            -36.2
+          ],
+          [
+            -5,
+            -29
+          ]
+        ]
+      }
+    },
+    {
+      "evidenceClassification": "disputed-interpretation",
+      "reviewStatus": "Pending",
+      "id": "nubia-baqt-captives-to-aswan",
+      "name": "Captives sent from Makuria to Egypt under the baqt",
+      "mapLabel": "Baqt captives to Aswan",
+      "era": "kingdoms",
+      "kind": "migration",
+      "start": 652,
+      "end": 1171,
+      "center": [
+        32.9,
+        24.09
+      ],
+      "region": "From Old Dongola (Makuria) down the Nile to Aswan, and on to Egypt · markers approximate",
+      "period": "From 651–652 CE; the end date is a display limit",
+      "summary": "After the Arab invasion of Dongola in 651, Makuria and the governor of Egypt agreed the baqt, a truce that Jakobielski describes as without precedent in the Muslim world. Among its terms, Nubia sent an annual tribute of enslaved people to the governor of Aswan, receiving wheat, wine and cloth in return. When the king of Dongola stopped paying, the caliph al-Muʿtasim demanded the arrears in 833. Hasan and Ogot write that the baqt continued an ancient movement of slaves down the Nile. They add that Egypt’s Tulunid, Ikhshidid and Fatimid rulers eagerly sought Black slaves for their armies, and that demand soon exceeded what Nubia could supply.",
+      "researchCaution": "Two chapters of the UNESCO General History of Africa (volumes III and V), not independent; preliminary. The sources disagree on the numbers and on who was taken. Jakobielski gives 360 slaves a year, citing al-Maqrizi’s text, and says the slaves may actually have come from Kordofan and Darfur. Hasan and Ogot give 400 and call them Nubian, adding that at first the slaves included Nubians and Beja. The record does not settle either question. The line from Dongola to Aswan is schematic, and the record stops at the end of Fatimid rule only as a display limit.",
+      "sourceLabel": "S. Jakobielski, UNESCO III (1988), pp. 194–195, 199, 209; Y. F. Hasan and B. A. Ogot, UNESCO V (1992), p. 184",
+      "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=216",
+      "peopleContext": [
+        "nubian",
+        "beja"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "makuria-baqt",
+          "year": 652
+        },
+        {
+          "entry": "fatimid-egypt",
+          "year": 1000
+        }
+      ],
+      "citations": [
+        {
+          "title": "Christian Nubia at the height of its civilization",
+          "author": "S. Jakobielski",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1988,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=216",
+          "pages": "194–195, 199, 209",
+          "locator": "Chapter 8 in UNESCO General History of Africa, vol. III: Africa from the Seventh to the Eleventh Century, ed. M. El Fasi",
+          "supports": "The baqt after the invasion of Dongola in 651, a truce without precedent (p. 194); the annual tribute of 360 slaves to the governor of Aswan in exchange for wheat, wine and cloth (p. 195); Kordofan and Darfur as a possible source of the slaves (p. 199); al-Muʿtasim’s demand for arrears in 833 (p. 209)."
+        },
+        {
+          "title": "The Sudan, 1500–1800",
+          "author": "Y. F. Hasan and B. A. Ogot",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1992,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=211",
+          "pages": "184",
+          "locator": "Chapter 7 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+          "supports": "The ancient movement of slaves down the Nile continued under the baqt, with four hundred Nubian slaves a year; Tulunid, Ikhshidid and Fatimid demand for Black soldiers; at first the slaves included Nubians and Beja, then people from Kordofan, Darfur, the Bahr al-Ghazal and Borno–Wadai."
+        }
+      ],
+      "editorialReviewNote": "Two chapters of one work; the number and origin of the captives are disputed.",
+      "migration": {
+        "origin": "Old Dongola (Makuria)",
+        "originCenter": [
+          30.74,
+          18.22
+        ],
+        "destination": "Aswan (governor of Upper Egypt)",
+        "destinationCenter": [
+          32.9,
+          24.09
+        ],
+        "label": "Annual tribute of captives under the baqt, Dongola to Aswan, from 652 · forced · schematic",
+        "forced": true,
+        "year": 700
+      }
+    },
+    {
+      "evidenceClassification": "supported-reconstruction",
+      "reviewStatus": "Pending",
+      "id": "takedda-caravan-enslaved-women-1353",
+      "name": "A caravan of 600 enslaved women leaves Takedda",
+      "mapLabel": "Takedda caravan, 1353",
+      "era": "kingdoms",
+      "kind": "migration",
+      "start": 1353,
+      "end": 1353,
+      "center": [
+        6.6,
+        17.4
+      ],
+      "region": "Takedda (Azelik area, Aïr), northbound across the Sahara · direction only",
+      "period": "1353 CE",
+      "summary": "Fisher, summarising Ibn Battuta, writes that Takedda was essentially a town of the Massufa Berbers, whose people had no occupation but trade and went each year to Egypt. Enslaved men and women cast its copper, and its people competed in how many slaves they owned. In 1353 Ibn Battuta travelled north from Takedda with a caravan that included 600 enslaved women.",
+      "researchCaution": "One book consulted (Fisher, Cambridge History of Africa 3), summarising Ibn Battuta. Neither says where the women came from or where they were sold, so the line only shows the caravan setting out north. It ends at a reference point in the central Sahara and does not trace Ibn Battuta’s itinerary.",
+      "sourceLabel": "H. J. Fisher, Cambridge History of Africa 3 (1977), p. 279",
+      "source": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=293",
+      "peopleContext": [
+        "sanhaja"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "trade-timbuktu-gao-takedda",
+          "year": 1353
+        }
+      ],
+      "citations": [
+        {
+          "title": "The eastern Maghrib and the central Sudan",
+          "author": "H. J. Fisher",
+          "publisher": "Cambridge University Press",
+          "year": 1977,
+          "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=293",
+          "pages": "279",
+          "locator": "Chapter 4 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+          "supports": "Takedda a town of the Massufa Berbers who traded yearly with Egypt; Ibn Battuta travelled north from Takedda with a caravan that included 600 slave women."
+        }
+      ],
+      "editorialReviewNote": "One book consulted; not cross-verified.",
+      "migration": {
+        "origin": "Takedda",
+        "originCenter": [
+          6.6,
+          17.4
+        ],
+        "destination": "Northbound across the Sahara (direction only)",
+        "destinationCenter": [
+          5.5,
+          24.5
+        ],
+        "label": "Caravan with 600 enslaved women leaves Takedda northward, 1353 · forced · destination not given",
+        "forced": true,
+        "year": 1353,
+        "tentative": true
+      }
+    },
+    {
+      "evidenceClassification": "supported-reconstruction",
+      "reviewStatus": "Pending",
+      "id": "darfur-egypt-forty-days-captives",
+      "name": "Captives taken from Darfur to Egypt on the Forty Days Road",
+      "mapLabel": "Forty Days Road captives",
+      "era": "modern",
+      "kind": "migration",
+      "start": 1650,
+      "end": 1885,
+      "center": [
+        29.31,
+        21.37
+      ],
+      "region": "From Kobbe in Darfur across the desert by the Selima and Kharga oases to Asyut in Upper Egypt · markers approximate",
+      "period": "Seventeenth century to 1885 CE",
+      "summary": "Hasan and Ogot describe the Darb al-Arbaʿin, the Forty Days Road, as the main artery of Darfur’s trade with Egypt. It ran from Kobbe to Suwayna, the last Fur border post, then across the desert by the Selima and Kharga oases to Asyut. Trade was largely under state control. A visitor of the 1790s called the sultan the country’s chief merchant, sending his own goods with every caravan to Egypt. Enslaved people were a main part of this trade. Hasan and Ogot write that, as demand grew, slaves were taken from Kordofan, Darfur, the Bahr al-Ghazal, Borno–Wadai and neighbouring lands. Most were acquired through African suppliers, by conquest, kidnapping or purchase. Baier names the Kababish as carriers on the road and notes that the Mahdist state cut it after 1885. Citing Austen’s estimates, he puts the number of enslaved people entering Egypt between 1800 and 1880 at about half a million, by all routes.",
+      "researchCaution": "Two chapters of the UNESCO General History of Africa (volumes V and VI), not independent; preliminary. The sources name regions, not peoples, for the captives, so the record names no people as captives. The Fur appear as rulers and traders. The half-million figure is an estimate for all routes into Egypt, not for this road alone. Suwayna is not located, and the oasis stops are reference points. The start date is a display choice tied to the Darfur sultanate.",
+      "sourceLabel": "Y. F. Hasan and B. A. Ogot, UNESCO V (1992), pp. 183–184, 190; S. Baier, UNESCO VI (1989), pp. 526, 531, 533",
+      "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=210",
+      "peopleContext": [
+        "fur"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "trade-nile-darfur-arbain",
+          "year": 1820
+        },
+        {
+          "entry": "darfur-sultanate",
+          "year": 1790
+        }
+      ],
+      "citations": [
+        {
+          "title": "The Sudan, 1500–1800",
+          "author": "Y. F. Hasan and B. A. Ogot",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1992,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=210",
+          "pages": "183–184, 190",
+          "locator": "Chapter 7 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+          "supports": "The Darb al-Arbaʿin from Kobbe and Suwayna via Selima and Kharga to Asyut, and state control of Darfur’s trade (p. 183); the widening sources of slaves and their acquisition (p. 184); Browne on the sultan as chief merchant (p. 190)."
+        },
+        {
+          "title": "The Sahara in the nineteenth century",
+          "author": "S. Baier",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1989,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_vi.pdf#page=553",
+          "pages": "526, 531, 533",
+          "locator": "Chapter 20 in UNESCO General History of Africa, vol. VI: Africa in the Nineteenth Century until the 1880s, ed. J. F. Ade Ajayi",
+          "supports": "The Kababish on the Darb al-Arbaʿin (p. 526); the Mahdist state disrupts the road after 1885 (p. 531); Austen’s estimate of about half a million slaves entering Egypt in 1800–1880 (p. 533)."
+        }
+      ],
+      "editorialReviewNote": "Two chapters of one work; preliminary.",
+      "migration": {
+        "origin": "Kobbe, Darfur",
+        "originCenter": [
+          24.95,
+          14.35
+        ],
+        "destination": "Asyut, Upper Egypt",
+        "destinationCenter": [
+          31.18,
+          27.18
+        ],
+        "label": "Captives on the Forty Days Road, Darfur to Asyut · forced · reference points approximate",
+        "forced": true,
+        "year": 1800,
+        "waypoints": [
+          [
+            29.31,
+            21.37
+          ],
+          [
+            30.55,
+            25.44
+          ]
+        ]
+      }
+    },
+    {
+      "evidenceClassification": "supported-reconstruction",
+      "reviewStatus": "Pending",
+      "id": "shendi-suakin-slave-route",
+      "name": "Captives taken from Shendi to Suakin on the Red Sea",
+      "mapLabel": "Shendi–Suakin captives",
+      "era": "modern",
+      "kind": "migration",
+      "start": 1773,
+      "end": 1821,
+      "center": [
+        33.43,
+        16.69
+      ],
+      "region": "From the Shendi market on the Nile to Suakin on the Red Sea · markers approximate",
+      "period": "Late eighteenth century to 1821 CE",
+      "summary": "Hasan and Ogot write that when Bruce visited Shendi in 1773 it was a large commercial centre, and that by the early nineteenth century it had replaced Sennar as the main meeting place for caravans. The Hadariba of Suakin bought slaves and other goods at Shendi and exchanged them at Suakin for Indian goods. Suakin was the most important slave centre after Cairo and Massawa. The slaves sold at Shendi at the end of the eighteenth century included Ethiopians and Nuba from Kordofan, Darfur, Borno and Dar Silla.",
+      "researchCaution": "One chapter (Hasan and Ogot, UNESCO V); not cross-verified. The captives are named only loosely, as Ethiopians and Nuba from several regions; the atlas has no matching profiles and does not assign them to any people. The end date marks the Turco-Egyptian conquest as a display limit. The line is schematic.",
+      "sourceLabel": "Y. F. Hasan and B. A. Ogot, UNESCO V (1992), pp. 183–184",
+      "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=210",
+      "relatedTimeline": [
+        {
+          "entry": "darfur-egypt-forty-days-captives",
+          "year": 1800
+        }
+      ],
+      "citations": [
+        {
+          "title": "The Sudan, 1500–1800",
+          "author": "Y. F. Hasan and B. A. Ogot",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1992,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=210",
+          "pages": "183–184",
+          "locator": "Chapter 7 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+          "supports": "Shendi in 1773 and its rise over Sennar (p. 183); the Hadariba buying slaves at Shendi for exchange at Suakin, the most important slave centre after Cairo and Massawa; the origins of slaves sold at Shendi (p. 184)."
+        }
+      ],
+      "editorialReviewNote": "One chapter consulted; not cross-verified.",
+      "migration": {
+        "origin": "Shendi",
+        "originCenter": [
+          33.43,
+          16.69
+        ],
+        "destination": "Suakin",
+        "destinationCenter": [
+          37.33,
+          19.1
+        ],
+        "label": "Captives bought at Shendi taken to Suakin, late eighteenth century · forced · schematic",
+        "forced": true,
+        "year": 1790
+      }
+    },
+    {
+      "evidenceClassification": "supported-reconstruction",
+      "reviewStatus": "Pending",
+      "id": "wadai-benghazi-captives",
+      "name": "Captives taken from Wadai to Benghazi through Kufra",
+      "mapLabel": "Wadai–Benghazi captives",
+      "era": "modern",
+      "kind": "migration",
+      "start": 1880,
+      "end": 1900,
+      "center": [
+        23.3,
+        24.2
+      ],
+      "region": "From Wadai (Abéché area) through the Kufra oases to Benghazi · markers approximate",
+      "period": "Late nineteenth century CE",
+      "summary": "Baier writes that the Benghazi–Wadai route went on supplying enslaved people to Egypt and other parts of the Middle East into the late nineteenth century, because it was harder for European abolitionists to watch than the Tripoli–Kano route. Mujabra and Zuwaya merchants and carriers handled the traffic between Benghazi and Wadai.",
+      "researchCaution": "One chapter (Baier, UNESCO VI); not cross-verified. Baier does not say where the captives were taken or who they were, so the record names no people as captives. The dates are a display range for “the late nineteenth century”. The stops are reference points.",
+      "sourceLabel": "S. Baier, UNESCO VI (1989), pp. 526, 533",
+      "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_vi.pdf#page=553",
+      "relatedTimeline": [
+        {
+          "entry": "trade-benghazi-kufra-wadai",
+          "year": 1890
+        },
+        {
+          "entry": "wadai-sultanate",
+          "year": 1850
+        }
+      ],
+      "citations": [
+        {
+          "title": "The Sahara in the nineteenth century",
+          "author": "S. Baier",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1989,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_vi.pdf#page=553",
+          "pages": "526, 533",
+          "locator": "Chapter 20 in UNESCO General History of Africa, vol. VI: Africa in the Nineteenth Century until the 1880s, ed. J. F. Ade Ajayi",
+          "supports": "Mujabra and Zuwaya on the traffic between Benghazi and Wadai (p. 526); the Benghazi–Wadai route supplies slaves to Egypt and the Middle East into the late nineteenth century (p. 533)."
+        }
+      ],
+      "editorialReviewNote": "One chapter consulted; not cross-verified.",
+      "migration": {
+        "origin": "Wadai (Abéché area)",
+        "originCenter": [
+          20.83,
+          13.83
+        ],
+        "destination": "Benghazi",
+        "destinationCenter": [
+          20.07,
+          32.12
+        ],
+        "label": "Captives taken from Wadai through Kufra to Benghazi, late nineteenth century · forced · schematic",
+        "forced": true,
+        "year": 1890,
+        "waypoints": [
+          [
+            23.3,
+            24.2
+          ]
+        ]
+      }
+    },
+    {
+      "evidenceClassification": "supported-reconstruction",
+      "reviewStatus": "Pending",
+      "id": "sao-tome-slave-revolts",
+      "name": "Slave revolts on São Tomé",
+      "mapLabel": "São Tomé slave revolts",
+      "era": "kingdoms",
+      "kind": "event",
+      "start": 1574,
+      "end": 1586,
+      "center": [
+        6.73,
+        0.34
+      ],
+      "region": "São Tomé, Gulf of Guinea",
+      "period": "1574 and 1586 CE",
+      "summary": "M’Bokolo writes that from about 1500 the Portuguese on São Tomé needed slaves for the island’s sugar plantations, and that the island also served as a depot for captives bound for the Americas. Príncipe and Annobón, uninhabited when the Portuguese arrived, were also peopled with slaves taken from the neighbouring coasts. At the end of the sixteenth century, slave revolts broke out, the most important on São Tomé in 1574 and 1586, and these ruined Portuguese trade in the region.",
+      "researchCaution": "One source (M’Bokolo, UNESCO V); not cross-verified. M’Bokolo gives no details of who led the revolts or how large they were. Other scholarship gives different dates and leaders for revolts on the island; those are not shown here until they have been checked in a published book.",
+      "sourceLabel": "E. M’Bokolo, UNESCO V (1992), p. 527",
+      "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=554",
+      "relatedTimeline": [
+        {
+          "entry": "mpinda-to-sao-tome-forced",
+          "year": 1530
+        },
+        {
+          "entry": "portuguese-slave-imports-gold-coast",
+          "year": 1520
+        }
+      ],
+      "citations": [
+        {
+          "title": "From the Cameroon grasslands to the Upper Nile",
+          "author": "E. M’Bokolo",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1992,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=554",
+          "pages": "527",
+          "locator": "Chapter 18 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+          "supports": "São Tomé’s sugar plantations and entrepôt trade after 1500; Príncipe and Annobón peopled with slaves; slave revolts at the end of the sixteenth century, the most important on São Tomé in 1574 and 1586, ruining Portuguese trade."
+        }
+      ],
+      "editorialReviewNote": "One work consulted (UNESCO General History of Africa); not cross-verified. Lead to consult: a journal study reported to document revolts on São Tomé in 1517 and 1528 (the latter led by a fugitive named Mocambo) and a rising under Amador in 1595. Not yet consulted; its dates are not used."
+    },
+    {
+      "evidenceClassification": "supported-reconstruction",
+      "reviewStatus": "Pending",
+      "id": "futa-jallon-southern-rivers-slave-revolts",
+      "name": "Slave revolts in Futa Jallon and the Southern Rivers",
+      "mapLabel": "Futa Jallon slave revolts",
+      "era": "modern",
+      "kind": "event",
+      "start": 1780,
+      "end": 1800,
+      "center": [
+        -11.84,
+        10.64
+      ],
+      "region": "Futa Jallon and the Southern Rivers (Rivières du Sud) · Timbo reference point",
+      "period": "End of the eighteenth century CE",
+      "summary": "Barry writes that the growth of domestic slavery, closely tied to the Atlantic slave trade, was the major feature of eighteenth-century Senegambian societies. Enslaved people were concentrated in farming villages (runde) in Futa Jallon and the Southern Rivers on such a scale that a series of slave revolts broke out at the end of the eighteenth century. In Futa Jallon, slave labour freed the ruling marabout class from farming to devote itself to teaching, and the state’s ban on selling Muslims helped it avoid depopulation.",
+      "researchCaution": "One source (Barry, UNESCO V); not cross-verified. Barry does not name or date the individual revolts, so the record covers a regional phase and the marker at Timbo is only a reference point. These were revolts against African slaveholders, not against Europeans.",
+      "sourceLabel": "B. Barry, UNESCO V (1992), p. 294",
+      "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=321",
+      "peopleContext": [
+        "fulbe"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "temne-fuuta-jaloo-upheaval",
+          "year": 1776
+        }
+      ],
+      "citations": [
+        {
+          "title": "Senegambia from the sixteenth to the eighteenth century: evolution of the Wolof, Sereer and Tukuloor",
+          "author": "B. Barry",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1992,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=321",
+          "pages": "294",
+          "locator": "Chapter 10 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+          "supports": "Domestic slavery linked to the Atlantic trade; slaves concentrated in runde in Futa Jallon and the Southern Rivers; a series of slave revolts at the end of the eighteenth century; slave labour and the Muslim teaching class; the ban on selling Muslims."
+        }
+      ],
+      "editorialReviewNote": "One work consulted (UNESCO General History of Africa); not cross-verified. Leads to consult: Ismail Rashid’s work on rebellion and antislavery on the Upper Guinea coast, reported to describe a 1785 rising in which enslaved people and Susu allies held the town of Yangekori for about ten years, and Bilali’s rebellion of 1838, which founded a refuge at Laminyah among the Limba that lasted until 1870. Not yet consulted; not shown."
+    },
+    {
+      "evidenceClassification": "supported-reconstruction",
+      "reviewStatus": "Pending",
+      "id": "zambezi-prazo-slave-rebellions",
+      "name": "Slave rebellions and fugitive strongholds on the Zambezi prazos",
+      "mapLabel": "Prazo slave rebellions and mussitos",
+      "era": "modern",
+      "kind": "event",
+      "start": 1770,
+      "end": 1800,
+      "center": [
+        35.03,
+        -17.44
+      ],
+      "region": "Lower Zambezi prazos · Sena reference point",
+      "period": "Late eighteenth century CE",
+      "summary": "Bhila writes that prazo holders abused their power over African peasants, forcing them to sell produce cheaply, taxing them heavily and committing atrocities. The colonos revolted against the prazeros and some migrated away. Citing Miranda, he also notes unsuccessful slave rebellions and mussitos, strongholds of fugitive slaves, in the late 1700s. These revolts and migrations contributed to falling agricultural production, drought and famine.",
+      "researchCaution": "One source (Bhila, UNESCO V); not cross-verified. The source does not locate the mussitos or date the rebellions individually; Sena is a reference point. The colonos’ revolts and the slave rebellions are kept distinct, as in the source.",
+      "sourceLabel": "H. H. K. Bhila, UNESCO V (1992), p. 655",
+      "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=682",
+      "citations": [
+        {
+          "title": "Southern Zambezia",
+          "author": "H. H. K. Bhila",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1992,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=682",
+          "pages": "655",
+          "locator": "Chapter 22 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+          "supports": "Prazero abuses; colonos revolting and migrating; abortive slave rebellions and mussitos (fugitive slave strongholds) in the late 1700s; decline of agriculture, drought and famine."
+        }
+      ],
+      "editorialReviewNote": "One work consulted (UNESCO General History of Africa); not cross-verified."
+    },
+    {
+      "evidenceClassification": "supported-reconstruction",
+      "reviewStatus": "Pending",
+      "id": "sihanaka-bezanozano-slave-rebellions-1768",
+      "name": "Slave rebellions among the Sihanaka and Bezanozano",
+      "mapLabel": "Sihanaka slave rebellions, 1768",
+      "era": "modern",
+      "kind": "event",
+      "start": 1768,
+      "end": 1768,
+      "center": [
+        48.45,
+        -17.5
+      ],
+      "region": "Lake Alaotra (Sihanaka) and the eastern escarpment (Bezanozano), Madagascar · reference point",
+      "period": "1768 CE",
+      "summary": "Kent writes that the Sihanaka and the Bezanozano were major intermediaries in the slave trade from the interior to Mascarene traders on Madagascar’s east coast. They held so many slaves that in 1768 they asked Europeans for help in putting down slave rebellions among them.",
+      "researchCaution": "One source (Kent, UNESCO V); not cross-verified. Kent gives no details of the rebellions themselves. The marker is a regional reference point.",
+      "sourceLabel": "R. K. Kent, UNESCO V (1992), p. 878",
+      "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=905",
+      "peopleContext": [
+        "malagasy"
+      ],
+      "citations": [
+        {
+          "title": "Madagascar and the islands of the Indian Ocean",
+          "author": "R. K. Kent",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1992,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=905",
+          "pages": "878",
+          "locator": "Chapter 28 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+          "supports": "The Sihanaka and Bezanozano as suppliers of slaves to Mascarene traders; in 1768 they sought European help to suppress their own internal slave rebellions."
+        }
+      ],
+      "editorialReviewNote": "One work consulted (UNESCO General History of Africa); not cross-verified."
+    },
+    {
+      "evidenceClassification": "supported-reconstruction",
+      "reviewStatus": "Pending",
+      "id": "calabar-bloodmen",
+      "name": "The Bloodmen of Calabar",
+      "mapLabel": "Calabar Bloodmen",
+      "era": "modern",
+      "kind": "event",
+      "start": 1845,
+      "end": 1851,
+      "center": [
+        8.32,
+        4.97
+      ],
+      "region": "Calabar plantations and towns, Cross River estuary",
+      "period": "Mid-nineteenth century CE · Ekpe law of 1850–1851",
+      "summary": "Alagoa writes that the Ekpe society, which held law-making power in Calabar, discriminated against the large population of slave origin and the poor. This led to the mid-nineteenth-century disturbances that Dike called slave revolts. Plantation slaves, bound by a blood oath, formed the association known as the Bloodmen to stop the sacrifice of slaves at the deaths of kings and lineage heads. Whenever a notable man fell ill or died, they came into Calabar from the plantations in a body. Their agitation led to the Ekpe law of 1850–1851 against human sacrifice, and King Archibong I sought their support in contests over the kingship.",
+      "researchCaution": "One source (Alagoa, UNESCO VI); not cross-verified. Alagoa stresses that the association did not become a revolt for emancipation or a bid to seize power from Ekpe. The start date is a display choice for “the mid-nineteenth century”.",
+      "sourceLabel": "E. J. Alagoa, UNESCO VI (1989), pp. 732, 740",
+      "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_vi.pdf#page=759",
+      "peopleContext": [
+        "efik"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "efik-calabar-settlement",
+          "year": 1850
+        }
+      ],
+      "citations": [
+        {
+          "title": "The Niger delta and the Cameroon region",
+          "author": "E. J. Alagoa, with contributions by L. Z. Elango and M. Metegue N’Nah",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1989,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_vi.pdf#page=759",
+          "pages": "732, 740",
+          "locator": "Chapter 27 in UNESCO General History of Africa, vol. VI: Africa in the Nineteenth Century until the 1880s, ed. J. F. Ade Ajayi",
+          "supports": "Slave revolts in the delta states (Dike) and procedures for integrating slaves (p. 732); Ekpe discrimination, the Bloodmen of the Calabar plantations and the 1850–1 Ekpe law against human sacrifice (p. 740)."
+        }
+      ],
+      "editorialReviewNote": "One work consulted (UNESCO General History of Africa); not cross-verified."
     },
     {
       "id": "birim-earthworks-debate",
@@ -22182,6 +23466,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         "fulbe"
       ],
       "relatedTimeline": [
+        {
+          "entry": "futa-jallon-southern-rivers-slave-revolts",
+          "year": 1790
+        },
         {
           "entry": "fuuta-jaloo-imamate",
           "year": 1725
@@ -36608,6 +37896,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       },
       "relatedTimeline": [
         {
+          "entry": "almohad-arab-tribes-to-morocco",
+          "year": 1160
+        },
+        {
           "entry": "almohad",
           "year": 1248
         },
@@ -40967,6 +42259,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ],
       "relatedTimeline": [
         {
+          "entry": "portuguese-slave-imports-gold-coast",
+          "year": 1500
+        },
+        {
           "entry": "gold-akan-elmina",
           "year": 1482
         },
@@ -42624,6 +43920,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "researchCaution": "Shading shows the approximate political core. Authority varied beyond it.",
       "relatedTimeline": [
         {
+          "entry": "darfur-egypt-forty-days-captives",
+          "year": 1790
+        },
+        {
           "entry": "arab-migration-sudan-west",
           "year": 1650
         }
@@ -42730,7 +44030,13 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "summary": "Abd al-Karim established a Muslim dynasty in Wadai in the early seventeenth century. Ouara was an early royal center. The court moved to Abéché in the nineteenth century.",
       "sourceLabel": "H. J. Fisher · The Central Sahara and Sudan",
       "source": "https://doi.org/10.1017/CHOL9780521204132.004",
-      "researchCaution": "Shading shows the approximate political core. Authority varied beyond it."
+      "researchCaution": "Shading shows the approximate political core. Authority varied beyond it.",
+      "relatedTimeline": [
+        {
+          "entry": "wadai-benghazi-captives",
+          "year": 1850
+        }
+      ]
     },
     {
       "id": "damagaram-sultanate",
@@ -44488,6 +45794,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "id": "makuria-baqt",
       "reviewStatus": "Pending",
       "relatedTimeline": [
+        {
+          "entry": "nubia-baqt-captives-to-aswan",
+          "year": 652
+        },
         {
           "entry": "egypt-caliphal-province",
           "year": 652
@@ -50840,6 +52150,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ],
       "relatedTimeline": [
         {
+          "entry": "takedda-caravan-enslaved-women-1353",
+          "year": 1353
+        },
+        {
           "entry": "saharan-captive-trade-scale",
           "year": 1353
         }
@@ -51711,6 +53025,12 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           ],
           "showInOverview": true
         }
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "darfur-egypt-forty-days-captives",
+          "year": 1820
+        }
       ]
     },
     {
@@ -51750,6 +53070,12 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
             13.83
           ],
           "showInOverview": true
+        }
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "wadai-benghazi-captives",
+          "year": 1890
         }
       ]
     },
@@ -58186,6 +59512,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         "impact": "Ibn Tumart’s movement built a base among Masmuda communities and allies in the Atlas. Tinmal became a center of religious teaching and political organization. The later mosque and traditions around his tomb mark the site's continuing importance."
       },
       "relatedTimeline": [
+        {
+          "entry": "almohad-conquest-campaigns",
+          "year": 1147
+        },
         {
           "entry": "almohad",
           "year": 1130
@@ -64876,6 +66206,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ],
       "relatedTimeline": [
         {
+          "entry": "dahomey-egbado-campaigns-1830s",
+          "year": 1831
+        },
+        {
           "entry": "egba-abeokuta",
           "year": 1830
         },
@@ -66163,6 +67497,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         "ibibio"
       ],
       "relatedTimeline": [
+        {
+          "entry": "calabar-bloodmen",
+          "year": 1850
+        },
         {
           "entry": "old-calabar-efik-trade",
           "year": 1700
@@ -71156,7 +72494,17 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         "maghrebi-arabic-communities",
         "chaamba"
       ],
-      "peopleContextNote": "Linked communities supply later regional examples of Arabic and Amazigh contact. The event dates a historical phase and does not establish when any present-day dialect took its current form."
+      "peopleContextNote": "Linked communities supply later regional examples of Arabic and Amazigh contact. The event dates a historical phase and does not establish when any present-day dialect took its current form.",
+      "relatedTimeline": [
+        {
+          "entry": "almohad-arab-tribes-to-morocco",
+          "year": 1160
+        },
+        {
+          "entry": "banu-hilal-sulaym-ifriqiya",
+          "year": 1052
+        }
+      ]
     },
     {
       "id": "egypt-arabic-later",
@@ -76303,6 +77651,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ],
       "relatedTimeline": [
         {
+          "entry": "nubia-baqt-captives-to-aswan",
+          "year": 700
+        },
+        {
           "entry": "fatimid-egypt",
           "year": 1050
         },
@@ -78858,12 +80210,24 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         6.28
       ],
       "region": "Abankeseso area, southern Ghana · approximate reference to the later capital",
-      "summary": "Denkyira traditions place an early stage in the Takyiman (Techiman) area of Bono, before movement into Adanse and the southern gold-producing forest. In the 17th century Denkyira consolidated power and became a major rival and overlord of communities that later formed Asante. Under Boamponsem, Denkyira overtook Adanse around the mid-seventeenth century, building power in the Ofin–Oda basin. Some communities owed allegiance to Denkyira and later joined the Kwaman coalition.",
-      "researchCaution": "The seventeenth-century map represents a schematic core and selected areas of influence. Early origins near Techiman are recorded separately as oral tradition. Defeat in 1701 ended Denkyira’s regional supremacy, while Denkyira continued as a political community.",
+      "summary": "Denkyira traditions place an early stage in the Takyiman (Techiman) area of Bono, before movement into Adanse and the southern gold-producing forest. In the 17th century Denkyira consolidated power and became a major rival and overlord of communities that later formed Asante. Under Boamponsem, Denkyira overtook Adanse around the mid-seventeenth century, building power in the Ofin–Oda basin. Some communities owed allegiance to Denkyira and later joined the Kwaman coalition. Kea places Denkyira’s rise in the gold-producing forest that purchased labour had helped open. From the late fifteenth to the early seventeenth century the Portuguese imported slaves into Elmina and Axim from Benin, Kongo and elsewhere, while Dyula merchants brought others from the north. The rich men (abirempon) who bought them used them in mining, forest clearance and farming, and Kea attributes the emergence of Denkyira and Asante to the success of these families. He notes that the late-seventeenth-century rise of expansionist states such as Akwamu, Denkyira and Asante coincided with the Gold Coast’s shift from importing slaves and exporting gold to exporting captives.",
+      "researchCaution": "The link between slaves sold at Elmina and Denkyira’s later expansion is Kea’s interpretation, building on Wilks’s labour model; the sources do not trace particular captives to Denkyira estates. The seventeenth-century map represents a schematic core and selected areas of influence. Early origins near Techiman are recorded separately as oral tradition. Defeat in 1701 ended Denkyira’s regional supremacy, while Denkyira continued as a political community.",
       "sourceLabel": "Kwame Daaku · Denkyira oral traditions",
       "source": "https://pdfproc.lib.msu.edu/?file=%2FDMC%2FAfrican+Journals%2Fpdfs%2FInstitue+of+African+Studies+Research+Review%2F1967v3n2%2Fasrv003002014.pdf#page=2",
       "evidenceLabel": "T. C. McCaskie · Denkyira in the Making of Asante",
       "evidenceSource": "https://eprints.soas.ac.uk/4201/1/DenkyiraInTheMakingOfAsante.pdf",
+      "citations": [
+        {
+          "title": "Settlements, Trade, and Polities in the Seventeenth-Century Gold Coast",
+          "author": "Ray A. Kea",
+          "publisher": "Johns Hopkins University Press",
+          "year": 1982,
+          "url": "https://search.worldcat.org/search?q=bn:0801823102",
+          "pages": "11, 91–93, 105–106",
+          "locator": "Introduction; Chapter 2, Urban Networks and Central Places; Chapter “The Sociopolitical and Military Order”",
+          "supports": "Slave imports into the Gold Coast from the north and through Elmina and Axim, perhaps about 100,000 over two centuries, absorbed into the retinues of the abirempon and used in mining, clearance and farming (pp. 105–106); clearance in Adanse and Amanse with purchased slaves (pp. 91–92); Denkyira and Asante emerging from the success of the abirempon families (p. 93); the later shift from importing slaves and exporting gold to exporting slaves, linked to the rise of Akwamu, Denkyira, Asante and Fante (p. 11)."
+        }
+      ],
       "era": "modern",
       "kind": "region",
       "radius": [
@@ -79312,6 +80676,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "evidenceLabel": "David C. Conrad and Humphrey J. Fisher · The Conquest That Never Was, Part I",
       "evidenceSource": "https://www.cambridge.org/core/journals/history-in-africa/article/abs/conquest-that-never-was-ghana-and-the-almoravids-1076-i-the-external-arabic-sources/4C43B158FD3D74BE744D8634781A4E0A",
       "relatedTimeline": [
+        {
+          "entry": "almoravid-northern-campaigns",
+          "year": 1070
+        },
         {
           "entry": "almoravid",
           "year": 1056
@@ -79949,6 +81317,12 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "entry": "maghreb-arabic-rural",
           "year": 1100
         }
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "almoravid-northern-campaigns",
+          "year": 1075
+        }
       ]
     },
     {
@@ -79998,6 +81372,14 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         }
       ],
       "relatedTimeline": [
+        {
+          "entry": "almohad-arab-tribes-to-morocco",
+          "year": 1160
+        },
+        {
+          "entry": "almohad-conquest-campaigns",
+          "year": 1152
+        },
         {
           "entry": "tinmal-masmuda-almohads",
           "year": 1140
@@ -81889,6 +83271,12 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "additionalSources": [
         ["A. I. Asiwaju · Dahomey, pays yoruba, Borgu (Borgou) et Bénin au XIXe siècle, UNESCO Histoire générale de l’Afrique VI (French ed.), pp. 755–758","https://bokundoli.org/wp-content/uploads/2021/12/T6-29.pdf#page=11"],
         ["M’Baye Gueye et A. Adu Boahen · Initiatives et résistances africaines en Afrique occidentale de 1880 à 1914, UNESCO Histoire générale de l’Afrique VII (French ed.), pp. 150–152","https://bokundoli.org/wp-content/uploads/2021/12/T7-9.pdf#page=14"]
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "dahomey-egbado-campaigns-1830s",
+          "year": 1831
+        }
       ]
     },
     {
@@ -86712,6 +88100,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
   ],
   "peopleMapConnections": {
     "migration": [
+      ["nubian","nubian-baqt-captives","Old Dongola → Aswan · annual tribute of captives under the baqt, from 652, forced (number and origin disputed)",["beja"]],
+      ["maghrebi-arabic-communities","banu-hilal-sulaym-ifriqiya","Upper Egypt → Barka → Ifriqiya · Banu Hilal and Banu Sulaym, from 1050–1051 (Hrbek; Fisher)",["amazigh","zanata"]],
+      ["maghrebi-arabic-communities","almohad-arab-tribes-to-morocco","Central Maghrib → Morocco · Hilali groups moved west under ʿAbd al-Muʾmin, disputed “deportation” (Saidi; Levtzion)",["masmuda"]],
+      ["malagasy","malagasy-captives-anjouan-arabia","North-western Madagascar → Anjouan → Malindi → Arabia · Malagasy captives, from 1614, forced",["comorians"]],
       ["toubou","saharan-captive-trade-zawila","Lake Chad basin → Kawar → Zawila → Tripoli · captives taken north across the Sahara, c. 750–1500, forced (Lewicki places most in the Teda-Daza group)",["kanembu","amazigh"]],
       ["oromo","oromo-highland-migrations","Bale highlands → Shoa, Amhara and Adal · gada groups after 1530; settlement and assimilation (Haberland)",["amhara"]],
       ["oromo","oromo-southern-migrations","Bale highlands → Tana mouth · Gugi, Boran and Orma before 1500 (Haberland)",[]],
@@ -87166,6 +88558,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ["aja","allada-fall-1724","Allada → Whydah · about 3,000 refugees after the Dahomian conquest of 1724 (Law)",["fon-dahomey"]]
     ],
     "connection": [
+      ["akan","akan-captive-descent-incorporation","Benin coast and São Tomé → Akan forest · captives absorbed into matriclans and lineages over generations (Wilks); share of ancestry not known",["edo"]],
       ["dagomba","dagomba-raids-bassar","Dagomba → Bassar district · slave raiding by Dagomba forces, nineteenth century",["bassar"]],
       ["kotoko","kotoko-borno-tribute-slaves","Kotoko states → Borno · skins, ivory and slaves in tribute and trade, sixteenth century",["kanuri"]],
       ["wandala","wandala-borno-tribute-slaves","Mandara → Borno · iron and slaves in tribute and trade, sixteenth century",["kanuri"]],
@@ -88727,6 +90120,9 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ["modern",1763,"berbice-enslaved-uprising-1763","Berbice uprising led by Coffij and Accarra"]
     ],
     "Political contacts": [
+      ["kingdoms",1086,"almoravid-northern-campaigns","Almoravids cross to al-Andalus and win at al-Zallaqa"],
+      ["kingdoms",1160,"almohad-conquest-campaigns","Almohads take al-Mahdiyya and unite the Maghrib"],
+      ["modern",1831,"dahomey-egbado-campaigns-1830s","Dahomey razes Ijanna, the Oyo agent’s seat among the Egbado"],
       ["kingdoms",1316,"amde-siyon-hadiya-damot-campaigns","Amde-Siyon campaigns against Hadya and Damot"],
       ["kingdoms",1529,"ahmad-gran-jihad-campaigns","Imam Ahmad defeats the Christian army at Shimbra Kure"],
       ["modern",1696,"omani-mombasa-fort-jesus-siege","Oman besieges Fort Jesus, Mombasa (to 1698)"],
@@ -91220,6 +92616,8 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ]
     ],
     "Trade": [
+      ["modern",1614,"boina-anjouan-slave-trade","Anjouan full of Malagasy captives bound for Arabia"],
+      ["modern",1850,"kilwa-lake-nyasa-slave-trade","Kilwa Kivinje the leading slave and ivory port south of Zanzibar"],
       ["modern",1680,"kasanje-luanda-slave-trade","Lunda slaves reach Luanda through Kasanje"],
       ["modern",1841,"nyamwezi-coast-caravan-routes","A coastal caravan crosses Lake Tanganyika to Kazembe"],
       ["kingdoms",1550,"trade-kebbi-air-crossroads","Kebbi and Bornu contest the Aïr crossroads of trans-Saharan trade"],
@@ -92210,6 +93608,14 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ]
     ],
     "Demographic change": [
+      ["kingdoms",1574,"sao-tome-slave-revolts","Slave revolt on São Tomé (another in 1586)"],
+      ["modern",1790,"futa-jallon-southern-rivers-slave-revolts","Slave revolts in Futa Jallon and the Southern Rivers"],
+      ["modern",1850,"calabar-bloodmen","Calabar’s Bloodmen force an Ekpe law against human sacrifice"],
+      ["kingdoms",652,"nubia-baqt-captives-to-aswan","Baqt: Makuria sends an annual tribute of captives to Aswan"],
+      ["modern",1800,"darfur-egypt-forty-days-captives","Captives cross the desert from Darfur to Asyut on the Forty Days Road"],
+      ["kingdoms",1052,"banu-hilal-sulaym-ifriqiya","Banu Hilal and Banu Sulaym move west into Ifriqiya"],
+      ["kingdoms",1160,"almohad-arab-tribes-to-morocco","Hilali groups moved into Morocco under the Almohads"],
+      ["modern",1835,"quelimane-brazil-slave-exports","Quelimane’s slave exports to Brazil have grown fivefold since 1800"],
       ["kingdoms",1550,"oromo-highland-migrations","Oromo migrations into the Ethiopian highlands"],
       ["modern",1626,"imbangala-kwango-migration","Kasanje’s Imbangala settle in the Kwango valley"],
       ["modern",1640,"kasanje-pende-displacement","Part of the Pende leave the Kwango for central Kasai"],
@@ -102122,6 +103528,85 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "languageGroup": "maghrebi-arabic",
       "intro": "Explore documented communities associated with six Arabic varieties across the Maghreb and western Sahara. Spoken Arabic, Amazigh languages and other languages have interacted locally. Dialect distributions overlap and do not define ancestry or political boundaries.",
       "chapters": [
+        {
+          "id": "almohad-setif-arab-nomads",
+          "date": "1153 CE",
+          "label": "Defeat at Setif",
+          "place": "From Tinmal in the High Atlas to Marrakesh, then east to Algiers, Bougie, Setif, Tunis and al-Mahdiyya · Bougie reference point",
+          "center": [
+            5.41,
+            36.19
+          ],
+          "mapLabel": "Almohad conquest of the Maghrib",
+          "summary": "The Almohad army defeated the Arab nomads of the central Maghrib near Setif, then brought Hilali groups into its own forces.",
+          "note": "Cross-verified (Saidi; Levtzion).",
+          "sources": [
+            [
+              "O. Saidi · UNESCO General History of Africa IV, pp. 32, 37–38, 41",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=56"
+            ],
+            [
+              "N. Levtzion · Cambridge History of Africa 3, pp. 341–342",
+              "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=355"
+            ]
+          ],
+          "atlasEntry": "almohad-conquest-campaigns",
+          "atlasYear": 1153
+        },
+        {
+          "id": "almohad-arab-tribes-to-morocco",
+          "date": "After 1153 CE",
+          "label": "Hilali groups moved into Morocco",
+          "place": "From the central Maghrib into Morocco · reference points only; the sources give no places of settlement",
+          "center": [
+            -6.6,
+            33.3
+          ],
+          "mapLabel": "Arab groups moved into Morocco",
+          "summary": "After defeating the Arab nomads at Setif, ʿAbd al-Muʾmin enlisted Hilali groups and moved some of them west into Morocco; Arabization of the Moroccan plains came mainly under the Marinids.",
+          "note": "Disputed: Saidi rejects the label “deportation”. Places of settlement are not given.",
+          "sources": [
+            [
+              "O. Saidi · UNESCO General History of Africa IV, pp. 39–40, 43",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=63"
+            ],
+            [
+              "N. Levtzion · Cambridge History of Africa 3, pp. 342, 360",
+              "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=356"
+            ]
+          ],
+          "atlasEntry": "almohad-arab-tribes-to-morocco",
+          "atlasYear": 1160
+        },
+        {
+          "id": "banu-hilal-sulaym-ifriqiya",
+          "date": "From 1050–1051 CE",
+          "label": "Banu Hilal and Banu Sulaym in Ifriqiya",
+          "place": "From Upper Egypt through Barka (Cyrenaica) to southern Tunisia and the plains of Ifriqiya · Kairouan reference point",
+          "center": [
+            10.1,
+            35.68
+          ],
+          "mapLabel": "Banu Hilal and Sulaym move west",
+          "summary": "Arab nomad confederations from Upper Egypt moved through Barka into Ifriqiya with their families and herds, and took over much of the plains of the eastern and central Maghrib.",
+          "note": "Cross-verified; scale and effects disputed. Hrbek traces most rural Arabic dialects of North Africa to their speech.",
+          "sources": [
+            [
+              "I. Hrbek · UNESCO General History of Africa III, pp. 332–334",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=354"
+            ],
+            [
+              "H. J. Fisher · Cambridge History of Africa 3, pp. 243–245",
+              "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=257"
+            ],
+            [
+              "N. Levtzion · Cambridge History of Africa 3, p. 342",
+              "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=356"
+            ]
+          ],
+          "atlasEntry": "banu-hilal-sulaym-ifriqiya",
+          "atlasYear": 1052
+        },
         {
           "id": "morocco-tbourida-mounted-display",
           "label": "Tbourida · Moroccan mounted performance",
@@ -115044,6 +116529,31 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "intro": "Fur-speaking communities are historically associated with Jebel Marra and the Keira political core in Darfur. The sultanate governed a multilingual population.",
       "chapters": [
         {
+          "id": "fur-forty-days-slave-trade",
+          "date": "17th century – 1885 CE",
+          "label": "The Forty Days Road and the slave trade",
+          "place": "From Kobbe in Darfur across the desert by the Selima and Kharga oases to Asyut in Upper Egypt · markers approximate",
+          "center": [
+            24.95,
+            14.35
+          ],
+          "mapLabel": "Forty Days Road captives",
+          "summary": "The Fur sultans controlled Darfur’s caravan trade to Egypt along the Darb al-Arbaʿin, with enslaved people among its main exports; captives came from Kordofan, Darfur, the Bahr al-Ghazal and Borno–Wadai.",
+          "note": "The Fur appear here as rulers and traders; the sources do not name the captives’ peoples.",
+          "sources": [
+            [
+              "Y. F. Hasan and B. A. Ogot · UNESCO General History of Africa V, pp. 183–184, 190",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=210"
+            ],
+            [
+              "S. Baier · UNESCO General History of Africa VI, pp. 526, 531, 533",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_vi.pdf#page=553"
+            ]
+          ],
+          "atlasEntry": "darfur-egypt-forty-days-captives",
+          "atlasYear": 1800
+        },
+        {
           "id": "darfur-wadai-wars-treaty",
           "date": "Mid-18th century CE",
           "label": "Darfur–Wadai wars and Tayrab’s treaty",
@@ -125751,6 +127261,27 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "intro": "Lower Cross River communities associated with Old Calabar and the Cross River estuary.",
       "chapters": [
         {
+          "id": "calabar-bloodmen",
+          "date": "Mid-19th century CE",
+          "label": "The Bloodmen of Calabar",
+          "place": "Calabar plantations and towns, Cross River estuary",
+          "center": [
+            8.32,
+            4.97
+          ],
+          "mapLabel": "Calabar Bloodmen",
+          "summary": "Plantation slaves bound by a blood oath came into Calabar in a body to prevent the sacrifice of slaves at the deaths of notables; their agitation led to the Ekpe law of 1850–1851.",
+          "note": "One source (Alagoa); not a revolt for emancipation.",
+          "sources": [
+            [
+              "E. J. Alagoa, with contributions by L. Z. Elango and M. Metegue N’Nah · UNESCO General History of Africa VI, pp. 732, 740",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_vi.pdf#page=759"
+            ]
+          ],
+          "atlasEntry": "calabar-bloodmen",
+          "atlasYear": 1850
+        },
+        {
           "id": "old-calabar-efik-trade",
           "date": "1700-1898 CE",
           "label": "Efik merchants at Old Calabar",
@@ -126874,7 +128405,9 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           ],
           "destinationLabel": "Abomey (Dahomey) · raiders’ reference point",
           "connectionDirection": "reverse",
-          "raidConnection": true
+          "raidConnection": true,
+          "atlasEntry": "dahomey-egbado-campaigns-1830s",
+          "atlasYear": 1831
         },
         {
           "id": "egbado-isaga-1862",
@@ -132133,6 +133666,31 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "languageGroup": "cushitic",
       "chapters": [
         {
+          "id": "beja-early-nile-captives",
+          "date": "7th–10th century CE",
+          "label": "Beja among the first captives sent down the Nile",
+          "place": "From Old Dongola (Makuria) down the Nile to Aswan, and on to Egypt · markers approximate",
+          "center": [
+            35.5,
+            19.5
+          ],
+          "mapLabel": "Baqt captives to Aswan",
+          "summary": "Hasan and Ogot write that the first enslaved people sent down the Nile to Egypt included Nubians and Beja, before demand drew on Kordofan, Darfur and lands further west.",
+          "note": "One chapter; no numbers or routes are given for the Beja.",
+          "sources": [
+            [
+              "S. Jakobielski · UNESCO General History of Africa III, pp. 194–195, 199, 209",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=216"
+            ],
+            [
+              "Y. F. Hasan and B. A. Ogot · UNESCO General History of Africa V, p. 184",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=211"
+            ]
+          ],
+          "atlasEntry": "nubia-baqt-captives-to-aswan",
+          "atlasYear": 800
+        },
+        {
           "id": "arab-migration-sudan-east",
           "date": "14th–15th centuries CE",
           "label": "Arab nomads cross the Beja country",
@@ -132238,6 +133796,31 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "intro": "A historical Amazigh confederation associated with communities in the Atlas and with the rise of the Almohad movement.",
       "profileType": "Community",
       "chapters": [
+        {
+          "id": "almohad-conquest-campaigns",
+          "date": "1128–1160 CE",
+          "label": "From Tinmal to al-Mahdiyya",
+          "place": "From Tinmal in the High Atlas to Marrakesh, then east to Algiers, Bougie, Setif, Tunis and al-Mahdiyya · Bougie reference point",
+          "center": [
+            5.08,
+            36.75
+          ],
+          "mapLabel": "Almohad conquest of the Maghrib",
+          "summary": "The Almohad movement, rooted among the Masmuda of the High Atlas, took Marrakesh in 1147 and the whole Maghrib by 1160. ʿAbd al-Muʾmin, a Zanata from near Tlemcen, then widened his base beyond the Masmuda.",
+          "note": "Cross-verified.",
+          "sources": [
+            [
+              "O. Saidi · UNESCO General History of Africa IV, pp. 32, 37–38, 41",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=56"
+            ],
+            [
+              "N. Levtzion · Cambridge History of Africa 3, pp. 341–342",
+              "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=355"
+            ]
+          ],
+          "atlasEntry": "almohad-conquest-campaigns",
+          "atlasYear": 1147
+        },
         {
           "id": "almohad",
           "date": "1121–1269 CE",
@@ -132570,6 +134153,64 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "intro": "Island communities with a shared Malagasy language and regionally varied histories. Early settlements around the coast participated in Indian Ocean exchange.",
       "profileType": "Community",
       "chapters": [
+        {
+          "id": "sihanaka-bezanozano-slave-rebellions-1768",
+          "date": "1768 CE",
+          "label": "Slave rebellions among the Sihanaka and Bezanozano",
+          "place": "Lake Alaotra (Sihanaka) and the eastern escarpment (Bezanozano), Madagascar · reference point",
+          "center": [
+            48.45,
+            -17.5
+          ],
+          "mapLabel": "Sihanaka slave rebellions, 1768",
+          "summary": "The Sihanaka and Bezanozano, suppliers of slaves to Mascarene traders, held so many slaves that in 1768 they sought European help against rebellions among them.",
+          "note": "One source (Kent).",
+          "sources": [
+            [
+              "R. K. Kent · UNESCO General History of Africa V, p. 878",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=905"
+            ]
+          ],
+          "atlasEntry": "sihanaka-bezanozano-slave-rebellions-1768",
+          "atlasYear": 1768
+        },
+        {
+          "id": "malagasy-captives-anjouan-arabia",
+          "date": "1614 to mid-17th century CE",
+          "label": "Captives taken to Anjouan and Arabia",
+          "place": "From north-western Madagascar (Boina Bay) to Domoni on Anjouan, then to Malindi, Mombasa, Mogadishu and Arabia · markers approximate",
+          "center": [
+            44.53,
+            -12.26
+          ],
+          "mapLabel": "Boina–Anjouan slave trade",
+          "summary": "Malagasy captives from the wars of north-western Madagascar were bought by Comorian traders and shipped through Anjouan to Malindi and Arabia; one dhow from Boina Bay carried 500, mostly children and young people.",
+          "note": "One author (Kent); the line is the captives’ documented path through reference points.",
+          "sources": [
+            [
+              "R. K. Kent · UNESCO General History of Africa V, pp. 862–863",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=889"
+            ]
+          ],
+          "atlasEntry": "boina-anjouan-slave-trade",
+          "atlasYear": 1614,
+          "destination": "Gulf of Aden (reference)",
+          "destinationCenter": [
+            45.03,
+            12.8
+          ],
+          "migrationForced": true,
+          "migrationWaypoints": [
+            [
+              44.53,
+              -12.26
+            ],
+            [
+              40.12,
+              -3.22
+            ]
+          ]
+        },
         {
           "id": "radama-boina-campaign-1824",
           "date": "1824 CE",
@@ -133096,7 +134737,9 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
             -15.72
           ],
           "destinationLabel": "North-western Madagascar · reference point",
-          "connectionDirection": "reverse"
+          "connectionDirection": "reverse",
+          "atlasEntry": "boina-anjouan-slave-trade",
+          "atlasYear": 1614
         },
         {
           "id": "comorians-island-rivalries-raids",
@@ -138563,6 +140206,57 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "languageFamily": "bantu",
       "languageGroup": "bantu",
       "chapters": [
+        {
+          "id": "kilwa-lake-nyasa-slave-trade",
+          "date": "Late 18th century – c. 1880 CE",
+          "label": "Kilwa Kivinje and the Lake Nyasa trade",
+          "place": "From Yao country east and south of Lake Nyasa to Kilwa Kivinje and Zanzibar · markers approximate",
+          "center": [
+            39.4,
+            -8.75
+          ],
+          "mapLabel": "Lake Nyasa–Kilwa–Zanzibar slave trade",
+          "summary": "Yao and Bisa traders brought ivory and captives from the Lake Nyasa region to Kilwa Kivinje, from where they were shipped to Zanzibar; by 1850 Kilwa Kivinje was the leading town between Mozambique and Zanzibar.",
+          "note": "UNESCO VI, three chapters; preliminary.",
+          "sources": [
+            [
+              "I. N. Kimambo · UNESCO General History of Africa VI, pp. 238, 264",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_vi.pdf#page=265"
+            ],
+            [
+              "A. I. Salim · UNESCO General History of Africa VI, p. 222",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_vi.pdf#page=249"
+            ],
+            [
+              "A. F. Isaacman · UNESCO General History of Africa VI, p. 186",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_vi.pdf#page=213"
+            ]
+          ],
+          "atlasEntry": "kilwa-lake-nyasa-slave-trade",
+          "atlasYear": 1850,
+          "tradeStops": [
+            {
+              "label": "Kilwa Kivinje",
+              "center": [
+                39.4,
+                -8.75
+              ]
+            },
+            {
+              "label": "Zanzibar",
+              "center": [
+                39.19,
+                -6.16
+              ]
+            }
+          ],
+          "tradeOriginCenter": [
+            35.6,
+            -13.5
+          ],
+          "tradeOriginLabel": "Yao country, east and south of Lake Nyasa (reference)",
+          "tradeDirection": true
+        },
         {
           "id": "giriama-kamba-caravans",
           "date": "Late 18th century–c. 1850 CE",
@@ -144888,6 +146582,37 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ],
       "chapters": [
         {
+          "id": "nubian-baqt-captives",
+          "date": "From 652 CE",
+          "label": "Captives sent north under the baqt",
+          "place": "From Old Dongola (Makuria) down the Nile to Aswan, and on to Egypt · markers approximate",
+          "center": [
+            30.74,
+            18.22
+          ],
+          "mapLabel": "Baqt captives to Aswan",
+          "summary": "Under the baqt, Makuria sent an annual tribute of enslaved people to the governor of Aswan. Hasan and Ogot call them Nubian; Jakobielski suggests they may have come from Kordofan and Darfur.",
+          "note": "Disputed: 360 or 400 a year, and who they were.",
+          "sources": [
+            [
+              "S. Jakobielski · UNESCO General History of Africa III, pp. 194–195, 199, 209",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=216"
+            ],
+            [
+              "Y. F. Hasan and B. A. Ogot · UNESCO General History of Africa V, p. 184",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=211"
+            ]
+          ],
+          "atlasEntry": "nubia-baqt-captives-to-aswan",
+          "atlasYear": 700,
+          "destination": "Aswan",
+          "destinationCenter": [
+            32.9,
+            24.09
+          ],
+          "migrationForced": true
+        },
+        {
           "id": "arab-migration-sudan-east",
           "date": "14th–15th centuries CE",
           "label": "Arab nomads move south",
@@ -146013,6 +147738,85 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ],
       "chapters": [
         {
+          "id": "almohad-conquest-campaigns",
+          "date": "1128–1160 CE",
+          "label": "The Almohads unite the Maghrib",
+          "place": "From Tinmal in the High Atlas to Marrakesh, then east to Algiers, Bougie, Setif, Tunis and al-Mahdiyya · Bougie reference point",
+          "center": [
+            5.08,
+            36.75
+          ],
+          "mapLabel": "Almohad conquest of the Maghrib",
+          "summary": "The Masmuda-based Almohads took Marrakesh in 1147 and united the Maghrib from Morocco to Tripolitania by 1160.",
+          "note": "Political conquest; cross-verified.",
+          "sources": [
+            [
+              "O. Saidi · UNESCO General History of Africa IV, pp. 32, 37–38, 41",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=56"
+            ],
+            [
+              "N. Levtzion · Cambridge History of Africa 3, pp. 341–342",
+              "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=355"
+            ]
+          ],
+          "atlasEntry": "almohad-conquest-campaigns",
+          "atlasYear": 1160
+        },
+        {
+          "id": "almoravid-northern-campaigns",
+          "date": "1058–1086 CE",
+          "label": "Almoravid conquests in the north",
+          "place": "From Aghmat and Marrakesh to Fez, Tlemcen, Ceuta and al-Zallaqa (Sagrajas) in Spain · Fez reference point",
+          "center": [
+            -5,
+            34.03
+          ],
+          "mapLabel": "Almoravid conquests north",
+          "summary": "Sanhaja-led Almoravids took Aghmat, founded Marrakesh, defeated Zanata rulers at Fez and Tlemcen, and crossed to al-Andalus.",
+          "note": "Political conquest; cross-verified.",
+          "sources": [
+            [
+              "I. Hrbek and J. Devisse · UNESCO General History of Africa III, pp. 348–351",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=370"
+            ],
+            [
+              "N. Levtzion · Cambridge History of Africa 3, pp. 333–335",
+              "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=347"
+            ]
+          ],
+          "atlasEntry": "almoravid-northern-campaigns",
+          "atlasYear": 1075
+        },
+        {
+          "id": "banu-hilal-sulaym-ifriqiya",
+          "date": "11th century CE",
+          "label": "Nomad Arabs on the plains of Ifriqiya",
+          "place": "From Upper Egypt through Barka (Cyrenaica) to southern Tunisia and the plains of Ifriqiya · Kairouan reference point",
+          "center": [
+            10.1,
+            35.68
+          ],
+          "mapLabel": "Banu Hilal and Sulaym move west",
+          "summary": "Hrbek writes that the Arabs of the first conquest had been absorbed into the Berber population, but the Banu Hilal and Banu Sulaym began the reverse process. Berber-speaking farmers held the coast and the mountains, while the eastern plains fell under nomad influence.",
+          "note": "Language change, not population replacement; cross-verified for the movement, disputed for its effects.",
+          "sources": [
+            [
+              "I. Hrbek · UNESCO General History of Africa III, pp. 332–334",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=354"
+            ],
+            [
+              "H. J. Fisher · Cambridge History of Africa 3, pp. 243–245",
+              "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=257"
+            ],
+            [
+              "N. Levtzion · Cambridge History of Africa 3, p. 342",
+              "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=356"
+            ]
+          ],
+          "atlasEntry": "banu-hilal-sulaym-ifriqiya",
+          "atlasYear": 1065
+        },
+        {
           "id": "tinmal-masmuda-almohads",
           "label": "Tinmal and the Masmuda roots of the Almohad movement",
           "date": "1120s–1150s CE · movement and early building phase",
@@ -147052,6 +148856,77 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "languageGroup": "amazigh",
       "chapters": [
         {
+          "id": "massufa-takedda-caravan",
+          "date": "1353 CE",
+          "label": "Takedda’s Massufa traders",
+          "place": "Takedda (Azelik area, Aïr), northbound across the Sahara · direction only",
+          "center": [
+            6.6,
+            17.4
+          ],
+          "mapLabel": "Takedda caravan, 1353",
+          "summary": "Takedda was essentially a town of the Massufa Berbers, who traded yearly with Egypt. Ibn Battuta left it northward with a caravan that included 600 enslaved women.",
+          "note": "One book (Fisher); the women’s origins are not given.",
+          "sources": [
+            [
+              "H. J. Fisher · Cambridge History of Africa 3, p. 279",
+              "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=293"
+            ]
+          ],
+          "atlasEntry": "takedda-caravan-enslaved-women-1353",
+          "atlasYear": 1353
+        },
+        {
+          "id": "almohad-marrakesh-lamtuna",
+          "date": "1146–1147 CE",
+          "label": "The fall of Almoravid Marrakesh",
+          "place": "From Tinmal in the High Atlas to Marrakesh, then east to Algiers, Bougie, Setif, Tunis and al-Mahdiyya · Bougie reference point",
+          "center": [
+            -7.99,
+            31.63
+          ],
+          "mapLabel": "Almohad conquest of the Maghrib",
+          "summary": "When the Almohads took Marrakesh, Levtzion writes, a general massacre of the Lamtuna followed, the backbone of the Almoravid state.",
+          "note": "Levtzion’s account; a massacre, not shown as population replacement.",
+          "sources": [
+            [
+              "O. Saidi · UNESCO General History of Africa IV, pp. 32, 37–38, 41",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=56"
+            ],
+            [
+              "N. Levtzion · Cambridge History of Africa 3, pp. 341–342",
+              "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=355"
+            ]
+          ],
+          "atlasEntry": "almohad-conquest-campaigns",
+          "atlasYear": 1147
+        },
+        {
+          "id": "almoravid-northern-campaigns",
+          "date": "1058–1086 CE",
+          "label": "North to Morocco and al-Andalus",
+          "place": "From Aghmat and Marrakesh to Fez, Tlemcen, Ceuta and al-Zallaqa (Sagrajas) in Spain · Fez reference point",
+          "center": [
+            -5,
+            34.03
+          ],
+          "mapLabel": "Almoravid conquests north",
+          "summary": "Yusuf ibn Tashfin led the northern wing of the Almoravids to Fez, Tlemcen and Ceuta, and across to al-Zallaqa in 1086, while Abu Bakr returned to the Sahara.",
+          "note": "Cross-verified.",
+          "sources": [
+            [
+              "I. Hrbek and J. Devisse · UNESCO General History of Africa III, pp. 348–351",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=370"
+            ],
+            [
+              "N. Levtzion · Cambridge History of Africa 3, pp. 333–335",
+              "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=347"
+            ]
+          ],
+          "atlasEntry": "almoravid-northern-campaigns",
+          "atlasYear": 1086
+        },
+        {
           "id": "almoravid",
           "date": "1056–1147 CE",
           "label": "The Almoravid empire",
@@ -147217,6 +149092,60 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "languageFamily": "afroasiatic",
       "languageGroup": "amazigh",
       "chapters": [
+        {
+          "id": "banu-marin-retreat-west",
+          "date": "11th century CE",
+          "label": "The Banu Marin move west",
+          "place": "From Upper Egypt through Barka (Cyrenaica) to southern Tunisia and the plains of Ifriqiya · Kairouan reference point",
+          "center": [
+            10.1,
+            35.68
+          ],
+          "mapLabel": "Banu Hilal and Sulaym move west",
+          "summary": "Hrbek writes that some Zanata groups, particularly the Banu Marin, were forced to retreat westwards to make space for the Arabs. The Banu Marin later founded the Marinid state.",
+          "note": "One author (Hrbek); the source gives no places, so the movement is not drawn.",
+          "sources": [
+            [
+              "I. Hrbek · UNESCO General History of Africa III, pp. 332–334",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=354"
+            ],
+            [
+              "H. J. Fisher · Cambridge History of Africa 3, pp. 243–245",
+              "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=257"
+            ],
+            [
+              "N. Levtzion · Cambridge History of Africa 3, p. 342",
+              "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=356"
+            ]
+          ],
+          "atlasEntry": "banu-hilal-sulaym-ifriqiya",
+          "atlasYear": 1065
+        },
+        {
+          "id": "almoravid-northern-campaigns",
+          "date": "1060s–1082 CE",
+          "label": "Zanata resistance at Fez and Tlemcen",
+          "place": "From Aghmat and Marrakesh to Fez, Tlemcen, Ceuta and al-Zallaqa (Sagrajas) in Spain · Fez reference point",
+          "center": [
+            -5,
+            34.03
+          ],
+          "mapLabel": "Almoravid conquests north",
+          "summary": "Levtzion writes that continued Zanata resistance from Fez and Tlemcen drew the Almoravids north; Fez fell in 1075 and Tlemcen by 1082.",
+          "note": "Cross-verified.",
+          "sources": [
+            [
+              "I. Hrbek and J. Devisse · UNESCO General History of Africa III, pp. 348–351",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=370"
+            ],
+            [
+              "N. Levtzion · Cambridge History of Africa 3, pp. 333–335",
+              "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=347"
+            ]
+          ],
+          "atlasEntry": "almoravid-northern-campaigns",
+          "atlasYear": 1075
+        },
         {
           "id": "zanata-wagadu-trade",
           "date": "10th–11th centuries",
@@ -160748,6 +162677,27 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ],
       "chapters": [
         {
+          "id": "dahomey-egbado-campaigns-1830s",
+          "date": "1831 and 1836 CE",
+          "label": "Ijanna and Refurefu razed",
+          "place": "From Abomey to the Egbado towns of Ijanna and Refurefu · Ilaro used as the Egbado reference point",
+          "center": [
+            1.99,
+            7.18
+          ],
+          "mapLabel": "Dahomey razes Ijanna and Refurefu",
+          "summary": "Gezo’s Dahomey razed Ijanna, the seat of Oyo’s agent among the Egbado, in 1831 and Refurefu in 1836, part of invasions of Yoruba country driven partly by demand for slaves.",
+          "note": "One source (Asiwaju).",
+          "sources": [
+            [
+              "A. I. Asiwaju · UNESCO General History of Africa VI, pp. 704, 710",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_vi.pdf#page=731"
+            ]
+          ],
+          "atlasEntry": "dahomey-egbado-campaigns-1830s",
+          "atlasYear": 1831
+        },
+        {
           "id": "allada-abomey-migration",
           "date": "c. 1625 CE",
           "label": "Migrants from Allada found the Abomey kingdom",
@@ -162349,6 +164299,27 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "catalogLabel": "Fulani / Fulɓe · Fula, Peul and Pulaar speakers",
       "intro": "Follow Fulɓe communities from a historical homeland in the Senegal River Valley through Maasina and Hausa country toward Adamawa, and explore their linguistic ties with the Serer (Sereer).",
       "chapters": [
+        {
+          "id": "futa-jallon-southern-rivers-slave-revolts",
+          "date": "End of the 18th century CE",
+          "label": "Slave revolts in Futa Jallon",
+          "place": "Futa Jallon and the Southern Rivers (Rivières du Sud) · Timbo reference point",
+          "center": [
+            -11.84,
+            10.64
+          ],
+          "mapLabel": "Futa Jallon slave revolts",
+          "summary": "Enslaved people concentrated in farming villages (runde) under the Futa Jallon imamate rose in a series of revolts at the end of the eighteenth century.",
+          "note": "One source (Barry); individual revolts not named or dated.",
+          "sources": [
+            [
+              "B. Barry · UNESCO General History of Africa V, p. 294",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=321"
+            ]
+          ],
+          "atlasEntry": "futa-jallon-southern-rivers-slave-revolts",
+          "atlasYear": 1790
+        },
         {
           "id": "borno-late-eighteenth-century-movements",
           "date": "c. 1759–1800 CE",
@@ -165678,6 +167649,40 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "intro": "Trace Akan histories from Bono and Begho through the rise of coastal Fante states, Denkyira, and Asante. Explore Adanse, Akyem, and Kwahu, Baule settlement in Côte d’Ivoire, and ties with coastal Guan, Etsi, and other communities.",
       "polity": "asante",
       "chapters": [
+        {
+          "id": "akan-captive-descent-incorporation",
+          "date": "15th–19th centuries CE · historical model",
+          "label": "Captives absorbed into Akan lineages",
+          "place": "From the Benin coast and São Tomé (captives’ purchase points) to the forest between the Pra and the Ofin · schematic",
+          "center": [
+            5.3,
+            5.78
+          ],
+          "mapLabel": "Benin coast · where captives were bought",
+          "summary": "Wilks argues that unfree labourers brought into the forest were absorbed into the matriclans and later lineages, so that in time few descendants knew their origins; no slave caste arose. Hereditary slave status nonetheless persisted in some Akan states.",
+          "note": "A descent and integration tie, not a measured share of ancestry. Origins of the captives are known only by where they were bought (Benin coast, São Tomé, Grain Coast).",
+          "sources": [
+            [
+              "Ivor Wilks · Forests of Gold: Essays on the Akan and the Kingdom of Asante, pp. 41–42, 94, 97–99",
+              "https://search.worldcat.org/search?q=bn:0821411357"
+            ],
+            [
+              "Gérard L. Chouin and Christopher R. DeCorse · Prelude to the Atlantic trade: new perspectives on southern Ghana’s pre-Atlantic history (800–1500), pp. 123–125",
+              "https://doi.org/10.1017/S0021853710000241"
+            ],
+            [
+              "Ray A. Kea · Settlements, Trade, and Polities in the Seventeenth-Century Gold Coast, pp. 92",
+              "https://search.worldcat.org/search?q=bn:0801823102"
+            ]
+          ],
+          "atlasEntry": "akan-estates-matrilineage-model",
+          "atlasYear": 1550,
+          "destination": "Akan forest lineages (Pra–Ofin basin)",
+          "destinationCenter": [
+            -1.55,
+            6.35
+          ]
+        },
         {
           "id": "denkyira-conquest-of-assin-1698",
           "date": "1698 CE · documentary evidence",
@@ -179116,6 +181121,13 @@ function appendLayerLegend(legend, active = []) {
   }
   appendSlaveRaidKey(legend, visibleInfluenceRoutes(active));
   appendCaptiveKey(legend, active.find(entry=>entry.id===selected)?.captiveLayers);
+  if (visibleMigrationRoutes(active).some(entry=>entry.migration.forced) && !legend.querySelector('.forced-origin-key')) {
+    const from = make('small','Forced migration · where people were taken from (approximate)');
+    from.prepend(make('i','','raided-key forced-origin-key'));
+    const to = make('small','Forced migration · where people were taken to');
+    to.prepend(make('i','','captive-destination-key'));
+    legend.append(from,to);
+  }
   if (visibleAncestryLinks(active).length) {
     const key = make('small','Shared ancestry from ancient DNA · schematic link, no direction (Migration routes layer)');
     key.prepend(make('i','','trade-legend religion-route-key ancestry'));
@@ -179170,6 +181182,16 @@ function visibleTradeRoutes(active) {
     (showAll || religious.has(entry) || (showPrehistoricRoutes() && entry.prehistoricEvidence==='provenance') || (!eraOverview && entry.id===selected)));
 }
 
+// The migration filter separates forced migration (enslavement, deportation or forced exile) from other movement.
+function migrationKindMatches(forced) {
+  const kind = byId('migration-kind').value;
+  return kind==='all' || (kind==='forced')===Boolean(forced);
+}
+
+function updateMigrationKindOption() {
+  byId('migration-kind-option').hidden = byId('people-migration-option').hidden || !byId('people-migration-layer').checked;
+}
+
 function visibleMigrationRoutes(active) {
   const showAll = byId('people-migration-layer').checked;
   const religious = new Set(religionOverviewEntries(active));
@@ -179179,6 +181201,7 @@ function visibleMigrationRoutes(active) {
   const [start,end] = timelineRange(currentYear());
   return active.filter(entry=>entry.migration &&
     (entry.migration.year === undefined || (entry.migration.year>=start && entry.migration.year<=end)) &&
+    (entry.id===selected || migrationKindMatches(entry.migration.forced)) &&
     (showAll || religious.has(entry) || demographic.has(entry.id) || (showPrehistoricRoutes() && entry.prehistoricEvidence) ||
       (!eraOverview && entry.id===selected)));
 }
@@ -179189,7 +181212,7 @@ function visibleInfluenceRoutes(active) {
 }
 
 function visibleAncestryLinks(active) {
-  if (!byId('people-migration-layer').checked) return [];
+  if (!byId('people-migration-layer').checked || byId('migration-kind').value==='forced') return [];
   return active.filter(entry=>entry.demographicRoute?.kind==='ancestry');
 }
 
@@ -179935,6 +181958,7 @@ function showRecord(entry, year = currentYear()) {
   appendCitations(record,citations,entry.workbookReference);
 }
 function render() {
+  updateMigrationKindOption();
   if (peopleOverview) { renderPeopleOverview(); return; }
   if (profile) { renderProfile(); return; }
   const year = currentYear();
@@ -181502,7 +183526,7 @@ function comparisonLayers({start,end,items}) {
   const records = [...new Map(items.map(item=>[item.entry.id,item.entry])).values()];
   return {
     trade:records.filter(entry=>entry.tradeStops?.length),
-    migration:records.filter(entry=>entry.migration && (entry.migration.year===undefined || (entry.migration.year>=start && entry.migration.year<=end))),
+    migration:records.filter(entry=>entry.migration && migrationKindMatches(entry.migration.forced) && (entry.migration.year===undefined || (entry.migration.year>=start && entry.migration.year<=end))),
     formerRivers:records.filter(entry=>entry.historicalRiver),
     // Campaign, contact and administrative routes; ancestry links stay with the migration layers.
     influence:records.filter(entry=>['campaign','contact','administration'].includes(entry.demographicRoute?.kind))
@@ -181886,13 +183910,17 @@ function drawDemographicRoute(markers, entry, open) {
 }
 
 // For the selected slave raid: rings mark who was raided, squares and red arrows where the sources say captives were taken.
-function drawCaptiveLayers(markers, route) {
+// With an owner record, the layers are drawn compactly (no labels) for a forced migration that is not
+// the selected or previewed record; a click selects that record.
+function drawCaptiveLayers(markers, route, owner, recordId = selected) {
+  const compact = Boolean(owner);
   // Raid labels are tried at several positions and take the first that stays inside the map
   // and clear of the other raid labels, so none is hidden behind another.
   const frame = markers.ownerSVGElement?.getBoundingClientRect();
   const placed = [...markers.querySelectorAll('.marker[aria-pressed="true"] .map-label')].map(label=>label.getBoundingClientRect()).filter(box=>box.width);
   const overlaps = box=>placed.some(other=>box.left<other.right && box.right>other.left && box.top<other.bottom && box.bottom>other.top);
   const labelAt = (parent,x,y,text,candidates)=>{
+    if (compact) return;
     const label = svg('text',{class:'map-label raid-map-label'});
     label.textContent = text;
     parent.append(label);
@@ -181915,9 +183943,9 @@ function drawCaptiveLayers(markers, route) {
   // without a polity record opens its profile at the chapter on this record. Otherwise
   // the click opens this record's card, which names the places and their sources.
   const action = (label,target)=>{
+    if (compact) return mapRouteAction(markers,label+' · '+owner.name,()=>selectEntry(owner.id));
     const linked = target.entry && entries.find(item=>item.id===target.entry);
     const person = !linked && target.profile && people.find(item=>item.id===target.profile);
-    const recordId = selected;
     const open = linked ? ()=>openRecordFromMap(linked)
       : person ? ()=>{
         const chapter = person.chapters.findIndex(item=>item.atlasEntry===recordId);
@@ -181937,7 +183965,7 @@ function drawCaptiveLayers(markers, route) {
     const line = svg('polyline',{points:trimmed.map(pair=>pair.join(',')).join(' '),
       class:'demographic-route outlined-route captive-route'+(captive.tentative ? ' tentative' : ''),
       'marker-end':'url(#migration-arrow-forced)','aria-hidden':'true'});
-    appendRouteStroke(mapRouteAction(markers,'Where captives were taken · '+captive.label),line);
+    appendRouteStroke(mapRouteAction(markers,'Where captives were taken · '+captive.label+(compact ? ' · '+owner.name : ''),compact ? ()=>selectEntry(owner.id) : undefined),line);
     for (const [index,name] of (captive.stops ?? []).entries()) {
       if (!name || !points[index]) continue;
       const [sx,sy] = points[index];
@@ -182034,6 +184062,34 @@ function appendPossibleRoutes(record, entry) {
   }
   details.append(list);
   record.append(details);
+}
+
+// Every visible forced migration shows where people were taken from and to, before its record is opened.
+// Records with captive layers draw them (labelled only for the selected or previewed record); the rest
+// get a ring at the origin and a square at the destination.
+function drawForcedMigrationLayers(markers, routes, labelledId) {
+  for (const entry of routes) {
+    if (!entry.migration?.forced) continue;
+    const labelled = entry.id===labelledId;
+    if (entry.captiveLayers) {
+      if (labelled && entry.id===selected && !eraOverview) continue;
+      drawCaptiveLayers(markers,entry.captiveLayers,labelled ? undefined : entry,entry.id);
+      continue;
+    }
+    const {origin,originCenter,destination,destinationCenter} = entry.migration;
+    const open = ()=>selectEntry(entry.id);
+    const from = originCenter && mapPoint(...originCenter);
+    if (from) {
+      const group = mapRouteAction(markers,'Forced from · '+(origin ?? 'origin')+' · '+entry.name,open);
+      group.append(svg('circle',{cx:from[0],cy:from[1],r:(labelled ? 15 : 11)*mapPinScale(),class:'raided-area forced-origin','aria-hidden':'true'}));
+    }
+    const to = destinationCenter && mapPoint(...destinationCenter);
+    if (to) {
+      const size = (labelled ? 9 : 7)*mapPinScale();
+      const group = mapRouteAction(markers,'Taken to · '+(destination ?? 'destination')+' · '+entry.name,open);
+      group.append(svg('rect',{x:to[0]-size/2,y:to[1]-size/2,width:size,height:size,class:'captive-destination forced-destination','aria-hidden':'true'}));
+    }
+  }
 }
 
 // Forced migrations (enslavement, deportation, forced exile) are drawn in red; other movements stay purple.
@@ -184869,6 +186925,8 @@ function openOverviewPreview({title,date,place,summary,point,entry,open,renderDe
   setMapPopupSummary(summary);
   renderOverviewPreviewInPanel();
   placeMapPopup();
+  // Redraw so the fit button reads “Fit route” and the previewed forced migration is labelled.
+  scheduleMap();
 }
 function previewTimelineEvent(entry,year) {
   openOverviewPreview({title:entry.name,date:entry.period || formatYear(year,entry.dateSystem),
@@ -184911,6 +186969,8 @@ function detailPanelFolded() {
   return innerWidth>=1061 && document.querySelector('.atlas').classList.contains('detail-collapsed');
 }
 function closeMapPopup() {
+  // Closing an event preview restores the overview's fit button and unlabelled forced-migration layers.
+  if (overviewPreview) scheduleMap();
   overviewPreview = undefined;
   mapPopupEntry = undefined;
   mapPopupCluster = undefined;
@@ -185185,6 +187245,7 @@ function drawMapEntries() {
     if (eraOverview) {
       for (const route of visibleTradeRoutes(active)) drawTradeRoute(markers,route,false,()=>selectEntry(route.id));
       for (const route of visibleMigrationRoutes(active)) drawTimelineMigration(markers,route,false);
+      drawForcedMigrationLayers(markers,visibleMigrationRoutes(active),mapPopupEntry);
       for (const entry of religionOverviewEntries(active)) {
         if (entry.demographicRoute) drawDemographicRoute(markers,entry,()=>selectEntry(entry.id));
       }
@@ -185208,6 +187269,7 @@ function drawMapEntries() {
     if (selectedEntry?.culturalConnection) drawTimelineMigration(markers,selectedEntry,true,selectedEntry===visibleSelection,selectedEntry.culturalConnection);
     if (selectedEntry?.demographicRoute) drawDemographicRoute(markers,selectedEntry);
     if (selectedEntry?.captiveLayers) drawCaptiveLayers(markers,selectedEntry.captiveLayers);
+    drawForcedMigrationLayers(markers,visibleMigrationRoutes(active),selected);
     if (selectedEntry?.possibleRoutes) drawPossibleRoutes(markers,selectedEntry);
     for (const entry of [...visibleAncestryLinks(active),...visibleInfluenceRoutes(active)]) {
       if (entry!==selectedEntry) drawDemographicRoute(markers,entry,()=>selectEntry(entry.id));
@@ -185733,6 +187795,7 @@ function peopleOverviewLayers(region, polity) {
       if (!visibleIds.has(id) && !related.some(id=>visibleIds.has(id))) continue;
       const person = people.find(person=>person.id===id);
       const chapter = person.chapters.find(chapter=>chapter.id===chapterId);
+      if (kind==='migration' && !migrationKindMatches(peopleMigrationRoute(chapter)?.forced)) continue;
       add(kind,person,chapter,label,related);
     }
   }
@@ -186317,7 +188380,8 @@ function individualPeopleOverviewLayers(person) {
     if (byId('trade-routes').checked && chapter.tradeStops?.length) layers.push({kind:'trade',chapter,person});
     if (connection && byId('people-connection-layer').checked) layers.push({kind:'connection',chapter,person});
     if (!connection && byId('people-migration-layer').checked &&
-      (chapter.destinationCenter || (mappedPeopleMigration(person,chapter) && peopleMigrationRoute(chapter)))) layers.push({kind:'migration',chapter,person});
+      (chapter.destinationCenter || (mappedPeopleMigration(person,chapter) && peopleMigrationRoute(chapter))) &&
+      migrationKindMatches(peopleMigrationRoute(chapter)?.forced)) layers.push({kind:'migration',chapter,person});
   }
   if (byId('people-influence-layer').checked) {
     const seen = new Set();
@@ -186950,6 +189014,7 @@ byId('people-multi-select').addEventListener('click',event=>{
   renderPeopleSelectionCount();
 });
 for (const kind of ['migration','connection','influence']) byId('people-'+kind+'-layer').addEventListener('change',render);
+byId('migration-kind').addEventListener('change',render);
 byId('books-open').addEventListener('click',()=>{renderBooks();byId('books').showModal();});
 for (const era of eras) {
   const option=make('option',era.name+' ('+era.range+')');
@@ -187760,6 +189825,8 @@ function currentMapFocus() {
   }
   if (profile && profileOverview) return peopleOverviewFocus();
   if (eraOverview && !profile) {
+    const previewed = overviewPreview && entries.find(entry=>entry.id===mapPopupEntry);
+    if (previewed) return mapFocusForRecord(previewed);
     const points = timelineEntries(currentYear()).filter(entry=>entry.center && withinAfricaMap(entry.center))
       .map(entry=>entry.center);
     if (points.length) return {label:'Fit overview',points};
@@ -189054,7 +191121,7 @@ const guidedJourneys = [
   {
     "id": "akan-polities-before-asante",
     "title": "Before Asante: Denkyira and the Akan polities",
-    "intro": "Compare older Akan centers and coastal states with Denkyira’s rise, its overlordship and the coalition that defeated it.",
+    "intro": "Follow the Akan world before Asante: Bono Manso and Begho on the northern gold routes, the remembered Fante migration to the coast and its mingling with Guan, Etsi and other coastal peoples, the Portuguese arrival at Elmina and the captives sold there, and Denkyira’s rise, overlordship and defeat.",
     "layers": [
       "political-influence",
       "people-migration-layer"
@@ -189069,6 +191136,11 @@ const guidedJourneys = [
         "entry": "central-coast-dispersed-settlements",
         "year": 1110,
         "text": "Turn to the coast. Thermoluminescence dates on pottery from Elmina, Brenu Akyinim and Eguafo point to small, scattered settlements from about the ninth century onward. DeCorse infers that their people spoke Akan languages, but that rests mainly on later word lists."
+      },
+      {
+        "entry": "bono-begho-early-exchange",
+        "year": 1200,
+        "text": "Look north to the forest–savanna edge. Early occupation in Begho’s Bono-associated Nyarko quarter and evidence from Bono Manso suggest local exchange. Sites north of Begho with activity dated to the eleventh and twelfth centuries have been associated with Mande-speaking Numu artisans."
       },
       {
         "entry": "akan-kwa-classification",
@@ -189086,14 +191158,39 @@ const guidedJourneys = [
         "text": "Radiocarbon results place the main excavated occupation between the thirteenth and fifteenth centuries. Floors, clay-lined pits and long architectural mounds show a substantial settlement. Akan and Asante traditions remember it as an ancestral place."
       },
       {
+        "entry": "gold-akan-begho-niger",
+        "year": 1400,
+        "text": "By the late medieval period Begho and Bono Manso were important markets for gold from the Akan forest belt. Akan producers and traders supplied the gold, and Wangara or Juula merchants carried it north into the Niger market network, including Jenne."
+      },
+      {
+        "entry": "fante-early-states",
+        "year": 1420,
+        "text": "Borbor Fante traditions remember a migration south from the Bono area through Kwaman to Mankessim, around the fourteenth century. Accounts collected by John Kofi Fynn recall the migrants meeting established communities, including the Etsi, Efutu, Asebu and Eguafo, and later interaction with Guan-speaking communities, the Etsi and other neighbours helped shape the wider Fante population and identity. The date is approximate. DeCorse dates small coastal settlements such as Eguafo from about the ninth century and sees migration and limited population movement, not replacement."
+      },
+      {
+        "entry": "trade-bono-begho",
+        "year": 1450,
+        "text": "Meanwhile Bono Manso sat at the centre of a regional market network: historical accounts name Begho and Wenchi to the west and Atebubu and Wiasse to the east. Cloth, ironworking materials, farm produce and other goods moved through nearby communities, and Begho connected to northern merchants."
+      },
+      {
+        "entry": "gold-coast-portuguese-contacts",
+        "year": 1471,
+        "text": "In 1471 João de Santarém and Pero Escobar reached this coast on a voyage associated with Fernão Gomes. They came for gold, which they could obtain only through existing Akan commercial networks."
+      },
+      {
+        "entry": "elmina-castle-built-1482",
+        "year": 1482,
+        "text": "In 1482 a Portuguese expedition negotiated with a local authority called Caramansa in Portuguese accounts and built São Jorge da Mina at Edina. African merchants and rulers continued to control the inland supply networks and to shape access to the coast, so the Atlantic outlet depended on the coastal communities."
+      },
+      {
         "entry": "portuguese-slave-imports-gold-coast",
         "year": 1490,
-        "text": "The Atlantic trade brought people as well as goods. Portuguese ships carried enslaved Africans from the Benin coast to Elmina, where Akan gold merchants bought them; Kea estimates more than 12,000 between 1475 and 1540. Many probably ended up clearing forest and mining gold inland."
+        "text": "The Atlantic trade brought people as well as goods. Portuguese ships carried enslaved Africans from the Benin coast to Elmina, where Akan gold merchants bought them; Kea estimates more than 12,000 between 1475 and 1540. Wilks and Kea both argue that this purchased labour, with captives brought from the north by Dyula merchants, made the large-scale forest clearances possible, and so laid the ground for the later forest states."
       },
       {
         "entry": "bono-manso",
         "year": 1500,
-        "text": "Bono Manso developed near the forest–savanna boundary. Early excavated contexts yielded a copper scrap, a crucible and glass beads. These finds indicate exchange, though the objects cannot identify particular merchants. Historical accounts name surrounding Bono villages, Begho, Wenchi, Atebubu and Wiasse among the town’s trading partners.",
+        "text": "Return to Bono Manso, near the forest–savanna boundary. Excavated contexts yielded a copper scrap, a crucible and glass beads, evidence of exchange, and historical accounts name Begho, Wenchi, Atebubu and Wiasse among the town’s trading partners. Its sixteenth- and seventeenth-century growth drew on regional and longer-distance trade, and Fante traditions remember the Bono area as a place of origin.",
         "branches": [
           "bono-manso-and-successor-states"
         ]
@@ -189102,11 +191199,6 @@ const guidedJourneys = [
         "entry": "akan-estates-matrilineage-model",
         "year": 1500,
         "text": "Ivor Wilks offers a model for this period: founders cleared forest estates with unfree labour obtained through the gold trade, then attracted free settlers whose matrilineages were tied to the land they were granted. Chouin and DeCorse dispute his dating, because the earthworks show farming centuries earlier."
-      },
-      {
-        "entry": "fante-early-states",
-        "year": 1550,
-        "text": "Borbor Fante oral traditions remember a departure from the Bono area via Kwaman to Mankessim. A distinct Fante polity developed among coastal states and communities such as Asebu, Fetu (Efutu), Eguafo and Agona, with Guan- and Etsi-speaking neighbors. Migration, trade and interaction helped lay foundations for a broader Fante identity."
       },
       {
         "entry": "adanse-confederation-traditions",
@@ -189119,6 +191211,11 @@ const guidedJourneys = [
         "text": "In the Birim valley a new pottery style appears at the old earthworks. Was it made by newcomers who replaced the builders, or by their descendants returning to abandoned sites? The evidence is disputed."
       },
       {
+        "entry": "akan-farmers-coastal-settlement",
+        "year": 1580,
+        "text": "DeCorse argues that after European contact Akan farming populations moved to the coast to farm fallow land and newly introduced crops such as maize; by the early seventeenth century sweet potatoes, pineapples, sugar cane and oranges grew around Elmina. He stresses that this was movement among Akan speakers, who already dominated the central coast by the end of the fifteenth century, not population replacement."
+      },
+      {
         "entry": "adanse-early-polity",
         "year": 1629,
         "text": "Adansemanso was a substantial settlement and figures in oral traditions as an ancestral Akan center. A historical study tentatively identifies the Adanse area with Akanli on a Dutch map of 1629."
@@ -189126,12 +191223,12 @@ const guidedJourneys = [
       {
         "entry": "adanse-amanse-to-kwaman-migration",
         "year": 1640,
-        "text": "Wealthy families now moved north from the Adanse–Amanse area to clear and buy land. Oyoko tradition tells how Oti Akenten bought land in Kwaman for gold; it became Kumase, still a small estate under Denkyira."
+        "text": "Wealthy families now moved north from the Adanse–Amanse area to clear and buy land. Oyoko tradition tells how Oti Akenten bought land in Kwaman for gold; it became Kumase, still a small estate under Denkyira. Kea, following Wilks, links these clearances to slaves bought with gold from Dyula and Portuguese traders, at least 10,000 entering the Pra–Ofin basin in 1500–1550."
       },
       {
         "entry": "denkyira-rise",
         "year": 1650,
-        "text": "Denkyira traditions place an early stage in the Takyiman (Techiman) area of Bono, before movement into Adanse and the southern gold-producing forest. In the 17th century Denkyira consolidated power and became a major rival and overlord of communities that later formed Asante."
+        "text": "Denkyira traditions place an early stage in the Takyiman (Techiman) area of Bono, before movement into Adanse and the southern gold-producing forest. In the 17th century Denkyira consolidated power and became overlord of communities that later formed Asante. Kea attributes its rise, and Asante’s, to the abirempon families whose mines, farms and retinues had been built partly with slaves imported through Elmina and from the north. By the late seventeenth century the flow had reversed, and the Gold Coast exported captives."
       },
       {
         "entry": "lower-tano-nkara-earthwork",
@@ -189167,6 +191264,14 @@ const guidedJourneys = [
         "entry": "denkyira-conquest-of-assin-1698",
         "year": 1698,
         "text": "In 1698 Denkyira conquered Assin, destroying its towns and markets. The Akani merchant organization never recovered; three years later Asante defeated Denkyira itself."
+      },
+      {
+        "entry": "fante-coastal-communities",
+        "year": 1700,
+        "text": "On the coast, Fante communities by now probably included both descendants of migrants remembered as coming from the Bono area and descendants of established coastal peoples, including some Guan-speaking groups and the Etsi. Shumway describes the wider adoption of Fante among Etsi, Asebu, Fetu, Eguafo and Agona communities as coastal ties and political alliances grew.",
+        "branches": [
+          "fante-coastal-history"
+        ]
       },
       {
         "entry": "asante-denkyira-war",
@@ -189437,9 +191542,22 @@ const guidedJourneys = [
   {
     "id": "atlantic-resistance-to-slavery",
     "title": "Resistance to Atlantic slavery: revolts, refuge, and diplomacy",
-    "intro": "Follow people who resisted enslavement across the Atlantic and compare their actions with Naimbana’s opposition to slave trading in Sierra Leone.",
+    "intro": "Follow resistance to slavery on both sides of the Atlantic, from revolts on São Tomé and plantation conspiracies in Barbados to Maroon treaties in Jamaica and Suriname, the Amistad revolt, and slave revolts in Futa Jallon and Calabar. Compare them with Naimbana’s opposition to slave trading in Sierra Leone.",
     "layers": [],
     "stops": [
+      {
+        "entry": "sao-tome-slave-revolts",
+        "year": 1574,
+        "text": "Resistance began on the African side of the Atlantic. M’Bokolo writes that São Tomé served both as a sugar-plantation island worked by enslaved people and as a depot for captives bound for the Americas. Revolts broke out at the end of the sixteenth century, the most important in 1574 and 1586, and they ruined Portuguese trade in the region.",
+        "branches": [
+          "slavery-within-africa-resistance-and-belonging"
+        ]
+      },
+      {
+        "entry": "barbados-conspiracy-1675",
+        "year": 1675,
+        "text": "In Barbados, people enslaved on several plantations planned a revolt, with probable Akan participation alongside other African-born people. Authorities discovered the plans before a general rising began, and arrests, trials and executions followed."
+      },
       {
         "entry": "new-york-enslaved-revolt-1712",
         "year": 1712,
@@ -189447,6 +191565,11 @@ const guidedJourneys = [
         "branches": [
           "akan-atlantic-resistance"
         ]
+      },
+      {
+        "entry": "st-john-akwamu-insurrection-1733",
+        "year": 1733,
+        "text": "Some Akwamu captives sold at Danish forts after Akyem defeated Akwamu in 1730 were carried to the Danish West Indies. On St. John, on 23 November 1733, fighters seized the Danish fort at Coral Bay; Akwamu leaders included King Juni (June), Kanta and King Claes. They held much of the island for months until Danish authorities regained control in 1734 with French troops from Martinique."
       },
       {
         "entry": "cudjoe-maroon-treaty",
@@ -189457,14 +191580,37 @@ const guidedJourneys = [
         ]
       },
       {
+        "entry": "jamaica-windward-maroons-1739",
+        "year": 1739,
+        "text": "In eastern Jamaica the Windward Maroons kept fighting after British forces captured Nanny Town in 1734. Nanny and Quao are remembered as leaders. Negotiations ended the fighting, and Nanny’s community received a land grant at New Nanny Town in 1740."
+      },
+      {
         "entry": "tacky-revolt-jamaica",
         "year": 1760,
         "text": "Enslaved people organized uprisings in Jamaica in 1760. Colonial forces and some Maroons helped suppress the rebels."
       },
       {
+        "entry": "ndyuka-peace-1760",
+        "year": 1760,
+        "text": "In Suriname, the Ndyuka secured peace with Dutch colonial authorities after years of resistance. The treaty recognized their community and placed obligations on travel and on relations with the colony."
+      },
+      {
+        "entry": "saamaka-peace-1762",
+        "year": 1762,
+        "text": "Two years later the Saamaka (Saramaka) Maroons negotiated their own peace treaty with the Dutch. Their oral histories preserve accounts of the communities and leaders who secured it."
+      },
+      {
         "entry": "berbice-enslaved-uprising-1763",
         "year": 1763,
         "text": "Coffij, Accarra and other insurgents challenged Dutch rule in Berbice. The revolt forced colonial authorities into negotiations before they regained control."
+      },
+      {
+        "entry": "futa-jallon-southern-rivers-slave-revolts",
+        "year": 1785,
+        "text": "Barry links the growth of domestic slavery in Senegambia to the Atlantic slave trade. Enslaved people were concentrated in farming villages in Futa Jallon and the Southern Rivers on such a scale that a series of slave revolts broke out at the end of the eighteenth century. Specific revolts named in later studies are listed in the record as leads not yet consulted.",
+        "branches": [
+          "slavery-within-africa-resistance-and-belonging"
+        ]
       },
       {
         "entry": "naimbana-opposition-atlantic-slave-trade",
@@ -189475,11 +191621,29 @@ const guidedJourneys = [
         ]
       },
       {
+        "entry": "trelawny-maroons-deportation",
+        "year": 1796,
+        "text": "After the flogging of two Trelawny Town Maroons helped spark the Second Maroon War in 1795, the Maroons surrendered on an assurance against deportation. Governor Balcarres treated a missed deadline as grounds for expulsion, and the community was deported to Nova Scotia in 1796."
+      },
+      {
         "entry": "amistad-havana-revolt",
         "year": 1839,
         "text": "Sengbe Pieh and other captives took control of La Amistad, seeking to return to Africa. The Amistad journey follows the court decisions and the survivors’ return.",
         "branches": [
           "amistad-revolt-and-return"
+        ]
+      },
+      {
+        "entry": "amistad-supreme-court-freedom",
+        "year": 1841,
+        "text": "The Amistad case reached the U.S. Supreme Court, which held that the Africans had been kidnapped and illegally transported to Cuba and were free. The ruling rejected Ruiz and Montes’s ownership claims."
+      },
+      {
+        "entry": "calabar-bloodmen",
+        "year": 1850,
+        "text": "In Calabar, plantation slaves bound by a blood oath formed the Bloodmen to stop the sacrifice of slaves at the deaths of kings and lineage heads. Alagoa writes that their agitation led to the Ekpe law of 1850–1851 against human sacrifice. Dike called these disturbances slave revolts.",
+        "branches": [
+          "slavery-within-africa-resistance-and-belonging"
         ]
       }
     ]
@@ -189629,6 +191793,11 @@ const guidedJourneys = [
     ],
     "stops": [
       {
+        "entry": "sao-tome-puerto-rico-forced-1522",
+        "year": 1522,
+        "text": "The crossings began long before the returns. In 1522 a voyage from São Tomé landed 137 enslaved people in Puerto Rico, among the earliest documented crossings from the Gulf of Guinea islands to the Spanish Caribbean."
+      },
+      {
         "entry": "gold-coast-gold-to-slave-exports",
         "year": 1700,
         "text": "By about 1710 the Gold Coast trade had shifted from gold to captives, many of them taken in the wars of Denkyira, Akwamu and Asante (Boahen)."
@@ -189684,9 +191853,19 @@ const guidedJourneys = [
         "text": "From 1839 Yoruba recaptives sailed back to Badagry, “the port from which many thousands of Yoruba had been shipped” (Fyfe)."
       },
       {
+        "entry": "amistad-supreme-court-freedom",
+        "year": 1841,
+        "text": "The U.S. Supreme Court held that the Amistad Africans had been kidnapped and illegally transported to Cuba and were free, which opened the way for their return."
+      },
+      {
         "entry": "amistad-sierra-leone-return",
         "year": 1842,
         "text": "Thirty-five Amistad survivors returned to Sierra Leone in January 1842."
+      },
+      {
+        "entry": "barbados-liberia-migration-1865",
+        "year": 1865,
+        "text": "Returns continued after emancipation in the British Caribbean. In 1865, 346 Afro-Barbadian migrants sailed to Liberia aboard the Cora, and many settled at Crozierville after landing at Monrovia."
       }
     ]
   },
@@ -191445,7 +193624,8 @@ const guidedJourneys = [
     intro:'Follow Asante from Denkyira’s overlordship through imperial expansion, coastal diplomacy, British conquest and restoration of the confederacy under colonial rule.',
     layers:['political-influence','people-influence-layer'],frame:[[-4.6,4.5],[1.1,10.5]],
     stops:[
-      {"entry":"adanse-amanse-to-kwaman-migration","year":1640,"text":"Start before the kingdom. From the sixteenth century wealthy families moved north from the Adanse–Amanse area to the Kwaman district. Oyoko tradition tells how Oti Akenten bought land there for gold; it became Kumase."},
+      {"entry":"portuguese-slave-imports-gold-coast","year":1500,"text":"Begin with labour. From the 1480s Portuguese ships brought captives from Benin, and later through São Tomé, to Elmina, where Akan gold merchants bought them; Kea estimates more than 12,000 between 1475 and 1540, and Dyula merchants brought others from the north. Wilks argues that the Asante kingdom was predicated on the forest clearances this unfree labour made possible.","branches":["akan-polities-before-asante"]},
+      {"entry":"adanse-amanse-to-kwaman-migration","year":1640,"text":"Start before the kingdom. From the sixteenth century wealthy families moved north from the Adanse–Amanse area to the Kwaman district. Oyoko tradition tells how Oti Akenten bought land there for gold; it became Kumase. Kea, following Wilks, links the clearances to slaves bought with gold, and attributes the later rise of Denkyira and Asante to the success of these wealthy families."},
       {"entry":"asante-under-denkyira","year":1690,"text":"Kumase then lay under Denkyira’s overlordship. Osei Tutu built a coalition among communities that would form the Asante union."},
       {"entry":"denkyira-conquest-of-assin-1698","year":1698,"text":"At the height of its power Denkyira conquered Assin in 1698, ruining the Akani merchants who had dominated the gold trade. Within three years Denkyira itself was defeated."},
       {"entry":"asante-denkyira-war","year":1700,"text":"Between 1699 and 1701 the Asante confederation fought a series of wars against Denkyira and overthrew it. Denkyira’s former vassals were conquered in the years that followed."},
@@ -191508,6 +193688,7 @@ const guidedJourneys = [
       {"entry":"porto-novo-kingdom","year":1825,"text":"Dahomey invaded Porto-Novo in the 1820s; an accord then kept the two Aja states at peace for decades. Refugees from the Ouémé valley and Porto-Novo moved east toward Badagry."},
       {"entry":"ibadan-city-state","year":1829,"text":"Ibadan grew from a war camp into a major Yoruba city-state that drew migrants and fighters."},
       {"entry":"egba-abeokuta","year":1830,"text":"Egba and Owu refugees built a new political centre at Abeokuta."},
+      {"entry":"dahomey-egbado-campaigns-1830s","year":1831,"text":"In the 1830s Dahomey’s campaigns turned on the Egbado towns: Ijanna, the seat of Ọ̀yọ́’s agent and the centre for collecting Egbado tribute, was razed in 1831, and Refurefu in 1836."},
       {"entry":"oyo-new-capital","year":1836,"text":"Old Ọ̀yọ́ was abandoned in the mid-1830s, and the Alaafin re-established the monarchy farther south."},
       {"entry":"osogbo-1840","year":1840,"text":"Ilorin’s push into the heart of Yorubaland was stopped at Osogbo in 1840."},
       {"entry":"dahomey-abeokuta-wars","year":1851,"text":"Dahomey, now free of Ọ̀yọ́, raided Yoruba country for captives. Its attacks on Abeokuta in 1851 and 1864 both failed."},
@@ -191797,7 +193978,8 @@ const guidedJourneys = [
       {entry:'busaidi-mombasa-expeditions',year:1837,text:"His expeditions against the Mazrui of Mombasa failed in 1829 and 1833. In 1837 the Mazrui surrendered."},
       {entry:'nyamwezi-coast-caravan-routes',year:1841,text:"Nyamwezi and Sumbwa traders had opened caravan routes to the coast around 1800. Coastal caravans followed, crossing Lake Tanganyika to Kazembe in 1841."},
       {entry:'mogadishu-city-state',year:1842,text:"Sayyid Said appointed a representative at Mogadishu only in 1842. The Benadir ports remained largely self-governing under Somali shaykhs."},
-      {entry:'geledi-ivory-trade',year:1845,text:"Inland from Mogadishu, the Geledi sultans controlled the ivory trade from Lugh."}
+      {entry:'geledi-ivory-trade',year:1845,text:"Inland from Mogadishu, the Geledi sultans controlled the ivory trade from Lugh."},
+      {entry:'kilwa-lake-nyasa-slave-trade',year:1850,text:"Captives from the Lake Nyasa region came through Kilwa Kivinje to Zanzibar. By 1850, Isaacman writes, Zanzibar imported at least 20,000 a year."}
     ]
   },
   {
@@ -191848,11 +194030,93 @@ const guidedJourneys = [
     layers:['political-influence','people-influence-layer'],
     stops:[
       {entry:'sakalava-kingdoms',year:1650,text:"After a civil war in the early seventeenth century, Maroserana rulers founded Menabe in western Madagascar."},
+      {entry:'boina-anjouan-slave-trade',year:1650,text:"Comorian traders bought captives in north-western Madagascar, where rulers were at war. A dhow from Boina Bay reached Anjouan with 500, mostly children and young people."},
       {entry:'iboina-sakalava-expansion',year:1695,text:"In the 1690s a Maroserana ruler crossed the Tsiribihina and founded Iboina, with its port at Majunga."},
       {entry:'sakalava-comoros-raids',year:1750,text:"Short of agricultural labour, the Sakalava raided the Comoro Islands and even south-eastern Africa."},
       {entry:'merina-kingdom',year:1800,text:"In the highlands Andrianampoinimerina built the Merina kingdom, but Sakalava forces sometimes raided almost to Antananarivo."},
       {entry:'radama-menabe-campaigns',year:1820,text:"Radama I sent armies against Menabe in 1820 and 1821. Each time he left, the Sakalava revolted."},
       {entry:'radama-boina-campaign-1824',year:1824,text:"In 1824 Radama reached Majunga. By 1828 two-thirds of the island was under Merina control, but the Sakalava, especially in Ambongo, stayed largely independent."}
+    ]
+  },
+  {
+    id:'maghreb-conquests-dynasties-migrations', title:"The Maghreb · conquests, Amazigh dynasties and migrations, 647–1900",
+    intro:"Follow the Arab conquest and Amazigh resistance, the Ibadi refuges, the Banu Hilal, the Almoravid and Almohad empires, the Marinids and Saadians, and forced movements into Morocco. Each stop keeps conquest, migration, religion and language apart.",
+    layers:['political-influence','people-migration-layer','people-influence-layer'],
+    stops:[
+      {entry:'sufetula-647-exarch-gregory',year:647,text:"In 647 an Arab army sent from Egypt defeated and killed the Byzantine exarch Gregory near Sufetula, then withdrew to Egypt by 649."},
+      {entry:'uqba-atlantic-expedition-681',year:681,text:"ʿUqba ibn Nafiʿ led an army, with Berber contingents, from Kairouan across the Maghrib to the Atlantic coast."},
+      {entry:'al-kahina-aures-resistance',year:698,text:"In the Aurès, al-Kahina united the Zanata of the region against the Arab governor Hassan ibn al-Nuʿman. She was killed in battle in 701, and her sons then joined the Arab army."},
+      {entry:'tariq-ibn-ziyad-iberia-711',year:711,text:"In 711 Tariq ibn Ziyad, a Berber general, crossed to Iberia with an army that was mostly Sanhaja."},
+      {entry:'rustamid-tahert',year:800,text:"The Rustamid imamate made Tahert an Ibadi centre, and its merchants traded across the Sahara."},
+      {entry:'ibadi-tahert-sedrata-refuge',year:909,text:"After the Fatimids took Tahert in 909, traditions say Ibadi refugees settled around Wargla. Excavations at Sedrata document an Ibadi oasis settlement."},
+      {entry:'fatimid-conquest-egypt',year:969,text:"The Fatimid caliphate, founded in Ifriqiya, conquered Egypt in 969 and established Cairo."},
+      {entry:'banu-hilal-sulaym-ifriqiya',year:1052,text:"From 1050–1051 the Banu Hilal and Banu Sulaym moved west from Upper Egypt. Kairouan was abandoned in 1057. How much damage they did is still debated."},
+      {entry:'maghreb-arabic-rural',year:1150,text:"Over the following centuries Arabic spread in the countryside and the pastoral zones, while Amazigh languages stayed in use in many communities. This was a change of language, not of religion."},
+      {entry:'almoravid-awdaghust-1054',year:1054,text:"Far to the south-west, the Sanhaja-led Almoravid movement took Sijilmasa and then Awdaghost in 1054–1055."},
+      {entry:'almoravid-northern-campaigns',year:1086,text:"Under Yusuf ibn Tashfin the Almoravids took Fez, Tlemcen and Ceuta, crossed to al-Andalus and won at al-Zallaqa in 1086."},
+      {entry:'tinmal-masmuda-almohads',year:1125,text:"Ibn Tumart built his movement among the Masmuda of the High Atlas, with Tinmal as its base."},
+      {entry:'almohad-conquest-campaigns',year:1147,text:"The Almohads took Marrakesh in 1146–1147 and, by 1160, al-Mahdiyya, uniting the Maghrib under one ruler."},
+      {entry:'almohad-arab-tribes-to-morocco',year:1160,text:"ʿAbd al-Muʾmin enlisted Hilali Arab groups and moved some of them into Morocco. Historians disagree over whether to call this a deportation."},
+      {entry:'maimonides-almohad-refuge',year:1165,text:"Almohad policies coerced Jewish communities to convert. Maimonides’ family moved from Córdoba to Fez around 1160 and left in 1165, settling in Egypt."},
+      {entry:'marinid-rise-fez-marrakesh',year:1269,text:"The Zanata Banu Marin took Marrakesh in 1269 and ended the Almohad caliphate. Under the Marinids, Levtzion writes, Morocco went through an intensive process of Arabization."},
+      {entry:'marinid-tlemcen-tunis-campaigns',year:1347,text:"The Marinid sultan Abu al-Hasan took Tlemcen in 1337 and Tunis in 1347, but his eastern gains did not last."},
+      {entry:'banu-hassan-western-sahara',year:1400,text:"The Banu Hassan moved south from Morocco into the western Sahara. Hassaniya Arabic, named after them, developed through long contact with Zenaga and other communities."},
+      {entry:'saadian-songhay-conquest',year:1591,text:"The Saadian sultan Ahmad al-Mansur sent an army across the Sahara, which defeated Songhay at Tondibi in 1591."},
+      {entry:'morisco-refuge-morocco',year:1610,text:"Some Moriscos expelled from Spain in 1609–1614 settled in Morocco. Refugees from Hornachos formed a community around the Bou Regreg."},
+      {entry:'haratin-ismail-recruitment',year:1700,text:"Mawlay Ismaʿil had Black Moroccans, among them free Haratin, registered as slaves for his ʿAbid al-Bukhari army."},
+      {entry:'western-sudan-morocco-forced-movement',year:1850,text:"Enslaved people from the western Sudan were still being brought across the Sahara into Morocco in the nineteenth century."}
+    ]
+  },
+  {
+    id:'captives-and-slave-trades', title:"Captives and slave trades · across the Sahara, the Nile, the Atlantic and the Indian Ocean, 652–1900",
+    intro:"Follow how captives were taken and where they were sent, from the central Sahara to the Atlantic and the Indian Ocean. Red lines mark forced movements and slave raids. Each stop says what the sources record about who was taken and where they went, and what is not known.",
+    layers:['trade-routes','people-migration-layer','people-influence-layer'],
+    stops:[
+      {entry:'nubia-baqt-captives-to-aswan',year:700,text:"Under the baqt agreed in 652, Makuria sent an annual tribute of enslaved people down the Nile to Aswan. The sources disagree on how many were sent and who they were."},
+      {entry:'saharan-captive-trade-zawila',year:900,text:"From the eighth century, captives from the Lake Chad region were taken north through Kawar to the slave market at Zawila in the Fezzan, then on to Tripoli."},
+      {entry:'saharan-captive-trade-north-africa',year:1000,text:"In Ifriqiya and Egypt, enslaved Africans served as soldiers, servants and concubines."},
+      {entry:'saharan-captive-trade-scale',year:1100,text:"How many people were taken across the Sahara is disputed. Bathily and Meillassoux call the highest estimates obviously exaggerated."},
+      {entry:'takedda-caravan-enslaved-women-1353',year:1353,text:"In 1353 Ibn Battuta left Takedda, a Massufa trading town, with a northbound caravan that included 600 enslaved women."},
+      {entry:'songhay-gurma-slave-raids',year:1500,text:"The Songhay rulers treated Gurma, inside the Niger bend, as a reservoir of slaves. After one raid, the price of slaves at the market fell sharply."},
+      {entry:'atlantic-captive-raids-south-of-bojador',year:1441,text:"From 1441 Portuguese parties raided the coast south of Bojador. In 1444, captives taken around Arguin were carried to Lagos in Portugal."},
+      {entry:'upper-guinea-to-ribeira-grande-forced',year:1466,text:"Captives from Senegambia and Upper Guinea were taken to Santiago in Cabo Verde. Some were forced to work there, and others were shipped on to Iberia or the Americas."},
+      {entry:'mpinda-to-sao-tome-forced',year:1500,text:"Captives from many regions were assembled at the Congo estuary and shipped from Mpinda to São Tomé."},
+      {entry:'kongo-afonso-slave-trade-letters-1526',year:1526,text:"In 1526 Afonso I of Kongo wrote to João III that traders and their associates were kidnapping and selling Kongo subjects."},
+      {entry:'boina-anjouan-slave-trade',year:1614,text:"In 1614 Anjouan was full of Malagasy captives bought in north-western Madagascar and waiting to be shipped to Arabia."},
+      {entry:'kasanje-luanda-slave-trade',year:1680,text:"Kasanje on the Kwango controlled a growing flow of slaves to Luanda. By about 1680, part of it came from Lunda."},
+      {entry:'suriname-slave-coast-captives',year:1690,text:"From 1677 captives embarked on the Slave Coast were shipped to Suriname."},
+      {entry:'mahi-dahomey-wars',year:1740,text:"In the mid-eighteenth century the Mahi and the Nago were the main victims of Dahomey’s slave raids."},
+      {entry:'malembo-cap-francais-forced-crossing',year:1753,text:"The recorded voyage of the Alemene carried enslaved people from Malembo, a Kakongo port, to Cap-Français in Saint-Domingue."},
+      {entry:'sakalava-comoros-raids',year:1790,text:"Short of labour, Sakalava and Betsimisaraka fleets raided all four Comoro Islands for captives until about 1825."},
+      {entry:'shendi-suakin-slave-route',year:1790,text:"At Shendi on the Nile, Hadariba traders bought captives, among them people called Ethiopians and Nuba, and took them to Suakin on the Red Sea."},
+      {entry:'yaka-raids-kwilu-flight',year:1800,text:"Yaka raids toward the Kwilu supplied captives to Zombo, Soso and Vili traders. Many people fled north-east."},
+      {entry:'darfur-egypt-forty-days-captives',year:1810,text:"On the Forty Days Road, captives from Darfur, Kordofan and lands further south and west were taken across the desert to Asyut. Baier, citing Austen, estimates that about half a million enslaved people entered Egypt in 1800–1880."},
+      {entry:'chamba-benue-grassfields-raids',year:1840,text:"Alagoa and Elango write that most slaves reaching the Cameroon coast in the 1840s had been taken in Bali-Chamba raids in the Bamenda grasslands."},
+      {entry:'dahomey-egbado-campaigns-1830s',year:1831,text:"Dahomey razed Ijanna in 1831 and Refurefu in 1836, in wars driven partly by demand for slaves."},
+      {entry:'quelimane-brazil-slave-exports',year:1835,text:"Annual slave exports from Quelimane to Brazil had grown by 400 per cent since 1800."},
+      {entry:'amistad-havana-revolt',year:1839,text:"Africans kidnapped in present-day Sierra Leone were carried to Havana in 1839. On La Amistad, led by Sengbe Pieh, they seized the schooner."},
+      {entry:'freetown-liberated-africans',year:1840,text:"People freed from intercepted slave ships were resettled around Freetown from 1808. Their descendants helped shape Krio society."},
+      {entry:'kilwa-lake-nyasa-slave-trade',year:1850,text:"Yao and Bisa traders brought captives from the Lake Nyasa region to Kilwa Kivinje, from where they were shipped to Zanzibar. By 1850 Zanzibar imported at least 20,000 a year."},
+      {entry:'western-sudan-morocco-forced-movement',year:1870,text:"Enslaved people from the western Sudan were still being taken across the Sahara to Morocco in the late nineteenth century."},
+      {entry:'wadai-benghazi-captives',year:1885,text:"Late in the century, captives were taken from Wadai through the Kufra oases to Benghazi, a route that abolitionists found harder to watch than the road from Kano to Tripoli."}
+    ]
+  },
+  {
+    id:'slavery-within-africa-resistance-and-belonging', title:"Slavery within Africa · revolts, refuge and belonging, 1479–1900",
+    intro:"Slavery in Africa was not only a matter of Africans selling captives to Europeans. Europeans also sold enslaved people to African buyers, and African societies were themselves places of enslavement, assimilation, revolt and flight. Each stop keeps these apart and says what the sources can and cannot show.",
+    layers:['people-migration-layer','people-influence-layer'],
+    stops:[
+      {entry:'portuguese-slave-imports-gold-coast',year:1490,text:"From the late 1470s Portuguese ships brought enslaved Africans from the Benin coast, and later through São Tomé, to Elmina, where Akan gold merchants bought them."},
+      {entry:'akan-estates-matrilineage-model',year:1550,text:"Wilks argues that such captives cleared the forest and were absorbed into the matriclans, so that in time few descendants knew their origins. Hereditary slave status nonetheless persisted in some Akan states, and no source measures the captives’ share of later Akan ancestry."},
+      {entry:'sao-tome-slave-revolts',year:1574,text:"On São Tomé, enslaved plantation workers revolted in 1574 and 1586, ruining Portuguese trade in the region."},
+      {entry:'rio-cacheu-slave-raiding',year:1650,text:"On the Rio Cacheu, raids for the Atlantic trade provoked resistance and wars that no people escaped."},
+      {entry:'gold-coast-gold-to-slave-exports',year:1700,text:"By 1710 the Gold Coast exported more captives than gold, a reversal of the early trade. Domestic slavery continued alongside the Atlantic exports."},
+      {entry:'sihanaka-bezanozano-slave-rebellions-1768',year:1768,text:"In Madagascar, the Sihanaka and Bezanozano held so many slaves that in 1768 they asked Europeans to help suppress rebellions among them."},
+      {entry:'futa-jallon-southern-rivers-slave-revolts',year:1790,text:"In Futa Jallon and the Southern Rivers, enslaved people concentrated in farming villages rose in a series of revolts at the end of the eighteenth century."},
+      {entry:'zambezi-prazo-slave-rebellions',year:1790,text:"On the Zambezi prazos, slaves rebelled and fugitives built strongholds called mussitos in the late 1700s."},
+      {entry:'tongo-hills-raiding-refuge',year:1820,text:"Talensi histories recall people sheltering in the rocks and caves of the Tongo Hills during slave raids."},
+      {entry:'calabar-bloodmen',year:1850,text:"At Calabar, plantation slaves bound by a blood oath, the Bloodmen, forced an Ekpe law against the sacrifice of slaves in 1850–1851."},
+      {entry:'gwollu-defensive-walls',year:1860,text:"At Gwollu, Sisala communities built earth walls against nineteenth-century slave raiding."}
     ]
   },
   {
@@ -192529,7 +194793,7 @@ function saveAtlasView() {
   return {era:era.id,position:slider.value,selected,geography:selectedGeography?.id,eraOverview,
     chapter:eraChapter?.start,person:profile?.id,peopleOverview,profileOverview,timelinePane,
     topic:byId('milestone-topic').value,atlasPosition,peopleMultiSelect,selectedPeople:[...selectedPeople],
-    flat:{...flat},sphere:{...sphere},controls:controls(['basemap','projection','political-opacity']),
+    flat:{...flat},sphere:{...sphere},controls:controls(['basemap','projection','political-opacity','migration-kind']),
     filters:controls(savedFilterIds),layers:savedLayerIds.filter(id=>byId(id).checked),layerPanel:byId('map-layers').open,
     politicalPolity:byId('people-political-polity').value,politicalYear:byId('people-political-year').value,
     journey:activeJourney};
