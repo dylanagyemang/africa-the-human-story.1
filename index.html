@@ -228,10 +228,23 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 .outlined-route.migration-tentative{stroke-dasharray:2 6}
 .outlined-route.prehistoric-corridor{stroke:#a4f1fa;stroke-dasharray:2 7}
 .outlined-route.route-outline{stroke:#152830;stroke-width:6.5}
-.outlined-route.migration-volume-1{stroke-width:4.5}.outlined-route.route-outline.migration-volume-1{stroke-width:7.5}
-.outlined-route.migration-volume-2{stroke-width:6}.outlined-route.route-outline.migration-volume-2{stroke-width:9}
-.outlined-route.migration-volume-3{stroke-width:8}.outlined-route.route-outline.migration-volume-3{stroke-width:11}
-.outlined-route.migration-volume-4{stroke-width:11}.outlined-route.route-outline.migration-volume-4{stroke-width:14}
+.outlined-route.migration-volume-1{stroke-width:4}.outlined-route.route-outline.migration-volume-1{stroke-width:6.5}
+.outlined-route.migration-volume-2{stroke-width:5}.outlined-route.route-outline.migration-volume-2{stroke-width:7.5}
+.outlined-route.migration-volume-3{stroke-width:6}.outlined-route.route-outline.migration-volume-3{stroke-width:8.5}
+.outlined-route.migration-volume-4{stroke-width:7.5}.outlined-route.route-outline.migration-volume-4{stroke-width:10}
+.outlined-route.migration-link[class*=migration-volume-]{stroke-dasharray:none;stroke-linejoin:round;opacity:.94}
+.outlined-route.migration-link.migration-forced[class*=migration-volume-]:not(.route-outline){stroke:#d9776e}
+.outlined-route.route-outline[class*=migration-volume-]{stroke:#2a1412;opacity:.78}
+.outlined-route.migration-tentative[class*=migration-volume-]:not(.route-outline){opacity:.8}
+.migration-flow{fill:none;stroke:#ffe6dc;stroke-width:1.4;stroke-linecap:round;stroke-dasharray:1.5 9;opacity:.75;vector-effect:non-scaling-stroke;pointer-events:none}
+.migration-flow.migration-flow-4{stroke-width:1.7}
+.migration-volume-label{font:italic 600 calc(12.5px * var(--map-label-scale, 1)) Georgia,serif;fill:#ffd9d2;stroke:#1d0f0e;stroke-width:calc(3.4px * var(--map-label-scale, 1));paint-order:stroke;pointer-events:none;letter-spacing:.02em}
+.map.globe-in-motion .migration-volume-label{visibility:hidden}
+.migration-volume-label{opacity:0;transition:opacity .15s}
+.map-route-action:hover .migration-volume-label,.map-route-action:focus-visible .migration-volume-label{opacity:1}
+.map-popup-estimate{margin:.45em 0 0;padding:.35em 0 .35em 9px;border-left:3px solid #d9776e;color:#ffe2db;font-size:.92em;line-height:1.35}
+.map-popup-estimate .migration-window{display:block;color:#fff3dc;font-weight:600;margin-bottom:.25em}
+.map-popup-estimate small{display:block;color:#c9b8a8;font-size:.86em;margin-top:.15em}
 .migration-estimate{border-left:3px solid #e0857d;padding-left:8px}
 .trade-legend.prehistoric-corridor-key{border-color:#92d6df;border-top-style:dotted}
 .map-route-hit{fill:none;stroke:transparent;stroke-width:12;vector-effect:non-scaling-stroke;pointer-events:stroke;cursor:pointer}
@@ -1005,12 +1018,12 @@ body{top:0!important}
 <button id="fit-map-record" type="button" hidden>Fit route</button>
 <span id="destination" hidden></span></div>
 <div class="map-player" id="map-player" role="group" aria-label="Step through events"><button id="map-prev-event" type="button" aria-label="Previous event" title="Previous event"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 4.5v11"/><path class="fill" d="M15.5 4.8 7.6 10l7.9 5.2z"/></svg></button><div class="map-date" id="map-date" aria-hidden="true"></div><button id="map-play-events" type="button" aria-pressed="false" aria-label="Play through events" title="Play through events"><svg class="icon-play" viewBox="0 0 20 20" aria-hidden="true"><path class="fill" d="M6.2 4.4 15.8 10l-9.6 5.6z"/></svg><svg class="icon-pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.2 4.6v10.8M12.8 4.6v10.8"/></svg></button><button id="map-next-event" type="button" aria-label="Next event" title="Next event"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="fill" d="M4.5 4.8 12.4 10l-7.9 5.2z"/><path d="M15 4.5v11"/></svg></button></div>
-<div class="rail-tip" id="rail-tip" role="tooltip" hidden></div><div class="event-caption" id="event-caption" role="status" hidden></div><div class="map-popup" id="map-popup" role="dialog" aria-labelledby="map-popup-title" hidden><button class="map-popup-close" id="map-popup-close" type="button" aria-label="Close popup">×</button><h3 id="map-popup-title"></h3><p class="map-popup-date" id="map-popup-date"></p><p class="map-popup-summary" id="map-popup-summary"></p><div class="map-popup-actions"><button class="map-popup-open" id="map-popup-zoom" type="button" hidden>Zoom in</button><button class="map-popup-open" id="map-popup-open" type="button">Open full record</button></div><ol class="map-popup-list" id="map-popup-list" aria-label="Records in this cluster, oldest first" hidden></ol></div><div class="map-side"><div class="map-controls" role="group" aria-label="Map view"><button id="map-tools-toggle" type="button" aria-expanded="true" aria-label="Hide map tools" title="Hide map tools"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.2 10 9.7l4.5-4.5M5.5 10.3l4.5 4.5 4.5-4.5"/></svg></button><button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button><button id="reset-map" type="button" aria-label="Reset view" title="Reset view: show all of Africa"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.5 10 3.5l7 6M5.2 8v8h3.6v-4.6h2.4V16h3.6V8"/></svg></button><button id="map-fit-record" type="button" aria-label="Zoom to site" title="Zoom to site" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="5.6"/><circle class="dot" cx="10" cy="10" r="1.7"/><path d="M10 1.8v3.1M10 15.1v3.1M1.8 10h3.1M15.1 10h3.1"/></svg></button><button id="map-era-overview" type="button" aria-label="Show era overview" title="Show era overview: all sites in this era, at this zoom" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 5.6V10l3 1.9"/><circle class="dot" cx="3.2" cy="3.4" r="1.3"/><circle class="dot" cx="16.8" cy="3.4" r="1.3"/><circle class="dot" cx="16.8" cy="16.6" r="1.3"/><circle class="dot" cx="3.2" cy="16.6" r="1.3"/></svg></button><button id="map-compare-dates" type="button" aria-haspopup="dialog" aria-label="Compare dates" title="Compare dates"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.6" y="4" width="14.8" height="12" rx="1.6"/><path d="M10 2.4v15.2M7.2 8 5.2 10l2 2M12.8 8l2 2-2 2"/></svg></button><button id="map-back-view" type="button" aria-label="Back to previous view" title="Back to previous view" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4 3.5 8l4 4"/><path d="M3.8 8h7.7a4.8 4.8 0 0 1 0 9.6H8"/></svg></button><button id="map-copy-link" type="button" aria-label="Copy link" title="Copy a link that opens this era, date, record and map view"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.7 11.3a3.1 3.1 0 0 0 4.4 0l2.7-2.7a3.1 3.1 0 0 0-4.4-4.4l-1.1 1.1"/><path d="M11.3 8.7a3.1 3.1 0 0 0-4.4 0l-2.7 2.7a3.1 3.1 0 0 0 4.4 4.4l1.1-1.1"/></svg></button></div><span class="map-copy-note" id="map-copy-note" role="status" hidden></span></div>
+<div class="rail-tip" id="rail-tip" role="tooltip" hidden></div><div class="event-caption" id="event-caption" role="status" hidden></div><div class="map-popup" id="map-popup" role="dialog" aria-labelledby="map-popup-title" hidden><button class="map-popup-close" id="map-popup-close" type="button" aria-label="Close popup">×</button><h3 id="map-popup-title"></h3><p class="map-popup-date" id="map-popup-date"></p><p class="map-popup-summary" id="map-popup-summary"></p><p class="map-popup-estimate" id="map-popup-estimate" hidden></p><div class="map-popup-actions"><button class="map-popup-open" id="map-popup-zoom" type="button" hidden>Zoom in</button><button class="map-popup-open" id="map-popup-open" type="button">Open full record</button></div><ol class="map-popup-list" id="map-popup-list" aria-label="Records in this cluster, oldest first" hidden></ol></div><div class="map-side"><div class="map-controls" role="group" aria-label="Map view"><button id="map-tools-toggle" type="button" aria-expanded="true" aria-label="Hide map tools" title="Hide map tools"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.2 10 9.7l4.5-4.5M5.5 10.3l4.5 4.5 4.5-4.5"/></svg></button><button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button><button id="reset-map" type="button" aria-label="Reset view" title="Reset view: show all of Africa"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.5 10 3.5l7 6M5.2 8v8h3.6v-4.6h2.4V16h3.6V8"/></svg></button><button id="map-fit-record" type="button" aria-label="Zoom to site" title="Zoom to site" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="5.6"/><circle class="dot" cx="10" cy="10" r="1.7"/><path d="M10 1.8v3.1M10 15.1v3.1M1.8 10h3.1M15.1 10h3.1"/></svg></button><button id="map-era-overview" type="button" aria-label="Show era overview" title="Show era overview: all sites in this era, at this zoom" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 5.6V10l3 1.9"/><circle class="dot" cx="3.2" cy="3.4" r="1.3"/><circle class="dot" cx="16.8" cy="3.4" r="1.3"/><circle class="dot" cx="16.8" cy="16.6" r="1.3"/><circle class="dot" cx="3.2" cy="16.6" r="1.3"/></svg></button><button id="map-compare-dates" type="button" aria-haspopup="dialog" aria-label="Compare dates" title="Compare dates"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.6" y="4" width="14.8" height="12" rx="1.6"/><path d="M10 2.4v15.2M7.2 8 5.2 10l2 2M12.8 8l2 2-2 2"/></svg></button><button id="map-back-view" type="button" aria-label="Back to previous view" title="Back to previous view" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4 3.5 8l4 4"/><path d="M3.8 8h7.7a4.8 4.8 0 0 1 0 9.6H8"/></svg></button><button id="map-copy-link" type="button" aria-label="Copy link" title="Copy a link that opens this era, date, record and map view"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.7 11.3a3.1 3.1 0 0 0 4.4 0l2.7-2.7a3.1 3.1 0 0 0-4.4-4.4l-1.1 1.1"/><path d="M11.3 8.7a3.1 3.1 0 0 0-4.4 0l-2.7 2.7a3.1 3.1 0 0 0 4.4 4.4l1.1-1.1"/></svg></button></div><span class="map-copy-note" id="map-copy-note" role="status" hidden></span></div>
 <span id="map-status" role="status"></span>
 <div id="map-marker-tooltip" class="map-marker-tooltip" aria-hidden="true" hidden></div>
 <div class="map-canvas"><svg viewBox="0 0 650 640" tabindex="0" role="group" aria-label="Historical atlas of Africa" aria-describedby="map-desc">
 <desc id="map-desc">Colored markers show approximate regions or documented sites at the selected time. Optional overlays show modern rivers and sourced studies of past landscapes and climate. Dashed outlines indicate approximate study areas.</desc>
-<defs><linearGradient id="land-tone" x1="0" y1="24.6" x2="0" y2="615" gradientUnits="userSpaceOnUse"><stop stop-color="#a68856"/><stop offset=".42" stop-color="#766946"/><stop offset=".66" stop-color="#3c5e3e"/><stop offset="1" stop-color="#6d6341"/></linearGradient><marker id="demographic-arrow-campaign" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#ff9e80" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-slave-raid" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-administration" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#d7b8ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-contact" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#7de8bc" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="trade-arrow" viewBox="-1 -1 12 12" refX="15" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#d7addf" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="trade-arrow-captives" viewBox="-1 -1 12 12" refX="15" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-0" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#8dd7bc" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-1" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#f2c46d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-2" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#b9a7ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-3" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#ff9e9e" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-4" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#9fd0ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow-forced" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow-forced-v1" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="3.89" markerHeight="3.89" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow-v1" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="3.89" markerHeight="3.89" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#f5c0ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow-forced-v2" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="2.92" markerHeight="2.92" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow-v2" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="2.92" markerHeight="2.92" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#f5c0ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow-forced-v3" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="2.19" markerHeight="2.19" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow-v3" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="2.19" markerHeight="2.19" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#f5c0ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow-forced-v4" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="1.59" markerHeight="1.59" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow-v4" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="1.59" markerHeight="1.59" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#f5c0ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#f5c0ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="connection-arrow-raid" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="connection-arrow" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#9af3e3" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker></defs>
+<defs><linearGradient id="land-tone" x1="0" y1="24.6" x2="0" y2="615" gradientUnits="userSpaceOnUse"><stop stop-color="#a68856"/><stop offset=".42" stop-color="#766946"/><stop offset=".66" stop-color="#3c5e3e"/><stop offset="1" stop-color="#6d6341"/></linearGradient><marker id="demographic-arrow-campaign" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#ff9e80" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-slave-raid" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-administration" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#d7b8ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-contact" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#7de8bc" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="trade-arrow" viewBox="-1 -1 12 12" refX="15" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#d7addf" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="trade-arrow-captives" viewBox="-1 -1 12 12" refX="15" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-0" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#8dd7bc" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-1" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#f2c46d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-2" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#b9a7ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-3" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#ff9e9e" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-4" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#9fd0ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow-forced" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow-forced-v1" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="4.38" markerHeight="4.38" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow-v1" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="4.38" markerHeight="4.38" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#f5c0ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow-forced-v2" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow-v2" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#f5c0ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow-forced-v3" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="2.92" markerHeight="2.92" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow-v3" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="2.92" markerHeight="2.92" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#f5c0ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow-forced-v4" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="2.33" markerHeight="2.33" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow-v4" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="2.33" markerHeight="2.33" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#f5c0ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#f5c0ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="connection-arrow-raid" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="connection-arrow" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#9af3e3" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker></defs>
 <g class="flat-layer"><defs><clipPath id="land-mask"><path d="M474.8,335.8L476.2,336.7L505.9,353.4L506.5,358.2L518.3,366.3L514.5,376.4L515.0,381.1L520.2,384.1L520.4,386.2L518.2,391.2L518.7,393.7L518.1,397.6L521.0,402.7L524.4,410.8L527.4,412.6L520.9,417.3L511.9,420.5L507.0,420.4L504.1,422.9L498.4,423.1L496.2,424.1L486.3,421.8L480.2,422.5L477.9,411.3L475.1,407.5L473.5,405.2L465.4,403.7L460.8,401.2L455.6,399.8L452.3,398.5L448.9,396.4L444.4,386.1L439.7,381.5L438.1,376.7L438.9,372.4L437.4,364.9L440.8,364.5L443.8,361.5L446.9,357.3L449.0,355.5L448.9,352.9L447.1,351.0L446.6,347.8L449.0,346.8L449.5,341.9L446.2,337.3L449.1,336.3L458.1,336.4L474.8,335.8Z"/>
 <path d="M125.7,101.2L125.8,101.8L125.6,103.4L125.6,115.8L98.7,115.3L98.9,136.3L91.2,137.1L89.2,141.3L90.8,153.1L58.7,153.1L56.9,155.8L57.2,152.3L57.4,152.4L75.8,151.7L76.8,148.7L80.2,145.1L82.9,133.7L94.3,124.9L98.2,114.6L100.7,113.9L103.4,107.6L110.3,106.7L113.2,107.7L117.0,107.7L119.6,105.9L124.7,105.6L124.5,101.2L125.7,101.2Z"/>
 <path d="M437.4,364.9L438.9,372.4L438.1,376.7L439.7,381.5L444.4,386.1L448.9,396.4L445.6,395.6L434.6,396.9L432.4,397.9L430.1,403.1L431.9,406.8L430.5,416.5L429.5,424.7L431.7,426.2L437.4,429.4L439.6,427.9L440.3,436.7L434.1,436.6L430.7,432.1L427.7,428.6L421.4,427.5L419.5,423.2L414.5,425.8L408.0,424.6L405.2,420.9L400.0,420.2L396.2,420.4L395.7,417.8L392.9,417.6L389.1,417.1L384.1,418.3L380.5,418.1L378.5,418.9L378.9,409.1L376.2,406.1L375.6,401.1L376.8,396.1L375.1,392.9L375.0,387.8L365.0,387.9L365.7,384.9L361.5,384.9L361.1,386.4L356.0,386.7L354.0,391.4L352.7,393.5L348.2,392.4L345.5,393.5L340.1,394.2L336.9,389.9L335.1,387.2L332.7,382.3L330.7,376.2L306.5,376.1L303.6,377.1L301.2,376.9L297.8,378.0L296.7,375.5L298.8,374.6L299.0,371.0L300.4,368.9L303.4,367.2L305.5,368.0L308.3,364.9L312.8,365.0L313.3,367.3L316.4,368.8L321.2,363.6L326.0,359.6L328.1,357.0L327.8,350.2L331.3,342.3L335.1,338.1L340.5,334.1L341.4,331.5L341.6,328.5L343.0,325.6L342.6,321.0L343.6,313.7L345.2,308.6L347.6,304.2L348.1,299.3L348.8,293.5L352.0,289.4L356.4,286.7L363.2,289.5L368.4,292.5L374.4,293.4L380.5,295.0L383.0,290.0L384.1,289.4L387.8,290.2L397.0,286.1L400.2,287.8L402.9,287.6L404.1,285.6L407.1,284.9L413.3,285.8L418.6,286.0L421.3,285.1L426.2,291.9L429.9,292.8L432.1,291.5L435.9,292.0L440.5,290.3L442.4,293.8L449.6,299.2L449.2,308.8L452.4,309.9L449.8,312.8L446.6,315.0L443.5,319.3L441.8,323.1L441.3,329.7L439.4,332.8L439.4,339.0L437.0,341.3L436.7,346.2L435.6,346.8L434.8,351.3L436.9,355.0L437.4,364.9Z"/>
@@ -1732,7 +1745,8 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         "label": "Guinean political prisoners deported to Tarrafal",
         "year": 1962,
         "tentative": true,
-        "forced": true
+        "forced": true,
+        "estimate": {"from":1962,"to":1962,"high":100,"measure":"Guinean political prisoners who arrived at Tarrafal on 4 September 1962","years":"1962","source":"Cabo Verde Institute for Cultural Heritage (IPC)","pages":"","note":"One group of prisoners; later transfers are not counted."}
       }
     },
     {
@@ -2990,6 +3004,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         "label": "Enslaved people shipped from Mpinda to Sao Tome",
         "year": 1520,
         "forced": true,
+        "estimate": {"from":1526,"to":1540,"low":4000,"high":5000,"perYear":true,"measure":"exported from Kongo through Mpinda","years":"until about 1540","source":"Vansina, UNESCO General History of Africa V (1992)","pages":"557","note":"Vansina gives 6,000–7,000 a year after about 1540. Birmingham notes that São Tomé also passed Kongo captives on to Mina and Brazil, so not all stayed on the island.","total":{"low":60000,"high":75000,"years":"about 1526–1540","basis":"15 years × 4,000–5,000 a year, counting from 1526, when Vansina says the trade was put on a regular footing, to about 1540"}},
         "tentative": true
       },
       "citations": [
@@ -3186,6 +3201,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         "label": "A documented crossing from Sao Tome to Puerto Rico",
         "year": 1522,
         "forced": true,
+        "estimate": {"from":1522,"to":1522,"high":137,"measure":"captives disembarked in Puerto Rico","years":"1522","source":"Eagle and Wheat, in Borucki, Eltis and Wheat (2020)","pages":"53, 59","note":"One documented voyage, the earliest known from São Tomé to the Caribbean."},
         "tentative": true
       },
       "citations": [
@@ -3500,6 +3516,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         "label": "Forced Atlantic crossing around 1444",
         "year": 1444,
         "forced": true,
+        "estimate": {"from":1444,"to":1444,"high":240,"measure":"captives divided at Lagos, Portugal","years":"1444","source":"Devisse with Labib, UNESCO General History of Africa IV (1984)","pages":"670","note":"One landing; the raids of 1441–1444 as a whole are not counted."},
         "tentative": true
       },
       "citations": [
@@ -6654,7 +6671,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         "label": "Benin coast → São Tomé → Elmina · captives sold for gold",
         "year": 1500,
         "forced": true,
-        "estimate": {"low":12000,"qualifier":"more than","measure":"imported into the Gold Coast","years":"1475–1540","source":"Kea 1982","pages":"197–198, 200–201","note":"Kea also estimates 150 to 700 people a year in 1485–1540."}
+        "estimate": {"from":1475,"to":1540,"low":12000,"qualifier":"more than","measure":"imported into the Gold Coast","years":"1475–1540","source":"Kea 1982","pages":"197–198, 200–201","note":"Kea also estimates 150 to 700 people a year in 1485–1540."}
       },
       "captiveLayers": {
         "originPrefix": "Captives from · ",
@@ -15023,6 +15040,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         ],
         "label": "Annual tribute of captives under the baqt, Dongola to Aswan, from 652 · forced · schematic",
         "forced": true,
+        "estimate": {"from":652,"to":1171,"low":360,"high":500,"perYear":true,"measure":"sent to Aswan under the baqt","years":"from 652","source":"Jakobielski, UNESCO General History of Africa III (1988), p. 195; Hasan and Ogot, UNESCO V (1992), p. 184; UNESCO III, p. 97 n. 14","pages":"","note":"The sources disagree: Jakobielski gives 360 a year, citing al-Maqrizi; Hasan and Ogot give 400; a note in another chapter of volume III gives about 500, citing Ibn ʿAbd al-Hakam. Whether the tribute was delivered in full every year is not known.","total":{"low":187200,"high":260000,"years":"652–1171","basis":"520 years (652–1171, this record’s display span) × 360–500 a year; it assumes the tribute was delivered in full every year, which is not known: in 833 the caliph demanded arrears"}},
         "year": 700
       }
     },
@@ -15081,6 +15099,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         ],
         "label": "Caravan with 600 enslaved women leaves Takedda northward, 1353 · forced · destination not given",
         "forced": true,
+        "estimate": {"from":1353,"to":1353,"high":600,"measure":"enslaved women in one northbound caravan","years":"1353","source":"Fisher, Cambridge History of Africa 3 (1977)","pages":"279","note":"Reported by Ibn Battuta, who travelled with the caravan. One caravan, not a yearly total."},
         "year": 1353,
         "tentative": true
       }
@@ -15154,6 +15173,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         ],
         "label": "Captives on the Forty Days Road, Darfur to Asyut · forced · reference points approximate",
         "forced": true,
+        "estimate": {"from":1800,"to":1880,"high":500000,"qualifier":"about","measure":"entering Egypt by all routes","years":"1800–1880","source":"Baier, citing Austen, UNESCO General History of Africa VI (1989)","pages":"533","scope":"all routes into Egypt","note":"An estimate for every route into Egypt, not for the Forty Days Road alone, so the line is not drawn thicker."},
         "year": 1800,
         "waypoints": [
           [
@@ -15882,7 +15902,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "region": "From Luanda across the South Atlantic to Brazil · destination a regional reference",
       "period": "1576 to about 1730 CE",
       "summary": "Vansina writes that Paulo Dias de Novais arrived in 1575, founded Luanda in 1576 and began trading in slaves, displacing Afro-Portuguese traders from São Tomé. He describes two slaving networks in West Central Africa: a Portuguese one carrying captives from Angola to Brazil, and a northern one on the Loango coast. After a fleet fitted out in Brazil drove the Dutch from Luanda in 1648, Brazilians dominated Angola’s trade, wholly until 1730; they supplied capital, ships and goods, and their factors in Luanda and Benguela worked with Afro-Portuguese caravan leaders. The principal market was Brazil. From the 1630s captives reached Luanda from Matamba and Kasanje beyond the Kwango, and by about 1680 some came from distant Lunda. Malowist notes that Angola was the most important source of black labour in the late 1600s and that Portugal continued to supply Brazil on a large scale in the eighteenth century.",
-      "researchCaution": "The sources consulted give no numbers for this crossing before 1700 and do not name Brazilian ports, so the destination marker is a regional reference. Captives came from many inland peoples; the record does not identify individual origins.",
+      "researchCaution": "Vansina gives annual export figures for Luanda up to 1640 (p. 562) but does not divide them by destination; the sources consulted give no later figures for this crossing before 1700 and do not name Brazilian ports, so the destination marker is a regional reference. Captives came from many inland peoples; the record does not identify individual origins.",
       "sourceLabel": "J. Vansina, UNESCO V (1992), pp. 558, 563–564, 567, 569, 576, 584; M. Malowist, UNESCO V (1992), p. 19",
       "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=585",
       "peopleContext": [
@@ -15908,6 +15928,16 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         }
       ],
       "citations": [
+        {
+          "title": "The Kongo kingdom and its neighbours (UNESCO General History of Africa V)",
+          "author": "J. Vansina, based on a contribution by T. Obenga",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": "1992",
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=589",
+          "pages": "562",
+          "locator": "Ch. 19",
+          "supports": "Luanda’s first exports of 12,000–13,000 slaves a year; 11,000 legally exported in 1625; never far below 10,000 a year in 1618–1640."
+        },
         {
           "title": "The Kongo kingdom and its neighbours",
           "author": "J. Vansina, based on a contribution by T. Obenga",
@@ -15947,6 +15977,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         ],
         "label": "Luanda → Brazil · captives shipped through the Portuguese and Brazilian network, from 1576 · forced · destination a regional reference",
         "forced": true,
+        "estimate": {"from":1576,"to":1640,"low":10000,"high":13000,"perYear":true,"measure":"exported legally from Luanda","years":"1576–1640","source":"Vansina, UNESCO General History of Africa V (1992)","pages":"562","note":"Vansina gives 12,000–13,000 a year in the first years, 11,000 legally exported in 1625, and never far below 10,000 a year between 1618 and 1640. He does not divide these exports by destination, so not all went to Brazil, and smuggled captives are not counted.","total":{"low":650000,"high":845000,"years":"1576–1640","basis":"65 years (1576–1640) × 10,000–13,000 a year, the range Vansina gives for this period"}},
         "tentative": true
       }
     },
@@ -16103,7 +16134,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         "label": "Loango coast and other French trading coasts → Saint-Domingue · captives, about 1665–1790 · forced · routes schematic",
         "year": 1760,
         "forced": true,
-        "estimate": {"high":800000,"qualifier":"nearly","measure":"landed in Saint-Domingue","years":"1700–1810","source":"Knight, UNESCO General History of Africa VI (1989)","pages":"763, 766","note":"Arrivals from all African regions, not only the Loango coast where the line begins."},
+        "estimate": {"from":1700,"to":1810,"high":800000,"qualifier":"nearly","measure":"landed in Saint-Domingue","years":"1700–1810","source":"Knight, UNESCO General History of Africa VI (1989)","pages":"763, 766","note":"Arrivals from all African regions, not only the Loango coast where the line begins."},
         "tentative": true
       },
       "captiveLayers": {
@@ -17336,7 +17367,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         ],
         "label": "Ouidah, Porto-Novo, Badagry and Lagos → Salvador da Bahia · captives, about 1800–1850 · forced · paths schematic",
         "forced": true,
-        "estimate": {"high":301500,"qualifier":"up to","measure":"imported into Bahia from the Bight of Benin","years":"1800–1850","source":"Reis 1988","pages":"115","note":"The upper figure among the recent estimates Reis cites."},
+        "estimate": {"from":1800,"to":1850,"high":301500,"qualifier":"up to","measure":"imported into Bahia from the Bight of Benin","years":"1800–1850","source":"Reis 1988","pages":"115","note":"The upper figure among the recent estimates Reis cites."},
         "tentative": true
       },
       "captiveLayers": {
@@ -18180,6 +18211,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         ],
         "label": "Jamaica → British Honduras, Cuba and North America · rebels transported for life after 1760–1761, forced",
         "forced": true,
+        "estimate": {"from":1760,"to":1761,"low":500,"qualifier":"about","measure":"transported for life from Jamaica","years":"1760–1761","source":"Brown 2020","pages":"2","note":"More than 500 others were killed in battle, executed or driven to suicide."},
         "tentative": true
       }
     },
@@ -32637,8 +32669,21 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           31.28
         ],
         "tentative": true,
-        "forced": true
-      }
+        "forced": true,
+        "estimate": {"from":1800,"to":1880,"high":250000,"qualifier":"about","measure":"taken to Morocco by all routes","years":"1800–1880","source":"Baier, citing Austen, UNESCO General History of Africa VI (1989)","pages":"533","scope":"all routes into Morocco","note":"An estimate for all captives taken to Morocco, not only those from the Niger Bend, so the line is not drawn thicker."}
+      },
+      "citations": [
+        {
+          "title": "The Sahara in the nineteenth century",
+          "author": "S. Baier",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1989,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_vi.pdf#page=560",
+          "pages": "533",
+          "locator": "Chapter 20 in UNESCO General History of Africa, vol. VI: Africa in the Nineteenth Century until the 1880s, ed. J. F. Ade Ajayi",
+          "supports": "Austen’s figures: about a quarter of a million slaves taken to Morocco between 1800 and 1880."
+        }
+      ]
     },
     {
       "id": "mauritania-abolition-1981-haratin",
@@ -45329,7 +45374,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           18.12
         ],
         "forced": true,
-        "estimate": {"low":150000,"qualifier":"more than","measure":"landed in Jamaica from the Gold Coast","years":"1701–1760","source":"Brown 2020","pages":"86","note":"The estimate covers a later span than this record’s 1673–1739 dates."}
+        "estimate": {"from":1701,"to":1760,"low":150000,"qualifier":"more than","measure":"landed in Jamaica from the Gold Coast","years":"1701–1760","source":"Brown 2020","pages":"86","note":"The estimate covers a later span than this record’s 1673–1739 dates."}
       },
       "peopleContext": [
         "jamaican-maroons",
@@ -45788,7 +45833,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           5.55
         ],
         "forced": true,
-        "estimate": {"low":14647,"high":14647,"measure":"imported into Suriname from West Central Africa","years":"1675–1719","source":"Smith 2015, from the Voyages Database","pages":"19","note":"A count of recorded voyages; unrecorded voyages are not included."}
+        "estimate": {"from":1675,"to":1719,"low":14647,"high":14647,"measure":"imported into Suriname from West Central Africa","years":"1675–1719","source":"Smith 2015, from the Voyages Database","pages":"19","note":"A count of recorded voyages; unrecorded voyages are not included."}
       },
       "peopleContext": [
         "saamaka-maroons",
@@ -46341,7 +46386,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           5.55
         ],
         "forced": true,
-        "estimate": {"low":18462,"high":18462,"measure":"imported into Suriname from the Slave Coast","years":"1675–1719","source":"Smith 2015, from the Voyages Database","pages":"19","note":"A count of recorded voyages; unrecorded voyages are not included."}
+        "estimate": {"from":1675,"to":1719,"low":18462,"high":18462,"measure":"imported into Suriname from the Slave Coast","years":"1675–1719","source":"Smith 2015, from the Voyages Database","pages":"19","note":"A count of recorded voyages; unrecorded voyages are not included."}
       },
       "peopleContext": [
         "saamaka-maroons",
@@ -47326,7 +47371,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           18.36
         ],
         "forced": true,
-        "estimate": {"low":22000,"qualifier":"over","measure":"shipped from the Gold Coast to Jamaica","years":"1751–1760","source":"Brown 2020","pages":"102"}
+        "estimate": {"from":1751,"to":1760,"low":22000,"qualifier":"over","measure":"shipped from the Gold Coast to Jamaica","years":"1751–1760","source":"Brown 2020","pages":"102"}
       },
       "citations": [
         {
@@ -188009,7 +188054,8 @@ function visibleMigrationRoutes(active) {
     : new Set();
   const [start,end] = timelineRange(currentYear());
   return active.filter(entry=>entry.migration &&
-    (entry.migration.year === undefined || (entry.migration.year>=start && entry.migration.year<=end)) &&
+    // A selected record always shows its own route, even when its display year is outside the current window.
+    (entry.id===selected || entry.migration.year === undefined || (entry.migration.year>=start && entry.migration.year<=end)) &&
     (entry.id===selected || migrationKindMatches(entry.migration.forced)) &&
     (showAll || religious.has(entry) || demographic.has(entry.id) || (showPrehistoricRoutes() && entry.prehistoricEvidence) ||
       (!eraOverview && entry.id===selected)));
@@ -190919,6 +190965,16 @@ function drawMigrationArrow(markers, from, to, label, tentative, open, waypoints
     ? svg('polyline',{...attributes,points:points.map(point=>point.join(',')).join(' '),fill:'none'})
     : svg('line',{...attributes,x1:from[0],y1:from[1],x2:to[0],y2:to[1]});
   appendRouteStroke(action,stroke);
+  if (band) {
+    // A faint dotted centre line gives the solid band a sense of direction without the dash pattern.
+    action.setAttribute('data-migration-volume',band);
+    const flow = stroke.cloneNode();
+    flow.setAttribute('class','migration-flow migration-flow-' + band);
+    flow.removeAttribute('marker-end');
+    action.append(flow);
+  }
+  // The figure is drawn inside the route's own group so it can appear only while the route is hovered.
+  if (estimate) appendMigrationVolumeLabel(action,points,band,estimate);
   for (const [index,name] of waypointLabels.entries()) {
     const point = points[index+1];
     if (!name || !point) continue;
@@ -190931,14 +190987,122 @@ function drawMigrationArrow(markers, from, to, label, tentative, open, waypoints
 
 // Published estimates of the number of people moved on a migration, stored as migration.estimate on the record.
 // Figures are shown only where a consulted source gives one; a route without an estimate is not a small route.
+// The estimate is written along the middle of the route, kept upright and set just off the line.
+function appendMigrationVolumeLabel(markers, points, band, estimate) {
+  const lengths = points.slice(1).map((point,index)=>Math.hypot(point[0]-points[index][0],point[1]-points[index][1]));
+  const total = lengths.reduce((sum,length)=>sum+length,0);
+  if (!total) return;
+  let left = total/2, index = 0;
+  while (index<lengths.length-1 && left>lengths[index]) left -= lengths[index++];
+  const [a,b] = [points[index],points[index+1]];
+  const t = lengths[index] ? left/lengths[index] : 0;
+  let angle = Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;
+  if (angle>90) angle -= 180; else if (angle<-90) angle += 180;
+  const rad = angle*Math.PI/180, gap = labelGap([6,6.5,7,7.5,8.5][band]);
+  const x = a[0]+(b[0]-a[0])*t + Math.sin(rad)*gap, y = a[1]+(b[1]-a[1])*t - Math.cos(rad)*gap;
+  const text = svg('text',{class:'migration-volume-label',x,y,'text-anchor':'middle',transform:'rotate(' + angle.toFixed(1) + ' ' + x + ' ' + y + ')','aria-hidden':'true'});
+  const sum = estimate.perYear && estimate.total;
+  const window = migrationEstimateWindow(estimate);
+  if (window) {
+    text.textContent = (window.years ? migrationWindowAmount(window) + ' people, ' + (window.from===window.to ? window.from : window.from + '–' + window.to) : 'none in the compared dates') +
+      (estimate.scope ? ' · ' + estimate.scope : '');
+    text.setAttribute('data-migration-volume',band);
+    markers.append(text);
+    return;
+  }
+  text.textContent = migrationEstimateAmount(estimate) + (estimate.perYear ? ' a year' : ' people') + (estimate.scope ? ' · ' + estimate.scope : '') +
+    (sum ? ' · ≈' + sum.low.toLocaleString('en-US') + '–' + sum.high.toLocaleString('en-US') + ' total' : '');
+  text.setAttribute('data-migration-volume',band);
+  markers.append(text);
+}
+
+// Captive sub-routes are drawn after the main routes; lift the estimated bands and their labels back on top.
+function raiseMigrationVolumes(markers) {
+  for (const node of [...markers.querySelectorAll('[data-migration-volume]')]) node.parentNode.append(node);
+}
+
+// A total multiplied out from a per-year rate; an atlas calculation, never a published figure.
+function migrationEstimateTotal(estimate) {
+  const total = estimate.perYear && estimate.total;
+  if (!total) return '';
+  return 'roughly ' + total.low.toLocaleString('en-US') + '–' + total.high.toLocaleString('en-US') + ' in total, ' + total.years;
+}
+
+function migrationEstimatePopupText(estimate) {
+  const pages = estimate.pages ? ', p'+(/[–,]/.test(estimate.pages) ? 'p' : '')+'. '+estimate.pages : '';
+  const total = migrationEstimateTotal(estimate);
+  return {main:'Estimated people moved · ' + migrationEstimateAmount(estimate) + (estimate.perYear ? ' a year' : '') + ' ' + estimate.measure + ', ' + estimate.years + (total ? ' · ' + total + ' (atlas calculation)' : ''),
+    source:estimate.source + pages + ' · a scholarly estimate, not an exact count' + (total ? '. Total calculated as ' + estimate.total.basis + '; not a published figure' : ''),
+    window:(window=>window ? migrationWindowText(estimate,window) : '')(migrationEstimateWindow(estimate))};
+}
+
+function setMapPopupEstimate(entryOrId) {
+  const box = byId('map-popup-estimate');
+  const estimate = entryOrId && migrationEstimate(entryOrId);
+  box.replaceChildren();
+  box.hidden = !estimate;
+  if (!estimate) return;
+  const {main,source,window} = migrationEstimatePopupText(estimate);
+  if (window) box.append(make('strong',window,'migration-window'));
+  box.append(main,make('small',source));
+}
+
 function migrationEstimate(entryOrId) {
   const entry = typeof entryOrId==='string' ? entries.find(item=>item.id===entryOrId) : entryOrId;
   return entry?.migration?.estimate;
 }
 
+// The years of a date comparison, earlier first, or null when no comparison is on the map.
+function migrationComparisonPeriod() {
+  if (!dateComparisonActive()) return null;
+  const {start,end} = dateComparison;
+  return [Math.min(start,end),Math.max(start,end)];
+}
+
+function roundEstimate(value) {
+  const step = value<1000 ? 10 : value<10000 ? 100 : 1000;
+  return Math.round(value/step)*step;
+}
+
+// During a date comparison, the share of an estimate that falls inside the compared years:
+// a per-year rate times the years inside the range, or a total spread evenly over its period.
+// Both are atlas calculations, not figures from the sources.
+function migrationEstimateWindow(estimate) {
+  const period = migrationComparisonPeriod();
+  if (!estimate || !period || estimate.from==null || estimate.to==null) return null;
+  const from = Math.max(estimate.from,period[0]), to = Math.min(estimate.to,period[1]);
+  const years = Math.max(0,to-from+1), span = estimate.to-estimate.from+1;
+  const low = estimate.low ?? estimate.high, high = estimate.high ?? estimate.low;
+  const factor = estimate.perYear ? years : years/span;
+  return {period,from,to,years,span,low:roundEstimate(low*factor),high:roundEstimate(high*factor)};
+}
+
+function migrationWindowAmount(window) {
+  const format = value=>value.toLocaleString('en-US');
+  return '≈' + (window.low===window.high ? format(window.high) : format(window.low)+'–'+format(window.high));
+}
+
+function migrationWindowText(estimate, window) {
+  const range = window.from===window.to ? String(window.from) : window.from+'–'+window.to;
+  if (!window.years) return 'No part of this estimate falls between the compared dates (' + window.period.join('–') + ').';
+  return 'Within the compared dates · ' + migrationWindowAmount(window) + ' people, ' + range + ' (atlas calculation: ' +
+    (estimate.perYear ? 'the yearly rate × ' + window.years + ' year' + (window.years===1 ? '' : 's') : 'the total spread evenly over ' + estimate.from + '–' + estimate.to + ', ' + window.years + ' of ' + window.span + ' years; the real yearly numbers were not even') + ').';
+}
+
+// The count that sets a line's thickness: a published total, or the atlas total calculated
+// from a per-year rate; within a date comparison, the share inside the compared years.
+function migrationEstimateCount(estimate) {
+  const window = migrationEstimateWindow(estimate);
+  if (window) return window.high;
+  if (estimate.perYear) return estimate.total?.high ?? 0;
+  return estimate.high ?? estimate.low;
+}
+
 function migrationVolumeBand(estimate) {
-  if (!estimate) return 0;
-  const count = estimate.high ?? estimate.low;
+  // Whole-market totals (all routes) cannot be compared with route totals, so they keep the standard line.
+  if (!estimate || estimate.scope) return 0;
+  const count = migrationEstimateCount(estimate);
+  if (!count) return 0;
   return count>=500000 ? 4 : count>=100000 ? 3 : count>=10000 ? 2 : 1;
 }
 
@@ -190950,7 +191114,8 @@ function migrationEstimateAmount(estimate) {
 
 function migrationEstimateText(estimate) {
   const pages = estimate.pages ? ', p'+(/[–,]/.test(estimate.pages) ? 'p' : '')+'. '+estimate.pages : '';
-  return 'Estimated people moved · '+migrationEstimateAmount(estimate)+' '+estimate.measure+', '+estimate.years+' ('+estimate.source+pages+'). This is a scholarly estimate, not an exact count.'+(estimate.note ? ' '+estimate.note : '');
+  const total = migrationEstimateTotal(estimate);
+  return 'Estimated people moved · '+migrationEstimateAmount(estimate)+(estimate.perYear ? ' a year' : '')+' '+estimate.measure+', '+estimate.years+' ('+estimate.source+pages+'). This is a scholarly estimate, not an exact count.'+(estimate.note ? ' '+estimate.note : '')+(total ? ' Calculated total: '+total+', from '+estimate.total.basis+'. This total is an atlas calculation, not a figure given by the source.' : '')+(window=>window ? ' '+migrationWindowText(estimate,window) : '')(migrationEstimateWindow(estimate));
 }
 
 function appendMigrationEstimate(container, entryOrId) {
@@ -190961,6 +191126,9 @@ function appendMigrationEstimate(container, entryOrId) {
 function appendMigrationVolumeKey(legend, estimates) {
   if (!estimates.some(Boolean)) return;
   legend.append(make('small','Line thickness · published estimate of people moved, in bands: under 10,000 · 10,000–99,999 · 100,000–499,999 · 500,000 or more. Routes without an estimate keep the standard line, which does not mean few people moved.'));
+  if (estimates.some(estimate=>estimate?.perYear)) legend.append(make('small','For figures given per year, the thickness uses the total calculated by the atlas over the stated years.'));
+  if (estimates.some(estimate=>estimate?.scope)) legend.append(make('small','Figures for a whole market by all routes are written on the line but not drawn thicker.'));
+  if (migrationComparisonPeriod()) legend.append(make('small','Compared dates · figures and thickness show only the people estimated to have moved between the two dates: yearly rates × years in range, or totals spread evenly over their period (an approximation).'));
 }
 
 function appendMigrationKinds(legend, heading, forcedFlags, estimates = []) {
@@ -193793,6 +193961,7 @@ function openOverviewPreview({title,date,place,summary,point,entry,open,renderDe
   byId('map-popup-title').textContent = title;
   byId('map-popup-date').textContent = [date,place].filter(Boolean).join(' · ');
   setMapPopupSummary(summary);
+  setMapPopupEstimate(entry);
   renderOverviewPreviewInPanel();
   placeMapPopup();
   // Redraw so the fit button reads “Fit route” and the previewed forced migration is labelled.
@@ -193850,6 +194019,7 @@ function closeMapPopup() {
   byId('map-popup-list').replaceChildren();
 }
 function setMapPopupMode(cluster) {
+  setMapPopupEstimate();
   byId('map-popup-zoom').hidden = !cluster;
   byId('map-popup-open').hidden = false;
   byId('map-popup-list').hidden = true;
@@ -193885,6 +194055,7 @@ function openMapPopup(id, point) {
   byId('map-popup-date').textContent = (note ? 'Comparison: ' + note + ' · ' : '') + (entry.period || 'c. ' + formatYear(entry.start,entry.dateSystem) + ' – ' +
     formatYear(entry.end,entry.dateSystem)) + (entry.region ? ' · ' + entry.region : '');
   setMapPopupSummary(entry.summary);
+  setMapPopupEstimate(entry);
   placeMapPopup();
 }
 function setMapPopupSummary(summary = '') {
@@ -194140,6 +194311,7 @@ function drawMapEntries() {
     if (selectedEntry?.demographicRoute) drawDemographicRoute(markers,selectedEntry);
     if (selectedEntry?.captiveLayers) drawCaptiveLayers(markers,selectedEntry.captiveLayers);
     drawForcedMigrationLayers(markers,visibleMigrationRoutes(active),selected);
+    raiseMigrationVolumes(markers);
     if (selectedEntry?.possibleRoutes) drawPossibleRoutes(markers,selectedEntry);
     for (const entry of [...visibleAncestryLinks(active),...visibleInfluenceRoutes(active)]) {
       if (entry!==selectedEntry) drawDemographicRoute(markers,entry,()=>selectEntry(entry.id));
