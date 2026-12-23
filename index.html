@@ -230,6 +230,8 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 .trade-legend.trade-route-hypothesis{border-color:#8dd7bc;border-top-style:dotted}
 .trade-route-exchange{stroke:#e5bd78;stroke-dasharray:2 5}
 .trade-legend.trade-route-exchange{border-color:#e5bd78;border-top-style:dotted}
+.trade-route.trade-route-captives:not(.route-outline){stroke:#e0857d;stroke-width:2.5}
+.trade-legend.trade-route-captives{border-color:#e0857d}
 .trade-stop{fill:#d7addf;stroke:#18252b;stroke-width:calc(1.6px * var(--map-pin-scale, 1));pointer-events:none}
 .outlined-route.possible-route-0{stroke:#8dd7bc}.possible-route-key.possible-route-0{border-color:#8dd7bc}
 .outlined-route.possible-route-1{stroke:#f2c46d}.possible-route-key.possible-route-1{border-color:#f2c46d}
@@ -991,7 +993,7 @@ body{top:0!important}
 <div id="map-marker-tooltip" class="map-marker-tooltip" aria-hidden="true" hidden></div>
 <div class="map-canvas"><svg viewBox="0 0 650 640" tabindex="0" role="group" aria-label="Historical atlas of Africa" aria-describedby="map-desc">
 <desc id="map-desc">Colored markers show approximate regions or documented sites at the selected time. Optional overlays show modern rivers and sourced studies of past landscapes and climate. Dashed outlines indicate approximate study areas.</desc>
-<defs><linearGradient id="land-tone" x1="0" y1="24.6" x2="0" y2="615" gradientUnits="userSpaceOnUse"><stop stop-color="#a68856"/><stop offset=".42" stop-color="#766946"/><stop offset=".66" stop-color="#3c5e3e"/><stop offset="1" stop-color="#6d6341"/></linearGradient><marker id="demographic-arrow-campaign" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#ff9e80" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-slave-raid" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-administration" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#d7b8ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-contact" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#7de8bc" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="trade-arrow" viewBox="-1 -1 12 12" refX="15" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#d7addf" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-0" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#8dd7bc" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-1" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#f2c46d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-2" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#b9a7ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-3" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#ff9e9e" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-4" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#9fd0ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow-forced" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#f5c0ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="connection-arrow" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#9af3e3" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker></defs>
+<defs><linearGradient id="land-tone" x1="0" y1="24.6" x2="0" y2="615" gradientUnits="userSpaceOnUse"><stop stop-color="#a68856"/><stop offset=".42" stop-color="#766946"/><stop offset=".66" stop-color="#3c5e3e"/><stop offset="1" stop-color="#6d6341"/></linearGradient><marker id="demographic-arrow-campaign" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#ff9e80" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-slave-raid" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-administration" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#d7b8ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-contact" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#7de8bc" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="trade-arrow" viewBox="-1 -1 12 12" refX="15" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#d7addf" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="trade-arrow-captives" viewBox="-1 -1 12 12" refX="15" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-0" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#8dd7bc" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-1" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#f2c46d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-2" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#b9a7ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-3" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#ff9e9e" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-4" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#9fd0ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow-forced" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#f5c0ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="connection-arrow" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#9af3e3" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker></defs>
 <g class="flat-layer"><defs><clipPath id="land-mask"><path d="M474.8,335.8L476.2,336.7L505.9,353.4L506.5,358.2L518.3,366.3L514.5,376.4L515.0,381.1L520.2,384.1L520.4,386.2L518.2,391.2L518.7,393.7L518.1,397.6L521.0,402.7L524.4,410.8L527.4,412.6L520.9,417.3L511.9,420.5L507.0,420.4L504.1,422.9L498.4,423.1L496.2,424.1L486.3,421.8L480.2,422.5L477.9,411.3L475.1,407.5L473.5,405.2L465.4,403.7L460.8,401.2L455.6,399.8L452.3,398.5L448.9,396.4L444.4,386.1L439.7,381.5L438.1,376.7L438.9,372.4L437.4,364.9L440.8,364.5L443.8,361.5L446.9,357.3L449.0,355.5L448.9,352.9L447.1,351.0L446.6,347.8L449.0,346.8L449.5,341.9L446.2,337.3L449.1,336.3L458.1,336.4L474.8,335.8Z"/>
 <path d="M125.7,101.2L125.8,101.8L125.6,103.4L125.6,115.8L98.7,115.3L98.9,136.3L91.2,137.1L89.2,141.3L90.8,153.1L58.7,153.1L56.9,155.8L57.2,152.3L57.4,152.4L75.8,151.7L76.8,148.7L80.2,145.1L82.9,133.7L94.3,124.9L98.2,114.6L100.7,113.9L103.4,107.6L110.3,106.7L113.2,107.7L117.0,107.7L119.6,105.9L124.7,105.6L124.5,101.2L125.7,101.2Z"/>
 <path d="M437.4,364.9L438.9,372.4L438.1,376.7L439.7,381.5L444.4,386.1L448.9,396.4L445.6,395.6L434.6,396.9L432.4,397.9L430.1,403.1L431.9,406.8L430.5,416.5L429.5,424.7L431.7,426.2L437.4,429.4L439.6,427.9L440.3,436.7L434.1,436.6L430.7,432.1L427.7,428.6L421.4,427.5L419.5,423.2L414.5,425.8L408.0,424.6L405.2,420.9L400.0,420.2L396.2,420.4L395.7,417.8L392.9,417.6L389.1,417.1L384.1,418.3L380.5,418.1L378.5,418.9L378.9,409.1L376.2,406.1L375.6,401.1L376.8,396.1L375.1,392.9L375.0,387.8L365.0,387.9L365.7,384.9L361.5,384.9L361.1,386.4L356.0,386.7L354.0,391.4L352.7,393.5L348.2,392.4L345.5,393.5L340.1,394.2L336.9,389.9L335.1,387.2L332.7,382.3L330.7,376.2L306.5,376.1L303.6,377.1L301.2,376.9L297.8,378.0L296.7,375.5L298.8,374.6L299.0,371.0L300.4,368.9L303.4,367.2L305.5,368.0L308.3,364.9L312.8,365.0L313.3,367.3L316.4,368.8L321.2,363.6L326.0,359.6L328.1,357.0L327.8,350.2L331.3,342.3L335.1,338.1L340.5,334.1L341.4,331.5L341.6,328.5L343.0,325.6L342.6,321.0L343.6,313.7L345.2,308.6L347.6,304.2L348.1,299.3L348.8,293.5L352.0,289.4L356.4,286.7L363.2,289.5L368.4,292.5L374.4,293.4L380.5,295.0L383.0,290.0L384.1,289.4L387.8,290.2L397.0,286.1L400.2,287.8L402.9,287.6L404.1,285.6L407.1,284.9L413.3,285.8L418.6,286.0L421.3,285.1L426.2,291.9L429.9,292.8L432.1,291.5L435.9,292.0L440.5,290.3L442.4,293.8L449.6,299.2L449.2,308.8L452.4,309.9L449.8,312.8L446.6,315.0L443.5,319.3L441.8,323.1L441.3,329.7L439.4,332.8L439.4,339.0L437.0,341.3L436.7,346.2L435.6,346.8L434.8,351.3L436.9,355.0L437.4,364.9Z"/>
@@ -12362,7 +12364,8 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           ]
         }
       ],
-      "tradeDirection": true
+      "tradeDirection": true,
+      "captiveTrade": true
     },
     {
       "evidenceClassification": "supported-reconstruction",
@@ -23941,7 +23944,8 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         }
       ],
       "tradeDirection": true,
-      "tradeRouteUncertain": true
+      "tradeRouteUncertain": true,
+      "captiveTrade": true
     },
     {
       "id": "mutapa-feiras-zambezi-trade",
@@ -62856,7 +62860,62 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "linkedPolities": [
         "dahomey",
         "oyo"
-      ]
+      ],
+      "demographicRoute": {
+        "kind": "campaign",
+        "label": "Dahomey’s campaigns from Abomey against the Mahi, 1731–1732 and 1753. The path is schematic.",
+        "points": [
+          [
+            1.99,
+            7.18
+          ],
+          [
+            2.15,
+            7.78
+          ]
+        ],
+        "source": "Robin Law · The Slave Coast of West Africa, 1550–1750 (Clarendon Press, 1991), pp. 190, 293–294, 320",
+        "slaveRaid": true,
+        "slaveRaidNote": "Law writes that in the mid-eighteenth century the Mahi and the Nago were the main victims of Dahomian slave raids.",
+        "raidedFrom": [
+          {
+            "label": "Mahi country, north-east of Abomey",
+            "mapLabel": "Mahi",
+            "center": [
+              2.15,
+              7.78
+            ]
+          }
+        ],
+        "captiveRoute": {
+          "points": [
+            [
+              2.15,
+              7.78
+            ],
+            [
+              1.99,
+              7.18
+            ],
+            [
+              2.08,
+              6.36
+            ]
+          ],
+          "label": "Mahi captives sold at Whydah, Dahomey’s port from 1727. The path is schematic."
+        },
+        "captiveDestinations": [
+          {
+            "label": "Whydah · Atlantic sale",
+            "mapLabel": "Whydah",
+            "center": [
+              2.08,
+              6.36
+            ]
+          }
+        ],
+        "captiveNote": "Law notes that a 1750 list of the nationalities sold at Whydah names the Mahi. The Nago, the other main victims he names, are not mapped here. The arrow shows the war of 1731–1732 and Tegbesu’s capture of Gbowele in 1753; Law does not say how many captives these particular campaigns took."
+      }
     },
     {
       "id": "dahomey-mahi-invasions-1820s",
@@ -64303,7 +64362,8 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "Robin Law · The Slave Coast of West Africa, 1550–1750 (Clarendon Press, 1991), pp. 190, 342",
           "https://archive.org/details/slavecoastofwestafrica"
         ]
-      ]
+      ],
+      "captiveTrade": true
     },
     {
       "id": "itsekiri-benin-river-trade",
@@ -69935,7 +69995,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "mapLabel": "Bassar settlement changes during slave raiding",
       "period": "19th century CE · broad regional context",
       "summary": "Nineteenth-century slave raiding by Dagomba and Tyokossi forces affected settlement and production in the Bassar district. Archaeological studies describe the abandonment of some habitation and iron-smelting sites and note that later large settlements lie near mountains that could offer refuge.",
-      "researchCaution": "The archaeological evidence is regional. Individual routes remain uncertain.",
+      "researchCaution": "The archaeological evidence is regional. Individual routes remain uncertain. The raiding arrows start at Yendi and Sansanné-Mango, reference points for Dagomba and the Tyokossi (Anufo); the study does not trace particular raids.",
       "sourceLabel": "Historical Archaeology in Sub-Saharan Africa · Bassar case study",
       "source": "https://cur.ac.rw/mis/main/library/documents/book_file/digital-62722b69f17d28.83858061.pdf#page=567",
       "peopleMilestone": {
@@ -69955,7 +70015,44 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ],
       "peopleContext": [
         "bassar"
-      ]
+      ],
+      "demographicRoute": {
+        "kind": "campaign",
+        "label": "Dagomba and Tyokossi raiding into the Bassar district. Yendi and Sansanné-Mango are reference points for the two powers; the paths are schematic.",
+        "points": [
+          [
+            -0.01,
+            9.44
+          ],
+          [
+            0.78,
+            9.25
+          ],
+          null,
+          [
+            0.47,
+            10.36
+          ],
+          [
+            0.78,
+            9.25
+          ]
+        ],
+        "arrowEachSegment": true,
+        "source": "Historical Archaeology in Sub-Saharan Africa · Bassar case study",
+        "slaveRaid": true,
+        "slaveRaidNote": "The Bassar case study attributes nineteenth-century slave raiding in the district to Dagomba and Tyokossi forces.",
+        "raidedFrom": [
+          {
+            "label": "Bassar district",
+            "center": [
+              0.78,
+              9.25
+            ]
+          }
+        ],
+        "captiveNote": "The source consulted does not say where Bassar captives were taken, so no destination is drawn."
+      }
     },
     {
       "id": "gwollu-defensive-walls",
@@ -73969,7 +74066,8 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ],
       "linkedPolities": [
         "kanem"
-      ]
+      ],
+      "captiveTrade": true
     },
     {
       "id": "saharan-captive-trade-north-africa",
@@ -174880,6 +174978,11 @@ function drawLegend(active) {
     trade.prepend(make('i','','trade-legend'));
     legend.append(trade);
     if (routes.some(route=>route.tradeExchange)) appendExchangeLegend(legend);
+    if (routes.some(route=>route.captiveTrade)) {
+      const captives = make('small','Trade in captives (schematic)');
+      captives.prepend(make('i','','trade-legend trade-route-captives'));
+      legend.append(captives);
+    }
     if (routes.some(route=>route.tradeHypothesis || route.tradeRouteUncertain)) {
       const hypothesis = make('small',routes.some(route=>route.tradeRouteUncertain) ? 'Proposed dispersal route' : 'Possible crop dispersal');
       hypothesis.prepend(make('i','','trade-legend trade-route-hypothesis'));
@@ -176451,7 +176554,7 @@ function renderProfile() {
   if (chapter.tradeStops?.length) {
     if (chapter.tradeExchange) appendExchangeLegend(legend);
     else {
-      const trade = make('small',chapter.tradeRouteUncertain ? 'Proposed dispersal route' : chapter.tradeHypothesis ? 'Possible crop dispersal' : 'Trade corridor (schematic)');
+      const trade = make('small',chapter.captiveTrade ? 'Trade in captives (schematic)' : chapter.tradeRouteUncertain ? 'Proposed dispersal route' : chapter.tradeHypothesis ? 'Possible crop dispersal' : 'Trade corridor (schematic)');
       trade.prepend(make('i','',['trade-legend',tradeRouteStyle(chapter)].filter(Boolean).join(' ')));
       legend.append(trade);
     }
@@ -177341,6 +177444,8 @@ function earlierPeopleLocations(chapters, index) {
 }
 
 function tradeRouteStyle(route) {
+  // Routes whose records describe moving captives are drawn in the forced-migration red.
+  if (route.captiveTrade) return 'trade-route-captives';
   if (route.tradeExchange) return 'trade-route-exchange';
   if (route.tradeHypothesis || route.tradeRouteUncertain) return 'trade-route-hypothesis';
   return '';
@@ -177406,7 +177511,7 @@ function drawTradeRoute(markers, chapter, showLabels = true, open) {
       action ??= mapRouteAction(markers,chapter.label || chapter.name,open);
       appendRouteStroke(action,svg('line',{x1:previous[0],y1:previous[1],x2:point[0],y2:point[1],
         class:['trade-route','outlined-route',tradeRouteStyle(chapter)].filter(Boolean).join(' '),'aria-hidden':'true',
-        ...(chapter.tradeDirection && index===stops.length-1 ? {'marker-end':'url(#trade-arrow)'} : {})}));
+        ...(chapter.tradeDirection && index===stops.length-1 ? {'marker-end':chapter.captiveTrade ? 'url(#trade-arrow-captives)' : 'url(#trade-arrow)'} : {})}));
     }
     if (point) {
       const [x,y] = point;
@@ -177433,7 +177538,8 @@ function drawDemographicRoute(markers, entry, open) {
       continue;
     }
     if (segment.length > 1) {
-      if (index === points.length && !route.undirected) {
+      const arrow = (index === points.length || route.arrowEachSegment) && !route.undirected;
+      if (arrow) {
         const [x,y] = segment.at(-1);
         const [fromX,fromY] = segment.at(-2);
         const distance = Math.hypot(x-fromX,y-fromY);
@@ -177445,7 +177551,7 @@ function drawDemographicRoute(markers, entry, open) {
         class:'demographic-route outlined-route ' + route.kind + (route.slaveRaid ? ' slave-raid' : ''),
         'aria-hidden':'true'
       });
-      if (index === points.length && !route.undirected) line.setAttribute('marker-end','url(#demographic-arrow-' + (route.slaveRaid ? 'slave-raid' : route.kind) + ')');
+      if (arrow) line.setAttribute('marker-end','url(#demographic-arrow-' + (route.slaveRaid ? 'slave-raid' : route.kind) + ')');
       action ??= mapRouteAction(markers,entry.name,open);
       appendRouteStroke(action,line);
     }
