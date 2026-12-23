@@ -228,6 +228,11 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 .outlined-route.migration-tentative{stroke-dasharray:2 6}
 .outlined-route.prehistoric-corridor{stroke:#a4f1fa;stroke-dasharray:2 7}
 .outlined-route.route-outline{stroke:#152830;stroke-width:6.5}
+.outlined-route.migration-volume-1{stroke-width:4.5}.outlined-route.route-outline.migration-volume-1{stroke-width:7.5}
+.outlined-route.migration-volume-2{stroke-width:6}.outlined-route.route-outline.migration-volume-2{stroke-width:9}
+.outlined-route.migration-volume-3{stroke-width:8}.outlined-route.route-outline.migration-volume-3{stroke-width:11}
+.outlined-route.migration-volume-4{stroke-width:11}.outlined-route.route-outline.migration-volume-4{stroke-width:14}
+.migration-estimate{border-left:3px solid #e0857d;padding-left:8px}
 .trade-legend.prehistoric-corridor-key{border-color:#92d6df;border-top-style:dotted}
 .map-route-hit{fill:none;stroke:transparent;stroke-width:12;vector-effect:non-scaling-stroke;pointer-events:stroke;cursor:pointer}
 .map-route-action:hover .map-route-hit,.map-route-action:focus-visible .map-route-hit{stroke:rgba(255,235,188,.24)}
@@ -1005,7 +1010,7 @@ body{top:0!important}
 <div id="map-marker-tooltip" class="map-marker-tooltip" aria-hidden="true" hidden></div>
 <div class="map-canvas"><svg viewBox="0 0 650 640" tabindex="0" role="group" aria-label="Historical atlas of Africa" aria-describedby="map-desc">
 <desc id="map-desc">Colored markers show approximate regions or documented sites at the selected time. Optional overlays show modern rivers and sourced studies of past landscapes and climate. Dashed outlines indicate approximate study areas.</desc>
-<defs><linearGradient id="land-tone" x1="0" y1="24.6" x2="0" y2="615" gradientUnits="userSpaceOnUse"><stop stop-color="#a68856"/><stop offset=".42" stop-color="#766946"/><stop offset=".66" stop-color="#3c5e3e"/><stop offset="1" stop-color="#6d6341"/></linearGradient><marker id="demographic-arrow-campaign" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#ff9e80" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-slave-raid" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-administration" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#d7b8ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-contact" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#7de8bc" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="trade-arrow" viewBox="-1 -1 12 12" refX="15" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#d7addf" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="trade-arrow-captives" viewBox="-1 -1 12 12" refX="15" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-0" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#8dd7bc" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-1" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#f2c46d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-2" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#b9a7ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-3" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#ff9e9e" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-4" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#9fd0ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow-forced" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#f5c0ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="connection-arrow-raid" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="connection-arrow" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#9af3e3" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker></defs>
+<defs><linearGradient id="land-tone" x1="0" y1="24.6" x2="0" y2="615" gradientUnits="userSpaceOnUse"><stop stop-color="#a68856"/><stop offset=".42" stop-color="#766946"/><stop offset=".66" stop-color="#3c5e3e"/><stop offset="1" stop-color="#6d6341"/></linearGradient><marker id="demographic-arrow-campaign" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#ff9e80" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-slave-raid" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-administration" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#d7b8ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-contact" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#7de8bc" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="trade-arrow" viewBox="-1 -1 12 12" refX="15" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#d7addf" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="trade-arrow-captives" viewBox="-1 -1 12 12" refX="15" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-0" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#8dd7bc" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-1" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#f2c46d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-2" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#b9a7ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-3" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#ff9e9e" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-4" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#9fd0ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow-forced" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow-forced-v1" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="3.89" markerHeight="3.89" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow-v1" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="3.89" markerHeight="3.89" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#f5c0ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow-forced-v2" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="2.92" markerHeight="2.92" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow-v2" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="2.92" markerHeight="2.92" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#f5c0ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow-forced-v3" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="2.19" markerHeight="2.19" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow-v3" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="2.19" markerHeight="2.19" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#f5c0ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow-forced-v4" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="1.59" markerHeight="1.59" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow-v4" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="1.59" markerHeight="1.59" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#f5c0ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#f5c0ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="connection-arrow-raid" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="connection-arrow" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#9af3e3" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker></defs>
 <g class="flat-layer"><defs><clipPath id="land-mask"><path d="M474.8,335.8L476.2,336.7L505.9,353.4L506.5,358.2L518.3,366.3L514.5,376.4L515.0,381.1L520.2,384.1L520.4,386.2L518.2,391.2L518.7,393.7L518.1,397.6L521.0,402.7L524.4,410.8L527.4,412.6L520.9,417.3L511.9,420.5L507.0,420.4L504.1,422.9L498.4,423.1L496.2,424.1L486.3,421.8L480.2,422.5L477.9,411.3L475.1,407.5L473.5,405.2L465.4,403.7L460.8,401.2L455.6,399.8L452.3,398.5L448.9,396.4L444.4,386.1L439.7,381.5L438.1,376.7L438.9,372.4L437.4,364.9L440.8,364.5L443.8,361.5L446.9,357.3L449.0,355.5L448.9,352.9L447.1,351.0L446.6,347.8L449.0,346.8L449.5,341.9L446.2,337.3L449.1,336.3L458.1,336.4L474.8,335.8Z"/>
 <path d="M125.7,101.2L125.8,101.8L125.6,103.4L125.6,115.8L98.7,115.3L98.9,136.3L91.2,137.1L89.2,141.3L90.8,153.1L58.7,153.1L56.9,155.8L57.2,152.3L57.4,152.4L75.8,151.7L76.8,148.7L80.2,145.1L82.9,133.7L94.3,124.9L98.2,114.6L100.7,113.9L103.4,107.6L110.3,106.7L113.2,107.7L117.0,107.7L119.6,105.9L124.7,105.6L124.5,101.2L125.7,101.2Z"/>
 <path d="M437.4,364.9L438.9,372.4L438.1,376.7L439.7,381.5L444.4,386.1L448.9,396.4L445.6,395.6L434.6,396.9L432.4,397.9L430.1,403.1L431.9,406.8L430.5,416.5L429.5,424.7L431.7,426.2L437.4,429.4L439.6,427.9L440.3,436.7L434.1,436.6L430.7,432.1L427.7,428.6L421.4,427.5L419.5,423.2L414.5,425.8L408.0,424.6L405.2,420.9L400.0,420.2L396.2,420.4L395.7,417.8L392.9,417.6L389.1,417.1L384.1,418.3L380.5,418.1L378.5,418.9L378.9,409.1L376.2,406.1L375.6,401.1L376.8,396.1L375.1,392.9L375.0,387.8L365.0,387.9L365.7,384.9L361.5,384.9L361.1,386.4L356.0,386.7L354.0,391.4L352.7,393.5L348.2,392.4L345.5,393.5L340.1,394.2L336.9,389.9L335.1,387.2L332.7,382.3L330.7,376.2L306.5,376.1L303.6,377.1L301.2,376.9L297.8,378.0L296.7,375.5L298.8,374.6L299.0,371.0L300.4,368.9L303.4,367.2L305.5,368.0L308.3,364.9L312.8,365.0L313.3,367.3L316.4,368.8L321.2,363.6L326.0,359.6L328.1,357.0L327.8,350.2L331.3,342.3L335.1,338.1L340.5,334.1L341.4,331.5L341.6,328.5L343.0,325.6L342.6,321.0L343.6,313.7L345.2,308.6L347.6,304.2L348.1,299.3L348.8,293.5L352.0,289.4L356.4,286.7L363.2,289.5L368.4,292.5L374.4,293.4L380.5,295.0L383.0,290.0L384.1,289.4L387.8,290.2L397.0,286.1L400.2,287.8L402.9,287.6L404.1,285.6L407.1,284.9L413.3,285.8L418.6,286.0L421.3,285.1L426.2,291.9L429.9,292.8L432.1,291.5L435.9,292.0L440.5,290.3L442.4,293.8L449.6,299.2L449.2,308.8L452.4,309.9L449.8,312.8L446.6,315.0L443.5,319.3L441.8,323.1L441.3,329.7L439.4,332.8L439.4,339.0L437.0,341.3L436.7,346.2L435.6,346.8L434.8,351.3L436.9,355.0L437.4,364.9Z"/>
@@ -6648,7 +6653,8 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         ],
         "label": "Benin coast → São Tomé → Elmina · captives sold for gold",
         "year": 1500,
-        "forced": true
+        "forced": true,
+        "estimate": {"low":12000,"qualifier":"more than","measure":"imported into the Gold Coast","years":"1475–1540","source":"Kea 1982","pages":"197–198, 200–201","note":"Kea also estimates 150 to 700 people a year in 1485–1540."}
       },
       "captiveLayers": {
         "originPrefix": "Captives from · ",
@@ -16097,6 +16103,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         "label": "Loango coast and other French trading coasts → Saint-Domingue · captives, about 1665–1790 · forced · routes schematic",
         "year": 1760,
         "forced": true,
+        "estimate": {"high":800000,"qualifier":"nearly","measure":"landed in Saint-Domingue","years":"1700–1810","source":"Knight, UNESCO General History of Africa VI (1989)","pages":"763, 766","note":"Arrivals from all African regions, not only the Loango coast where the line begins."},
         "tentative": true
       },
       "captiveLayers": {
@@ -17329,6 +17336,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         ],
         "label": "Ouidah, Porto-Novo, Badagry and Lagos → Salvador da Bahia · captives, about 1800–1850 · forced · paths schematic",
         "forced": true,
+        "estimate": {"high":301500,"qualifier":"up to","measure":"imported into Bahia from the Bight of Benin","years":"1800–1850","source":"Reis 1988","pages":"115","note":"The upper figure among the recent estimates Reis cites."},
         "tentative": true
       },
       "captiveLayers": {
@@ -18176,6 +18184,933 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       }
     },
     {
+      "evidenceClassification": "supported-reconstruction",
+      "reviewStatus": "Pending",
+      "id": "wenchi-bonoso-early-settlement",
+      "name": "Bonoso, the earliest remembered Wenchi settlement",
+      "mapLabel": "Bonoso (Wenchi)",
+      "era": "kingdoms",
+      "kind": "site",
+      "start": 620,
+      "end": 1065,
+      "center": [
+        -2.1,
+        7.61
+      ],
+      "region": "Bonoso, near the source of the Ayasu stream, about 14 km south of Wenchi, Bono Region, Ghana · approximate",
+      "period": "Radiocarbon dates of about 620–1065 CE",
+      "summary": "Wenchi traditions say their ancestors came out of a hole in the ground at Bonoso, led by the Queen-mother Asase-ba-ode-nsee and the chief royal spokesman, together with six other clans, after an animal called wankyie or panta burrowed down to them; Wenchi people still do not eat the animal, and the Wenchihene pours libations at the hole. J. Boachie-Ansah’s excavation at Bonoso produced over 2,000 sherds and two radiocarbon dates of AD 710 ± 90 and AD 980 ± 85. No tobacco pipes, maize-cob rouletted pottery or European imports were found, consistent with an early site. Its pottery closely resembles that of later Ahwene Koko, which suggests continuity of a potting tradition.",
+      "researchCaution": "The two dates are reversed in sequence (the upper sample is older) and Boachie-Ansah does not rule out contamination; they are uncalibrated dates as reported. He stresses that the limited excavation cannot show whether a state existed at Bonoso. The tradition of emergence from a hole is a claim to autochthony; Techiman and Wenchi each dispute the other’s version, and the suggestion that the hole was an old gold mine was not confirmed by the survey. The marker is approximate.",
+      "sourceLabel": "J. Boachie-Ansah, An Archaeological Contribution to the History of (1986), pp. 20–25; J. Boachie-Ansah, An Archaeological Contribution to the History of (1986), pp. 133–134; J. Boachie-Ansah, An Archaeological Contribution to the History of (1986), pp. 286–288",
+      "source": "https://search.worldcat.org/search?q=An+Archaeological+Contribution+to+the+History+of+Wenchi",
+      "peopleContext": [
+        "bono"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "ahwene-koko-wenchi-capital",
+          "year": 1600
+        },
+        {
+          "entry": "bono-manso",
+          "year": 1250
+        }
+      ],
+      "citations": [
+        {
+          "title": "An Archaeological Contribution to the History of Wenchi",
+          "author": "J. Boachie-Ansah",
+          "publisher": "The University of Calgary Press",
+          "year": 1986,
+          "url": "https://search.worldcat.org/search?q=An+Archaeological+Contribution+to+the+History+of+Wenchi",
+          "pages": "20–25",
+          "locator": "Book (African Occasional Papers no. 3), chapter 2, “Traditional History of Wenchi”",
+          "supports": "Wenchi tradition of origin at Bonoso, the seven clans, taboos and interpretations of the “hole of origin”."
+        },
+        {
+          "title": "An Archaeological Contribution to the History of Wenchi",
+          "author": "J. Boachie-Ansah",
+          "publisher": "The University of Calgary Press",
+          "year": 1986,
+          "url": "https://search.worldcat.org/search?q=An+Archaeological+Contribution+to+the+History+of+Wenchi",
+          "pages": "133–134",
+          "locator": "Book (African Occasional Papers no. 3), chapter 4",
+          "supports": "Bonoso radiocarbon dates N-2343 (AD 710 ± 90) and N-2344 (AD 980 ± 85) and the absence of pipes and imports."
+        },
+        {
+          "title": "An Archaeological Contribution to the History of Wenchi",
+          "author": "J. Boachie-Ansah",
+          "publisher": "The University of Calgary Press",
+          "year": 1986,
+          "url": "https://search.worldcat.org/search?q=An+Archaeological+Contribution+to+the+History+of+Wenchi",
+          "pages": "286–288",
+          "locator": "Book (African Occasional Papers no. 3), chapter 8, “Summary and Concluding Remarks”",
+          "supports": "Interpretation of the Bonoso dates and the ceramic similarity between Bonoso and Ahwene Koko."
+        }
+      ],
+      "editorialReviewNote": "Boachie-Ansah 1986, a published archaeological thesis combining excavation with oral traditions he collected; one work; preliminary, not cross-verified."
+    },
+    {
+      "evidenceClassification": "supported-reconstruction",
+      "reviewStatus": "Pending",
+      "id": "ahwene-koko-wenchi-capital",
+      "groups": [
+        "kingdoms",
+        "modern"
+      ],
+      "name": "Ahwene Koko, the old Wenchi capital",
+      "mapLabel": "Ahwene Koko",
+      "era": "kingdoms",
+      "kind": "site",
+      "start": 1505,
+      "end": 1715,
+      "center": [
+        -2.23,
+        7.44
+      ],
+      "region": "Ahwene, about 35 km south-south-west of Wenchi, Bono Region, Ghana · approximate",
+      "period": "About 1505–1715 CE",
+      "summary": "Ahwene Koko (“red beads”), named after the first Queen-mother’s stool of beads and gold, became the capital of the Wenchi state after Bonoso. Tradition gives it 77 or 177 quarters, with a market at Adwadie. Boachie-Ansah’s excavation produced 6,151 sherds and a radiocarbon date of AD 1585 ± 80 (about 1505–1665); tobacco pipes near the base of the deposits suggest occupation shortly before or during the seventeenth century, in keeping with a Dutch map of 1629 that names Wenchi (Wanquie). Begho Ware, almost identical to pottery from Begho, and maize-cob rouletted sherds attributed to Mo potters show trade and contact with the Begho area and the Mo. Traditions describe gold panning, weaving, blacksmithing and brass working, and trade in gold and kola with Bono Manso, Begho, Bontuku and the Mande traders of the north; 34 of 45 gold weights examined matched Islamic weight standards.",
+      "researchCaution": "One radiocarbon date; the occupation range rests mainly on pipes and imports. Begho Ware is read as traded, not locally made. Trade partners come from traditions recorded in the 1970s. The marker is approximate.",
+      "sourceLabel": "J. Boachie-Ansah, An Archaeological Contribution to the History of (1986), pp. 26–28; J. Boachie-Ansah, An Archaeological Contribution to the History of (1986), pp. 204–205; J. Boachie-Ansah, An Archaeological Contribution to the History of (1986), pp. 43–48; J. Boachie-Ansah, An Archaeological Contribution to the History of (1986), pp. 288–291",
+      "source": "https://search.worldcat.org/search?q=An+Archaeological+Contribution+to+the+History+of+Wenchi",
+      "peopleContext": [
+        "bono"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "wenchi-bonoso-early-settlement",
+          "year": 900
+        },
+        {
+          "entry": "begho",
+          "year": 1600
+        },
+        {
+          "entry": "asante-invades-ahwene-koko",
+          "year": 1715
+        }
+      ],
+      "citations": [
+        {
+          "title": "An Archaeological Contribution to the History of Wenchi",
+          "author": "J. Boachie-Ansah",
+          "publisher": "The University of Calgary Press",
+          "year": 1986,
+          "url": "https://search.worldcat.org/search?q=An+Archaeological+Contribution+to+the+History+of+Wenchi",
+          "pages": "26–28",
+          "locator": "Book (African Occasional Papers no. 3), chapter 2, “Traditional History of Wenchi”",
+          "supports": "Ahwene Koko, its quarters and the market at Adwadie, from tradition."
+        },
+        {
+          "title": "An Archaeological Contribution to the History of Wenchi",
+          "author": "J. Boachie-Ansah",
+          "publisher": "The University of Calgary Press",
+          "year": 1986,
+          "url": "https://search.worldcat.org/search?q=An+Archaeological+Contribution+to+the+History+of+Wenchi",
+          "pages": "204–205",
+          "locator": "Book (African Occasional Papers no. 3), chapter 4",
+          "supports": "The radiocarbon date of AD 1585 ± 80 from Ahwene Koko."
+        },
+        {
+          "title": "An Archaeological Contribution to the History of Wenchi",
+          "author": "J. Boachie-Ansah",
+          "publisher": "The University of Calgary Press",
+          "year": 1986,
+          "url": "https://search.worldcat.org/search?q=An+Archaeological+Contribution+to+the+History+of+Wenchi",
+          "pages": "43–48",
+          "locator": "Book (African Occasional Papers no. 3), chapter 2, “Traditional History of Wenchi”",
+          "supports": "Industries, trade and the gold weights of Islamic standard, from tradition and analysis."
+        },
+        {
+          "title": "An Archaeological Contribution to the History of Wenchi",
+          "author": "J. Boachie-Ansah",
+          "publisher": "The University of Calgary Press",
+          "year": 1986,
+          "url": "https://search.worldcat.org/search?q=An+Archaeological+Contribution+to+the+History+of+Wenchi",
+          "pages": "288–291",
+          "locator": "Book (African Occasional Papers no. 3), chapter 8, “Summary and Concluding Remarks”",
+          "supports": "Begho Ware and Mo rouletted pottery at Ahwene Koko; the pipe sequence and the 1629 Dutch map."
+        }
+      ],
+      "editorialReviewNote": "Boachie-Ansah 1986, a published archaeological thesis combining excavation with oral traditions he collected; one work; preliminary, not cross-verified."
+    },
+    {
+      "evidenceClassification": "supported-reconstruction",
+      "reviewStatus": "Pending",
+      "id": "asante-invades-ahwene-koko",
+      "name": "Asante invasion of Ahwene Koko and the fall of the old Wenchi state",
+      "mapLabel": "Fall of Ahwene Koko",
+      "era": "modern",
+      "kind": "event",
+      "start": 1715,
+      "end": 1715,
+      "center": [
+        -2.23,
+        7.44
+      ],
+      "region": "Ahwene Koko, Wenchi area, Bono Region, Ghana",
+      "period": "Shortly before 1715 CE, in the reign of Osei Tutu",
+      "summary": "Wenchi tradition holds that the wealth of Ahwene Koko drew an Asante attack during the reign of Osei Tutu. The Asante struck on a Thursday, when most people were at their farms, and took the Wenchi by surprise; one version says they pretended to be marching against the Dormaa at Abesim. The Queen-mother Afoa Dankoto was captured and taken to Kumasi, and gold, beads and other valuables were looted. The Wenchihene’s oath “Kuru Yaw” (Thursday) recalls the defeat. Ahwene Koko was abandoned, and the state became tributary to Asante and later fought alongside it, which made Wenchi an enemy of Techiman. To repopulate the state, its rulers invited settlers, some of whom were adopted into local lineages and given offices.",
+      "researchCaution": "Known from Wenchi oral traditions recorded by Boachie-Ansah, who considers that the claim of a mistaken attack may have been a later official story. He dates the fall to shortly before 1715 from other sources; a single eighteenth-century pipe at the site supports an early-eighteenth-century abandonment.",
+      "sourceLabel": "J. Boachie-Ansah, An Archaeological Contribution to the History of (1986), pp. 48–52; J. Boachie-Ansah, An Archaeological Contribution to the History of (1986), pp. 58–59; J. Boachie-Ansah, An Archaeological Contribution to the History of (1986), pp. 290–291",
+      "source": "https://search.worldcat.org/search?q=An+Archaeological+Contribution+to+the+History+of+Wenchi",
+      "peopleContext": [
+        "bono",
+        "asante"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "ahwene-koko-wenchi-capital",
+          "year": 1700
+        },
+        {
+          "entry": "asante-conquers-bono-manso",
+          "year": 1723
+        },
+        {
+          "entry": "wenchi-dispersal-after-ahwene-koko",
+          "year": 1715
+        }
+      ],
+      "citations": [
+        {
+          "title": "An Archaeological Contribution to the History of Wenchi",
+          "author": "J. Boachie-Ansah",
+          "publisher": "The University of Calgary Press",
+          "year": 1986,
+          "url": "https://search.worldcat.org/search?q=An+Archaeological+Contribution+to+the+History+of+Wenchi",
+          "pages": "48–52",
+          "locator": "Book (African Occasional Papers no. 3), chapter 2, “Traditional History of Wenchi”",
+          "supports": "The Asante invasion, the capture of Afoa Dankoto, the results of the war and Wenchi’s tributary status."
+        },
+        {
+          "title": "An Archaeological Contribution to the History of Wenchi",
+          "author": "J. Boachie-Ansah",
+          "publisher": "The University of Calgary Press",
+          "year": 1986,
+          "url": "https://search.worldcat.org/search?q=An+Archaeological+Contribution+to+the+History+of+Wenchi",
+          "pages": "58–59",
+          "locator": "Book (African Occasional Papers no. 3), chapter 2, “Traditional History of Wenchi”",
+          "supports": "Ahwene Koko had fallen by 1715."
+        },
+        {
+          "title": "An Archaeological Contribution to the History of Wenchi",
+          "author": "J. Boachie-Ansah",
+          "publisher": "The University of Calgary Press",
+          "year": 1986,
+          "url": "https://search.worldcat.org/search?q=An+Archaeological+Contribution+to+the+History+of+Wenchi",
+          "pages": "290–291",
+          "locator": "Book (African Occasional Papers no. 3), chapter 8, “Summary and Concluding Remarks”",
+          "supports": "Archaeological evidence for abandonment in the early eighteenth century."
+        }
+      ],
+      "editorialReviewNote": "Boachie-Ansah 1986, a published archaeological thesis combining excavation with oral traditions he collected; one work; preliminary, not cross-verified."
+    },
+    {
+      "evidenceClassification": "supported-reconstruction",
+      "reviewStatus": "Pending",
+      "id": "wenchi-dispersal-after-ahwene-koko",
+      "name": "Flight from Ahwene Koko after the Asante invasion",
+      "mapLabel": "Ahwene Koko → south-west",
+      "era": "modern",
+      "kind": "migration",
+      "start": 1715,
+      "end": 1730,
+      "center": [
+        -2.5,
+        6.6
+      ],
+      "region": "From Ahwene Koko to Enchi, Sefwi Anwiaso, Dadieso, Nkroful, Akim Wenchi, Fante country and nearby sites · paths schematic",
+      "period": "After about 1715 CE",
+      "summary": "After the fall of Ahwene Koko, Wenchi traditions say people fled to Enchi, Nswaiem, Dadieso, Sefwi Anwiaso and Nkroful in the present Western Region, and to Nkawie, Asante Akim, Akim Wenchi and unnamed places in Fante country. The people of Twemma moved to New Drobo, and those who stayed settled at Drobo Nkwanta, Kyenantwo and Kanianko, where the Nyinase group kept watch over the hidden stool of the Queen-mother. Newcomers later settled in the depopulated state, including groups from Adanse Akorokyere, Bona, Kumasi, Techiman, Nkoranza and Denkyira.",
+      "researchCaution": "Places and groups come from oral tradition; numbers and dates of departure are not known. The line points only to Enchi as one named destination.",
+      "sourceLabel": "J. Boachie-Ansah, An Archaeological Contribution to the History of (1986), pp. 51–52; J. Boachie-Ansah, An Archaeological Contribution to the History of (1986), pp. 25–28",
+      "source": "https://search.worldcat.org/search?q=An+Archaeological+Contribution+to+the+History+of+Wenchi",
+      "peopleContext": [
+        "bono"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "asante-invades-ahwene-koko",
+          "year": 1715
+        },
+        {
+          "entry": "aowin-enchi-relocation",
+          "year": 1681
+        }
+      ],
+      "citations": [
+        {
+          "title": "An Archaeological Contribution to the History of Wenchi",
+          "author": "J. Boachie-Ansah",
+          "publisher": "The University of Calgary Press",
+          "year": 1986,
+          "url": "https://search.worldcat.org/search?q=An+Archaeological+Contribution+to+the+History+of+Wenchi",
+          "pages": "51–52",
+          "locator": "Book (African Occasional Papers no. 3), chapter 2, “Traditional History of Wenchi”",
+          "supports": "Destinations of those who fled and the depopulation of the state."
+        },
+        {
+          "title": "An Archaeological Contribution to the History of Wenchi",
+          "author": "J. Boachie-Ansah",
+          "publisher": "The University of Calgary Press",
+          "year": 1986,
+          "url": "https://search.worldcat.org/search?q=An+Archaeological+Contribution+to+the+History+of+Wenchi",
+          "pages": "25–28",
+          "locator": "Book (African Occasional Papers no. 3), chapter 2, “Traditional History of Wenchi”",
+          "supports": "Later immigrant groups and the settlements founded shortly before or after 1715."
+        }
+      ],
+      "editorialReviewNote": "Boachie-Ansah 1986, a published archaeological thesis combining excavation with oral traditions he collected; one work; preliminary, not cross-verified.",
+      "migration": {
+        "origin": "Ahwene Koko (Wenchi)",
+        "originCenter": [
+          -2.23,
+          7.44
+        ],
+        "destination": "Enchi, Sefwi and other places named in tradition",
+        "destinationCenter": [
+          -2.82,
+          5.82
+        ],
+        "label": "Ahwene Koko → Enchi, Sefwi, Akim Wenchi and Fante country · flight after the Asante invasion, about 1715",
+        "forced": false,
+        "tentative": true
+      }
+    },
+    {
+      "evidenceClassification": "supported-reconstruction",
+      "reviewStatus": "Pending",
+      "id": "techiman-exile-gyaman-1877",
+      "name": "Techiman’s exile in Gyaman after the war with Asante",
+      "mapLabel": "Techiman → Gyaman exile",
+      "era": "modern",
+      "kind": "migration",
+      "start": 1877,
+      "end": 1896,
+      "center": [
+        -2.35,
+        7.8
+      ],
+      "region": "From Techiman to the Bondoukou–Gyaman kingdom and back · path schematic",
+      "period": "About 1877–1896 CE",
+      "summary": "Dennis Warren records that after a second war with Asante, about 1877, the defeated Techiman-Bono went into a self-imposed exile of some twenty years in the Bondoukou–Gyaman (Abron) kingdom. They returned to rebuild their capital and state in 1896, after the British defeat of Asante. Techiman people link the long exile, and intermarriage with other peoples during it, to the decline of the Bono nton (patrilineal) system.",
+      "researchCaution": "Warren’s account comes from Techiman oral history recorded in 1969–1971; the size of the exiled population is not given. Warren also notes that close relations had always existed between the Bono and the Abron.",
+      "sourceLabel": "Dennis M. Warren, The Techiman-Bono of Ghana: An Ethnography of an (1975), p. 4; Dennis M. Warren, The Techiman-Bono of Ghana: An Ethnography of an (1975), pp. 23–24",
+      "source": "https://search.worldcat.org/search?q=The+Techiman-Bono+of+Ghana+Warren",
+      "peopleContext": [
+        "bono",
+        "abron"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "takyiman-asante-vassal",
+          "year": 1745
+        },
+        {
+          "entry": "asante-british-expedition",
+          "year": 1896
+        }
+      ],
+      "citations": [
+        {
+          "title": "The Techiman-Bono of Ghana: An Ethnography of an Akan Society",
+          "author": "Dennis M. Warren",
+          "publisher": "Kendall/Hunt Publishing Company",
+          "year": 1975,
+          "url": "https://search.worldcat.org/search?q=The+Techiman-Bono+of+Ghana+Warren",
+          "pages": "4",
+          "locator": "Book",
+          "supports": "The war of about 1877, the twenty-year exile in Bondoukou–Gyaman and the return in 1896; close Bono–Abron relations."
+        },
+        {
+          "title": "The Techiman-Bono of Ghana: An Ethnography of an Akan Society",
+          "author": "Dennis M. Warren",
+          "publisher": "Kendall/Hunt Publishing Company",
+          "year": 1975,
+          "url": "https://search.worldcat.org/search?q=The+Techiman-Bono+of+Ghana+Warren",
+          "pages": "23–24",
+          "locator": "Book",
+          "supports": "The exile and intermarriage linked to the decline of the nton system."
+        }
+      ],
+      "editorialReviewNote": "Warren 1975, an ethnography based on fieldwork in 1969–1971 and Techiman oral history; one work; preliminary.",
+      "migration": {
+        "origin": "Techiman",
+        "originCenter": [
+          -1.94,
+          7.59
+        ],
+        "destination": "Bondoukou–Gyaman (Abron kingdom)",
+        "destinationCenter": [
+          -2.8,
+          8.04
+        ],
+        "label": "Techiman → Bondoukou–Gyaman · exile after the war with Asante, about 1877–1896",
+        "forced": false,
+        "tentative": false
+      }
+    },
+    {
+      "evidenceClassification": "supported-reconstruction",
+      "reviewStatus": "Pending",
+      "id": "brong-kyempim-federation-1951",
+      "name": "Brong-Kyempim Federation and the creation of Brong-Ahafo",
+      "mapLabel": "Brong-Kyempim Federation",
+      "era": "modern",
+      "kind": "event",
+      "start": 1951,
+      "end": 1960,
+      "center": [
+        -2.33,
+        7.34
+      ],
+      "region": "Techiman and other Bono states, later the Brong-Ahafo Region, Ghana",
+      "period": "1951–1960 CE",
+      "summary": "In 1951 Techiman and a number of other Bono states seceded from the Asante Confederation and formed the Brong-Kyempim Federation. By 1958 all the Bono states, followed by those of the Ahafo, had joined, and the area was renamed Brong-Ahafo. In 1960 the Ghanaian government created the Brong-Ahafo Region and the Brong-Ahafo House of Chiefs. Warren notes that none of the Brong-Ahafo societies considered itself Asante, and that being Bono in eastern Brong-Ahafo was largely a claim to being non-Asante.",
+      "researchCaution": "From Warren’s ethnography; one work. The marker is a reference point for the region.",
+      "sourceLabel": "Dennis M. Warren, The Techiman-Bono of Ghana: An Ethnography of an (1975), p. 2; Dennis M. Warren, The Techiman-Bono of Ghana: An Ethnography of an (1975), pp. 4–5",
+      "source": "https://search.worldcat.org/search?q=The+Techiman-Bono+of+Ghana+Warren",
+      "peopleContext": [
+        "bono"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "techiman-exile-gyaman-1877",
+          "year": 1896
+        },
+        {
+          "entry": "asante-confederacy-restored-1935",
+          "year": 1935
+        }
+      ],
+      "citations": [
+        {
+          "title": "The Techiman-Bono of Ghana: An Ethnography of an Akan Society",
+          "author": "Dennis M. Warren",
+          "publisher": "Kendall/Hunt Publishing Company",
+          "year": 1975,
+          "url": "https://search.worldcat.org/search?q=The+Techiman-Bono+of+Ghana+Warren",
+          "pages": "2",
+          "locator": "Book",
+          "supports": "The 1951 secession, the Brong-Kyempim Federation, Brong-Ahafo by 1958 and the Region and House of Chiefs in 1960."
+        },
+        {
+          "title": "The Techiman-Bono of Ghana: An Ethnography of an Akan Society",
+          "author": "Dennis M. Warren",
+          "publisher": "Kendall/Hunt Publishing Company",
+          "year": 1975,
+          "url": "https://search.worldcat.org/search?q=The+Techiman-Bono+of+Ghana+Warren",
+          "pages": "4–5",
+          "locator": "Book",
+          "supports": "Bono identity as non-Asante."
+        }
+      ],
+      "editorialReviewNote": "Warren 1975, an ethnography based on fieldwork in 1969–1971 and Techiman oral history; one work; preliminary."
+    },
+    {
+      "evidenceClassification": "supported-reconstruction",
+      "reviewStatus": "Pending",
+      "id": "abron-bona-war-1720",
+      "name": "Abron war with the Anyi of Bona",
+      "mapLabel": "Abron–Bona war",
+      "era": "modern",
+      "kind": "event",
+      "start": 1715,
+      "end": 1725,
+      "center": [
+        -3,
+        7.85
+      ],
+      "region": "Southern Gyaman, north-eastern Côte d’Ivoire · regional reference",
+      "period": "Around 1720 CE",
+      "summary": "Emmanuel Terray writes that around 1720, during the reign of Tan Date, the Abron coming from the east met other immigrants coming from the south, the Anyi from Bona. War broke out and ended in the Abron’s favour: the Bona-Asuadie chief Angwa Bile was killed and the Bona became vassals of the Abron. Terray suggests that Adingra Panyin created the Ankobia stool, with its capital at Tiedio, to oversee these vassals; its chief led the Bona in the king’s name and commanded Bona troops in war.",
+      "researchCaution": "From Abron traditions recorded by Terray; the date is approximate and the link between the war and the Ankobia stool is his interpretation. The marker is a regional reference.",
+      "sourceLabel": "Emmanuel Terray, Event, structure and history: the formation of t, pp. 291–292",
+      "source": "https://search.worldcat.org/search?q=Terray+%22formation+of+the+Abron+kingdom+of+Gyaman%22",
+      "peopleContext": [
+        "abron",
+        "anyi"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "akwamu-abron-gyaman-migration",
+          "year": 1700
+        },
+        {
+          "entry": "gyaman-asante-war-1740",
+          "year": 1740
+        }
+      ],
+      "citations": [
+        {
+          "title": "Event, structure and history: the formation of the Abron kingdom of Gyaman (1700–1780)",
+          "author": "Emmanuel Terray",
+          "publisher": "",
+          "year": "",
+          "url": "https://search.worldcat.org/search?q=Terray+%22formation+of+the+Abron+kingdom+of+Gyaman%22",
+          "pages": "291–292",
+          "locator": "Essay, pp. 279–301, in Section III (“Evolution and political differentiation”) of an edited volume whose title and publisher are not shown in the copy consulted",
+          "supports": "The war of about 1720 with the Anyi of Bona, the death of Angwa Bile and the Ankobia stool."
+        }
+      ],
+      "editorialReviewNote": "Terray, from Abron oral traditions he collected and colonial-era accounts; one work; preliminary."
+    },
+    {
+      "evidenceClassification": "supported-reconstruction",
+      "reviewStatus": "Pending",
+      "id": "gyaman-asante-war-1740",
+      "name": "Asante defeat of Gyaman and Kofi Sono’s reconquest",
+      "mapLabel": "Gyaman–Asante war 1740",
+      "era": "modern",
+      "kind": "event",
+      "start": 1740,
+      "end": 1749,
+      "center": [
+        -2.8,
+        8.04
+      ],
+      "region": "Gyaman (Abron) kingdom around Bondoukou, Côte d’Ivoire and Ghana",
+      "period": "About 1740–1749 CE",
+      "summary": "Around 1740 Asante defeated the Abron kingdom of Gyaman. In the tradition Terray recorded, the war began after the Gyamanhene Abo Miri had an Asante gold-seeker executed and his son sold at Kong; the heir apparent Bini Yao died after swearing a false oath of innocence, and the Asantehene vowed revenge. After the defeat Abo Miri killed himself. Kofi Sono became king with the consent of the Asantehene Opoku Ware, who presided over the ceremony, and his accession made formal the rule that the throne alternate between the Yakase and Zanzan segments of the royal matrilineage. In 1748–1749 Kofi Sono reconquered Gyaman and also brought the Anyi of Bini and the Kulango of Nasian and Barabo under his authority; he created the Penango and Akyidom stools.",
+      "researchCaution": "From Abron oral traditions and colonial-era accounts summarised by Terray. Terray argues that Asante influenced the choice of rulers, excluding Abo Miri’s line, but did not impose the alternation itself, contrary to Delafosse and Ward.",
+      "sourceLabel": "Emmanuel Terray, Event, structure and history: the formation of t, pp. 290–291; Emmanuel Terray, Event, structure and history: the formation of t, pp. 292–293; Emmanuel Terray, Event, structure and history: the formation of t, p. 294",
+      "source": "https://search.worldcat.org/search?q=Terray+%22formation+of+the+Abron+kingdom+of+Gyaman%22",
+      "peopleContext": [
+        "abron",
+        "asante"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "abron-bona-war-1720",
+          "year": 1720
+        },
+        {
+          "entry": "gyaman-abron",
+          "year": 1750
+        },
+        {
+          "entry": "asante-gyaman-adinkra-war",
+          "year": 1818
+        }
+      ],
+      "citations": [
+        {
+          "title": "Event, structure and history: the formation of the Abron kingdom of Gyaman (1700–1780)",
+          "author": "Emmanuel Terray",
+          "publisher": "",
+          "year": "",
+          "url": "https://search.worldcat.org/search?q=Terray+%22formation+of+the+Abron+kingdom+of+Gyaman%22",
+          "pages": "290–291",
+          "locator": "Essay, pp. 279–301, in Section III (“Evolution and political differentiation”) of an edited volume whose title and publisher are not shown in the copy consulted",
+          "supports": "Abo Miri’s suicide around 1740 and the accession of Kofi Sono."
+        },
+        {
+          "title": "Event, structure and history: the formation of the Abron kingdom of Gyaman (1700–1780)",
+          "author": "Emmanuel Terray",
+          "publisher": "",
+          "year": "",
+          "url": "https://search.worldcat.org/search?q=Terray+%22formation+of+the+Abron+kingdom+of+Gyaman%22",
+          "pages": "292–293",
+          "locator": "Essay, pp. 279–301, in Section III (“Evolution and political differentiation”) of an edited volume whose title and publisher are not shown in the copy consulted",
+          "supports": "The origin of the war, Bini Yao, the reconquest of 1748–1749 and the Penango and Akyidom stools."
+        },
+        {
+          "title": "Event, structure and history: the formation of the Abron kingdom of Gyaman (1700–1780)",
+          "author": "Emmanuel Terray",
+          "publisher": "",
+          "year": "",
+          "url": "https://search.worldcat.org/search?q=Terray+%22formation+of+the+Abron+kingdom+of+Gyaman%22",
+          "pages": "294",
+          "locator": "Essay, pp. 279–301, in Section III (“Evolution and political differentiation”) of an edited volume whose title and publisher are not shown in the copy consulted",
+          "supports": "Kofi Sono enthroned with the consent of Opoku Ware; Asante pressure excluding Abo Miri’s line."
+        }
+      ],
+      "editorialReviewNote": "Terray, from Abron oral traditions he collected and colonial-era accounts; one work; preliminary."
+    },
+    {
+      "evidenceClassification": "supported-reconstruction",
+      "reviewStatus": "Pending",
+      "id": "ife-kingdom",
+      "name": "Kingdom of Ilé-Ifẹ̀: a small state with wide spiritual authority",
+      "mapLabel": "Ilé-Ifẹ̀ kingdom",
+      "era": "kingdoms",
+      "kind": "region",
+      "start": 1000,
+      "end": 1599,
+      "center": [
+        4.56,
+        7.49
+      ],
+      "region": "Ilé-Ifẹ̀ and its immediate surroundings, south-western Nigeria · no boundary documented",
+      "period": "About 1000–1600 CE",
+      "summary": "Historians accept Ilé-Ifẹ̀ as the earliest known Yoruba state, but its political and spiritual reach were very different. A. F. C. Ryder writes that Ifẹ̀ itself appears not to have extended its sway over a large area: like most Yoruba states it was small, often no more than one town and its surrounding villages. B. W. Andah describes Ifẹ̀ as ruled by onis who exerted a spiritual power over a wider area for a very long time, and as a dispersal point for the founding of Ọ̀yọ́, other major Yoruba towns and the new dynasty of Benin. E. J. Alagoa notes the view that the spiritual authority of the Ọọ̀ni over the whole of Yoruba country co-existed with the later military and political power of Ọ̀yọ́. Signs of this authority include the claims of many rulers to have received their beaded crowns from Ifẹ̀, and the Benin custom, recorded in tradition, of sending a dead oba’s head for burial at Ifẹ̀ in return for a brass commemorative head. Ryder interprets the disappearance of the potsherd pavements and terracotta art in the sixteenth century as a catastrophe, most likely conquest by a new dynasty, which built the present palace and the earliest walls around the town centre; modern Yoruba kingship and regalia derive from this later phase.",
+      "researchCaution": "No source consulted gives a boundary, so the map shows only a small schematic core around the town. The wider spiritual and ritual authority is described in words, not drawn as territory: Ryder warns that claims of Ifẹ̀ origin cannot be taken at face value, since ruling families and peoples had reasons to claim a prestigious origin, and Alagoa notes that not all crowns were obtained directly from Ifẹ̀. The sixteenth-century dynastic change is Ryder’s interpretation of the archaeological record. Terracotta heads and potsherd pavements found from Owo to Ketu and Togo show shared culture, which Ryder says may reflect religious rites rather than Ifẹ̀ rule.",
+      "sourceLabel": "A. F. C. Ryder · From the Volta to Cameroon, UNESCO General History of Africa IV (1984), pp. 347–348",
+      "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=371",
+      "additionalSources": [
+        [
+          "B. W. Andah · The Guinean belt: the peoples between Mount Cameroon and the Ivory Coast, UNESCO General History of Africa III (1988), p. 512",
+          "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=534"
+        ],
+        [
+          "E. J. Alagoa · Fon and Yoruba: the Niger Delta and the Cameroon, UNESCO General History of Africa V (1992), pp. 440–441",
+          "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=467"
+        ],
+        [
+          "A. F. C. Ryder · From the Volta to Cameroon, UNESCO General History of Africa IV (1984), pp. 350–351",
+          "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=374"
+        ]
+      ],
+      "peopleContext": [
+        "yoruba-ife",
+        "yoruba-oyo",
+        "edo"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "classic-ife-city",
+          "year": 1200
+        },
+        {
+          "entry": "ife-primary-states-legend",
+          "year": 1300
+        },
+        {
+          "entry": "ife-benin-royal-lineage",
+          "year": 1300
+        },
+        {
+          "entry": "ife-sixteenth-century-transition",
+          "year": 1550
+        },
+        {
+          "entry": "oyo-early-kingdom",
+          "year": 1500
+        }
+      ],
+      "citations": [
+        {
+          "title": "From the Volta to Cameroon",
+          "author": "A. F. C. Ryder",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1984,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=371",
+          "pages": "347–348",
+          "locator": "Chapter 14 in UNESCO General History of Africa, vol. IV: Africa from the Twelfth to the Sixteenth Century, ed. D. T. Niane",
+          "supports": "Ifẹ̀ as the first Yoruba state; typical Yoruba states were small; Ifẹ̀ itself did not extend its sway over a large area."
+        },
+        {
+          "title": "The Guinean belt: the peoples between Mount Cameroon and the Ivory Coast",
+          "author": "B. W. Andah, in collaboration with J. Anquandah",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1988,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=534",
+          "pages": "512",
+          "locator": "Chapter 17 in UNESCO General History of Africa, vol. III: Africa from the Seventh to the Eleventh Century, ed. M. El Fasi",
+          "supports": "Onis exerting spiritual power over a wider area; Ifẹ̀ as a dispersal point for Ọ̀yọ́, other Yoruba towns and the Benin dynasty."
+        },
+        {
+          "title": "Fon and Yoruba: the Niger Delta and the Cameroon",
+          "author": "E. J. Alagoa",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1992,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=467",
+          "pages": "440–441",
+          "locator": "Chapter 15 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+          "supports": "Ọọ̀ni’s spiritual authority co-existing with Ọ̀yọ́’s power; crowns not all obtained directly from Ifẹ̀; the Benin head-burial custom."
+        },
+        {
+          "title": "From the Volta to Cameroon",
+          "author": "A. F. C. Ryder",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1984,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=374",
+          "pages": "350–351",
+          "locator": "Chapter 14 in UNESCO General History of Africa, vol. IV: Africa from the Twelfth to the Sixteenth Century, ed. D. T. Niane",
+          "supports": "The sixteenth-century catastrophe, the new dynasty, palace and walls, and the later origin of modern Yoruba kingship."
+        }
+      ],
+      "editorialReviewNote": "Synthesis of UNESCO III, IV and V chapters and Cambridge History 3; the political scale (Ryder) and spiritual reach (Andah, Alagoa) are each stated by more than one chapter but not checked against independent monographs; preliminary."
+    },
+    {
+      "evidenceClassification": "supported-reconstruction",
+      "reviewStatus": "Pending",
+      "id": "trade-takedda-copper-ife",
+      "name": "Saharan copper and imported beads reaching Ilé-Ifẹ̀ and the Lower Niger",
+      "mapLabel": "Takedda copper → Ifẹ̀",
+      "era": "kingdoms",
+      "kind": "trade",
+      "start": 850,
+      "end": 1485,
+      "center": [
+        4.56,
+        7.49
+      ],
+      "region": "From Takedda and other Saharan sources to Ilé-Ifẹ̀, Benin and Igbo-Ukwu · path schematic",
+      "period": "About the ninth to fifteenth centuries CE",
+      "summary": "The brass and copper casting of Ilé-Ifẹ̀ depended on metal brought from far away. Ryder considers it almost certain that copper from Takedda, in the Aïr region of the southern Sahara, reached Ifẹ̀ and Benin, as well as Igbo-Ukwu, as early as the ninth or tenth century. Andah reports Thurstan Shaw’s view that the copper and leaded bronze for the castings came from Takedda and further afield in the Sahara, and that some beads came from Venice but most from India by way of North Africa, as part of a wider network of international trade. Ryder adds that the savannah peoples’ trade in kola, gold and copper brought Wangara and Hausa merchants into early contact with the forest peoples from the twelfth and thirteenth centuries. J. D. Fage stresses that copper and its alloys were at first rare and expensive, perhaps equivalent to gold elsewhere: Ifẹ̀ castings were often made with remarkably thin metal, and regular supplies on any scale began only with European sea trade to Benin at the end of the fifteenth century.",
+      "researchCaution": "The Takedda source is an inference from the distribution of copper and from Shaw’s argument, not a documented route; no caravan stops are known, and the dotted line joins source and destination only. Andah’s chapter suggests that if Ifẹ̀ glass beads are the “akori” beads of the Guinea coast, the Igbo-Ukwu beads might have been made at Ifẹ̀; chemical studies now show local glassmaking at Igbo Olokun, so the bead evidence points both ways. Shaw’s view on Indian and Venetian beads predates those analyses.",
+      "sourceLabel": "A. F. C. Ryder · From the Volta to Cameroon, UNESCO General History of Africa IV (1984), p. 346",
+      "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=370",
+      "additionalSources": [
+        [
+          "B. W. Andah · The Guinean belt: the peoples between Mount Cameroon and the Ivory Coast, UNESCO General History of Africa III (1988), p. 522",
+          "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=544"
+        ],
+        [
+          "J. D. Fage · Upper and Lower Guinea, Cambridge History of Africa 3 (1977), p. 476",
+          "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=489"
+        ]
+      ],
+      "peopleContext": [
+        "yoruba-ife",
+        "igbo-ukwu",
+        "edo"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "ile-ife-court-casting",
+          "year": 1200
+        },
+        {
+          "entry": "igbo-ukwu-metalwork",
+          "year": 900
+        },
+        {
+          "entry": "trade-timbuktu-gao-takedda",
+          "year": 1353
+        },
+        {
+          "entry": "ife-igbo-olokun-glass",
+          "year": 1100
+        }
+      ],
+      "citations": [
+        {
+          "title": "From the Volta to Cameroon",
+          "author": "A. F. C. Ryder",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1984,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=370",
+          "pages": "346",
+          "locator": "Chapter 14 in UNESCO General History of Africa, vol. IV: Africa from the Twelfth to the Sixteenth Century, ed. D. T. Niane",
+          "supports": "Copper from Takedda almost certainly reaching Ifẹ̀, Benin and Igbo-Ukwu by the ninth or tenth century; savannah trade in kola, gold and copper."
+        },
+        {
+          "title": "The Guinean belt: the peoples between Mount Cameroon and the Ivory Coast",
+          "author": "B. W. Andah, in collaboration with J. Anquandah",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1988,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=544",
+          "pages": "522",
+          "locator": "Chapter 17 in UNESCO General History of Africa, vol. III: Africa from the Seventh to the Eleventh Century, ed. M. El Fasi",
+          "supports": "Shaw’s view: copper and leaded bronze from Takedda and the Sahara; beads from Venice and mostly from India via North Africa; possible Ifẹ̀ origin of Igbo-Ukwu beads."
+        },
+        {
+          "title": "Upper and Lower Guinea",
+          "author": "J. D. Fage",
+          "publisher": "Cambridge University Press",
+          "year": 1977,
+          "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=489",
+          "pages": "476",
+          "locator": "Chapter 6 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+          "supports": "Copper originally rare and expensive; thin Ifẹ̀ castings; regular supplies only with European sea trade to Benin from the late fifteenth century."
+        }
+      ],
+      "editorialReviewNote": "UNESCO III and IV and Cambridge History 3; Takedda origin argued by Shaw and accepted as likely by Ryder; not tested here against metal-sourcing studies; preliminary.",
+      "tradeStops": [
+        {
+          "label": "Takedda, Aïr (approximate)",
+          "center": [
+            6.6,
+            17.4
+          ]
+        },
+        {
+          "label": "Benin City",
+          "center": [
+            5.62,
+            6.34
+          ]
+        },
+        {
+          "label": "Igbo-Ukwu",
+          "center": [
+            7.02,
+            6.01
+          ]
+        }
+      ],
+      "tradeExchange": true
+    },
+    {
+      "evidenceClassification": "supported-reconstruction",
+      "reviewStatus": "Pending",
+      "id": "benin-igala-war-1515",
+      "name": "War between Benin and the Igala kingdom",
+      "mapLabel": "Benin–Igala war",
+      "era": "kingdoms",
+      "kind": "event",
+      "start": 1515,
+      "end": 1516,
+      "center": [
+        6.3,
+        6.75
+      ],
+      "region": "Between Benin and Idah, on and west of the Lower Niger · regional reference",
+      "period": "About 1515 CE, reign of Oba Esigie",
+      "summary": "Around 1515 the oba of Benin, Esigie, fought a war against the Ata (Attah) of the Igala, whose capital Idah lay on the Niger close to the most north-easterly reach of Benin power. The caption to a sixteenth-century Benin plaque in the UNESCO General History records that Esigie received Portuguese military assistance in this war; Portuguese soldiers appear on plaques of his reign. J. D. Fage notes that Benin’s imperial advance ran north-east towards the Lower Niger and beyond it towards Igala and the Benue, and that Igala’s history and constitution were at various times much influenced by Benin.",
+      "researchCaution": "The war is documented here only in a plate caption and in Fage’s general remarks on Benin and Igala; its course and outcome are not described in the passages consulted, and no Igala account was consulted. Benin tradition and Portuguese records are the usual sources for it. The marker is a regional reference between the two capitals.",
+      "sourceLabel": "E. J. Alagoa · Fon and Yoruba: the Niger Delta and the Cameroon (caption to plate 15.6), UNESCO General History of Africa V (1992), p. 449",
+      "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=476",
+      "additionalSources": [
+        [
+          "J. D. Fage · Upper and Lower Guinea, Cambridge History of Africa 3 (1977), pp. 500, 502",
+          "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=513"
+        ]
+      ],
+      "peopleContext": [
+        "igala",
+        "edo"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "igala-idah",
+          "year": 1515
+        },
+        {
+          "entry": "benin",
+          "year": 1515
+        },
+        {
+          "entry": "benin-niger-kingdom-migrations",
+          "year": 1517
+        }
+      ],
+      "citations": [
+        {
+          "title": "Fon and Yoruba: the Niger Delta and the Cameroon (caption to plate 15.6)",
+          "author": "E. J. Alagoa",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1992,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=476",
+          "pages": "449",
+          "locator": "Plate caption in chapter 15 of UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+          "supports": "Oba Esigie received Portuguese military assistance in 1515 in a war with the Ata of the Igala."
+        },
+        {
+          "title": "Upper and Lower Guinea",
+          "author": "J. D. Fage",
+          "publisher": "Cambridge University Press",
+          "year": 1977,
+          "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=513",
+          "pages": "500, 502",
+          "locator": "Chapter 6 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+          "supports": "Benin’s advance north-east towards the Lower Niger, Igala and the Benue; Idah adjacent to the most north-easterly point of Benin power; Benin influence on Igala."
+        }
+      ],
+      "editorialReviewNote": "One plate caption and one general chapter; preliminary, not cross-verified."
+    },
+    {
+      "evidenceClassification": "historical-tradition",
+      "reviewStatus": "Pending",
+      "id": "tsoede-idah-to-nupe",
+      "name": "Tsoede leaves Idah to found the Nupe kingdom (tradition)",
+      "mapLabel": "Tsoede: Idah → Nupe",
+      "era": "kingdoms",
+      "kind": "migration",
+      "start": 1493,
+      "end": 1531,
+      "center": [
+        5.9,
+        8.1
+      ],
+      "region": "From Idah on the Niger upstream to Nupe country, with the bronzes later kept at Tada and Jebba · path schematic",
+      "period": "Traditional dates 1493–1531 CE",
+      "summary": "Nupe traditions say their kingdom’s founder, Tsoede, came from the Igala court at Idah. In the synthesis Ryder reports, he was born in 1463, taken as a captive to Idah in 1493, fled the city in 1523 and became king of Nupe in 1531, dying in 1591; he is said to have brought bronzes from Idah, with smiths who taught the people of Nupe lost-wax casting. The “Tsoede bronzes” are kept at Tada and Jebba on the Niger. Adamu describes Tsoede’s reign as unifying the sedentary Beni confederacy and the riverine Kyedye, among them assimilated Yoruba, Gwari, Kanuri and Igala immigrants. Fage notes that Nupe tradition remembers the earlier situation as a loose confederation of petty kings paying tribute to the atta of Igala, but that this cannot be checked.",
+      "researchCaution": "Tsoede is a legendary figure; Ryder notes that his life may have been “stretched” to fill a gap in the king list, and the precise dates are a later synthesis. The line shows a traditional movement, not a documented journey, and the Igala tribute claim comes from Nupe tradition only.",
+      "sourceLabel": "A. F. C. Ryder · From the Volta to Cameroon, UNESCO General History of Africa IV (1984), p. 366",
+      "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=390",
+      "additionalSources": [
+        [
+          "M. Adamu · The Hausa and their neighbours in the central Sudan, UNESCO General History of Africa IV (1984), p. 283",
+          "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=307"
+        ],
+        [
+          "J. D. Fage · Upper and Lower Guinea, Cambridge History of Africa 3 (1977), p. 502",
+          "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=515"
+        ]
+      ],
+      "peopleContext": [
+        "nupe",
+        "igala"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "igala-idah",
+          "year": 1523
+        },
+        {
+          "entry": "nupe-middle-niger",
+          "year": 1531
+        },
+        {
+          "entry": "oyo-nupe-conquest",
+          "year": 1535
+        }
+      ],
+      "citations": [
+        {
+          "title": "From the Volta to Cameroon",
+          "author": "A. F. C. Ryder",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1984,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=390",
+          "pages": "366",
+          "locator": "Chapter 14 in UNESCO General History of Africa, vol. IV: Africa from the Twelfth to the Sixteenth Century, ed. D. T. Niane",
+          "supports": "Tsoede’s traditional dates; the bronzes brought from Idah with smiths; Tada and Jebba; Tsoede as a legendary personage."
+        },
+        {
+          "title": "The Hausa and their neighbours in the central Sudan",
+          "author": "M. Adamu",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1984,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=307",
+          "pages": "283",
+          "locator": "Chapter 11 in UNESCO General History of Africa, vol. IV: Africa from the Twelfth to the Sixteenth Century, ed. D. T. Niane",
+          "supports": "Tsoede’s unification of the Beni confederacy and the Kyedye, including assimilated Igala immigrants."
+        },
+        {
+          "title": "Upper and Lower Guinea",
+          "author": "J. D. Fage",
+          "publisher": "Cambridge University Press",
+          "year": 1977,
+          "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=515",
+          "pages": "502",
+          "locator": "Chapter 6 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+          "supports": "Tsoede said to have come from Igala early in the sixteenth century; the tradition of earlier tribute to the atta of Igala."
+        }
+      ],
+      "editorialReviewNote": "UNESCO IV and Cambridge History 3, reporting Nupe traditions; preliminary.",
+      "migration": {
+        "origin": "Idah (Igala court)",
+        "originCenter": [
+          6.74,
+          7.11
+        ],
+        "destination": "Nupe country (Tada and Jebba, approximate)",
+        "destinationCenter": [
+          5.05,
+          9.1
+        ],
+        "label": "Idah → Nupe · Tsoede’s flight and the founding of the Nupe kingdom, in tradition",
+        "forced": false,
+        "tentative": true
+      }
+    },
+    {
       "id": "birim-earthworks-debate",
       "evidenceClassification": "disputed-interpretation",
       "reviewStatus": "Pending",
@@ -18512,7 +19447,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "period": "1723-1740 CE (approximate)",
       "sourceLabel": "Andrea C. Compton: Shifting Trade Networks, drawing on Effah-Gyamfi",
       "source": "https://deepblue.lib.umich.edu/bitstream/2027.42/107218/1/acomp_1.pdf#page=65",
-      "summary": "Accounts describe the forced transfer of some Bono artisans to Kumasi after Asante defeated Bono Manso. Their skills contributed to craft industries in the Asante capital.",
+      "summary": "Accounts describe the forced transfer of some Bono artisans to Kumasi after Asante defeated Bono Manso. Their skills contributed to craft industries in the Asante capital. Warren records the Bono claim, supported by oral histories from other Akan states, to have originated Akan goldsmithing, kente weaving and goldweights, and the tradition that the ancestors of the people of Bonwire, the kente-weaving centre of Asante, came from Techiman.",
       "researchCaution": "The route is schematic. The timing of individual transfers and the number of people moved remain uncertain.",
       "peopleContext": [
         "bono",
@@ -18545,7 +19480,19 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         ],
         "label": "Reported forced relocation of Bono artisans",
         "tentative": true
-      }
+      },
+      "citations": [
+        {
+          "title": "The Techiman-Bono of Ghana: An Ethnography of an Akan Society",
+          "author": "Dennis M. Warren",
+          "publisher": "Kendall/Hunt Publishing Company",
+          "year": 1975,
+          "url": "https://search.worldcat.org/search?q=The+Techiman-Bono+of+Ghana+Warren",
+          "pages": "3",
+          "locator": "Book",
+          "supports": "Bono claims to have originated goldsmithing, kente and goldweights; craftsmen taken to Kumasi after 1723; Bonwire’s ancestors from Techiman."
+        }
+      ]
     },
     {
       "id": "denkyira-adanse-overlordship",
@@ -23894,6 +24841,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ],
       "relatedTimeline": [
         {
+          "entry": "ife-kingdom",
+          "year": 1500
+        },
+        {
           "entry": "oyo-nupe-conquest",
           "year": 1535,
           "label": "Nupe forces take Ọ̀yọ́-Ilé"
@@ -24198,7 +25149,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ],
       "region": "Ilé-Ifẹ̀, Nigeria · origin tradition",
       "period": "Undated origin tradition · Ifẹ̀ urban dates from c. 960–1160 CE",
-      "summary": "Ifẹ̀ tradition holds that grandchildren of Oduduwa left Ilé-Ifẹ̀ to found the first Yoruba kingdoms: Owu, Ketu, Benin, Ila, Sabe, Popo and Ọ̀yọ́. Many rulers trace their beaded crowns to Ifẹ̀. Historians accept Ilé-Ifẹ̀’s primacy among Yoruba states, and radiocarbon dates of about 960–1160 CE from the Ita Yemoo site are earlier than those from any other Yoruba town. They doubt that the listed kingdoms arose together. King-lists vary widely: Ketu remembers forty-nine rulers and Sabe twenty-one, while Ijebu, absent from the legendary list, remembers fifty-two.",
+      "summary": "Ifẹ̀ tradition holds that grandchildren of Oduduwa left Ilé-Ifẹ̀ to found the first Yoruba kingdoms: Owu, Ketu, Benin, Ila, Sabe, Popo and Ọ̀yọ́. Many rulers trace their beaded crowns to Ifẹ̀. Historians accept Ilé-Ifẹ̀’s primacy among Yoruba states, and radiocarbon dates of about 960–1160 CE from the Ita Yemoo site are earlier than those from any other Yoruba town. They doubt that the listed kingdoms arose together. King-lists vary widely: Ketu remembers forty-nine rulers and Sabe twenty-one, while Ijebu, absent from the legendary list, remembers fifty-two. Ryder cautions that claims of Ifẹ̀ descent cannot be taken at face value: the Popo claim may date only from their conquest by Ọ̀yọ́ in the eighteenth century, and Ijebu, absent from the legend’s list, has one of the longest king lists, with fifty-two rulers. Alagoa adds that the movement outwards from Ifẹ̀ did not happen at one time and that not all crowns came directly from Ifẹ̀.",
       "researchCaution": "Claims of Ifẹ̀ descent cannot be taken at face value. Ryder suggests that the Popo claim may date only from Oyo’s eighteenth-century conquest, and Alagoa notes that not all crowns came directly from Ifẹ̀. The legend gives no dates. The marker shows Ilé-Ifẹ̀.",
       "sourceLabel": "A. F. C. Ryder · From the Volta to Cameroon, UNESCO General History of Africa IV (1984), pp. 346–347",
       "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=370",
@@ -24213,6 +25164,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ],
       "relatedTimeline": [
         {
+          "entry": "ife-kingdom",
+          "year": 1300
+        },
+        {
           "entry": "classic-ife-city",
           "year": 1200,
           "label": "The growth of medieval Ilé-Ifẹ̀"
@@ -24221,6 +25176,28 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "entry": "oyo-founding-tradition",
           "year": 1425,
           "label": "Oranyan and the founding of Ọ̀yọ́-Ilé"
+        }
+      ],
+      "citations": [
+        {
+          "title": "Fon and Yoruba: the Niger Delta and the Cameroon",
+          "author": "E. J. Alagoa",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1992,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=467",
+          "pages": "440",
+          "locator": "Chapter 15 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+          "supports": "Outward movement from Ifẹ̀ not at one time; not all crowns obtained directly from Ifẹ̀."
+        },
+        {
+          "title": "From the Volta to Cameroon",
+          "author": "A. F. C. Ryder",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1984,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=370",
+          "pages": "346–347",
+          "locator": "Chapter 14 in UNESCO General History of Africa, vol. IV: Africa from the Twelfth to the Sixteenth Century, ed. D. T. Niane",
+          "supports": "Claims of Ifẹ̀ origin not to be taken at face value; the Popo claim; Ijebu’s king list of fifty-two rulers."
         }
       ]
     },
@@ -24241,7 +25218,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ],
       "region": "Ilé-Ifẹ̀, Nigeria",
       "period": "16th century CE · interpretation of archaeological evidence",
-      "summary": "The potsherd pavements and naturalistic terracotta art of classic Ilé-Ifẹ̀ disappear from the archaeological record. The earliest pavements date to about 1100 CE, while the latest bear impressions of maize cobs and so cannot be earlier than the sixteenth century, after maize was introduced from the Americas. Ryder interprets the change as a sixteenth-century catastrophe, perhaps conquest by an outside dynasty. On this reading the present dynasty dates from that time, when the palace was built on its present site and the earliest wall around the central town was raised.",
+      "summary": "The potsherd pavements and naturalistic terracotta art of classic Ilé-Ifẹ̀ disappear from the archaeological record. The earliest pavements date to about 1100 CE, while the latest bear impressions of maize cobs and so cannot be earlier than the sixteenth century, after maize was introduced from the Americas. Ryder interprets the change as a sixteenth-century catastrophe, perhaps conquest by an outside dynasty. On this reading the present dynasty dates from that time, when the palace was built on its present site and the earliest wall around the central town was raised. Ryder adds that the dynasty now reigning at Ifẹ̀ probably established itself in the sixteenth century, built the palace on its present site and raised the earliest walls around the town centre, and that modern Yoruba installation ceremonies and royal insignia derive from this later phase.",
       "researchCaution": "This is one historian’s interpretation of limited excavation evidence, and Ryder describes the nature of the events as a matter of surmise. The marker shows Ilé-Ifẹ̀.",
       "sourceLabel": "A. F. C. Ryder · From the Volta to Cameroon, UNESCO General History of Africa IV (1984), p. 350",
       "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=374",
@@ -24254,6 +25231,18 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "entry": "classic-ife-city",
           "year": 1200,
           "label": "The growth of medieval Ilé-Ifẹ̀"
+        }
+      ],
+      "citations": [
+        {
+          "title": "From the Volta to Cameroon",
+          "author": "A. F. C. Ryder",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1984,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=374",
+          "pages": "350–351",
+          "locator": "Chapter 14 in UNESCO General History of Africa, vol. IV: Africa from the Twelfth to the Sixteenth Century, ed. D. T. Niane",
+          "supports": "The new dynasty, palace and earliest walls; modern Yoruba kingship derives from the later phase."
         }
       ]
     },
@@ -39277,7 +40266,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "mapLabel": "Gyaman region",
       "region": "Akwamu country north of Accra to the Comoé–Black Volta borderlands",
       "period": "Late 17th to early 18th centuries CE · broad phase",
-      "summary": "Terray describes the Abron as forming around a group from Akwamu that was joined by other Akan migrants. Abron rulers established Gyaman among diverse communities, including Kulango agriculturalists and Juula merchants and scholars. Juula networks in Bondoukou were part of a wider history of commerce and settlement.",
+      "summary": "Terray describes the Abron as forming around a group from Akwamu that was joined by other Akan migrants. Abron rulers established Gyaman among diverse communities, including Kulango agriculturalists and Juula merchants and scholars. Juula networks in Bondoukou were part of a wider history of commerce and settlement. Terray writes that at the beginning of the eighteenth century a small band of Akwamu immigrants entered the Bondoukou region. Some of the royal matrilineage stayed behind and founded the Dormaa kingdom; on the way the migrants were joined by the men of Usua, an old servant of the Asantehene, who formed the population of Fumasa, and by a Diabe chief. In Abron tradition King Tan Date led them from Dwenem to Bondoukou, where Akomi, the Nafana chief of Bondoukou, granted them the site of Zanzan; Tan Date’s successor Adingra moved the royal seat to Yakase.",
       "researchCaution": "The arrow shows broad departure and settlement areas. Traditions differ on dates and itineraries. The Akwamu connection concerns one formative group, and Gyaman’s inhabitants had diverse origins.",
       "migration": {
         "origin": "Akwamu country",
@@ -39293,6 +40282,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         "tentative": true
       },
       "relatedTimeline": [
+        {
+          "entry": "abron-bona-war-1720",
+          "year": 1720
+        },
         {
           "entry": "gyaman-abron",
           "year": 1800
@@ -39322,6 +40315,28 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "Ivor Wilks, Akwamu 1650–1750: A Study of the Rise and Fall of a West African Empire",
           "https://ugspace.ug.edu.gh/items/df085855-bd03-4999-b084-ae7d28702b6d"
         ]
+      ],
+      "citations": [
+        {
+          "title": "Event, structure and history: the formation of the Abron kingdom of Gyaman (1700–1780)",
+          "author": "Emmanuel Terray",
+          "publisher": "",
+          "year": "",
+          "url": "https://search.worldcat.org/search?q=Terray+%22formation+of+the+Abron+kingdom+of+Gyaman%22",
+          "pages": "281, 289–290",
+          "locator": "Essay, pp. 279–301, in Section III (“Evolution and political differentiation”) of an edited volume whose title and publisher are not shown in the copy consulted",
+          "supports": "Dormaa, Usua’s men at Fumasa, the Diabe chief, Tan Date, Akomi of Bondoukou, Zanzan and Yakase."
+        },
+        {
+          "title": "Event, structure and history: the formation of the Abron kingdom of Gyaman (1700–1780)",
+          "author": "Emmanuel Terray",
+          "publisher": "",
+          "year": "",
+          "url": "https://search.worldcat.org/search?q=Terray+%22formation+of+the+Abron+kingdom+of+Gyaman%22",
+          "pages": "279",
+          "locator": "Essay, pp. 279–301, in Section III (“Evolution and political differentiation”) of an edited volume whose title and publisher are not shown in the copy consulted",
+          "supports": "A small band of Akwamu immigrants entering the Bondoukou region early in the eighteenth century."
+        }
       ]
     },
     {
@@ -40481,7 +41496,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "mapLabel": "Gyaman region",
       "region": "Abron Gyaman and Asante",
       "period": "1818–1819 CE",
-      "summary": "Asante forces under Osei Bonsu defeated Kwadwo Adinkra of Gyaman. The conflict changed the political relationship between Asante and the Abron kingdom. Accounts preserve different interpretations of its causes and chronology.",
+      "summary": "Asante forces under Osei Bonsu defeated Kwadwo Adinkra of Gyaman. The conflict changed the political relationship between Asante and the Abron kingdom. Accounts preserve different interpretations of its causes and chronology. Terray adds that after the Asante defeat of the Abron on the banks of the river Tain in 1818 and the death of Adingra, his successor Kofi Fofie led a war against the Ano that ended in another disaster and his own death. Adingra’s nephew Kofi Adjei was taken to Kumasi and kept at the Asantehene’s court for over fifteen years.",
       "researchCaution": "The pin is a regional reference. The arrow marks the direction of the campaign, with no exact itinerary established.",
       "demographicRoute": {
         "kind": "campaign",
@@ -40513,6 +41528,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       },
       "relatedTimeline": [
         {
+          "entry": "gyaman-asante-war-1740",
+          "year": 1740
+        },
+        {
           "entry": "gyaman-abron",
           "year": 1818
         },
@@ -40528,6 +41547,18 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "Telling the Tale of Osei Bonsu",
           "https://www.cambridge.org/core/journals/africa/article/abs/telling-the-tale-of-osei-bonsu-an-essay-on-the-making-of-asante-oral-history/3556D70326A0DCF776A70BEB8E25F908"
         ]
+      ],
+      "citations": [
+        {
+          "title": "Event, structure and history: the formation of the Abron kingdom of Gyaman (1700–1780)",
+          "author": "Emmanuel Terray",
+          "publisher": "",
+          "year": "",
+          "url": "https://search.worldcat.org/search?q=Terray+%22formation+of+the+Abron+kingdom+of+Gyaman%22",
+          "pages": "284",
+          "locator": "Essay, pp. 279–301, in Section III (“Evolution and political differentiation”) of an edited volume whose title and publisher are not shown in the copy consulted",
+          "supports": "The 1818 defeat on the Tain, Kofi Fofie’s war against the Ano, and Kofi Adjei held at Kumasi."
+        }
       ]
     },
     {
@@ -42019,8 +43050,8 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ],
       "region": "Between the Comoé and Black Volta, Côte d’Ivoire and Ghana",
       "period": "18th–early 19th centuries CE · selected phase",
-      "summary": "The Abron kingdom grew at the forest–savanna margin. Long-distance merchant networks contributed to its economy. Gyaman alternated between submission and opposition to Asante.",
-      "researchCaution": "The shading marks an approximate sphere in the borderlands. The start and end are display dates for this phase, not a founding or disappearance date.",
+      "summary": "The Abron kingdom grew at the forest–savanna margin. Long-distance merchant networks contributed to its economy. Gyaman alternated between submission and opposition to Asante. Emmanuel Terray describes a kingdom made up of a royal domain and four largely autonomous provinces, Ankobia, Fumasa, Akyidom and Penango, two linked to each of the two segments of the royal matrilineage, Yakase and Zanzan, which took the throne in turn. Major decisions such as war or alliance had to be unanimous. Founded by conquest among peoples of different origin, language and culture, of whom the Abron were a small minority, Gyaman took nearly a century (about 1690–1780) to subdue the last pockets of resistance. The Abron fell under Asante domination around 1740 but never gave up the struggle to free themselves.",
+      "researchCaution": "The shading marks an approximate sphere in the borderlands. The start and end are display dates for this phase, not a founding or disappearance date. Terray’s account rests on Abron oral traditions and colonial-era observers; he notes rival versions told by the Yakase and Zanzan segments.",
       "mapLabel": "Abron kingdom of Gyaman",
       "era": "modern",
       "kind": "region",
@@ -42033,6 +43064,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         ]
       ],
       "relatedTimeline": [
+        {
+          "entry": "gyaman-asante-war-1740",
+          "year": 1740
+        },
         {
           "entry": "asante",
           "year": 1800
@@ -42054,7 +43089,29 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "asante"
         ],
         "summary": "Abron communities and rulers had changing political relations with Asante and participated in regional commerce."
-      }
+      },
+      "citations": [
+        {
+          "title": "Event, structure and history: the formation of the Abron kingdom of Gyaman (1700–1780)",
+          "author": "Emmanuel Terray",
+          "publisher": "",
+          "year": "",
+          "url": "https://search.worldcat.org/search?q=Terray+%22formation+of+the+Abron+kingdom+of+Gyaman%22",
+          "pages": "286",
+          "locator": "Essay, pp. 279–301, in Section III (“Evolution and political differentiation”) of an edited volume whose title and publisher are not shown in the copy consulted",
+          "supports": "Conquest among diverse peoples, about 1690–1780; Asante domination from about 1740."
+        },
+        {
+          "title": "Event, structure and history: the formation of the Abron kingdom of Gyaman (1700–1780)",
+          "author": "Emmanuel Terray",
+          "publisher": "",
+          "year": "",
+          "url": "https://search.worldcat.org/search?q=Terray+%22formation+of+the+Abron+kingdom+of+Gyaman%22",
+          "pages": "280–282",
+          "locator": "Essay, pp. 279–301, in Section III (“Evolution and political differentiation”) of an edited volume whose title and publisher are not shown in the copy consulted",
+          "supports": "The two royal segments, the four provinces and their chiefs."
+        }
+      ]
     },
     {
       "kind": "event",
@@ -42195,9 +43252,13 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "mapLabel": "Bono Manso",
       "region": "Bono Manso and the Techiman area",
       "period": "c. 1722–1723 CE",
-      "summary": "Asante conquered Bono Manso. Some Bono residents left during the upheaval, while others remained in the region. The Bono capital later moved to Techiman.",
+      "summary": "Asante conquered Bono Manso. Some Bono residents left during the upheaval, while others remained in the region. The Bono capital later moved to Techiman. Warren writes that the second Asantehene, Opoku Ware, defeated and destroyed Bono Manso in 1722–1723, during the reign of King Ameyaw, after which Techiman became the new capital.",
       "researchCaution": "Traditions describe several destinations, and individual households’ routes and dates are uncertain.",
       "relatedTimeline": [
+        {
+          "entry": "asante-invades-ahwene-koko",
+          "year": 1715
+        },
         {
           "entry": "bono-manso",
           "year": 1723
@@ -42243,6 +43304,18 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "peopleContext": [
         "asante",
         "bono"
+      ],
+      "citations": [
+        {
+          "title": "The Techiman-Bono of Ghana: An Ethnography of an Akan Society",
+          "author": "Dennis M. Warren",
+          "publisher": "Kendall/Hunt Publishing Company",
+          "year": 1975,
+          "url": "https://search.worldcat.org/search?q=The+Techiman-Bono+of+Ghana+Warren",
+          "pages": "3–4",
+          "locator": "Book",
+          "supports": "Opoku Ware’s defeat of Bono Manso in 1722–1723 under King Ameyaw; Techiman as the new capital."
+        }
       ]
     },
     {
@@ -44255,7 +45328,8 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           -77.25,
           18.12
         ],
-        "forced": true
+        "forced": true,
+        "estimate": {"low":150000,"qualifier":"more than","measure":"landed in Jamaica from the Gold Coast","years":"1701–1760","source":"Brown 2020","pages":"86","note":"The estimate covers a later span than this record’s 1673–1739 dates."}
       },
       "peopleContext": [
         "jamaican-maroons",
@@ -44713,7 +45787,8 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           -55.15,
           5.55
         ],
-        "forced": true
+        "forced": true,
+        "estimate": {"low":14647,"high":14647,"measure":"imported into Suriname from West Central Africa","years":"1675–1719","source":"Smith 2015, from the Voyages Database","pages":"19","note":"A count of recorded voyages; unrecorded voyages are not included."}
       },
       "peopleContext": [
         "saamaka-maroons",
@@ -45265,7 +46340,8 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           -55.15,
           5.55
         ],
-        "forced": true
+        "forced": true,
+        "estimate": {"low":18462,"high":18462,"measure":"imported into Suriname from the Slave Coast","years":"1675–1719","source":"Smith 2015, from the Voyages Database","pages":"19","note":"A count of recorded voyages; unrecorded voyages are not included."}
       },
       "peopleContext": [
         "saamaka-maroons",
@@ -46249,7 +47325,8 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           -76.89,
           18.36
         ],
-        "forced": true
+        "forced": true,
+        "estimate": {"low":22000,"qualifier":"over","measure":"shipped from the Gold Coast to Jamaica","years":"1751–1760","source":"Brown 2020","pages":"102"}
       },
       "citations": [
         {
@@ -54783,11 +55860,23 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "period": "Late 16th century CE - tentative oral-tradition anchor",
       "milestoneDate": "Late 16th century CE - tentative oral-tradition anchor",
       "mapLabel": "Techiman area",
-      "summary": "Denkyira oral traditions remember an early stage near Takyiman before movement into the southern forest through Adanse.",
+      "summary": "Denkyira oral traditions remember an early stage near Takyiman before movement into the southern forest through Adanse. In Techiman oral history recorded by Warren, Denkyira emerged after Bono and kept friendly relations with it along a road through Techimentia, at a time when there was no Asante nation and the Kumasi-area chiefdoms were subject to Denkyira.",
       "researchCaution": "The 1570 anchor is provisional and does not date a population split. The marker represents the Techiman area associated with the founding tradition.",
       "sourceLabel": "Kwame Daaku · Denkyira oral traditions",
       "source": "https://pdfproc.lib.msu.edu/?file=%2FDMC%2FAfrican+Journals%2Fpdfs%2FInstitue+of+African+Studies+Research+Review%2F1967v3n2%2Fasrv003002014.pdf#page=2",
-      "additionalSources": []
+      "additionalSources": [],
+      "citations": [
+        {
+          "title": "The Techiman-Bono of Ghana: An Ethnography of an Akan Society",
+          "author": "Dennis M. Warren",
+          "publisher": "Kendall/Hunt Publishing Company",
+          "year": 1975,
+          "url": "https://search.worldcat.org/search?q=The+Techiman-Bono+of+Ghana+Warren",
+          "pages": "3",
+          "locator": "Book",
+          "supports": "Techiman tradition of friendly relations with Denkyira and the road through Techimentia."
+        }
+      ]
     },
     {
       "id": "trade-bida-niger-landings",
@@ -55104,6 +56193,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         }
       ],
       "relatedTimeline": [
+        {
+          "entry": "trade-takedda-copper-ife",
+          "year": 1000
+        },
         {
           "entry": "takedda-caravan-enslaved-women-1353",
           "year": 1353
@@ -56751,6 +57844,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         "tentative": true
       },
       "relatedTimeline": [
+        {
+          "entry": "techiman-exile-gyaman-1877",
+          "year": 1877
+        },
         {
           "entry": "bono-manso",
           "year": 1600
@@ -64548,14 +65645,52 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ],
       "region": "Owo, Ondo State, Nigeria",
       "period": "c. 1425 CE",
-      "summary": "Ọ̀wọ̀ was a Yoruba city and kingdom on the approaches between Ilé-Ifẹ̀ and the Edo Kingdom of Benin. Its ruler held the title Olowo. Ekpo Eyo’s excavations at Igbo’Laja uncovered terracotta sculpture in a ritual context, with early fifteenth-century dating evidence. The sculptures show artistic connections with both Ilé-Ifẹ̀ and Benin.",
+      "summary": "Ọ̀wọ̀ was a Yoruba city and kingdom on the approaches between Ilé-Ifẹ̀ and the Edo Kingdom of Benin. Its ruler held the title Olowo. Ekpo Eyo’s excavations at Igbo’Laja uncovered terracotta sculpture in a ritual context, with early fifteenth-century dating evidence. The sculptures show artistic connections with both Ilé-Ifẹ̀ and Benin. Ryder writes that Ewuare of Benin, leading his armies in person, conquered some eastern Yoruba towns, including it is said Akure and Ọ̀wọ̀, and that beyond them Benin brought large areas of Ekiti into a tributary relationship. Alagoa notes that Ọ̀wọ̀, like Ijebu, had much more to do with Benin, and that by the fifteenth century Ọ̀wọ̀ sculpture was related to both Ifẹ̀ and Benin styles while showing a third, independent style, which might point to a common prototype. Ryder lists Ọ̀wọ̀ among the sites with potsherd pavements and terracottas in the Ifẹ̀ manner.",
       "researchCaution": "The milestone marks early fifteenth-century archaeological evidence. Ọ̀wọ̀’s oral traditions trace its royal lineage to Ilé-Ifẹ̀, and accounts differ on the kingdom’s founding and its political relationship with Benin. The marker locates the city.",
       "sourceLabel": "Ekpo Eyo · Igbo’Laja, Owo",
       "source": "https://www.africabib.org/rec.php?DB=p&RID=188447806",
       "evidenceLabel": "Robert Smith · Kingdoms of the Yoruba, Kingdoms of the East",
       "evidenceSource": "https://thinkyorubafirst.org/wp-content/uploads/2023/10/Kingdoms-of-the-Yoruba-Robert-Sydney-Smith-z-lib.org_.pdf",
       "mapLabel": "Owo",
-      "milestoneDate": "c. 1425 CE"
+      "milestoneDate": "c. 1425 CE",
+      "relatedTimeline": [
+        {
+          "entry": "benin-eastern-yoruba-expansion",
+          "year": 1480
+        }
+      ],
+      "citations": [
+        {
+          "title": "From the Volta to Cameroon",
+          "author": "A. F. C. Ryder",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1984,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=374",
+          "pages": "350",
+          "locator": "Chapter 14 in UNESCO General History of Africa, vol. IV: Africa from the Twelfth to the Sixteenth Century, ed. D. T. Niane",
+          "supports": "Terracottas in a fifteenth-century context and potsherd pavements at Ọ̀wọ̀."
+        },
+        {
+          "title": "Fon and Yoruba: the Niger Delta and the Cameroon",
+          "author": "E. J. Alagoa",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1992,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=469",
+          "pages": "442, 444",
+          "locator": "Chapter 15 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+          "supports": "Ọ̀wọ̀’s links with Benin; its fifteenth-century sculpture related to Ifẹ̀ and Benin with a third independent style."
+        },
+        {
+          "title": "From the Volta to Cameroon",
+          "author": "A. F. C. Ryder",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1984,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=377",
+          "pages": "353",
+          "locator": "Chapter 14 in UNESCO General History of Africa, vol. IV: Africa from the Twelfth to the Sixteenth Century, ed. D. T. Niane",
+          "supports": "Ewuare’s conquest of Akure and Ọ̀wọ̀ and the tributary Ekiti."
+        }
+      ]
     },
     {
       "id": "owo-court-ivory",
@@ -83984,6 +85119,14 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ],
       "relatedTimeline": [
         {
+          "entry": "benin-igala-war-1515",
+          "year": 1515
+        },
+        {
+          "entry": "ife-kingdom",
+          "year": 1300
+        },
+        {
           "entry": "edo-portuguese-first-contacts",
           "year": 1486
         }
@@ -86679,8 +87822,8 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         7.7
       ],
       "region": "Bono East, Ghana · approximate site area",
-      "summary": "Bono Manso developed near the forest–savanna boundary. Early excavated contexts yielded a copper scrap, a crucible and glass beads. These finds indicate exchange, though the objects cannot identify particular merchants. Historical accounts name surrounding Bono villages, Begho, Wenchi, Atebubu and Wiasse among the town’s trading partners. The excavated town developed before the kingdom’s later political peak. Its sixteenth- and seventeenth-century growth drew on regional and longer-distance trade.",
-      "researchCaution": "Some chronologies place settlement in the 12th century. The atlas milestone anchors the early excavated phase in the 13th century. The named partners come from accounts of the wider trading network, and the timing of each partnership remains uncertain.",
+      "summary": "Bono Manso developed near the forest–savanna boundary. Early excavated contexts yielded a copper scrap, a crucible and glass beads. These finds indicate exchange, though the objects cannot identify particular merchants. Historical accounts name surrounding Bono villages, Begho, Wenchi, Atebubu and Wiasse among the town’s trading partners. The excavated town developed before the kingdom’s later political peak. Its sixteenth- and seventeenth-century growth drew on regional and longer-distance trade. Dennis Warren notes that historians agree Bono Manso was the first centralised and northernmost Akan state but differ on its founding: Meyerowitz dated it to 1295, while Boahen and Wilks place it in the first half of the fifteenth century. Techiman oral history says the Bono are autochthonous and were led out of a cavern called Amowi, near Pinihi, by the first king, Asaman. Boachie-Ansah reports, from Effah-Gyamfi’s excavations, a date of AD 440 ± 70 from the Amuowi I rock shelter and AD 1380 ± 75 from Bono Manso, and pottery similar to that of Bonoso and Ahwene Koko in the Wenchi area.",
+      "researchCaution": "Some chronologies place settlement in the 12th century. The atlas milestone anchors the early excavated phase in the 13th century. The named partners come from accounts of the wider trading network, and the timing of each partnership remains uncertain. The Amuowi and Bono Manso dates are cited here at second hand from Boachie-Ansah; Effah-Gyamfi’s report was not consulted.",
       "sourceLabel": "Kwaku Effah-Gyamfi · Bono Manso: An Archaeological Investigation into Early Akan Urbanism",
       "source": "https://www.si.edu/object/siris_sil_274867",
       "evidenceLabel": "Dueppen · Reconnecting the Forest, Savanna, and Sahel",
@@ -86737,6 +87880,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "change": "Asante conquered Bono Manso in 1722–1723. Bono political institutions continued and the capital later moved to Techiman.",
       "relatedTimeline": [
         {
+          "entry": "wenchi-bonoso-early-settlement",
+          "year": 900
+        },
+        {
           "entry": "asante-conquers-bono-manso",
           "year": 1723
         },
@@ -86756,6 +87903,28 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "entry": "elmina-castle-built-1482",
           "year": 1482
         }
+      ],
+      "citations": [
+        {
+          "title": "An Archaeological Contribution to the History of Wenchi",
+          "author": "J. Boachie-Ansah",
+          "publisher": "The University of Calgary Press",
+          "year": 1986,
+          "url": "https://search.worldcat.org/search?q=An+Archaeological+Contribution+to+the+History+of+Wenchi",
+          "pages": "59–60",
+          "locator": "Book (African Occasional Papers no. 3), chapter 2, “Traditional History of Wenchi”",
+          "supports": "Dates from Amuowi I and Bono Manso and ceramic links with Wenchi sites, citing Effah-Gyamfi."
+        },
+        {
+          "title": "The Techiman-Bono of Ghana: An Ethnography of an Akan Society",
+          "author": "Dennis M. Warren",
+          "publisher": "Kendall/Hunt Publishing Company",
+          "year": 1975,
+          "url": "https://search.worldcat.org/search?q=The+Techiman-Bono+of+Ghana+Warren",
+          "pages": "2",
+          "locator": "Book",
+          "supports": "Bono Manso as the first centralised Akan state; founding dates of Meyerowitz, Boahen and Wilks; the Amowi tradition and King Asaman."
+        }
       ]
     },
     {
@@ -86769,8 +87938,8 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         7.85
       ],
       "region": "Near Hani, Ghana · approximate site area",
-      "summary": "Begho’s early Nyarko quarter was associated with Bono settlement. Published dates from sites north of Begho place activity associated with Numu (Mande-speaking artisans) in the 11th–12th centuries. These findings make early regional contact plausible. Later excavations and sources document the Mande Muslim Kramo quarters and the importance of the gold trade.",
-      "researchCaution": "Early occupation and craft activity do not date the first Wangara caravan or establish a direct trade route in the 12th or 13th century. Long-distance gold trade and Wangara or Juula settlement are more clearly documented in the 15th–16th centuries.",
+      "summary": "Begho’s early Nyarko quarter was associated with Bono settlement. Published dates from sites north of Begho place activity associated with Numu (Mande-speaking artisans) in the 11th–12th centuries. These findings make early regional contact plausible. Later excavations and sources document the Mande Muslim Kramo quarters and the importance of the gold trade. Boachie-Ansah found Begho Ware, almost identical to pottery from Begho and nearby Namasa, Adadiem and Dobo, at the Wenchi sites of Ahwene Koko, Twemma and Kaam, evidence of trade between Wenchi and the Begho area and the Mo. He cites radiocarbon dates of AD 1045 ± 80 and AD 1120 ± 80 from Begho’s Nyarko quarter and dates from AD 1430 ± 100 to AD 1710 ± 100 from its Brong quarter.",
+      "researchCaution": "Early occupation and craft activity do not date the first Wangara caravan or establish a direct trade route in the 12th or 13th century. Long-distance gold trade and Wangara or Juula settlement are more clearly documented in the 15th–16th centuries. The Begho dates are cited at second hand from Boachie-Ansah.",
       "sourceLabel": "University of Ghana · Archaeology of the Nyarko quarter",
       "source": "https://ugspace.ug.edu.gh/items/c5d9177c-c2cf-4017-a3e5-b7ac167e5480",
       "evidenceLabel": "Dueppen · Reconnecting the Forest, Savanna, and Sahel",
@@ -86819,6 +87988,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ],
       "relatedTimeline": [
         {
+          "entry": "ahwene-koko-wenchi-capital",
+          "year": 1600
+        },
+        {
           "entry": "bono-begho-early-exchange",
           "year": 1100,
           "label": "Possible early artisan movement and local exchange"
@@ -86832,6 +88005,28 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "entry": "dyula-upper-niger-begho",
           "year": 1500,
           "label": "Wangara and Juula settlement at Begho"
+        }
+      ],
+      "citations": [
+        {
+          "title": "An Archaeological Contribution to the History of Wenchi",
+          "author": "J. Boachie-Ansah",
+          "publisher": "The University of Calgary Press",
+          "year": 1986,
+          "url": "https://search.worldcat.org/search?q=An+Archaeological+Contribution+to+the+History+of+Wenchi",
+          "pages": "59",
+          "locator": "Book (African Occasional Papers no. 3), chapter 2, “Traditional History of Wenchi”",
+          "supports": "Radiocarbon dates from Begho’s Nyarko and Brong quarters, citing Posnansky and Crossland."
+        },
+        {
+          "title": "An Archaeological Contribution to the History of Wenchi",
+          "author": "J. Boachie-Ansah",
+          "publisher": "The University of Calgary Press",
+          "year": 1986,
+          "url": "https://search.worldcat.org/search?q=An+Archaeological+Contribution+to+the+History+of+Wenchi",
+          "pages": "288–289",
+          "locator": "Book (African Occasional Papers no. 3), chapter 8, “Summary and Concluding Remarks”",
+          "supports": "Begho Ware at Ahwene Koko, Twemma and Kaam, and trade with Begho and the Mo."
         }
       ]
     },
@@ -86882,7 +88077,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ],
       "region": "Igbo Olokun, northern Ilé-Ifẹ̀ · approximate city reference",
       "mapLabel": "Ilé-Ifẹ̀ glassmaking",
-      "summary": "Excavations at Igbo Olokun recovered glass beads, crucibles and production waste. Chemical analysis points to primary glassmaking from local raw materials for a distinctive high-lime, high-alumina glass. Beads of this composition found elsewhere in West Africa show that products circulated beyond the city.",
+      "summary": "Excavations at Igbo Olokun recovered glass beads, crucibles and production waste. Chemical analysis points to primary glassmaking from local raw materials for a distinctive high-lime, high-alumina glass. Beads of this composition found elsewhere in West Africa show that products circulated beyond the city. Andah notes the suggestion that Ifẹ̀ beads are the “akori” beads of the Guinea coast, and that the Igbo-Ukwu glass beads could have been made at Ifẹ̀; he also raises possible trade contacts between Ifẹ̀ and Daima in the Chad basin.",
       "researchCaution": "The date range describes workshop contexts. Chemical matches support connections across a wide region, while the routes and identities of individual traders are uncertain.",
       "sourceLabel": "Babalola and colleagues · Excavations at Igbo Olokun",
       "source": "https://www.cambridge.org/core/journals/antiquity/article/abs/ileife-and-igbo-olokun-in-the-history-of-glass-in-west-africa/271A101DC136996C91364464ED61A258",
@@ -86901,6 +88096,18 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "entry": "trade-ife-bura-glass",
           "year": 1100,
           "label": "See the glass exchange evidence from Bura"
+        }
+      ],
+      "citations": [
+        {
+          "title": "The Guinean belt: the peoples between Mount Cameroon and the Ivory Coast",
+          "author": "B. W. Andah, in collaboration with J. Anquandah",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1988,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=544",
+          "pages": "522",
+          "locator": "Chapter 17 in UNESCO General History of Africa, vol. III: Africa from the Seventh to the Eleventh Century, ed. M. El Fasi",
+          "supports": "Ifẹ̀ beads and the akori beads of the Guinea coast; possible Ifẹ̀ origin of Igbo-Ukwu beads; possible contacts with Daima."
         }
       ]
     },
@@ -86922,12 +88129,60 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ],
       "region": "Ilé-Ifẹ̀, Osun State, Nigeria",
       "mapLabel": "Ilé-Ifẹ̀ court metalwork",
-      "summary": "Artists at the Yoruba royal and ritual center of Ilé-Ifẹ̀ made naturalistic heads in brass and copper using lost-wax casting. Finds from the Wunmonije compound include heads with elaborate beaded regalia. Edo tradition recalls that the Ifẹ̀ court later sent a caster to Benin at the oba’s request. A separate royal tradition traces Eweka I and the later Benin dynasty to Prince Oranmiyan of Ifẹ̀.",
-      "researchCaution": "Object dates vary. The date of the reported transfer and the identities of individual figures remain uncertain.",
+      "summary": "Artists at the Yoruba royal and ritual center of Ilé-Ifẹ̀ made naturalistic heads in brass and copper using lost-wax casting. Finds from the Wunmonije compound include heads with elaborate beaded regalia. Edo tradition recalls that the Ifẹ̀ court later sent a caster to Benin at the oba’s request. A separate royal tradition traces Eweka I and the later Benin dynasty to Prince Oranmiyan of Ifẹ̀. Scholars disagree on the date of the brass heads. Andah dates the naturalistic terracotta and brass sculpture with some confidence to the eleventh century, while Ryder suggests the twenty-five heads may have been made shortly before the sixteenth-century upheaval, when Portuguese imports had made metal more plentiful. Fage notes that metal was at first so scarce that Ifẹ̀ castings were often remarkably thin. Alagoa points to clear similarities between large bronzes found in Nupe country and those of Ifẹ̀.",
+      "researchCaution": "Object dates vary. The date of the reported transfer and the identities of individual figures remain uncertain. Disputed dating: eleventh century (Andah) against late fifteenth or early sixteenth century (Ryder).",
       "sourceLabel": "National Commission for Museums and Monuments · Ife Bronze Head",
       "source": "https://collection.museum.ng/ife-bronze-head/",
       "evidenceLabel": "British Museum · Ife brass head from Wunmonije",
-      "evidenceSource": "https://www.britishmuseum.org/collection/object/E_Af1939-34-1"
+      "evidenceSource": "https://www.britishmuseum.org/collection/object/E_Af1939-34-1",
+      "relatedTimeline": [
+        {
+          "entry": "trade-takedda-copper-ife",
+          "year": 1000
+        }
+      ],
+      "citations": [
+        {
+          "title": "Fon and Yoruba: the Niger Delta and the Cameroon",
+          "author": "E. J. Alagoa",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1992,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=467",
+          "pages": "440",
+          "locator": "Chapter 15 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+          "supports": "Similarities between Nupe-country bronzes and those of Ifẹ̀."
+        },
+        {
+          "title": "Upper and Lower Guinea",
+          "author": "J. D. Fage",
+          "publisher": "Cambridge University Press",
+          "year": 1977,
+          "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=489",
+          "pages": "476",
+          "locator": "Chapter 6 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+          "supports": "Scarce metal and thin Ifẹ̀ castings."
+        },
+        {
+          "title": "From the Volta to Cameroon",
+          "author": "A. F. C. Ryder",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1984,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=374",
+          "pages": "350",
+          "locator": "Chapter 14 in UNESCO General History of Africa, vol. IV: Africa from the Twelfth to the Sixteenth Century, ed. D. T. Niane",
+          "supports": "The twenty-five heads possibly made just before the sixteenth-century disaster, when Portuguese brass and copper were plentiful."
+        },
+        {
+          "title": "The Guinean belt: the peoples between Mount Cameroon and the Ivory Coast",
+          "author": "B. W. Andah, in collaboration with J. Anquandah",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1988,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=530",
+          "pages": "508",
+          "locator": "Chapter 17 in UNESCO General History of Africa, vol. III: Africa from the Seventh to the Eleventh Century, ed. M. El Fasi",
+          "supports": "Ifẹ̀ terracotta and brass sculpture dated with some confidence to the eleventh century."
+        }
+      ]
     },
     {
       "id": "benin-court-bronzes",
@@ -89222,12 +90477,64 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         6
       ],
       "mapLabel": "Igala kingdom at Idah",
-      "summary": "From Idah on the Lower Niger, Igala rulers and river communities drew on commerce and tribute around the Niger–Benue confluence. Histories describe ties with Kakanda, Ebira and Oworo communities. Nupe traditions also remember tribute to Igala and a break with Idah during Tsoede’s rise. Competition over tribute and crossings helped shape relations alongside trade and political ties.",
-      "researchCaution": "The timeline gives an approximate context. The timing and reach of Igala authority in Nupeland vary across oral traditions.",
+      "summary": "From Idah on the Lower Niger, Igala rulers and river communities drew on commerce and tribute around the Niger–Benue confluence. Histories describe ties with Kakanda, Ebira and Oworo communities. Nupe traditions also remember tribute to Igala and a break with Idah during Tsoede’s rise. Competition over tribute and crossings helped shape relations alongside trade and political ties. J. D. Fage describes Idah as lying on the Niger next to the most north-easterly point of Benin power, and Igala history and constitution as at various times much influenced by Benin, by the Yoruba and by the Jukun (Kwararafa) of the middle Benue. Adamu notes that the Idoma, Igbirra and others claim Jukun descent or copied Jukun culture, directly or through the Igala. Alagoa writes that the Igala related developments in Yoruba country to those of the Niger–Benue valley, and that royal bells were buried with Igala kings. Benin fought the Igala around 1515, with Portuguese help.",
+      "researchCaution": "The timeline gives an approximate context. The timing and reach of Igala authority in Nupeland vary across oral traditions. Fage stresses that the traditional and cultural evidence for Igala history cannot yet be arranged in a meaningful chronology.",
       "sourceLabel": "Cambridge · Yoruba from Prehistory to the Present, Geography and Society",
       "source": "https://www.cambridge.org/core/books/yoruba-from-prehistory-to-the-present/geography-and-society/CC682B3D24A7A9648C018BABC1E2EDEA",
       "evidenceLabel": "Lapite Journal of Nigerian History · Historical appraisal of Igala–Nupe relations",
-      "evidenceSource": "https://ljnh.ibbu.edu.ng/article/the-myth-and-reality-a-historical-appraisal-of-the-master-servant-relationship-between-the-igala-and-the-nupe"
+      "evidenceSource": "https://ljnh.ibbu.edu.ng/article/the-myth-and-reality-a-historical-appraisal-of-the-master-servant-relationship-between-the-igala-and-the-nupe",
+      "relatedTimeline": [
+        {
+          "entry": "tsoede-idah-to-nupe",
+          "year": 1523
+        },
+        {
+          "entry": "benin-igala-war-1515",
+          "year": 1515
+        }
+      ],
+      "citations": [
+        {
+          "title": "Fon and Yoruba: the Niger Delta and the Cameroon (caption to plate 15.6)",
+          "author": "E. J. Alagoa",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1992,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=476",
+          "pages": "449",
+          "locator": "Plate caption in chapter 15 of UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+          "supports": "Benin’s war with the Ata of the Igala in 1515, with Portuguese help."
+        },
+        {
+          "title": "Fon and Yoruba: the Niger Delta and the Cameroon",
+          "author": "E. J. Alagoa",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1992,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=469",
+          "pages": "442, 444",
+          "locator": "Chapter 15 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+          "supports": "The Igala linking Yoruba developments to the Niger–Benue valley; royal bells in Igala royal burials."
+        },
+        {
+          "title": "The Hausa and their neighbours in the central Sudan",
+          "author": "M. Adamu",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1984,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=307",
+          "pages": "283",
+          "locator": "Chapter 11 in UNESCO General History of Africa, vol. IV: Africa from the Twelfth to the Sixteenth Century, ed. D. T. Niane",
+          "supports": "Peoples who claim Jukun descent or copied Jukun culture directly or through the Igala."
+        },
+        {
+          "title": "Upper and Lower Guinea",
+          "author": "J. D. Fage",
+          "publisher": "Cambridge University Press",
+          "year": 1977,
+          "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=515",
+          "pages": "502",
+          "locator": "Chapter 6 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+          "supports": "Idah next to the most north-easterly point of Benin power; Benin, Yoruba and Jukun influence; no meaningful chronology possible."
+        }
+      ]
     },
     {
       "id": "nupe-middle-niger",
@@ -89247,16 +90554,42 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         6
       ],
       "mapLabel": "Nupe kingdom on the Middle Niger",
-      "summary": "Nupe communities on both banks of the Niger controlled crossings that linked river commerce and overland routes. In Nupe royal traditions, Tsoede had ties to the court at Idah before consolidating authority in Nupeland. Accounts of tribute and separation show how political rivalry could coexist with exchange.",
-      "researchCaution": "Tsoede’s chronology and accounts of Igala authority are debated. The marker gives a regional reference for early Nupeland.",
+      "summary": "Nupe communities on both banks of the Niger controlled crossings that linked river commerce and overland routes. In Nupe royal traditions, Tsoede had ties to the court at Idah before consolidating authority in Nupeland. Accounts of tribute and separation show how political rivalry could coexist with exchange. Ryder reports the traditional synthesis that Tsoede was taken captive to Idah in 1493, fled in 1523 and became king of Nupe in 1531, bringing bronzes and smiths from Idah; Fage places the new Tsoede dynasty early in the sixteenth century and links it to Nupe’s military aggression towards the Yoruba, including the invasion of Ọ̀yọ́ around 1535.",
+      "researchCaution": "Tsoede’s chronology and accounts of Igala authority are debated. The marker gives a regional reference for early Nupeland. Tsoede is legendary and his dates are a later synthesis.",
       "sourceLabel": "Ahmadu Bello University · A History of the Nupe, c. 1068–1810",
       "source": "https://kubanni.abu.edu.ng/items/8c4e6f7c-38c8-44e6-8e72-df9f780154f3",
       "evidenceLabel": "Constanze Weise · Governance and Ritual Sovereignty at the Niger–Benue Confluence",
       "evidenceSource": "https://escholarship.org/uc/item/99c4w9qn",
       "relatedTimeline": [
         {
+          "entry": "tsoede-idah-to-nupe",
+          "year": 1531
+        },
+        {
           "entry": "kebbi-yawuri-nupe-campaigns",
           "year": 1545
+        }
+      ],
+      "citations": [
+        {
+          "title": "Upper and Lower Guinea",
+          "author": "J. D. Fage",
+          "publisher": "Cambridge University Press",
+          "year": 1977,
+          "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=515",
+          "pages": "502",
+          "locator": "Chapter 6 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+          "supports": "The Tsoede dynasty early in the sixteenth century, Nupe aggression and the invasion of Ọ̀yọ́ around 1535."
+        },
+        {
+          "title": "From the Volta to Cameroon",
+          "author": "A. F. C. Ryder",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1984,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=390",
+          "pages": "366",
+          "locator": "Chapter 14 in UNESCO General History of Africa, vol. IV: Africa from the Twelfth to the Sixteenth Century, ed. D. T. Niane",
+          "supports": "Tsoede’s traditional dates and the bronzes from Idah."
         }
       ]
     },
@@ -90626,12 +91959,30 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ],
       "region": "Ilé-Ifẹ̀, Osun State, Nigeria",
       "mapLabel": "Ilé-Ifẹ̀",
-      "summary": "Ilé-Ifẹ̀ grew into a major urban center. Archaeologists have found pavements made of potsherds set on edge, sometimes combined with small stones. These surfaces illuminate investment in built spaces alongside evidence for neighborhoods and specialized workshops.",
+      "summary": "Ilé-Ifẹ̀ grew into a major urban center. Archaeologists have found pavements made of potsherds set on edge, sometimes combined with small stones. These surfaces illuminate investment in built spaces alongside evidence for neighborhoods and specialized workshops. Andah writes that the Ifẹ̀ area is where Yoruba peoples first show clear evidence of ethnic identity, and that Ifẹ̀ is the earliest known Yoruba settlement, ruled by onis who exerted spiritual power over a wider area. Its naturalistic terracotta and brass sculptures, the quartz stools and the granite monoliths were made for the royal ancestor cult of the Ọọ̀ni. Related stone sculpture occurs within about 100 km of Ifẹ̀, as at Esie, Eshure and Aba Ipetu.",
       "researchCaution": "Excavated surfaces document particular parts of the city. Its medieval limits and settlement density remain subjects of research.",
       "sourceLabel": "Akinwumi Ogundiran · Classic Ilé-Ifẹ̀ and early Yorùbá urbanism",
       "source": "https://www.academia.edu/99974390/Classic_Il%C3%A9_If%C3%A8_A_Consideration_of_Scale_in_the_Archaeology_of_Early_Yor%C3%B9b%C3%A1_Urbanism_AD_1000_1400",
       "evidenceLabel": "Ifẹ̀–Sungbo Archaeological Project · Field report",
-      "evidenceSource": "https://www.ifas.org.za/research/wp-content/uploads/2019/01/Ife-Sungbo-Archaeological-Project-Summer-2015.pdf#page=8"
+      "evidenceSource": "https://www.ifas.org.za/research/wp-content/uploads/2019/01/Ife-Sungbo-Archaeological-Project-Summer-2015.pdf#page=8",
+      "relatedTimeline": [
+        {
+          "entry": "ife-kingdom",
+          "year": 1200
+        }
+      ],
+      "citations": [
+        {
+          "title": "The Guinean belt: the peoples between Mount Cameroon and the Ivory Coast",
+          "author": "B. W. Andah, in collaboration with J. Anquandah",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1988,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=530",
+          "pages": "508, 512",
+          "locator": "Chapter 17 in UNESCO General History of Africa, vol. III: Africa from the Seventh to the Eleventh Century, ed. M. El Fasi",
+          "supports": "Ifẹ̀ art made for the Ọọ̀ni’s royal ancestor cult; Ifẹ̀ as the earliest known Yoruba settlement ruled by onis with wider spiritual power; related stone sculpture within about 100 km."
+        }
+      ]
     },
     {
       "id": "oyo-ilorin-break",
@@ -90945,7 +92296,13 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "igbo-ukwu"
         ],
         "impact": "Lost-wax cast vessels and ornaments document sophisticated copper-alloy working. The large bead assemblages also point to long-distance exchange."
-      }
+      },
+      "relatedTimeline": [
+        {
+          "entry": "trade-takedda-copper-ife",
+          "year": 900
+        }
+      ]
     },
     {
       "id": "nri-ritual-center",
@@ -91056,8 +92413,8 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ],
       "region": "Benin City, Edo State, Nigeria",
       "mapLabel": "Ilé-Ifẹ̀ and Benin · royal lineage tradition",
-      "summary": "Edo royal histories trace the line of Benin obas beginning with Eweka I to the Yoruba court of Ilé-Ifẹ̀. In the tradition, Prince Oranmiyan came from Ifẹ̀ and fathered Eweka with a local woman. Eweka became oba, and later kings traced their royal line through him.",
-      "researchCaution": "Accounts vary on the dates and details. The tradition concerns dynastic ancestry. Benin remained an Edo court with its own institutions. The reported transfer of casting expertise through Igueghae is a separate tradition.",
+      "summary": "Edo royal histories trace the line of Benin obas beginning with Eweka I to the Yoruba court of Ilé-Ifẹ̀. In the tradition, Prince Oranmiyan came from Ifẹ̀ and fathered Eweka with a local woman. Eweka became oba, and later kings traced their royal line through him. Ryder writes that Benin and Yoruba traditions attribute the definitive establishment of the Benin kingdom to Oranyan, a prince of Ifẹ̀ said to have been sent around 1300 at the invitation of Benin chiefs, whose early rulers were limited by the hereditary chiefs called uzama. Alagoa records the custom by which a dead oba’s head was sent to Ifẹ̀ for burial and a brass commemorative head returned to Benin.",
+      "researchCaution": "Accounts vary on the dates and details. The tradition concerns dynastic ancestry. Benin remained an Edo court with its own institutions. The reported transfer of casting expertise through Igueghae is a separate tradition. Andah calls Oranmiyan probably a mythical personage; the date of about 1300 rests on king lists.",
       "sourceLabel": "Smithsonian National Museum of African Art · Benin Artifacts",
       "source": "https://www.si.edu/file/134902/download?token=tg9CIUo-",
       "evidenceLabel": "National Museums Scotland · The court arts and history of the Kingdom of Benin",
@@ -91070,11 +92427,46 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "edo"
         ],
         "impact": "Benin’s royal tradition connects its dynasty to Ile-Ife. The link concerns the court and kingship. Edo communities retained their own institutions."
-      }
+      },
+      "citations": [
+        {
+          "title": "The Guinean belt: the peoples between Mount Cameroon and the Ivory Coast",
+          "author": "B. W. Andah, in collaboration with J. Anquandah",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1988,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=536",
+          "pages": "514",
+          "locator": "Chapter 17 in UNESCO General History of Africa, vol. III: Africa from the Seventh to the Eleventh Century, ed. M. El Fasi",
+          "supports": "Oranmiyan probably a mythical personage; the Benin dynasty dated to about 1300."
+        },
+        {
+          "title": "Fon and Yoruba: the Niger Delta and the Cameroon",
+          "author": "E. J. Alagoa",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1992,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=468",
+          "pages": "441",
+          "locator": "Chapter 15 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+          "supports": "The custom of sending the oba’s head to Ifẹ̀ and receiving a brass head."
+        },
+        {
+          "title": "From the Volta to Cameroon",
+          "author": "A. F. C. Ryder",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1984,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=375",
+          "pages": "351",
+          "locator": "Chapter 14 in UNESCO General History of Africa, vol. IV: Africa from the Twelfth to the Sixteenth Century, ed. D. T. Niane",
+          "supports": "Oranyan sent from Ifẹ̀ around 1300 at the invitation of Benin chiefs; the uzama."
+        }
+      ]
     }
   ],
   "peopleMapConnections": {
     "migration": [
+      ["nupe","nupe-tsoede-from-idah","Idah → Nupe country · Tsoede’s flight and the founding of the Nupe kingdom, in tradition",["igala"]],
+      ["bono","bono-wenchi-dispersal","Ahwene Koko → Enchi, Sefwi, Akim Wenchi and Fante country · flight after the Asante invasion, about 1715",["asante","anyi"]],
+      ["bono","bono-techiman-exile-gyaman","Techiman → Bondoukou–Gyaman · exile after the war with Asante, about 1877–1896",["abron","asante"]],
       ["afro-jamaicans","afro-jamaica-transported-1760","Jamaica → British Honduras, Cuba and North America · rebels transported for life after 1760–1761, forced",[]],
       ["afro-brazilian-communities","afro-brazil-angola-crossings","Luanda → Brazil · captives shipped as “Angola”, 1576 to about 1730, forced",["mbundu","kongo-people","imbangala"]],
       ["afro-brazilian-communities","afro-brazil-bight-of-benin-crossings","Ouidah, Porto-Novo, Badagry and Lagos → Bahia · Nagô, Jeje, Hausa and Tapa captives, about 1800–1850, forced",["yoruba-oyo","ewe","hausa","nupe"]],
@@ -93136,6 +94528,11 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ["modern",1763,"berbice-enslaved-uprising-1763","Berbice uprising led by Coffij and Accarra"]
     ],
     "Political contacts": [
+      ["kingdoms",1515,"benin-igala-war-1515","Benin, with Portuguese help, at war with the Igala"],
+      ["kingdoms",1300,"ife-kingdom","Ilé-Ifẹ̀: small kingdom, wide spiritual authority"],
+      ["modern",1715,"asante-invades-ahwene-koko","Asante sacks Ahwene Koko, the Wenchi capital"],
+      ["modern",1740,"gyaman-asante-war-1740","Asante defeats Gyaman; Kofi Sono enthroned"],
+      ["modern",1951,"brong-kyempim-federation-1951","Bono states leave the Asante Confederation"],
       ["kingdoms",1172,"fatimid-black-troops-revolt","Black regiments and Nubians loot Aswan; Turan-Shah takes Ibrim"],
       ["kingdoms",1086,"almoravid-northern-campaigns","Almoravids cross to al-Andalus and win at al-Zallaqa"],
       ["kingdoms",1160,"almohad-conquest-campaigns","Almohads take al-Mahdiyya and unite the Maghrib"],
@@ -95633,6 +97030,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ]
     ],
     "Trade": [
+      ["kingdoms",1000,"trade-takedda-copper-ife","Saharan copper reaches Ifẹ̀ and the Lower Niger"],
       ["modern",1614,"boina-anjouan-slave-trade","Anjouan full of Malagasy captives bound for Arabia"],
       ["modern",1850,"kilwa-lake-nyasa-slave-trade","Kilwa Kivinje the leading slave and ivory port south of Zanzibar"],
       ["modern",1680,"kasanje-luanda-slave-trade","Lunda slaves reach Luanda through Kasanje"],
@@ -96625,6 +98023,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ]
     ],
     "Demographic change": [
+      ["modern",1877,"techiman-exile-gyaman-1877","Techiman-Bono go into exile in Gyaman"],
       ["modern",1807,"bight-of-benin-bahia-forced-crossings","Captives from the Bight of Benin dominate arrivals in Bahia"],
       ["modern",1835,"bahia-africans-leave-for-africa-1835","Africans deported from Bahia or leave for Africa"],
       ["modern",1750,"captives-to-south-carolina","Captives from several African coasts reach Charleston and Georgia"],
@@ -122728,6 +124127,18 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ],
       "languageFamily": "kwa",
       "languageGroup": "tano",
+      "context": [
+        {
+          "profile": "anyi",
+          "label": "The Anyi of Bona",
+          "text": "Around 1720 the Abron defeated the Anyi of Bona, who became their vassals; in 1748–1749 Kofi Sono also brought the Anyi of Bini under his rule (Terray)."
+        },
+        {
+          "profile": "bono",
+          "label": "Techiman-Bono refugees",
+          "text": "The Techiman-Bono took refuge in Gyaman from about 1877 to 1896 (Warren 1975)."
+        }
+      ],
       "chapters": [
         {
           "id": "wassoulou-gyaman-bondoukou",
@@ -122786,6 +124197,69 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
             7.68
           ],
           "migrationTentative": true
+        },
+        {
+          "id": "abron-bona-war",
+          "date": "Around 1720 CE",
+          "label": "War with the Anyi of Bona",
+          "place": "Southern Gyaman, north-eastern Côte d’Ivoire · regional reference",
+          "center": [
+            -3,
+            7.85
+          ],
+          "mapLabel": "Abron–Bona war",
+          "summary": "Under Tan Date the Abron defeated the Anyi of Bona, killed their chief Angwa Bile and made them vassals, overseen by the new Ankobia stool.",
+          "note": "Terray, from Abron tradition.",
+          "sources": [
+            [
+              "Emmanuel Terray · Event, structure and history: the formation of the Abron kingdom of Gyaman",
+              "https://search.worldcat.org/search?q=Terray+%22formation+of+the+Abron+kingdom+of+Gyaman%22"
+            ]
+          ],
+          "atlasEntry": "abron-bona-war-1720",
+          "atlasYear": 1720
+        },
+        {
+          "id": "abron-asante-war-1740",
+          "date": "About 1740–1749 CE",
+          "label": "Defeat by Asante and reconquest",
+          "place": "Gyaman (Abron) kingdom around Bondoukou, Côte d’Ivoire and Ghana",
+          "center": [
+            -2.8,
+            8.04
+          ],
+          "mapLabel": "Gyaman–Asante war 1740",
+          "summary": "Asante defeated Gyaman around 1740; Kofi Sono, enthroned with Opoku Ware’s consent, formalised the alternation between the Yakase and Zanzan segments and reconquered Gyaman in 1748–1749.",
+          "note": "Terray, from Abron tradition.",
+          "sources": [
+            [
+              "Emmanuel Terray · Event, structure and history: the formation of the Abron kingdom of Gyaman",
+              "https://search.worldcat.org/search?q=Terray+%22formation+of+the+Abron+kingdom+of+Gyaman%22"
+            ]
+          ],
+          "atlasEntry": "gyaman-asante-war-1740",
+          "atlasYear": 1740
+        },
+        {
+          "id": "abron-techiman-exiles",
+          "date": "About 1877–1896 CE",
+          "label": "Techiman exiles in Gyaman",
+          "place": "From Techiman to the Bondoukou–Gyaman kingdom and back · path schematic",
+          "center": [
+            -2.35,
+            7.8
+          ],
+          "mapLabel": "Techiman → Gyaman exile",
+          "summary": "The Techiman-Bono took refuge in the Bondoukou–Gyaman kingdom for about twenty years after their war with Asante about 1877.",
+          "note": "Warren 1975.",
+          "sources": [
+            [
+              "Dennis M. Warren · The Techiman-Bono of Ghana (1975)",
+              "https://search.worldcat.org/search?q=The+Techiman-Bono+of+Ghana+Warren"
+            ]
+          ],
+          "atlasEntry": "techiman-exile-gyaman-1877",
+          "atlasYear": 1877
         },
         {
           "id": "gyaman-abron",
@@ -130986,6 +132460,27 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "atlasEntry": "anyi-kingdoms-formation",
           "atlasYear": 1700,
           "atlasEra": "modern"
+        },
+        {
+          "id": "anyi-bona-abron-war",
+          "date": "Around 1720 CE",
+          "label": "The Anyi of Bona and the Abron",
+          "place": "Southern Gyaman, north-eastern Côte d’Ivoire · regional reference",
+          "center": [
+            -3,
+            7.85
+          ],
+          "mapLabel": "Abron–Bona war",
+          "summary": "Anyi immigrants from Bona, moving north, fought the Abron around 1720; their chief Angwa Bile was killed and the Bona became Abron vassals.",
+          "note": "Terray, from Abron tradition.",
+          "sources": [
+            [
+              "Emmanuel Terray · Event, structure and history: the formation of the Abron kingdom of Gyaman",
+              "https://search.worldcat.org/search?q=Terray+%22formation+of+the+Abron+kingdom+of+Gyaman%22"
+            ]
+          ],
+          "atlasEntry": "abron-bona-war-1720",
+          "atlasYear": 1720
         },
         {
           "id": "sanwi-assinie-coast",
@@ -143952,6 +145447,31 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "atlasEntry": "owo-yoruba-kingdom",
           "atlasEra": "kingdoms",
           "atlasYear": 1425
+        },
+        {
+          "id": "owo-benin-tributary",
+          "date": "From the later fifteenth century CE",
+          "label": "Tributary to Benin",
+          "place": "Owo, Ondo State, Nigeria",
+          "center": [
+            5.59,
+            7.2
+          ],
+          "mapLabel": "Owo",
+          "summary": "Benin tradition says Ewuare conquered Ọ̀wọ̀ and Akure; Ọ̀wọ̀ kept its own kings but became tributary to Benin, and its court art shared features with both Ifẹ̀ and Benin.",
+          "note": "Ryder and Alagoa; the conquest date is approximate.",
+          "sources": [
+            [
+              "A. F. C. Ryder · UNESCO General History of Africa IV (1984), p. 353",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=377"
+            ],
+            [
+              "E. J. Alagoa · UNESCO General History of Africa V (1992), pp. 442, 444",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=469"
+            ]
+          ],
+          "atlasEntry": "owo-yoruba-kingdom",
+          "atlasYear": 1480
         },
         {
           "id": "trade-ijebu-owo-benin",
@@ -164548,6 +166068,35 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "tradeExchange": true
         },
         {
+          "id": "ife-takedda-copper",
+          "date": "About the ninth to fifteenth centuries CE",
+          "label": "Copper from the Sahara",
+          "place": "From Takedda and other Saharan sources to Ilé-Ifẹ̀, Benin and Igbo-Ukwu · path schematic",
+          "center": [
+            4.56,
+            7.49
+          ],
+          "mapLabel": "Takedda copper → Ifẹ̀",
+          "summary": "Ifẹ̀’s casters worked with scarce imported copper and leaded bronze, probably from Takedda in the Aïr, and with imported as well as locally made beads; regular copper supplies came only with sea trade to Benin after about 1485.",
+          "note": "Ryder, Andah (citing Shaw) and Fage; the Takedda source is inferred.",
+          "sources": [
+            [
+              "A. F. C. Ryder · UNESCO General History of Africa IV (1984), pp. 346–351",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=370"
+            ],
+            [
+              "B. W. Andah · UNESCO General History of Africa III (1988), pp. 512, 522",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=534"
+            ],
+            [
+              "J. D. Fage · Cambridge History of Africa 3 (1977), p. 476",
+              "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=489"
+            ]
+          ],
+          "atlasEntry": "trade-takedda-copper-ife",
+          "atlasYear": 1000
+        },
+        {
           "id": "classic-ife-city",
           "date": "c. 1000–1400 CE",
           "label": "The growth of medieval Ilé-Ifẹ̀",
@@ -164571,6 +166120,35 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           ],
           "atlasEntry": "classic-ife-city",
           "atlasYear": 1200
+        },
+        {
+          "id": "ife-political-and-spiritual-reach",
+          "date": "About 1000–1600 CE",
+          "label": "A small kingdom with wide spiritual authority",
+          "place": "Ilé-Ifẹ̀ and its immediate surroundings, south-western Nigeria · no boundary documented",
+          "center": [
+            4.56,
+            7.49
+          ],
+          "mapLabel": "Ilé-Ifẹ̀ kingdom",
+          "summary": "Ifẹ̀ ruled only a small area, but its onis held spiritual authority across Yoruba country: rulers claimed crowns and descent from Ifẹ̀, and Benin sent its kings’ heads there for burial.",
+          "note": "Ryder, Andah and Alagoa; origin claims were also made for prestige.",
+          "sources": [
+            [
+              "A. F. C. Ryder · UNESCO General History of Africa IV (1984), pp. 346–351",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=370"
+            ],
+            [
+              "B. W. Andah · UNESCO General History of Africa III (1988), pp. 512, 522",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=534"
+            ],
+            [
+              "E. J. Alagoa · UNESCO General History of Africa V (1992), pp. 440–441",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=467"
+            ]
+          ],
+          "atlasEntry": "ife-kingdom",
+          "atlasYear": 1300
         },
         {
           "id": "trade-ife-bura-glass",
@@ -171919,6 +173497,52 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "connectionDirection": "forward"
         },
         {
+          "id": "edo-igala-war-1515",
+          "date": "About 1515 CE",
+          "label": "War with the Igala",
+          "place": "Between Benin and Idah, on and west of the Lower Niger · regional reference",
+          "center": [
+            6.3,
+            6.75
+          ],
+          "mapLabel": "Benin–Igala war",
+          "summary": "Esigie led Benin against the Igala kingdom of Idah around 1515, with Portuguese soldiers in support.",
+          "note": "Plate caption in UNESCO V.",
+          "sources": [
+            [
+              "E. J. Alagoa · UNESCO General History of Africa V (1992), p. 449 (plate caption)",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=476"
+            ]
+          ],
+          "atlasEntry": "benin-igala-war-1515",
+          "atlasYear": 1515
+        },
+        {
+          "id": "edo-ife-spiritual-ties",
+          "date": "About 1300–1600 CE",
+          "label": "Ritual ties to Ifẹ̀",
+          "place": "Ilé-Ifẹ̀ and its immediate surroundings, south-western Nigeria · no boundary documented",
+          "center": [
+            4.56,
+            7.49
+          ],
+          "mapLabel": "Ilé-Ifẹ̀ kingdom",
+          "summary": "Benin tradition traces its dynasty to Oranyan of Ifẹ̀; a dead oba’s head was sent to Ifẹ̀ for burial and a brass head returned to Benin.",
+          "note": "Alagoa and Ryder, from tradition.",
+          "sources": [
+            [
+              "A. F. C. Ryder · UNESCO General History of Africa IV (1984), pp. 346–351",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=370"
+            ],
+            [
+              "E. J. Alagoa · UNESCO General History of Africa V (1992), pp. 440–441",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=467"
+            ]
+          ],
+          "atlasEntry": "ife-kingdom",
+          "atlasYear": 1300
+        },
+        {
           "id": "benin",
           "label": "Benin (Edo Kingdom)",
           "date": "c. 1200–1897 CE",
@@ -176325,6 +177949,27 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "intro": "Bono communities and their place in the Akan world.",
       "chapters": [
         {
+          "id": "bono-wenchi-bonoso",
+          "date": "About 620–1065 CE (radiocarbon)",
+          "label": "Bonoso and the Wenchi origin",
+          "place": "Bonoso, near the source of the Ayasu stream, about 14 km south of Wenchi, Bono Region, Ghana · approximate",
+          "center": [
+            -2.1,
+            7.61
+          ],
+          "mapLabel": "Bonoso (Wenchi)",
+          "summary": "Wenchi traditions place their ancestors’ emergence at a hole at Bonoso, south of Wenchi; excavation there yielded radiocarbon dates of AD 710 ± 90 and AD 980 ± 85 and pottery like that of later Ahwene Koko.",
+          "note": "Boachie-Ansah 1986; two uncalibrated dates, possibly contaminated.",
+          "sources": [
+            [
+              "J. Boachie-Ansah · An Archaeological Contribution to the History of Wenchi (1986)",
+              "https://search.worldcat.org/search?q=An+Archaeological+Contribution+to+the+History+of+Wenchi"
+            ]
+          ],
+          "atlasEntry": "wenchi-bonoso-early-settlement",
+          "atlasYear": 900
+        },
+        {
           "id": "bono-begho-early-exchange",
           "date": "12th–13th centuries CE · early evidence",
           "label": "Bono and Begho · early regional exchange",
@@ -176511,6 +178156,27 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "note": "These traditions concern particular communities and families. The evidence leaves town founding dates and the extent of religious adoption among Bono and other Akan populations uncertain."
         },
         {
+          "id": "bono-ahwene-koko",
+          "date": "About 1505–1715 CE",
+          "label": "Ahwene Koko, the Wenchi capital",
+          "place": "Ahwene, about 35 km south-south-west of Wenchi, Bono Region, Ghana · approximate",
+          "center": [
+            -2.23,
+            7.44
+          ],
+          "mapLabel": "Ahwene Koko",
+          "summary": "The Wenchi capital at Ahwene Koko, dated by radiocarbon and tobacco pipes to the sixteenth and seventeenth centuries, traded gold and kola and held Begho Ware from the Begho area.",
+          "note": "Boachie-Ansah 1986; one radiocarbon date.",
+          "sources": [
+            [
+              "J. Boachie-Ansah · An Archaeological Contribution to the History of Wenchi (1986)",
+              "https://search.worldcat.org/search?q=An+Archaeological+Contribution+to+the+History+of+Wenchi"
+            ]
+          ],
+          "atlasEntry": "ahwene-koko-wenchi-capital",
+          "atlasYear": 1600
+        },
+        {
           "id": "begho-textile-exchange",
           "date": "17th century–c. 1700 CE · production and trade evidence",
           "label": "Begho · Bono–Juula textile exchange",
@@ -176543,6 +178209,53 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
                 6.69
               ]
             }
+          ]
+        },
+        {
+          "id": "bono-ahwene-koko-falls",
+          "date": "Shortly before 1715 CE",
+          "label": "Asante takes Ahwene Koko",
+          "place": "Ahwene Koko, Wenchi area, Bono Region, Ghana",
+          "center": [
+            -2.23,
+            7.44
+          ],
+          "mapLabel": "Fall of Ahwene Koko",
+          "summary": "In the reign of Osei Tutu, Asante surprised and sacked Ahwene Koko, carried the Queen-mother Afoa Dankoto to Kumasi and made Wenchi a tributary state.",
+          "note": "Wenchi oral tradition, as recorded by Boachie-Ansah.",
+          "sources": [
+            [
+              "J. Boachie-Ansah · An Archaeological Contribution to the History of Wenchi (1986)",
+              "https://search.worldcat.org/search?q=An+Archaeological+Contribution+to+the+History+of+Wenchi"
+            ]
+          ],
+          "atlasEntry": "asante-invades-ahwene-koko",
+          "atlasYear": 1715
+        },
+        {
+          "id": "bono-wenchi-dispersal",
+          "date": "After about 1715 CE",
+          "label": "Flight from Ahwene Koko",
+          "place": "From Ahwene Koko to Enchi, Sefwi Anwiaso, Dadieso, Nkroful, Akim Wenchi, Fante country and nearby sites · paths schematic",
+          "center": [
+            -2.23,
+            7.44
+          ],
+          "mapLabel": "Ahwene Koko → south-west",
+          "summary": "Survivors fled south-west to Enchi, Sefwi Anwiaso, Dadieso and Nkroful, and to Akim Wenchi and Fante country; those who stayed founded Drobo Nkwanta, Kyenantwo and Kanianko.",
+          "note": "Oral tradition; numbers unknown.",
+          "sources": [
+            [
+              "J. Boachie-Ansah · An Archaeological Contribution to the History of Wenchi (1986)",
+              "https://search.worldcat.org/search?q=An+Archaeological+Contribution+to+the+History+of+Wenchi"
+            ]
+          ],
+          "atlasEntry": "wenchi-dispersal-after-ahwene-koko",
+          "atlasYear": 1715,
+          "destination": "Enchi, Sefwi and other places named in tradition",
+          "destinationCenter": [
+            -2.82,
+            5.82
           ]
         },
         {
@@ -176686,6 +178399,53 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
             7.59
           ],
           "migrationTentative": true
+        },
+        {
+          "id": "bono-techiman-exile-gyaman",
+          "date": "About 1877–1896 CE",
+          "label": "Exile in Gyaman",
+          "place": "From Techiman to the Bondoukou–Gyaman kingdom and back · path schematic",
+          "center": [
+            -1.94,
+            7.59
+          ],
+          "mapLabel": "Techiman → Gyaman exile",
+          "summary": "After defeat by Asante about 1877, the Techiman-Bono spent some twenty years in exile in the Bondoukou–Gyaman kingdom, returning in 1896.",
+          "note": "Warren 1975, from Techiman oral history.",
+          "sources": [
+            [
+              "Dennis M. Warren · The Techiman-Bono of Ghana (1975)",
+              "https://search.worldcat.org/search?q=The+Techiman-Bono+of+Ghana+Warren"
+            ]
+          ],
+          "atlasEntry": "techiman-exile-gyaman-1877",
+          "atlasYear": 1877,
+          "destination": "Bondoukou–Gyaman (Abron kingdom)",
+          "destinationCenter": [
+            -2.8,
+            8.04
+          ]
+        },
+        {
+          "id": "bono-brong-kyempim-1951",
+          "date": "1951–1960 CE",
+          "label": "The Brong-Kyempim Federation",
+          "place": "Techiman and other Bono states, later the Brong-Ahafo Region, Ghana",
+          "center": [
+            -2.33,
+            7.34
+          ],
+          "mapLabel": "Brong-Kyempim Federation",
+          "summary": "Techiman led Bono states out of the Asante Confederation in 1951; the federation grew into Brong-Ahafo, made a region of Ghana in 1960.",
+          "note": "Warren 1975.",
+          "sources": [
+            [
+              "Dennis M. Warren · The Techiman-Bono of Ghana (1975)",
+              "https://search.worldcat.org/search?q=The+Techiman-Bono+of+Ghana+Warren"
+            ]
+          ],
+          "atlasEntry": "brong-kyempim-federation-1951",
+          "atlasYear": 1951
         }
       ],
       "languageFamily": "kwa",
@@ -176713,6 +178473,11 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         7.59
       ],
       "context": [
+        {
+          "profile": "abron",
+          "label": "Exile in Gyaman",
+          "text": "Warren notes that close relations have always existed between the Bono and the Abron; after defeat by Asante about 1877, the Techiman-Bono lived some twenty years in exile in the Bondoukou–Gyaman kingdom."
+        },
         {
           "profile": "fante",
           "label": "Bono and the Fante southward traditions",
@@ -177619,6 +179384,27 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "atlasEra": "modern"
         },
         {
+          "id": "asante-ahwene-koko",
+          "date": "Shortly before 1715 CE",
+          "label": "Ahwene Koko",
+          "place": "Ahwene Koko, Wenchi area, Bono Region, Ghana",
+          "center": [
+            -2.23,
+            7.44
+          ],
+          "mapLabel": "Fall of Ahwene Koko",
+          "summary": "Asante under Osei Tutu sacked Ahwene Koko, the Wenchi capital, and made Wenchi tributary.",
+          "note": "Wenchi tradition, recorded by Boachie-Ansah.",
+          "sources": [
+            [
+              "J. Boachie-Ansah · An Archaeological Contribution to the History of Wenchi (1986)",
+              "https://search.worldcat.org/search?q=An+Archaeological+Contribution+to+the+History+of+Wenchi"
+            ]
+          ],
+          "atlasEntry": "asante-invades-ahwene-koko",
+          "atlasYear": 1715
+        },
+        {
           "id": "sanwi-kingdom-founding",
           "date": "After the Asante attack of 1715",
           "label": "Asante attacks Aowin; Sanwi is founded",
@@ -177691,6 +179477,27 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "atlasEra": "modern",
           "atlasYear": 1723,
           "note": "Traditions describe several destinations, and individual households’ routes and dates are uncertain."
+        },
+        {
+          "id": "asante-gyaman-1740",
+          "date": "About 1740 CE",
+          "label": "Gyaman brought under Asante",
+          "place": "Gyaman (Abron) kingdom around Bondoukou, Côte d’Ivoire and Ghana",
+          "center": [
+            -2.8,
+            8.04
+          ],
+          "mapLabel": "Gyaman–Asante war 1740",
+          "summary": "Asante defeated the Abron kingdom of Gyaman around 1740, and Opoku Ware presided over the enthronement of Kofi Sono.",
+          "note": "Terray, from Abron tradition.",
+          "sources": [
+            [
+              "Emmanuel Terray · Event, structure and history: the formation of the Abron kingdom of Gyaman",
+              "https://search.worldcat.org/search?q=Terray+%22formation+of+the+Abron+kingdom+of+Gyaman%22"
+            ]
+          ],
+          "atlasEntry": "gyaman-asante-war-1740",
+          "atlasYear": 1740
         },
         {
           "id": "bono-artisans-forced-to-kumasi",
@@ -179395,6 +181202,62 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           ]
         },
         {
+          "id": "igala-benin-war-1515",
+          "date": "About 1515 CE",
+          "label": "War with Benin",
+          "place": "Between Benin and Idah, on and west of the Lower Niger · regional reference",
+          "center": [
+            6.3,
+            6.75
+          ],
+          "mapLabel": "Benin–Igala war",
+          "summary": "Oba Esigie of Benin fought the Ata of the Igala around 1515, with Portuguese military help; Idah lay next to the north-eastern limit of Benin power.",
+          "note": "A plate caption in UNESCO V and Fage; no Igala account consulted.",
+          "sources": [
+            [
+              "E. J. Alagoa · UNESCO General History of Africa V (1992), p. 449 (plate caption)",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=476"
+            ],
+            [
+              "J. D. Fage · Cambridge History of Africa 3 (1977), p. 502",
+              "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=515"
+            ]
+          ],
+          "atlasEntry": "benin-igala-war-1515",
+          "atlasYear": 1515
+        },
+        {
+          "id": "igala-tsoede-departure",
+          "date": "Traditional dates 1493–1531 CE",
+          "label": "Tsoede leaves Idah",
+          "place": "From Idah on the Niger upstream to Nupe country, with the bronzes later kept at Tada and Jebba · path schematic",
+          "center": [
+            6.74,
+            7.11
+          ],
+          "mapLabel": "Tsoede: Idah → Nupe",
+          "summary": "Nupe tradition says Tsoede, a captive at the Igala court, fled Idah with bronzes and smiths and founded the Nupe kingdom; before him the Nupe chiefs are said to have paid tribute to the atta of Igala.",
+          "note": "Legendary; the dates are a later synthesis.",
+          "sources": [
+            [
+              "A. F. C. Ryder · UNESCO General History of Africa IV (1984), p. 366",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=390"
+            ],
+            [
+              "J. D. Fage · Cambridge History of Africa 3 (1977), p. 502",
+              "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=515"
+            ]
+          ],
+          "atlasEntry": "tsoede-idah-to-nupe",
+          "atlasYear": 1523,
+          "destination": "Nupe country (Tada and Jebba, approximate)",
+          "destinationCenter": [
+            5.05,
+            9.1
+          ],
+          "migrationTentative": true
+        },
+        {
           "id": "igala-lower-niger-trade",
           "date": "19th century CE · documented river commerce",
           "label": "Igala · Idah and Lower Niger trade",
@@ -179671,6 +181534,37 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
             ]
           ],
           "retainPresence": "center"
+        },
+        {
+          "id": "nupe-tsoede-from-idah",
+          "date": "Traditional dates 1493–1531 CE",
+          "label": "Tsoede comes from Idah",
+          "place": "From Idah on the Niger upstream to Nupe country, with the bronzes later kept at Tada and Jebba · path schematic",
+          "center": [
+            6.74,
+            7.11
+          ],
+          "mapLabel": "Tsoede: Idah → Nupe",
+          "summary": "Tradition says Tsoede, after years as a captive at Idah, founded the Nupe kingdom in 1531 and brought the bronzes now kept at Tada and Jebba.",
+          "note": "Legendary; dates are a later synthesis.",
+          "sources": [
+            [
+              "A. F. C. Ryder · UNESCO General History of Africa IV (1984), p. 366",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=390"
+            ],
+            [
+              "J. D. Fage · Cambridge History of Africa 3 (1977), p. 502",
+              "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=515"
+            ]
+          ],
+          "atlasEntry": "tsoede-idah-to-nupe",
+          "atlasYear": 1531,
+          "destination": "Nupe country (Tada and Jebba, approximate)",
+          "destinationCenter": [
+            5.05,
+            9.1
+          ],
+          "migrationTentative": true
         },
         {
           "id": "trade-katsina-nupe-oyo",
@@ -180175,6 +182069,27 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
               "https://www.repository.cam.ac.uk/items/c703a200-659d-4d13-ae25-d6c114564b73"
             ]
           ]
+        },
+        {
+          "id": "igbo-ukwu-saharan-copper",
+          "date": "About the ninth century CE onward",
+          "label": "Saharan copper",
+          "place": "From Takedda and other Saharan sources to Ilé-Ifẹ̀, Benin and Igbo-Ukwu · path schematic",
+          "center": [
+            4.56,
+            7.49
+          ],
+          "mapLabel": "Takedda copper → Ifẹ̀",
+          "summary": "Ryder considers it almost certain that copper from Takedda reached Igbo-Ukwu, as well as Ifẹ̀ and Benin, by the ninth or tenth century.",
+          "note": "Inferred source; no documented route.",
+          "sources": [
+            [
+              "A. F. C. Ryder · UNESCO General History of Africa IV (1984), pp. 346–351",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=370"
+            ]
+          ],
+          "atlasEntry": "trade-takedda-copper-ife",
+          "atlasYear": 900
         }
       ],
       "regions": [
@@ -186203,7 +188118,7 @@ function drawLegend(active) {
     legend.append(corridor);
   }
   if (migrations.length) appendMigrationKinds(legend,eraOverview ? 'Migration routes from different dates in this era' : 'Migration routes (schematic)',
-    migrations.map(entry=>entry.migration.forced));
+    migrations.map(entry=>entry.migration.forced),migrations.map(entry=>entry.migration.estimate));
   if (migrations.some(entry=>entry.migration.tentative)) legend.append(make('small','Dotted arrow: proposed movement'));
   const routes = visibleTradeRoutes(active);
   if (routes.length) {
@@ -186778,6 +188693,7 @@ function showRecord(entry, year = currentYear()) {
   record.append(make('h3',entry.name),make('p',date,'muted'),make('p',entry.region));
   if (entry.summary) record.append(make('p',entry.summary));
   if (entry.researchCaution) record.append(make('p',entry.researchCaution,'muted'));
+  appendMigrationEstimate(record,entry);
   appendArchaeologicalChronology(record,entry.chronology);
   appendEventJourneys(record,entry,year);
   appendMilestoneImpact(record,entry.peopleMilestone);
@@ -187592,6 +189508,7 @@ function openPeopleChapter(index, fullRecord = false) {
         record.replaceChildren(make("h3",chapter.label),make("p",chapter.date,"muted"));
         if (chapter.place) record.append(make("p",chapter.place));
         if (chapter.summary) record.append(make("p",chapter.summary));
+        appendMigrationEstimate(record,chapter.atlasEntry);
         if (chapter.note) record.append(make("p",chapter.note,"muted"));
         appendCitations(record,chapter.sources || []);
       }});
@@ -187779,6 +189696,7 @@ function renderProfile() {
     red.prepend(make('i','','trade-legend migration-key forced'));
     legend.append(red);
   }
+  if (chapter.destinationCenter && !connection) appendMigrationVolumeKey(legend,[migrationEstimate(chapter.atlasEntry)]);
   if (connection) {
     const key = make('small',chapter.raidConnection ? 'Red · slave raiding (schematic)' : chapter.languageContact ? 'Language contact · shared words or ritual languages, not descent'
       : chapter.destinationCenter ? 'Schematic relationship' : 'Ancestry or integration evidence near ' + chapter.mapLabel);
@@ -187809,6 +189727,7 @@ function renderProfile() {
   appendProfileOverviewEvents(overview,profile);
   const currentEntry = entries.find(item => item.id === (chapter.atlasEntry || profile.polity));
   timeline.append(make('h4',chapter.label),make('p',chapter.place,'muted'),make('p',chapter.summary));
+  appendMigrationEstimate(timeline,chapter.atlasEntry);
   const chapterPicker = make('select','','profile-chapter-picker');
   chapterPicker.setAttribute('aria-label','Timeline chapter');
   profile.chapters.forEach((item,i)=>{
@@ -188570,7 +190489,7 @@ function drawDateComparisonLegend(legend) {
     legend.append(trade);
   }
   if (byId('compare-layer-migration').checked) {
-    if (layers.migration.length) appendMigrationKinds(legend,'Migration routes from the compared records (schematic)',layers.migration.map(entry=>entry.migration.forced));
+    if (layers.migration.length) appendMigrationKinds(legend,'Migration routes from the compared records (schematic)',layers.migration.map(entry=>entry.migration.forced),layers.migration.map(entry=>entry.migration.estimate));
     else legend.append(make('small','No migration routes in the compared records'));
     if (layers.migration.some(entry=>entry.migration.tentative)) legend.append(make('small','Dotted arrow: proposed movement'));
   }
@@ -188987,12 +190906,15 @@ function drawForcedMigrationLayers(markers, routes, labelledId) {
 }
 
 // Forced migrations (enslavement, deportation, forced exile) are drawn in red; other movements stay purple.
-function drawMigrationArrow(markers, from, to, label, tentative, open, waypoints = [], waypointLabels = [], forced = false) {
+function drawMigrationArrow(markers, from, to, label, tentative, open, waypoints = [], waypointLabels = [], forced = false, estimate) {
   const points = [from,...waypoints.map(center=>mapPoint(...center)),to];
   if (points.some(point=>!point)) return;
-  const action = mapRouteAction(markers,forced ? label + ' (forced migration)' : label,open);
-  const style = 'migration-link outlined-route' + (tentative ? ' migration-tentative' : '') + (forced ? ' migration-forced' : '');
-  const attributes = {class:style,'marker-end':forced ? 'url(#migration-arrow-forced)' : 'url(#migration-arrow)','aria-hidden':'true'};
+  const band = migrationVolumeBand(estimate);
+  const shown = (forced ? label + ' (forced migration)' : label) + (estimate ? ' · estimated ' + migrationEstimateAmount(estimate) + ' people, ' + estimate.years : '');
+  const action = mapRouteAction(markers,shown,open);
+  const style = 'migration-link outlined-route' + (tentative ? ' migration-tentative' : '') + (forced ? ' migration-forced' : '') + (band ? ' migration-volume-' + band : '');
+  const marker = (forced ? 'migration-arrow-forced' : 'migration-arrow') + (band ? '-v' + band : '');
+  const attributes = {class:style,'marker-end':'url(#' + marker + ')','aria-hidden':'true'};
   const stroke = waypoints.length
     ? svg('polyline',{...attributes,points:points.map(point=>point.join(',')).join(' '),fill:'none'})
     : svg('line',{...attributes,x1:from[0],y1:from[1],x2:to[0],y2:to[1]});
@@ -189007,7 +190929,41 @@ function drawMigrationArrow(markers, from, to, label, tentative, open, waypoints
   }
 }
 
-function appendMigrationKinds(legend, heading, forcedFlags) {
+// Published estimates of the number of people moved on a migration, stored as migration.estimate on the record.
+// Figures are shown only where a consulted source gives one; a route without an estimate is not a small route.
+function migrationEstimate(entryOrId) {
+  const entry = typeof entryOrId==='string' ? entries.find(item=>item.id===entryOrId) : entryOrId;
+  return entry?.migration?.estimate;
+}
+
+function migrationVolumeBand(estimate) {
+  if (!estimate) return 0;
+  const count = estimate.high ?? estimate.low;
+  return count>=500000 ? 4 : count>=100000 ? 3 : count>=10000 ? 2 : 1;
+}
+
+function migrationEstimateAmount(estimate) {
+  const format = value=>value.toLocaleString('en-US');
+  if (estimate.low!=null && estimate.high!=null && estimate.low!==estimate.high) return format(estimate.low)+'–'+format(estimate.high);
+  return (estimate.qualifier ? estimate.qualifier+' ' : '')+format(estimate.high ?? estimate.low);
+}
+
+function migrationEstimateText(estimate) {
+  const pages = estimate.pages ? ', p'+(/[–,]/.test(estimate.pages) ? 'p' : '')+'. '+estimate.pages : '';
+  return 'Estimated people moved · '+migrationEstimateAmount(estimate)+' '+estimate.measure+', '+estimate.years+' ('+estimate.source+pages+'). This is a scholarly estimate, not an exact count.'+(estimate.note ? ' '+estimate.note : '');
+}
+
+function appendMigrationEstimate(container, entryOrId) {
+  const estimate = migrationEstimate(entryOrId);
+  if (estimate) container.append(make('p',migrationEstimateText(estimate),'migration-estimate'));
+}
+
+function appendMigrationVolumeKey(legend, estimates) {
+  if (!estimates.some(Boolean)) return;
+  legend.append(make('small','Line thickness · published estimate of people moved, in bands: under 10,000 · 10,000–99,999 · 100,000–499,999 · 500,000 or more. Routes without an estimate keep the standard line, which does not mean few people moved.'));
+}
+
+function appendMigrationKinds(legend, heading, forcedFlags, estimates = []) {
   legend.append(make('small',heading));
   if (forcedFlags.some(Boolean)) {
     const red = make('small','Red · forced migration (enslavement, deportation or forced exile)');
@@ -189019,13 +190975,14 @@ function appendMigrationKinds(legend, heading, forcedFlags) {
     other.prepend(make('i','','trade-legend migration-key'));
     legend.append(other);
   }
+  appendMigrationVolumeKey(legend,estimates);
 }
 
 function drawTimelineMigration(markers, entry, showLabels = true, visibleMarker = false, movement = entry.migration) {
   const from = mapPoint(...movement.originCenter);
   const to = mapPoint(...movement.destinationCenter);
   if (from && to) {
-    drawMigrationArrow(markers,from,to,movement.label || entry.name,movement.tentative,()=>selectEntry(entry.id),movement.waypoints,showLabels ? movement.waypointLabels : undefined,movement.forced);
+    drawMigrationArrow(markers,from,to,movement.label || entry.name,movement.tentative,()=>selectEntry(entry.id),movement.waypoints,showLabels ? movement.waypointLabels : undefined,movement.forced,movement.estimate);
   }
   if (!showLabels) return;
   const separateLabels = Boolean(visiblePoliticalSnapshot()) && from && to;
@@ -190004,6 +191961,25 @@ const phasedInfluence = [
     sources:[oyoExtent],areaNote:'The wider phase includes provincial and tributary reach toward the southwest. Local autonomy varied. The outline contracts as the old imperial system fragments.'},
   // Batch 1 (Bight of Benin and Niger–Benue): stages follow dated statements in the cited chapters.
   // Paired stages mark abrupt changes so the drawing does not imply a gradual shift the sources do not describe.
+  // Batch 17: Ilé-Ifẹ̀. Small schematic core only; spiritual authority is described in areaNote, not drawn.
+  {recordId:'ife-kingdom',name:'Ilé-Ifẹ̀ kingdom',color:'#f3c98b',frame:[4.56,7.49],zoom:8,
+    stages:[[1000,.6,'early town'],[1100,1,'classic city-state'],[1499,1,'before the sixteenth-century upheaval'],[1530,1,'new dynasty after the upheaval (Ryder’s interpretation)']],
+    outline:[[4.32,7.62],[4.47,7.76],[4.68,7.75],[4.8,7.56],[4.74,7.32],[4.55,7.22],[4.36,7.32]],
+    sources:[['A. F. C. Ryder · From the Volta to Cameroon, UNESCO General History of Africa IV (1984), pp. 347–351','https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=371'],['B. W. Andah · The Guinean belt, UNESCO General History of Africa III (1988), p. 512','https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=534'],['E. J. Alagoa · Fon and Yoruba, UNESCO General History of Africa V (1992), pp. 440–441','https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=467']],
+    areaNote:'Schematic core only. Ryder writes that Ifẹ̀ itself appears not to have extended its sway over a large area, and no boundary is documented. Andah and Alagoa describe a much wider spiritual authority of the Ọọ̀ni over Yoruba country, seen in claimed crowns and origins and in the Benin royal-head custom; that authority is not drawn as territory, because claims of Ifẹ̀ origin were also made for prestige. The stage after 1530 reflects Ryder’s interpretation of a sixteenth-century dynastic change.'},
+  // Batch 19: Igala at Idah and Ọ̀wọ̀. Schematic cores only; no source gives a boundary.
+  {recordId:'igala-idah',name:'Igala kingdom (Idah)',color:'#d9b3e8',frame:[7.0,7.1],zoom:7,
+    stages:[[1500,1,'Igala kingdom at Idah'],[1514,1,'before the war with Benin'],[1515,1,'war with Benin under Oba Esigie'],[1530,1,'after Tsoede’s break with Idah (Nupe tradition)']],
+    outline:[[6.6,7.7],[7.0,7.88],[7.5,7.7],[7.72,7.25],[7.58,6.8],[7.1,6.62],[6.72,6.82]],
+    extension:{name:'Igala influence and raids among the northern Igbo (not direct rule)',center:[7.15,6.45],stages:[[1515,1]],end:1599,
+      outline:[[6.82,6.62],[7.35,6.9],[7.62,6.6],[7.4,6.18],[6.88,6.15]]},
+    sources:[['J. D. Fage · Upper and Lower Guinea, Cambridge History of Africa 3 (1977), p. 502','https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=515'],['E. J. Alagoa · Fon and Yoruba, UNESCO General History of Africa V (1992), pp. 442, 448–449','https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=475'],['M. Adamu · The Hausa and their neighbours, UNESCO General History of Africa IV (1984), p. 283','https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=307']],
+    areaNote:'Schematic only. Fage places Idah on the Niger next to the most north-easterly point of Benin power and says the evidence for Igala history cannot be put in a meaningful chronological order, so no boundary or growth is drawn. The southern shading marks the northern Igbo of the Anambra valley and Nsukka area, where Alagoa describes Igala influence, raids and trade rather than rule. Nupe tradition of earlier tribute to the atta of Igala is not drawn, because it cannot be checked.'},
+  {recordId:'owo-yoruba-kingdom',name:'Ọ̀wọ̀ kingdom',color:'#f0c9a0',frame:[5.59,7.2],zoom:8,
+    stages:[[1400,1,'Ọ̀wọ̀ kingdom, fifteenth-century court art at Igbo’Laja'],[1479,1,'before Benin’s eastern campaigns'],[1480,1,'tributary to Benin after Ewuare’s conquests (tradition)']],
+    outline:[[5.4,7.32],[5.55,7.43],[5.76,7.38],[5.83,7.2],[5.72,7.04],[5.52,7.02],[5.4,7.12]],
+    sources:[['A. F. C. Ryder · From the Volta to Cameroon, UNESCO General History of Africa IV (1984), pp. 348, 350, 353','https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=377'],['E. J. Alagoa · Fon and Yoruba, UNESCO General History of Africa V (1992), pp. 442, 444','https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=469']],
+    areaNote:'Schematic core only. Ryder describes typical Yoruba states as small, often a town and its villages, and says Benin under Ewuare conquered Ọ̀wọ̀ and Akure and brought much of Ekiti into a tributary relationship; Ọ̀wọ̀ then lay inside Benin’s tributary sphere, shown separately. Alagoa notes that Ọ̀wọ̀ had much more to do with Benin than with Ọ̀yọ́. The date of the conquest follows the Benin model’s c. 1480 stage and is approximate.'},
   {recordId:'oyo-early-kingdom',name:'Early Ọ̀yọ́ kingdom',color:'#edaa81',frame:[3.9,9],zoom:7,end:1599,
     outlineCenter:[4.1,9.05],
     stages:[[1425,.1,'founding tradition at Ọ̀yọ́-Ilé',[4.33,8.97]],[1530,.22,'early kingdom among older neighbours',[4.33,8.97]],[1534,.22,'before the Nupe conquest',[4.33,8.97]],[1535,.04,'court in exile after the Nupe conquest',[3.8,9.25]],[1554,.05,'exile in the Borgu borderlands',[3.8,9.25]],[1560,.1,'exile capital at Igboho',[3.756,8.838]],[1590,.2,'Igboho kings recover strength',[3.756,8.838]],[1599,.3,'return to Ọ̀yọ́-Ilé',[4.1,9.05]]],
@@ -192202,7 +194178,7 @@ function drawMapEntries() {
   const destination=chapter.destinationCenter && mapPoint(...chapter.destinationCenter);
   if (point&&destination) {
     if (!connection) {
-      drawMigrationArrow(markers,point,destination,chapter.migrationLabel || chapter.label,chapter.migrationTentative,undefined,chapter.migrationWaypoints,chapter.migrationWaypointLabels,migrationIsForced(chapter));
+      drawMigrationArrow(markers,point,destination,chapter.migrationLabel || chapter.label,chapter.migrationTentative,undefined,chapter.migrationWaypoints,chapter.migrationWaypointLabels,migrationIsForced(chapter),migrationEstimate(chapter.atlasEntry));
     }
     markers.append(svg('circle',{cx:destination[0],cy:destination[1],r:5*mapPinScale(),class:'story-dot'}));
     const label=svg('text',{class:'map-label',x:destination[0]+5*mapPinScale()+labelGap(3),y:destination[1]+labelGap(4)});
@@ -193237,7 +195213,7 @@ function drawPeopleOverviewLayers(markers, layers, selectedConnection = false) {
       const route = peopleMigrationRoute(chapter);
       const from = route && mapPoint(...route.from);
       const to = route && mapPoint(...route.to);
-      if (from && to) drawMigrationArrow(markers,from,to,routeLabel,route.tentative,act,route.waypoints,route.waypointLabels,route.forced);
+      if (from && to) drawMigrationArrow(markers,from,to,routeLabel,route.tentative,act,route.waypoints,route.waypointLabels,route.forced,migrationEstimate(chapter.atlasEntry));
       continue;
     }
     const start = mapPoint(...chapter.center);
@@ -195960,6 +197936,11 @@ const guidedJourneys = [
     ],
     "stops": [
       {
+        "entry": "wenchi-bonoso-early-settlement",
+        "year": 900,
+        "text": "Begin west of Bono Manso, at Bonoso near Wenchi, where Wenchi traditions say their ancestors came out of the earth. Excavation there produced radiocarbon dates of about AD 710 and 980, early dates that suggest long settlement in the forest–savanna margin, though not yet a state."
+      },
+      {
         "entry": "bono-manso",
         "year": 1250,
         "text": "Bono Manso developed near the forest–savanna boundary. Early excavated contexts yielded a copper scrap, a crucible and glass beads. These finds indicate exchange, though the objects cannot identify particular merchants. Historical accounts name surrounding Bono villages, Begho, Wenchi, Atebubu and Wiasse among the town’s trading partners."
@@ -195981,6 +197962,16 @@ const guidedJourneys = [
         "entry": "bono-manso",
         "year": 1650,
         "text": "By the sixteenth and seventeenth centuries, Bono Manso had grown into a regional center. Exchange through market towns such as Begho linked Bono to longer-distance merchant networks."
+      },
+      {
+        "entry": "ahwene-koko-wenchi-capital",
+        "year": 1600,
+        "text": "Bono Manso had a western neighbour. The Wenchi capital at Ahwene Koko, occupied in the sixteenth and seventeenth centuries, traded gold and kola with Bono Manso, Begho and Mande merchants, and a Dutch map of 1629 already names Wenchi."
+      },
+      {
+        "entry": "asante-invades-ahwene-koko",
+        "year": 1715,
+        "text": "Asante struck the Wenchi first. Shortly before 1715, in the reign of Osei Tutu, an Asante army surprised Ahwene Koko, carried the Queen-mother to Kumasi and made Wenchi tributary. Survivors fled as far as Enchi, Sefwi and Fante country."
       },
       {
         "entry": "asante-conquers-bono-manso",
@@ -196006,9 +197997,24 @@ const guidedJourneys = [
         "text": "Following Bono Manso’s defeat, a new Bono political center took shape at Takyiman, which served Asante as a vassal state."
       },
       {
+        "entry": "gyaman-asante-war-1740",
+        "year": 1740,
+        "text": "To the west, the Abron kingdom of Gyaman was defeated by Asante around 1740. Kofi Sono took the throne with Opoku Ware’s consent and fixed the rule that it pass in turn between the Yakase and Zanzan branches of the royal family."
+      },
+      {
         "entry": "gyaman-abron",
         "year": 1750,
         "text": "The Abron kingdom grew at the forest–savanna margin. Long-distance merchant networks contributed to its economy. Gyaman alternated between submission and opposition to Asante."
+      },
+      {
+        "entry": "techiman-exile-gyaman-1877",
+        "year": 1877,
+        "text": "Techiman fought Asante again about 1877, lost, and went into exile in Gyaman for some twenty years, returning in 1896 after the British defeat of Asante."
+      },
+      {
+        "entry": "brong-kyempim-federation-1951",
+        "year": 1951,
+        "text": "In 1951 Techiman led Bono states out of the Asante Confederation in the Brong-Kyempim Federation, which grew into the Brong-Ahafo Region of 1960."
       }
     ]
   },
@@ -198615,7 +200621,9 @@ const guidedJourneys = [
       {"entry":"denkyira-conquest-of-assin-1698","year":1698,"text":"At the height of its power Denkyira conquered Assin in 1698, ruining the Akani merchants who had dominated the gold trade. Within three years Denkyira itself was defeated."},
       {"entry":"asante-denkyira-war","year":1700,"text":"Between 1699 and 1701 the Asante confederation fought a series of wars against Denkyira and overthrew it. Denkyira’s former vassals were conquered in the years that followed."},
       {"entry":"asante-consolidation","year":1701,"text":"Victory over Denkyira marked the rise of the Kumasi-centred Asante union. The Golden Stool became its central symbol."},
+      {"entry":"asante-invades-ahwene-koko","year":1715,"text":"Expansion north-west began with Wenchi. Shortly before 1715 Osei Tutu’s army sacked Ahwene Koko, looted its gold and carried its Queen-mother to Kumasi, and Wenchi became a tributary that later fought in Asante’s wars."},
       {"entry":"asante-conquers-bono-manso","year":1723,"text":"The conquest of Bono Manso extended Asante influence northward. Takyiman later served as a tributary."},
+      {"entry":"gyaman-asante-war-1740","year":1740,"text":"Around 1740 Opoku Ware’s armies defeated Gyaman, the Abron kingdom around Bondoukou. The Asantehene presided over the enthronement of its new king, Kofi Sono, though the Abron never gave up the struggle for independence."},
       {"entry":"asante-opoku-ware-government","year":1746,"text":"Under Opoku Ware I, governing a growing state meant reorganizing offices and negotiating the power of chiefs."},
       {"entry":"asante-fante-campaigns-1807","year":1807,"text":"Osei Bonsu carried Asante armies to the coast in 1807, 1811 and 1814. British officials recognised Asante claims over the coastal peoples."},
       {"entry":"asante-bowdich-treaty-1817","year":1817,"text":"The Bowdich mission negotiated with Osei Bonsu in Kumasi over trade and Asante claims on the coast."},
@@ -198627,6 +200635,7 @@ const guidedJourneys = [
       {"entry":"fante-confederation","year":1868,"text":"Fante chiefs organized a confederation at Mankessim. Coastal states pursued their own plans for defence and political administration.","branches":["fante-coastal-history"]},
       {"entry":"asante-fomena-treaty","year":1874,"text":"British forces took Kumasi. The Treaty of Fomena weakened Asante’s claims and alliances along the coast."},
       {"entry":"asante-kofi-kakari-deposed-1874","year":1874,"text":"Defeat brought a constitutional crisis. Kumase chiefs deposed Kofi Kakari without the approval of the amanhene and enstooled his brother Mensa Bonsu."},
+      {"entry":"techiman-exile-gyaman-1877","year":1877,"text":"After a war with Asante about 1877, the Techiman-Bono left their state for some twenty years of exile in Gyaman, returning only in 1896."},
       {"entry":"asante-mensa-bonsu-overthrow-1883","year":1883,"text":"A revolt overthrew Mensa Bonsu over his oppressive taxation. Factions backed rival claimants, and fighting broke out over the succession."},
       {"entry":"asante-kwaku-dua-ii-1884","year":1884,"text":"Kwaku Dua II won the first phase of fighting. He died of smallpox six weeks after taking office, and the Golden Stool was vacant again."},
       {"entry":"asante-prempeh-twereboanna-contest","year":1886,"text":"The war narrowed to a contest between Agyeman Prempeh, backed by his mother the Asantehemaa Yaa Akyaa, and Yaw Twereboanna. Both sides conscripted ordinary Asante."},
@@ -198690,6 +200699,7 @@ const guidedJourneys = [
       {"entry":"ijo-delta-dispersal","year":1200,"text":"Start in the central freshwater delta. Ijo traditions describe migrations east and west from here, under way by the twelfth century at the latest."},
       {"entry":"eastern-delta-city-states","year":1450,"text":"In the salt-water east, fishing villages became trading kingdoms ruled by an amanyanabo. They exchanged salt and fish for yams and livestock from inland."},
       {"entry":"itsekiri-kingdom-warri","year":1480,"text":"In the western delta, a dynasty derived from Benin ruled the Itsekiri kingdom of Warri. The Portuguese traded there and tried to spread Christianity."},
+      {"entry":"benin-igala-war-1515","year":1515,"text":"Benin’s north-eastern frontier met the Igala kingdom of Idah on the Niger. Around 1515 Oba Esigie fought the Ata of the Igala with Portuguese help; Igala influence, raids and trade also reached the northern Igbo of the Anambra valley and Nsukka."},
       {"entry":"benin-niger-kingdom-migrations","year":1530,"text":"On the Niger, Aboh, Onitsha and Oguta took the royal title obi from Benin. Their traditions recall founders from areas under Benin influence."},
       {"entry":"igala-northern-igbo-contacts","year":1600,"text":"To the north, the Igala kingdom of Idah raided and traded with the northern Igbo of the Anambra valley and Nsukka. Osomari and Nri traditions claim links with the Igala; Alagoa gives no dates for this influence."},
       {"entry":"efik-calabar-settlement","year":1620,"text":"On the Cross River estuary, Efik settlers founded the towns of Calabar, which became the region’s main slave-trading centres."},
@@ -198727,6 +200737,8 @@ const guidedJourneys = [
     intro:'Follow Ọ̀yọ́ from its founding traditions through the Nupe conquest and exile at Igboho to the return to Ọ̀yọ́-Ilé, alongside Ifẹ̀, Owu, Ketu, Ijebu, Benin, Borgu and Nupe.',
     layers:['political-influence','trade-routes'],frame:[[1.5,5.8],[7.2,10.8]],
     stops:[
+      {"entry":"trade-takedda-copper-ife","year":1000,"text":"Begin with metal. Ilé-Ifẹ̀’s casters worked with copper that was scarce and costly, probably carried from Takedda in the southern Sahara, along with beads, while Ifẹ̀ also made its own glass. Regular copper supplies arrived only with sea trade to Benin at the end of the fifteenth century."},
+      {"entry":"ife-kingdom","year":1100,"text":"Ilé-Ifẹ̀ itself ruled only a small area, like most Yoruba states, but its onis held spiritual authority far beyond it. Many rulers claimed their beaded crowns and descent from Ifẹ̀, and Benin sent its kings’ heads to Ifẹ̀ for burial."},
       {"entry":"ife-primary-states-legend","year":1300,"text":"Start at Ilé-Ifẹ̀. Its tradition names Ọ̀yọ́ among the first Yoruba kingdoms founded by Oduduwa’s descendants. Historians accept Ifẹ̀’s primacy but doubt that these kingdoms arose together."},
       {"entry":"oyo-founding-tradition","year":1425,"text":"Oyo tradition names Oranyan, a prince of Ifẹ̀, as founder. A Borgu king’s charmed serpent led him to Ajaka hill. Historians have proposed a founding early in the fifteenth century, but the date is disputed."},
       {"entry":"owu-early-kingdom","year":1450,"text":"Ọ̀yọ́ was not the only kingdom in the area. In Johnson’s account, the Olowu of Owu was at first strong enough to exact tribute from the Alaafin."},
@@ -198736,6 +200748,7 @@ const guidedJourneys = [
       {"entry":"ede-ijesa-frontier","year":1500,"text":"Under Kori, an Oyo appointee became the Timi of Ede on a frontier troubled by Ijesa raids. Ilesa answered by installing a ruler at Osogbo."},
       {"entry":"ijebu-early-kingdom","year":1500,"text":"In the south, Portuguese visitors found Ijebu a well-established state. Its king-list suggests it is among the oldest Yoruba kingdoms."},
       {"entry":"trade-kano-oyo","year":1510,"text":"Caravan routes linked Hausa markets with Ọ̀yọ́. Ọ̀yọ́’s frontier position between forest and savanna shaped its trade and its army."},
+      {"entry":"tsoede-idah-to-nupe","year":1523,"text":"To the east, Nupe tradition says Tsoede escaped from the Igala court at Idah, bringing bronzes and smiths, and founded the Nupe kingdom. Under his dynasty Nupe turned to war against its neighbours, Ọ̀yọ́ among them."},
       {"entry":"oyo-nupe-conquest","year":1535,"text":"Nupe forces crossed the Niger and took Ọ̀yọ́-Ilé during Onigbogi’s reign. Smith dates this to about 1535, while Alagoa places it earlier."},
       {"entry":"oyo-exile-borgu","year":1545,"text":"The Oyo court lived in exile in the borderlands of Borgu. Relations with its Bariba hosts turned from welcome to conflict."},
       {"entry":"borgu-busa-early-kingdom","year":1550,"text":"Busa appears to have been the earliest Borgu kingdom and reached its height in the sixteenth century. Nikki and other kingdoms developed as offshoots."},
@@ -199188,6 +201201,7 @@ const guidedJourneys = [
       {entry:'tadmakka-gold-moulds',year:900,text:'Tadmakka’s gold-working evidence links a southern Saharan market to wider exchange. It preserves evidence of local processing.'},
       {entry:"saharan-captive-trade-zawila",year:950,text:"Farther east, enslaved people were the main export of the central Sahara. Captives from the Lake Chad region were taken north through Kawar to Zawila in the Fezzan, the chief slave market, and on to the Mediterranean."},
       {entry:'sanhaja-camel-caravans',year:1000,frame:[[-17,12],[-2,33]],text:'Sanhaja camel caravans linked western desert communities with markets on either side of the Sahara.'},
+      {entry:'trade-takedda-copper-ife',year:1000,text:"Saharan trade also reached the forest. Copper from Takedda in the Aïr probably supplied the casters of Igbo-Ukwu, Ilé-Ifẹ̀ and Benin from the ninth or tenth century, though it remained scarce and costly until European sea trade."},
       {entry:'trade-wagadu-caravans',year:1050,text:'Follow the Awdaghost–Sijilmasa route, one of the western corridors linking the Sahel and the Maghreb.'},
       {entry:'trade-tadmakka-ouargla-kairouan',year:1075,text:'Compare a central corridor linking Tadmakka with Ouargla and Kairouan. Caravans used routes that shifted over time.'},
       {entry:"saharan-captive-trade-scale",year:1100,text:"How many people were taken across the desert is disputed. Some historians proposed about 20,000 a year; others argue that demand was far smaller and that gold mattered more to the trade."},
