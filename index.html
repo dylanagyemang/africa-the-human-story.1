@@ -454,6 +454,9 @@ body.phone-app .event-caption.connection-preview h3{margin-right:0;padding-top:1
 #journey-preview-stops{padding-inline-start:1.45rem}
 #journey-preview-stops li{margin:.25rem 0}
 #journey-preview-stops li.journey-preview-current{color:var(--gold);font-weight:600}
+#guided-journeys #journey-preview-stops .journey-stop-link{margin-inline-start:.45rem;padding:.05rem .4rem;font-size:.8rem;font-weight:400;color:var(--muted);vertical-align:baseline}
+#guided-journeys #journey-preview-stops .journey-stop-link:hover,#guided-journeys #journey-preview-stops .journey-stop-link:focus-visible{color:var(--gold);border-color:#a68750}
+@media(pointer:coarse){#guided-journeys #journey-preview-stops .journey-stop-link{min-height:36px}}
 .journey-key{display:flex;flex-wrap:wrap;gap:.35rem .8rem;color:var(--muted);font-size:.86rem}
 .journey-key span::before{display:inline-block;width:1.1rem;margin-inline-end:.35rem;vertical-align:middle;border-top:2px solid var(--gold);content:""}
 .journey-key .journey-branch-key::before{border-color:#6bd6c3;border-top-style:dashed}
@@ -954,6 +957,7 @@ body{top:0!important}
     <button id="journey-parent" type="button" hidden>Back to branch point</button>
     <button id="journey-return" type="button" hidden>Return to stop</button>
     <button id="journey-overview" type="button" aria-haspopup="dialog">Journey overview</button>
+    <button id="journey-share" type="button" title="Copy a link that opens the journey at this stop">Share stop</button>
     <button id="journey-end" type="button">End journey</button>
   </div>
   <p id="journey-guide-key" class="journey-key" hidden></p>
@@ -1197,7 +1201,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
     <svg id="journey-preview-map" role="img" aria-label="Map of the journey stops and available branches"></svg>
     <p class="journey-key"><span>Journey order</span><span id="journey-preview-branch-key" class="journey-branch-key">Branch</span></p>
     <p class="muted">Arrows show the order of tour stops.</p>
-    <div class="journey-controls"><button id="journey-preview-start" type="button">Start journey</button></div>
+    <div class="journey-controls"><button id="journey-preview-start" type="button">Start journey</button><button id="journey-preview-share" type="button" title="Copy a link that opens this journey at its first stop">Copy journey link</button></div>
     <ol id="journey-preview-stops" aria-label="Stops in tour order"></ol>
   </section>
 </dialog>
@@ -10155,6 +10159,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ],
       "relatedTimeline": [
         {
+          "entry": "zigula-famine-enslavement-1836",
+          "year": 1836
+        },
+        {
           "entry": "quelimane-brazil-slave-exports",
           "year": 1835
         },
@@ -16320,6 +16328,906 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         "kingdoms",
         "modern"
       ]
+    },
+    {
+      "evidenceClassification": "supported-reconstruction",
+      "reviewStatus": "Pending",
+      "id": "captives-to-south-carolina",
+      "name": "Captives shipped to South Carolina and Georgia",
+      "mapLabel": "Captives to Carolina and Georgia",
+      "era": "modern",
+      "kind": "migration",
+      "start": 1700,
+      "end": 1775,
+      "center": [
+        -35,
+        20
+      ],
+      "region": "From several West and West Central African coasts to Charleston and coastal Georgia · sea paths schematic",
+      "period": "About 1700 to 1775 CE",
+      "summary": "Donnan’s documents show direct commerce between Africa and Carolina under way by 1699; she suggests, and calls it conjecture, that Carolina’s earliest slaves came mostly from the West Indies. In 1755 the Charleston dealer Henry Laurens wrote that Gold Coast and Gambia captives were best, that Windward Coast captives were preferred to Angolans, and that there must not be a Calabar among them; in 1756 he sold captives shipped from Bance Island, the Gambia and Sierra Leone. Phillips, citing Laurens, notes that Gambian captives, mainly Mandinka, were favoured and Angolans sold readily. In Georgia, which accepted slavery after 1750, runaway advertisements described people who spoke no English by country: “Angola, Congo, Ebo, Cormantine, Foulah”. These trade and country names point to Kongo and Angola, the Igbo country, the Gold Coast and the Fulbe. In coastal Georgia a Mende funeral song, passed down in one family and recorded in 1933, is linguistic evidence of Sierra Leone ancestry there.",
+      "researchCaution": "The dealers’ preferences and the runaway descriptions date from the 1750s to the 1770s, after the 1739 rising; they show what buyers sought and how enslavers labelled people, not the full make-up of the arrivals. Names such as Cormantine and Angola were trade labels for coasts and ports rather than precise ethnic identities. No source consulted gives the African origins of the 1739 rebels. The sea paths are schematic.",
+      "sourceLabel": "Elizabeth Donnan (ed.), Documents Illustrative of the History of (1935), p. 243; Elizabeth Donnan (ed.), Documents Illustrative of the History of (1935), p. 326; Elizabeth Donnan (ed.), Documents Illustrative of the History of (1935), p. 350; Elizabeth Donnan (ed.), Documents Illustrative of the History of (1935), pp. 347, 352, 355–356; Elizabeth Donnan (ed.), Documents Illustrative of the History of (1935), p. 244; Ulrich B. Phillips, American Negro Slavery: A Survey of the  (1918), p. 44",
+      "source": "https://archive.org/details/documentsillustr00donn_2",
+      "peopleContext": [
+        "gullah-geechee"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "gullah-geechee-coastal-formation",
+          "year": 1750
+        },
+        {
+          "entry": "amelia-dawley-mende-funeral-song-1933",
+          "year": 1933
+        },
+        {
+          "entry": "cato-rebellion-south-carolina-1739",
+          "year": 1739
+        }
+      ],
+      "citations": [
+        {
+          "title": "Documents Illustrative of the History of the Slave Trade to America, vol. 4: The Border Colonies and the Southern Colonies",
+          "author": "Elizabeth Donnan (ed.)",
+          "publisher": "Carnegie Institution of Washington",
+          "year": 1935,
+          "url": "https://archive.org/details/documentsillustr00donn_2",
+          "pages": "243",
+          "locator": "",
+          "supports": "Donnan suggests (and calls it conjecture) that Carolina’s early slaves came mostly from the West Indies; direct commerce between Africa and Carolina was under way by 1699, and the documents after 1700 trace South Carolina’s trade."
+        },
+        {
+          "title": "Documents Illustrative of the History of the Slave Trade to America, vol. 4: The Border Colonies and the Southern Colonies",
+          "author": "Elizabeth Donnan (ed.)",
+          "publisher": "Carnegie Institution of Washington",
+          "year": 1935,
+          "url": "https://archive.org/details/documentsillustr00donn_2",
+          "pages": "326",
+          "locator": "",
+          "supports": "Henry Laurens, a Charleston dealer, 17 July 1755: “there must not be a Callabar amongst them. Gold Coast or Gambia’s are best, next to them the Windward Coast are preferd to Angola’s.”"
+        },
+        {
+          "title": "Documents Illustrative of the History of the Slave Trade to America, vol. 4: The Border Colonies and the Southern Colonies",
+          "author": "Elizabeth Donnan (ed.)",
+          "publisher": "Carnegie Institution of Washington",
+          "year": 1935,
+          "url": "https://archive.org/details/documentsillustr00donn_2",
+          "pages": "350",
+          "locator": "",
+          "supports": "Laurens, 17 May 1756: slaves from the River Gambia “are preferrd to all others with us save from the Gold Coast”."
+        },
+        {
+          "title": "Documents Illustrative of the History of the Slave Trade to America, vol. 4: The Border Colonies and the Southern Colonies",
+          "author": "Elizabeth Donnan (ed.)",
+          "publisher": "Carnegie Institution of Washington",
+          "year": 1935,
+          "url": "https://archive.org/details/documentsillustr00donn_2",
+          "pages": "347, 352, 355–356",
+          "locator": "",
+          "supports": "Richard Oswald’s factory on Bance Island “sent numerous slave cargoes to America”; Laurens reports Charleston sales of captives shipped from Bance Island, the Gambia and “Sierraleon” in 1756."
+        },
+        {
+          "title": "Documents Illustrative of the History of the Slave Trade to America, vol. 4: The Border Colonies and the Southern Colonies",
+          "author": "Elizabeth Donnan (ed.)",
+          "publisher": "Carnegie Institution of Washington",
+          "year": 1935,
+          "url": "https://archive.org/details/documentsillustr00donn_2",
+          "pages": "244",
+          "locator": "",
+          "supports": "Georgia accepted slavery after 1750 and imports peaked in 1760–1770. Runaway advertisements described people as speaking no English and by country: “Angola, Congo, Ebo, Cormantine, Foulah”."
+        },
+        {
+          "title": "American Negro Slavery: A Survey of the Supply, Employment and Control of Negro Labor as Determined by the Plantation Régime",
+          "author": "Ulrich B. Phillips",
+          "publisher": "D. Appleton and Company, New York",
+          "year": 1918,
+          "url": "https://archive.org/details/americannegrosla00phil",
+          "pages": "44",
+          "locator": "Ch. 3",
+          "supports": "In the South Carolina market captives from the Gambia, mainly Mandinka, were favoured and Angolans sold readily, while Calabar cargoes were avoided (Phillips cites Laurens, 1755)."
+        }
+      ],
+      "editorialReviewNote": "Documentary sources already cited in the atlas (Donnan, Documents Illustrative of the History of the Slave Trade to America, vol. 4; Phillips, American Negro Slavery). The page references are carried over from the Gullah Geechee record; preliminary.",
+      "migration": {
+        "origin": "Bance Island, Sierra Leone (one of several departure coasts)",
+        "originCenter": [
+          -13.04,
+          8.57
+        ],
+        "destination": "Charleston, South Carolina",
+        "destinationCenter": [
+          -79.93,
+          32.78
+        ],
+        "label": "Gambia, Sierra Leone, the Windward and Gold Coasts, the Bight of Biafra and Angola → Charleston and Georgia · captives, about 1700–1775 · forced · paths schematic",
+        "forced": true,
+        "tentative": true
+      },
+      "captiveLayers": {
+        "originPrefix": "Captives from · ",
+        "originKey": "Coasts and country names in Charleston and Georgia records (approximate)",
+        "raidedFrom": [
+          {
+            "label": "River Gambia (Laurens; Phillips: mainly Mandinka)",
+            "mapLabel": "Gambia",
+            "center": [
+              -16.58,
+              13.45
+            ]
+          },
+          {
+            "label": "Sierra Leone · Bance Island (Laurens)",
+            "mapLabel": "Bance Island",
+            "center": [
+              -13.04,
+              8.57
+            ]
+          },
+          {
+            "label": "Futa Jallon (“Foulah” in Georgia notices)",
+            "mapLabel": "“Foulah”",
+            "center": [
+              -11.84,
+              10.64
+            ],
+            "entry": "futa-jallon-southern-rivers-slave-revolts"
+          },
+          {
+            "label": "Windward Coast (Laurens)",
+            "mapLabel": "Windward Coast",
+            "center": [
+              -9.4,
+              5.6
+            ],
+            "entry": "grain-coast-pepper-trade"
+          },
+          {
+            "label": "Gold Coast (Laurens; “Cormantine” in Georgia notices)",
+            "mapLabel": "Gold Coast",
+            "center": [
+              -1,
+              5.2
+            ],
+            "entry": "gold-coast-gold-to-slave-exports"
+          },
+          {
+            "label": "Bight of Biafra (“Ebo” in Georgia notices; Laurens avoided Calabar cargoes)",
+            "mapLabel": "“Ebo”",
+            "center": [
+              7,
+              5
+            ]
+          },
+          {
+            "label": "Angola and Kongo (Laurens; “Angola, Congo” in Georgia notices)",
+            "mapLabel": "Angola, Congo",
+            "center": [
+              13.23,
+              -8.81
+            ],
+            "entry": "angola-brazil-forced-crossings"
+          }
+        ],
+        "captiveRoutes": [
+          {
+            "points": [
+              [
+                -16.58,
+                13.45
+              ],
+              [
+                -40,
+                22
+              ],
+              [
+                -79.93,
+                32.78
+              ]
+            ],
+            "label": "Gambia to Charleston (Laurens 1755–1756). The sea path is schematic.",
+            "tentative": true
+          },
+          {
+            "points": [
+              [
+                -13.04,
+                8.57
+              ],
+              [
+                -40,
+                20
+              ],
+              [
+                -79.93,
+                32.78
+              ]
+            ],
+            "label": "Bance Island and Sierra Leone to Charleston (Laurens 1756). The sea path is schematic.",
+            "tentative": true
+          },
+          {
+            "points": [
+              [
+                -9.4,
+                5.6
+              ],
+              [
+                -40,
+                18
+              ],
+              [
+                -79.93,
+                32.78
+              ]
+            ],
+            "label": "Windward Coast to Charleston (Laurens 1755). The sea path is schematic.",
+            "tentative": true
+          },
+          {
+            "points": [
+              [
+                -1,
+                5.2
+              ],
+              [
+                -12,
+                4
+              ],
+              [
+                -40,
+                16
+              ],
+              [
+                -79.93,
+                32.78
+              ]
+            ],
+            "label": "Gold Coast to Charleston (Laurens 1755). The sea path is schematic.",
+            "tentative": true
+          },
+          {
+            "points": [
+              [
+                7,
+                5
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                -40,
+                14
+              ],
+              [
+                -81.1,
+                32.08
+              ]
+            ],
+            "label": "People described as “Ebo” in Georgia runaway notices; route schematic.",
+            "tentative": true
+          },
+          {
+            "points": [
+              [
+                13.23,
+                -8.81
+              ],
+              [
+                0,
+                -4
+              ],
+              [
+                -40,
+                12
+              ],
+              [
+                -79.93,
+                32.78
+              ]
+            ],
+            "label": "Angola to Charleston (Laurens 1755; “Angola, Congo” in Georgia notices). The sea path is schematic.",
+            "tentative": true
+          }
+        ],
+        "captiveDestinations": [
+          {
+            "label": "Charleston, South Carolina",
+            "mapLabel": "Charleston",
+            "center": [
+              -79.93,
+              32.78
+            ],
+            "entry": "gullah-geechee-coastal-formation"
+          },
+          {
+            "label": "Coastal Georgia",
+            "mapLabel": "Georgia coast",
+            "center": [
+              -81.1,
+              32.08
+            ],
+            "entry": "amelia-dawley-mende-funeral-song-1933"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceClassification": "direct-evidence",
+      "reviewStatus": "Pending",
+      "id": "north-america-african-plots-1730",
+      "name": "Conspiracies in Virginia, Carolina and Louisiana led by African-born men",
+      "mapLabel": "1730 conspiracies",
+      "era": "modern",
+      "kind": "event",
+      "start": 1730,
+      "end": 1730,
+      "center": [
+        -77.4,
+        37.5
+      ],
+      "region": "Virginia, Carolina and Louisiana · Virginia reference point",
+      "period": "1730 CE",
+      "summary": "Harris writes that in 1730 conspiracies involving slaves were uncovered in the three colonies of Virginia, Carolina and Louisiana, led by Africans who had previously been involved in revolts in West Africa. He observes that this first cycle of plots and revolts in North America tended to be led by Africans recently imported and still fighting against enslavement, and that insurrections had already occurred in Virginia and Maryland early in the century as lifelong slavery replaced indenture.",
+      "researchCaution": "One work consulted (Harris, UNESCO V); not cross-verified. Harris does not name the leaders, say where in West Africa their earlier revolts took place, or give details of the plots, so no origin route is drawn. The marker is a reference point for three colonies.",
+      "sourceLabel": "J. E. Harris, UNESCO V (1992), pp. 120–121",
+      "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=147",
+      "relatedTimeline": [
+        {
+          "entry": "captives-to-south-carolina",
+          "year": 1730
+        },
+        {
+          "entry": "cato-rebellion-south-carolina-1739",
+          "year": 1739
+        },
+        {
+          "entry": "new-york-enslaved-revolt-1712",
+          "year": 1712
+        }
+      ],
+      "citations": [
+        {
+          "title": "The African diaspora in the Old and the New Worlds",
+          "author": "J. E. Harris",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1992,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=147",
+          "pages": "120–121",
+          "locator": "Chapter 5 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+          "supports": "Insurrections in Virginia and Maryland early in the eighteenth century; the 1730 conspiracies in Virginia, Carolina and Louisiana led by Africans previously involved in revolts in West Africa; the first cycle of plots led by recently imported Africans."
+        }
+      ],
+      "editorialReviewNote": "One work (Harris, UNESCO V); preliminary."
+    },
+    {
+      "evidenceClassification": "direct-evidence",
+      "reviewStatus": "Pending",
+      "id": "slave-ship-revolts-1730s",
+      "name": "Revolts aboard slave ships off North America",
+      "mapLabel": "Slave-ship revolts",
+      "era": "modern",
+      "kind": "event",
+      "start": 1731,
+      "end": 1735,
+      "center": [
+        -71.4,
+        41.45
+      ],
+      "region": "Off the coast of Rhode Island · the Dolphin’s position not given",
+      "period": "About 1731–1735 CE",
+      "summary": "Harris writes that the year after the 1730 conspiracies there was a mutiny aboard a slave ship lying off the shore of Rhode Island, and that four years later a group of slaves destroyed themselves and their captors aboard the slaver Dolphin. Both belong to the first cycle of resistance in North America that he attributes to recently imported Africans.",
+      "researchCaution": "One work consulted (Harris, UNESCO V); not cross-verified. The years are worked out from Harris’s sequence (1730, the following year, four years later). He does not say where the Dolphin was, where either ship had come from, or who was aboard.",
+      "sourceLabel": "J. E. Harris, UNESCO V (1992), p. 121",
+      "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=148",
+      "relatedTimeline": [
+        {
+          "entry": "north-america-african-plots-1730",
+          "year": 1730
+        },
+        {
+          "entry": "amistad-havana-revolt",
+          "year": 1839
+        }
+      ],
+      "citations": [
+        {
+          "title": "The African diaspora in the Old and the New Worlds",
+          "author": "J. E. Harris",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1992,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=148",
+          "pages": "121",
+          "locator": "Chapter 5 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+          "supports": "A mutiny aboard a slave ship off Rhode Island the year after 1730; four years later slaves destroyed themselves and their captors aboard the slaver Dolphin."
+        }
+      ],
+      "editorialReviewNote": "One work (Harris, UNESCO V); preliminary."
+    },
+    {
+      "evidenceClassification": "direct-evidence",
+      "reviewStatus": "Pending",
+      "id": "cato-rebellion-south-carolina-1739",
+      "name": "Cato’s Rebellion in South Carolina",
+      "mapLabel": "Cato’s Rebellion 1739",
+      "era": "modern",
+      "kind": "event",
+      "start": 1739,
+      "end": 1739,
+      "center": [
+        -80.15,
+        32.8
+      ],
+      "region": "South Carolina · Charleston-area reference point (the source gives no location within the colony)",
+      "period": "1739 CE",
+      "summary": "Harris writes that the most serious revolt of this period in North America took place in 1739 in South Carolina, while Cudjoe was checkmating the British army in the mountains of Jamaica, and that it is recorded as Cato’s Rebellion. He notes that South Carolina was one of only two states where Black people were in the majority. Captives were then reaching Charleston from several African coasts; dealers’ records of the 1750s favour the Gambia and the Gold Coast and show Angolans selling readily.",
+      "researchCaution": "One work consulted for the revolt (Harris, UNESCO V); not cross-verified. The event is better known today as the Stono Rebellion, but Harris uses the name Cato’s Rebellion and gives no place, leaders’ origins or numbers; the marker is a reference point. The origins of the rebels are not established by the sources consulted, so the linked arrival route shows the colony’s trade, not the rebels’ homelands.",
+      "sourceLabel": "J. E. Harris, UNESCO V (1992), pp. 118, 121",
+      "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=148",
+      "relatedTimeline": [
+        {
+          "entry": "captives-to-south-carolina",
+          "year": 1739
+        },
+        {
+          "entry": "cudjoe-maroon-treaty",
+          "year": 1739
+        },
+        {
+          "entry": "north-america-african-plots-1730",
+          "year": 1730
+        }
+      ],
+      "citations": [
+        {
+          "title": "The African diaspora in the Old and the New Worlds",
+          "author": "J. E. Harris",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1992,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=148",
+          "pages": "118, 121",
+          "locator": "Chapter 5 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+          "supports": "South Carolina one of two states with a Black majority; the most serious revolt of the period in 1739 in South Carolina, recorded as Cato’s Rebellion."
+        }
+      ],
+      "editorialReviewNote": "One work (Harris, UNESCO V); preliminary."
+    },
+    {
+      "evidenceClassification": "direct-evidence",
+      "reviewStatus": "Pending",
+      "id": "seminole-maroon-refuge-florida",
+      "name": "Escaped slaves among the Seminole in Florida",
+      "mapLabel": "Refuge with the Seminole",
+      "era": "modern",
+      "kind": "event",
+      "start": 1700,
+      "end": 1799,
+      "center": [
+        -82.3,
+        29.65
+      ],
+      "region": "Florida · reference point",
+      "period": "Eighteenth century CE",
+      "summary": "Harris writes that most North American plantations lay far from terrain suited to rebellion, such as the mountains of Jamaica or the forests of Guyana, but that escape to live among Native Americans was an option taken by a considerable number of enslaved people in some southern colonies. He gives the example of flight to the Seminole in Florida, with whom the escaped slaves later raided neighbouring plantations.",
+      "researchCaution": "One work consulted (Harris, UNESCO V); not cross-verified. Harris gives no dates, numbers or places, so the record covers the eighteenth century in general and the marker is a reference point.",
+      "sourceLabel": "J. E. Harris, UNESCO V (1992), p. 120",
+      "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=147",
+      "relatedTimeline": [
+        {
+          "entry": "cato-rebellion-south-carolina-1739",
+          "year": 1739
+        },
+        {
+          "entry": "captives-to-south-carolina",
+          "year": 1750
+        }
+      ],
+      "citations": [
+        {
+          "title": "The African diaspora in the Old and the New Worlds",
+          "author": "J. E. Harris",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1992,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=147",
+          "pages": "120",
+          "locator": "Chapter 5 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+          "supports": "Escape to live among Native Americans in some southern colonies; flight to the Seminole in Florida, with whom the escapees later raided neighbouring plantations."
+        }
+      ],
+      "editorialReviewNote": "One work (Harris, UNESCO V); preliminary."
+    },
+    {
+      "evidenceClassification": "direct-evidence",
+      "reviewStatus": "Pending",
+      "id": "guyana-coromante-resistance-1740s",
+      "name": "Coromante-led resistance in Guyana",
+      "mapLabel": "Coromante resistance, Guyana",
+      "era": "modern",
+      "kind": "event",
+      "start": 1740,
+      "end": 1755,
+      "center": [
+        -58,
+        6.2
+      ],
+      "region": "Dutch Guyana (Essequibo, Berbice and Demerara) · regional reference",
+      "period": "1740s to the mid-eighteenth century CE",
+      "summary": "Harris writes that during the 1740s Black resistance led the Dutch to sign a treaty of friendship with the Coromante leader Adoe, whose followers had aimed to drive out the Europeans altogether but were confined to a small area. By mid-century another Coromante-led group made an unsuccessful bid to take over the colony. Coromante was a trade name for captives shipped from the Gold Coast. In neighbouring Suriname, Smith notes that a source of 1752 identifies a Maroon group as “Cormantyn Negroes” from the Gold Coast, and that Akan (Twi) vocabulary forms the core of the Komanti ritual language, linguistic evidence of Akan speakers among the region’s captives.",
+      "researchCaution": "One work consulted for the Guyana events (Harris, UNESCO V); not cross-verified. Harris does not locate Adoe’s group within the colony or date the treaty exactly. Coromante identifies a Gold Coast trade origin, not a particular Akan state, and the Suriname evidence comes from the neighbouring colony; no shipping records for Guyana were consulted, so the Gold Coast link is shown as a name connection, not a route.",
+      "sourceLabel": "J. E. Harris, UNESCO V (1992), pp. 118, 120; Norval Smith, The early history of Surinam: Why is Sur (2015), p. 34; Norval Smith, The early history of Surinam: Why is Sur (2015), pp. 42–43",
+      "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=147",
+      "peopleContext": [
+        "akan"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "coromantee-captives-jamaica-maroons",
+          "year": 1700
+        },
+        {
+          "entry": "suriname-gold-coast-captives",
+          "year": 1740
+        },
+        {
+          "entry": "berbice-enslaved-uprising-1763",
+          "year": 1763
+        }
+      ],
+      "citations": [
+        {
+          "title": "The African diaspora in the Old and the New Worlds",
+          "author": "J. E. Harris",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1992,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=147",
+          "pages": "118, 120",
+          "locator": "Chapter 5 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+          "supports": "Guyana’s revolts; the Dutch treaty of friendship with the Coromante leader Adoe in the 1740s; a second Coromante-led bid to take the colony by mid-century."
+        },
+        {
+          "title": "The early history of Surinam: Why is Surinam different?, in Pieter Muysken and Norval Smith (eds.), Surviving the Middle Passage: The West Africa–Surinam Sprachbund (Trends in Linguistics 275)",
+          "author": "Norval Smith",
+          "publisher": "De Gruyter Mouton, Berlin/Boston (open access)",
+          "year": 2015,
+          "url": "https://library.oapen.org/bitstream/id/47f3e947-8fee-450f-90cf-1d0c81262430/1005469.pdf#page=43",
+          "pages": "34",
+          "locator": "",
+          "supports": "Jermes’s Maroon group in the Para region, identified by Du Plessis et al. (1752) as Cormantyn Negroes from the Gold Coast."
+        },
+        {
+          "title": "The early history of Surinam: Why is Surinam different?, in Pieter Muysken and Norval Smith (eds.), Surviving the Middle Passage: The West Africa–Surinam Sprachbund (Trends in Linguistics 275)",
+          "author": "Norval Smith",
+          "publisher": "De Gruyter Mouton, Berlin/Boston (open access)",
+          "year": 2015,
+          "url": "https://library.oapen.org/bitstream/id/47f3e947-8fee-450f-90cf-1d0c81262430/1005469.pdf#page=52",
+          "pages": "42–43",
+          "locator": "",
+          "supports": "Komanti has a nucleus of Twi/Akan lexical items; after about 1720 the Gold Coast became the principal supplier of slaves; fewer Akan words entered the ordinary languages than Gbe and Kikongo words."
+        }
+      ],
+      "editorialReviewNote": "Guyana: one work (Harris). Name and language evidence: Smith, on neighbouring Suriname. Not cross-verified."
+    },
+    {
+      "evidenceClassification": "direct-evidence",
+      "reviewStatus": "Pending",
+      "id": "guyana-revolt-1823",
+      "name": "The great revolt of 1823 in Guyana",
+      "mapLabel": "Guyana revolt 1823",
+      "era": "modern",
+      "kind": "event",
+      "start": 1823,
+      "end": 1823,
+      "center": [
+        -58.16,
+        6.8
+      ],
+      "region": "British Guyana · regional reference (the source gives no location)",
+      "period": "1823 CE",
+      "summary": "Harris writes that, apart from Saint-Domingue, the greatest African slave revolts in the Americas occurred in Jamaica and Guyana. Guyana, which included Essequibo, Berbice and Demerara, suffered several serious revolts during the eighteenth century, culminating in the largest in 1823. At its peak the enslaved population made up about ninety per cent of the colony’s people.",
+      "researchCaution": "One work consulted (Harris, UNESCO V); not cross-verified. Harris gives no place, leaders or numbers; the revolt is generally associated with Demerara, but that is not stated in the source consulted, so the marker is a regional reference.",
+      "sourceLabel": "J. E. Harris, UNESCO V (1992), pp. 118, 120",
+      "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=145",
+      "relatedTimeline": [
+        {
+          "entry": "guyana-coromante-resistance-1740s",
+          "year": 1745
+        },
+        {
+          "entry": "berbice-enslaved-uprising-1763",
+          "year": 1763
+        }
+      ],
+      "citations": [
+        {
+          "title": "The African diaspora in the Old and the New Worlds",
+          "author": "J. E. Harris",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1992,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=145",
+          "pages": "118, 120",
+          "locator": "Chapter 5 in UNESCO General History of Africa, vol. V: Africa from the Sixteenth to the Eighteenth Century, ed. B. A. Ogot",
+          "supports": "The greatest slave revolts in the Americas outside Saint-Domingue in Jamaica and Guyana; Guyana’s enslaved population about ninety per cent of the total; the largest revolt in 1823."
+        }
+      ],
+      "editorialReviewNote": "One work (Harris, UNESCO V); preliminary."
+    },
+    {
+      "evidenceClassification": "direct-evidence",
+      "reviewStatus": "Pending",
+      "id": "zigula-famine-enslavement-1836",
+      "name": "Zigula famine captives taken to Zanzibar and Somalia",
+      "mapLabel": "Zigula captives to Zanzibar and Somalia",
+      "era": "modern",
+      "kind": "migration",
+      "start": 1836,
+      "end": 1845,
+      "center": [
+        38.4,
+        -5.6
+      ],
+      "region": "From the Zigula country between Pangani and Bagamoyo to Zanzibar, and by Brava traders to Somalia · markers approximate",
+      "period": "About 1836 CE and after",
+      "summary": "Kimambo writes that a devastating famine in about 1836 caused many Zigula to sell themselves as slaves in order to survive. Some were carried to Somalia by traders from Brava (Barawa), where, citing Feierman, he notes that they retained their language into the twentieth century. The majority crossed to Zanzibar, where they were employed as slaves on the plantations. The survival of the Zigula language in Somalia is direct linguistic evidence of where these captives came from.",
+      "researchCaution": "One work consulted (Kimambo, UNESCO VI, citing Burton, Feierman and Gray); not cross-verified. The date is approximate (Burton in 1860 put the famine “about twenty years ago”). Numbers are unknown, and Kimambo does not say where in Somalia the captives were settled, so the Brava marker is a reference point. Self-sale under famine is distinct from capture in war or raids.",
+      "sourceLabel": "I. N. Kimambo, UNESCO VI (1989), p. 241",
+      "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_vi.pdf#page=268",
+      "peopleContext": [
+        "zigua"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "busaidi-zanzibar",
+          "year": 1840
+        },
+        {
+          "entry": "zigula-zanzibar-dhow-escape",
+          "year": 1845
+        },
+        {
+          "entry": "kisabengo-runaway-town-morogoro",
+          "year": 1860
+        }
+      ],
+      "citations": [
+        {
+          "title": "The East African coast and hinterland, 1845–80",
+          "author": "I. N. Kimambo",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1989,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_vi.pdf#page=268",
+          "pages": "241",
+          "locator": "Chapter 10 in UNESCO General History of Africa, vol. VI: Africa in the Nineteenth Century until the 1880s, ed. J. F. Ade Ajayi",
+          "supports": "The famine of about 1836; Zigula selling themselves as slaves; some carried to Somalia by Brava traders, where they kept their language into the twentieth century; most taken to Zanzibar plantations."
+        }
+      ],
+      "editorialReviewNote": "One work (Kimambo, UNESCO VI); preliminary.",
+      "migration": {
+        "origin": "Zigula country, between Pangani and Bagamoyo (approximate)",
+        "originCenter": [
+          38.4,
+          -5.6
+        ],
+        "destination": "Zanzibar plantations",
+        "destinationCenter": [
+          39.25,
+          -6.05
+        ],
+        "label": "Zigula country → Zanzibar (most) and → Brava, Somalia (some) · famine captives, about 1836 · forced",
+        "forced": true,
+        "tentative": true
+      },
+      "captiveLayers": {
+        "originPrefix": "Captives from · ",
+        "originKey": "Zigula country (approximate)",
+        "raidedFrom": [
+          {
+            "label": "Zigula country, between Pangani and Bagamoyo",
+            "mapLabel": "Zigula country",
+            "center": [
+              38.4,
+              -5.6
+            ]
+          }
+        ],
+        "captiveRoutes": [
+          {
+            "points": [
+              [
+                38.4,
+                -5.6
+              ],
+              [
+                38.9,
+                -5.6
+              ],
+              [
+                39.25,
+                -6.05
+              ]
+            ],
+            "label": "Most famine captives were taken to the plantations of Zanzibar (Kimambo)."
+          },
+          {
+            "points": [
+              [
+                38.4,
+                -5.6
+              ],
+              [
+                39.1,
+                -5.1
+              ],
+              [
+                41.5,
+                -2.5
+              ],
+              [
+                44.03,
+                1.1
+              ]
+            ],
+            "label": "Some were carried to Somalia by Brava traders and kept their language into the twentieth century (Kimambo, citing Feierman). The sea path is schematic.",
+            "tentative": true
+          }
+        ],
+        "captiveDestinations": [
+          {
+            "label": "Zanzibar plantations",
+            "mapLabel": "Zanzibar",
+            "center": [
+              39.25,
+              -6.05
+            ],
+            "entry": "busaidi-zanzibar"
+          },
+          {
+            "label": "Somalia · Brava reference point (Zigula language retained)",
+            "mapLabel": "Brava, Somalia",
+            "center": [
+              44.03,
+              1.1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "evidenceClassification": "direct-evidence",
+      "reviewStatus": "Pending",
+      "id": "zigula-zanzibar-dhow-escape",
+      "name": "Zigula slaves escape from Zanzibar by seizing dhows",
+      "mapLabel": "Escape from Zanzibar",
+      "era": "modern",
+      "kind": "migration",
+      "start": 1836,
+      "end": 1860,
+      "center": [
+        39.25,
+        -6
+      ],
+      "region": "From a Zanzibar plantation across the channel to the mainland and the Zigula country · markers approximate",
+      "period": "After about 1836 CE (date not given)",
+      "summary": "Kimambo writes that some of the Zigula enslaved on Zanzibar managed to return to their country, and quotes Gray’s account of one escape: a large party of conspirators assembled one moonlit night on a plantation, made their way to the shore north of the Zanzibar roadstead, boarded a number of dhows in the early morning, killed or overpowered the crews, and sailed across to the mainland.",
+      "researchCaution": "One work consulted (Kimambo, UNESCO VI, quoting Gray, 1962); not cross-verified. The account is undated and gives no numbers or landing place; the route is schematic.",
+      "sourceLabel": "I. N. Kimambo, UNESCO VI (1989), p. 241",
+      "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_vi.pdf#page=268",
+      "peopleContext": [
+        "zigua"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "zigula-famine-enslavement-1836",
+          "year": 1836
+        },
+        {
+          "entry": "kisabengo-runaway-town-morogoro",
+          "year": 1860
+        }
+      ],
+      "citations": [
+        {
+          "title": "The East African coast and hinterland, 1845–80",
+          "author": "I. N. Kimambo",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1989,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_vi.pdf#page=268",
+          "pages": "241",
+          "locator": "Chapter 10 in UNESCO General History of Africa, vol. VI: Africa in the Nineteenth Century until the 1880s, ed. J. F. Ade Ajayi",
+          "supports": "Some Zigula slaves returned to their country; Gray’s account of conspirators who seized dhows north of the Zanzibar roadstead and crossed to the mainland."
+        }
+      ],
+      "editorialReviewNote": "One work (Kimambo, UNESCO VI); preliminary.",
+      "migration": {
+        "origin": "Zanzibar plantation (approximate)",
+        "originCenter": [
+          39.25,
+          -6
+        ],
+        "destination": "The mainland and the Zigula country (approximate)",
+        "destinationCenter": [
+          38.4,
+          -5.6
+        ],
+        "waypoints": [
+          [
+            39.22,
+            -5.85
+          ]
+        ],
+        "waypointLabels": [
+          "Shore north of the Zanzibar roadstead"
+        ],
+        "label": "Zanzibar → mainland · Zigula slaves seize dhows and escape home · route schematic",
+        "forced": false,
+        "tentative": true
+      }
+    },
+    {
+      "evidenceClassification": "direct-evidence",
+      "reviewStatus": "Pending",
+      "id": "kisabengo-runaway-town-morogoro",
+      "name": "Kisabengo’s runaway-slave town at Morogoro",
+      "mapLabel": "Kisabengo’s town",
+      "era": "modern",
+      "kind": "migration",
+      "start": 1850,
+      "end": 1885,
+      "center": [
+        37.66,
+        -6.82
+      ],
+      "region": "From the coast inland to Morogoro, among the Luguru · coastal starting point a regional reference",
+      "period": "Mid-nineteenth century to the German invasion",
+      "summary": "Kimambo writes that the Zigula, who had never been brought under the Shambaa kingdom, were strengthened by the coastal trade and by the mid-nineteenth century dominated the region between Pangani and Bagamoyo. Several Zigula founded new states. Kisabengo, described by Burton as a Zigula, made himself leader of a group of runaway slaves on the coast, angering the Sultan of Zanzibar, and moved inland to protect himself. At Morogoro he was received by one of the ritual leaders of the Luguru, built a fortified capital near the caravan route and levied heavy tolls on caravans bound for Tabora. In 1871 H. M. Stanley described the town as having several thousand inhabitants behind high stone walls, with watchtowers and finely carved wooden gates. The state survived to the German invasion.",
+      "researchCaution": "One work consulted (Kimambo, UNESCO VI, citing Burton and Stanley); not cross-verified. The founding date and the coastal starting point are not given; the dates span Kimambo’s account from the mid-century to the German invasion. Kimambo does not say how many of the town’s people were former slaves.",
+      "sourceLabel": "I. N. Kimambo, UNESCO VI (1989), p. 248",
+      "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_vi.pdf#page=275",
+      "peopleContext": [
+        "zigua"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "zigula-famine-enslavement-1836",
+          "year": 1836
+        },
+        {
+          "entry": "zigula-zanzibar-dhow-escape",
+          "year": 1845
+        },
+        {
+          "entry": "nyamwezi-coast-caravan-routes",
+          "year": 1860
+        }
+      ],
+      "citations": [
+        {
+          "title": "The East African coast and hinterland, 1845–80",
+          "author": "I. N. Kimambo",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1989,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_vi.pdf#page=275",
+          "pages": "248",
+          "locator": "Chapter 10 in UNESCO General History of Africa, vol. VI: Africa in the Nineteenth Century until the 1880s, ed. J. F. Ade Ajayi",
+          "supports": "Zigula dominance between Pangani and Bagamoyo; Kisabengo, a Zigula who led runaway slaves on the coast, angered the Sultan, moved to Morogoro, was received by a Luguru ritual leader, built a fortified town on the caravan route; Stanley’s description of 1871."
+        }
+      ],
+      "editorialReviewNote": "One work (Kimambo, UNESCO VI); preliminary.",
+      "migration": {
+        "origin": "The coast (regional reference)",
+        "originCenter": [
+          38.9,
+          -6.44
+        ],
+        "destination": "Morogoro, among the Luguru",
+        "destinationCenter": [
+          37.66,
+          -6.82
+        ],
+        "label": "Coast → Morogoro · Kisabengo leads runaway slaves inland and founds a fortified town · route schematic",
+        "forced": false,
+        "tentative": true
+      }
     },
     {
       "id": "birim-earthworks-debate",
@@ -23813,6 +24721,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ],
       "relatedTimeline": [
         {
+          "entry": "captives-to-south-carolina",
+          "year": 1750
+        },
+        {
           "entry": "gullah-geechee-coastal-formation",
           "year": 1750
         }
@@ -30935,6 +31847,14 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         "gullah-geechee"
       ],
       "relatedTimeline": [
+        {
+          "entry": "cato-rebellion-south-carolina-1739",
+          "year": 1739
+        },
+        {
+          "entry": "captives-to-south-carolina",
+          "year": 1750
+        },
         {
           "entry": "amelia-dawley-mende-funeral-song-1933",
           "year": 1933
@@ -43404,6 +44324,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ],
       "relatedTimeline": [
         {
+          "entry": "guyana-coromante-resistance-1740s",
+          "year": 1745
+        },
+        {
           "entry": "gold-coast-gold-to-slave-exports",
           "year": 1650,
           "label": "Before the crossings · the Gold Coast turns from gold to slave exports"
@@ -43953,6 +44877,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         "akan"
       ],
       "relatedTimeline": [
+        {
+          "entry": "guyana-coromante-resistance-1740s",
+          "year": 1745
+        },
         {
           "entry": "tacky-revolt-jamaica",
           "year": 1760,
@@ -88987,6 +89915,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
   ],
   "peopleMapConnections": {
     "migration": [
+      ["gullah-geechee","captives-to-south-carolina","Gambia, Sierra Leone, Gold Coast, Bight of Biafra and Angola → Charleston and Georgia · captives, about 1700–1775, forced (origins from dealers’ records and runaway notices)",["mandinka","kongo-people","igbo","fulbe","akan","mende"]],
+      ["zigua","zigula-famine-enslavement-1836","Zigula country → Zanzibar, and → Somalia by Brava traders · famine captives, about 1836, forced (language kept in Somalia)",["somali","swahili-coastal-communities"]],
+      ["zigua","zigula-zanzibar-dhow-escape","Zanzibar → mainland · enslaved Zigula seize dhows and escape home",[]],
+      ["zigua","kisabengo-runaway-town-morogoro","Coast → Morogoro · Kisabengo leads runaway slaves inland",["swahili-coastal-communities"]],
       ["swahili-coastal-communities","zanj-captives-east-africa-to-iraq","East African coast → Socotra → Persian Gulf → lower Iraq · Zanj captives, 8th–9th centuries, forced (hinterland origins not identified)",[]],
       ["nubian","fatimid-black-troops-driven-from-cairo","Cairo → Upper Egypt · black Fatimid regiments, largely from Makuria and ʿAlwa, driven out, latter 11th century, forced",[]],
       ["mbundu","angola-brazil-forced-crossings","Luanda → Brazil · captives from Ndongo, Matamba, Kasanje and beyond, from 1576, forced",["imbangala","kongo-people"]],
@@ -89449,6 +90381,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ["aja","allada-fall-1724","Allada → Whydah · about 3,000 refugees after the Dahomian conquest of 1724 (Law)",["fon-dahomey"]]
     ],
     "connection": [
+      ["akan","akan-guyana-coromante","Gold Coast → Guyana · leaders called Coromante, a Gold Coast trade name (name evidence; no voyage traced)",[]],
       ["akan","akan-captive-descent-incorporation","Benin coast and São Tomé → Akan forest · captives absorbed into matriclans and lineages over generations (Wilks); share of ancestry not known",["edo"]],
       ["dagomba","dagomba-raids-bassar","Dagomba → Bassar district · slave raiding by Dagomba forces, nineteenth century",["bassar"]],
       ["kotoko","kotoko-borno-tribute-slaves","Kotoko states → Borno · skins, ivory and slaves in tribute and trade, sixteenth century",["kanuri"]],
@@ -90988,6 +91921,13 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
   },
   "thematicMilestones": {
     "Resistance to slavery": [
+      ["modern",1730,"north-america-african-plots-1730","Conspiracies in Virginia, Carolina and Louisiana"],
+      ["modern",1731,"slave-ship-revolts-1730s","Mutiny aboard a slave ship off Rhode Island"],
+      ["modern",1739,"cato-rebellion-south-carolina-1739","Cato’s Rebellion in South Carolina"],
+      ["modern",1745,"guyana-coromante-resistance-1740s","Dutch treaty with the Coromante leader Adoe in Guyana"],
+      ["modern",1823,"guyana-revolt-1823","The largest Guyana slave revolt"],
+      ["modern",1845,"zigula-zanzibar-dhow-escape","Enslaved Zigula seize dhows and escape Zanzibar"],
+      ["modern",1860,"kisabengo-runaway-town-morogoro","Kisabengo’s runaway-slave town at Morogoro"],
       ["kingdoms",869,"zanj-revolt-iraq","The Zanj revolt in lower Iraq begins (to 883)"],
       ["kingdoms",1550,"spanish-america-maroon-revolts","Slave revolts and Maroon communities in Spanish America"],
       ["modern",1605,"palmares-quilombo","Palmares, an autonomous African community in Brazil (to 1695)"],
@@ -94504,6 +95444,8 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ]
     ],
     "Demographic change": [
+      ["modern",1750,"captives-to-south-carolina","Captives from several African coasts reach Charleston and Georgia"],
+      ["modern",1836,"zigula-famine-enslavement-1836","Famine drives Zigula into slavery in Zanzibar and Somalia"],
       ["kingdoms",800,"zanj-captives-east-africa-to-iraq","Zanj captives shipped from East Africa to lower Iraq"],
       ["kingdoms",1070,"fatimid-black-troops-driven-from-cairo","Black regiments driven from Cairo to Upper Egypt"],
       ["kingdoms",1576,"angola-brazil-forced-crossings","Luanda founded; captives shipped to Brazil"],
@@ -108473,6 +109415,74 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         }
       ],
       "chapters": [
+        {
+          "id": "cato-rebellion-south-carolina-1739",
+          "date": "1739 CE",
+          "label": "Cato’s Rebellion",
+          "place": "South Carolina · Charleston-area reference point (the source gives no location within the colony)",
+          "center": [
+            -80.15,
+            32.8
+          ],
+          "mapLabel": "Cato’s Rebellion 1739",
+          "summary": "In 1739 enslaved people rose in South Carolina in what Harris calls the most serious North American revolt of the period, recorded as Cato’s Rebellion.",
+          "note": "One source; the rebels’ origins are not known from the sources consulted.",
+          "sources": [
+            [
+              "J. E. Harris · UNESCO General History of Africa V, pp. 118, 121",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=148"
+            ]
+          ],
+          "atlasEntry": "cato-rebellion-south-carolina-1739",
+          "atlasYear": 1739
+        },
+        {
+          "id": "captives-to-south-carolina",
+          "date": "About 1700–1775 CE",
+          "label": "Arrivals at Charleston and in Georgia",
+          "place": "From several West and West Central African coasts to Charleston and coastal Georgia · sea paths schematic",
+          "center": [
+            -13.04,
+            8.57
+          ],
+          "mapLabel": "Captives to Carolina and Georgia",
+          "summary": "Captives reached Charleston from the Gambia, Sierra Leone, the Windward and Gold Coasts and Angola; Georgia runaway notices named people “Angola, Congo, Ebo, Cormantine, Foulah”, and a Mende song survived in one coastal Georgia family.",
+          "note": "Dealers’ records of the 1750s and later; country names were trade labels. Shares of later Gullah Geechee ancestry are not measured here.",
+          "sources": [
+            [
+              "Elizabeth Donnan (ed.) · Documents Illustrative of the History of the Slave Trade to America, vol. 4: The Border Colonies and the Southern Colonies, p. 243",
+              "https://archive.org/details/documentsillustr00donn_2"
+            ],
+            [
+              "Elizabeth Donnan (ed.) · Documents Illustrative of the History of the Slave Trade to America, vol. 4: The Border Colonies and the Southern Colonies, p. 326",
+              "https://archive.org/details/documentsillustr00donn_2"
+            ],
+            [
+              "Elizabeth Donnan (ed.) · Documents Illustrative of the History of the Slave Trade to America, vol. 4: The Border Colonies and the Southern Colonies, p. 350",
+              "https://archive.org/details/documentsillustr00donn_2"
+            ],
+            [
+              "Elizabeth Donnan (ed.) · Documents Illustrative of the History of the Slave Trade to America, vol. 4: The Border Colonies and the Southern Colonies, pp. 347, 352, 355–356",
+              "https://archive.org/details/documentsillustr00donn_2"
+            ],
+            [
+              "Elizabeth Donnan (ed.) · Documents Illustrative of the History of the Slave Trade to America, vol. 4: The Border Colonies and the Southern Colonies, p. 244",
+              "https://archive.org/details/documentsillustr00donn_2"
+            ],
+            [
+              "Ulrich B. Phillips · American Negro Slavery: A Survey of the Supply, Employment and Control of Negro Labor as Determined by the Plantation Régime, p. 44",
+              "https://archive.org/details/americannegrosla00phil"
+            ]
+          ],
+          "atlasEntry": "captives-to-south-carolina",
+          "atlasYear": 1750,
+          "destination": "Charleston, South Carolina",
+          "destinationCenter": [
+            -79.93,
+            32.78
+          ],
+          "migrationForced": true
+        },
         {
           "id": "gullah-geechee-coastal-formation",
           "label": "Gullah Geechee community formation",
@@ -136672,6 +137682,27 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "languageGroup": "cushitic",
       "chapters": [
         {
+          "id": "somali-zigula-captives",
+          "date": "About 1836 CE and after",
+          "label": "Zigula captives brought to Somalia",
+          "place": "From the Zigula country between Pangani and Bagamoyo to Zanzibar, and by Brava traders to Somalia · markers approximate",
+          "center": [
+            44.03,
+            1.1
+          ],
+          "mapLabel": "Zigula captives to Zanzibar and Somalia",
+          "summary": "Brava traders carried some Zigula famine captives to Somalia, where they kept their language into the twentieth century.",
+          "note": "Kimambo, citing Feierman; where they settled is not stated.",
+          "sources": [
+            [
+              "I. N. Kimambo · UNESCO General History of Africa VI, p. 241",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_vi.pdf#page=268"
+            ]
+          ],
+          "atlasEntry": "zigula-famine-enslavement-1836",
+          "atlasYear": 1836
+        },
+        {
           "id": "geledi-ivory-trade",
           "date": "19th century CE",
           "label": "The Geledi ivory trade",
@@ -145527,6 +146558,124 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         }
       ],
       "context": []
+    },
+    {
+      "id": "zigua",
+      "name": "Zigua (Zigula)",
+      "profileType": "Community",
+      "catalogLabel": "Zigua (Zigula) · north-eastern Tanzania",
+      "regions": [
+        "east"
+      ],
+      "languageFamily": "bantu",
+      "languageGroup": "bantu",
+      "aliases": [
+        "Zigula",
+        "Zigua"
+      ],
+      "languages": [
+        "Zigula"
+      ],
+      "intro": "The Zigula of the Pangani–Bagamoyo hinterland were drawn into the nineteenth-century caravan trade, sold into slavery in a famine of about 1836, and founded new states, including a town built by a leader of runaway slaves. This profile currently draws on one work (Kimambo, UNESCO General History of Africa VI).",
+      "chapters": [
+        {
+          "id": "zigula-famine-enslavement-1836",
+          "date": "About 1836 CE",
+          "label": "Famine, self-sale and enslavement",
+          "place": "From the Zigula country between Pangani and Bagamoyo to Zanzibar, and by Brava traders to Somalia · markers approximate",
+          "center": [
+            38.4,
+            -5.6
+          ],
+          "mapLabel": "Zigula captives to Zanzibar and Somalia",
+          "summary": "In a famine of about 1836 many Zigula sold themselves as slaves to survive. Most were taken to the plantations of Zanzibar; some were carried by Brava traders to Somalia, where they kept their language into the twentieth century.",
+          "note": "Language retention in Somalia is the linguistic link; numbers and settlement places are not recorded.",
+          "sources": [
+            [
+              "I. N. Kimambo · UNESCO General History of Africa VI, p. 241",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_vi.pdf#page=268"
+            ]
+          ],
+          "atlasEntry": "zigula-famine-enslavement-1836",
+          "atlasYear": 1836,
+          "destination": "Zanzibar plantations",
+          "destinationCenter": [
+            39.25,
+            -6.05
+          ],
+          "migrationForced": true
+        },
+        {
+          "id": "zigula-zanzibar-dhow-escape",
+          "date": "After about 1836 CE",
+          "label": "Escape home from Zanzibar",
+          "place": "From a Zanzibar plantation across the channel to the mainland and the Zigula country · markers approximate",
+          "center": [
+            39.25,
+            -6
+          ],
+          "mapLabel": "Escape from Zanzibar",
+          "summary": "A party of enslaved Zigula on a Zanzibar plantation seized dhows, overpowered the crews and sailed back to the mainland.",
+          "note": "An undated account quoted by Kimambo from Gray.",
+          "sources": [
+            [
+              "I. N. Kimambo · UNESCO General History of Africa VI, p. 241",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_vi.pdf#page=268"
+            ]
+          ],
+          "atlasEntry": "zigula-zanzibar-dhow-escape",
+          "atlasYear": 1845,
+          "destination": "The mainland and the Zigula country (approximate)",
+          "destinationCenter": [
+            38.4,
+            -5.6
+          ],
+          "migrationWaypoints": [
+            [
+              39.22,
+              -5.85
+            ]
+          ]
+        },
+        {
+          "id": "kisabengo-runaway-town-morogoro",
+          "date": "Mid-19th century to the German invasion",
+          "label": "Kisabengo and the runaway slaves",
+          "place": "From the coast inland to Morogoro, among the Luguru · coastal starting point a regional reference",
+          "center": [
+            38.9,
+            -6.44
+          ],
+          "mapLabel": "Kisabengo’s town",
+          "summary": "Kisabengo, a Zigula, led runaway slaves on the coast, moved inland to escape the Sultan of Zanzibar, and built a walled town of several thousand people at Morogoro among the Luguru.",
+          "note": "Kimambo, citing Burton and Stanley; the share of former slaves in the town is not known.",
+          "sources": [
+            [
+              "I. N. Kimambo · UNESCO General History of Africa VI, p. 248",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_vi.pdf#page=275"
+            ]
+          ],
+          "atlasEntry": "kisabengo-runaway-town-morogoro",
+          "atlasYear": 1860,
+          "destination": "Morogoro, among the Luguru",
+          "destinationCenter": [
+            37.66,
+            -6.82
+          ]
+        }
+      ],
+      "context": [
+        {
+          "profile": "swahili-coastal-communities",
+          "label": "Coast and Zanzibar",
+          "text": "Most Zigula famine captives were taken to the plantations of Zanzibar (Kimambo, UNESCO VI, p. 241)."
+        },
+        {
+          "profile": "somali",
+          "label": "Language in Somalia",
+          "text": "Zigula carried to Somalia by Brava traders kept their language into the twentieth century (Kimambo, citing Feierman)."
+        }
+      ]
     },
     {
       "id": "nyamwezi",
@@ -159524,6 +160673,47 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ],
       "chapters": [
         {
+          "id": "kongo-carolina-georgia-names",
+          "date": "About 1700–1775 CE",
+          "label": "“Angola” and “Congo” in Carolina and Georgia",
+          "place": "From several West and West Central African coasts to Charleston and coastal Georgia · sea paths schematic",
+          "center": [
+            13.23,
+            -8.81
+          ],
+          "mapLabel": "Captives to Carolina and Georgia",
+          "summary": "Charleston dealers sold Angolans readily, and Georgia runaway notices described people by the country names “Angola” and “Congo”.",
+          "note": "Trade labels for West Central African coasts, not precise ethnic identities.",
+          "sources": [
+            [
+              "Elizabeth Donnan (ed.) · Documents Illustrative of the History of the Slave Trade to America, vol. 4: The Border Colonies and the Southern Colonies, p. 243",
+              "https://archive.org/details/documentsillustr00donn_2"
+            ],
+            [
+              "Elizabeth Donnan (ed.) · Documents Illustrative of the History of the Slave Trade to America, vol. 4: The Border Colonies and the Southern Colonies, p. 326",
+              "https://archive.org/details/documentsillustr00donn_2"
+            ],
+            [
+              "Elizabeth Donnan (ed.) · Documents Illustrative of the History of the Slave Trade to America, vol. 4: The Border Colonies and the Southern Colonies, p. 350",
+              "https://archive.org/details/documentsillustr00donn_2"
+            ],
+            [
+              "Elizabeth Donnan (ed.) · Documents Illustrative of the History of the Slave Trade to America, vol. 4: The Border Colonies and the Southern Colonies, pp. 347, 352, 355–356",
+              "https://archive.org/details/documentsillustr00donn_2"
+            ],
+            [
+              "Elizabeth Donnan (ed.) · Documents Illustrative of the History of the Slave Trade to America, vol. 4: The Border Colonies and the Southern Colonies, p. 244",
+              "https://archive.org/details/documentsillustr00donn_2"
+            ],
+            [
+              "Ulrich B. Phillips · American Negro Slavery: A Survey of the Supply, Employment and Control of Negro Labor as Determined by the Plantation Régime, p. 44",
+              "https://archive.org/details/americannegrosla00phil"
+            ]
+          ],
+          "atlasEntry": "captives-to-south-carolina",
+          "atlasYear": 1750
+        },
+        {
           "id": "palmares-quilombo",
           "date": "1605–1695 CE",
           "label": "Palmares in Brazil",
@@ -165489,6 +166679,47 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "intro": "Follow Fulɓe communities from a historical homeland in the Senegal River Valley through Maasina and Hausa country toward Adamawa, and explore their linguistic ties with the Serer (Sereer).",
       "chapters": [
         {
+          "id": "fulbe-georgia-foulah-name",
+          "date": "About 1750–1775 CE",
+          "label": "“Foulah” in Georgia runaway notices",
+          "place": "From several West and West Central African coasts to Charleston and coastal Georgia · sea paths schematic",
+          "center": [
+            -11.84,
+            10.64
+          ],
+          "mapLabel": "Captives to Carolina and Georgia",
+          "summary": "Georgia runaway advertisements named some people “Foulah”, the Fulbe.",
+          "note": "A country name used by enslavers; numbers are not known.",
+          "sources": [
+            [
+              "Elizabeth Donnan (ed.) · Documents Illustrative of the History of the Slave Trade to America, vol. 4: The Border Colonies and the Southern Colonies, p. 243",
+              "https://archive.org/details/documentsillustr00donn_2"
+            ],
+            [
+              "Elizabeth Donnan (ed.) · Documents Illustrative of the History of the Slave Trade to America, vol. 4: The Border Colonies and the Southern Colonies, p. 326",
+              "https://archive.org/details/documentsillustr00donn_2"
+            ],
+            [
+              "Elizabeth Donnan (ed.) · Documents Illustrative of the History of the Slave Trade to America, vol. 4: The Border Colonies and the Southern Colonies, p. 350",
+              "https://archive.org/details/documentsillustr00donn_2"
+            ],
+            [
+              "Elizabeth Donnan (ed.) · Documents Illustrative of the History of the Slave Trade to America, vol. 4: The Border Colonies and the Southern Colonies, pp. 347, 352, 355–356",
+              "https://archive.org/details/documentsillustr00donn_2"
+            ],
+            [
+              "Elizabeth Donnan (ed.) · Documents Illustrative of the History of the Slave Trade to America, vol. 4: The Border Colonies and the Southern Colonies, p. 244",
+              "https://archive.org/details/documentsillustr00donn_2"
+            ],
+            [
+              "Ulrich B. Phillips · American Negro Slavery: A Survey of the Supply, Employment and Control of Negro Labor as Determined by the Plantation Régime, p. 44",
+              "https://archive.org/details/americannegrosla00phil"
+            ]
+          ],
+          "atlasEntry": "captives-to-south-carolina",
+          "atlasYear": 1760
+        },
+        {
           "id": "futa-jallon-southern-rivers-slave-revolts",
           "date": "End of the 18th century CE",
           "label": "Slave revolts in Futa Jallon",
@@ -166553,6 +167784,47 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "languageGroup": "mande",
       "parentProfile": "mande",
       "chapters": [
+        {
+          "id": "mandinka-charleston-gambia",
+          "date": "1750s CE",
+          "label": "Gambian captives in Charleston",
+          "place": "From several West and West Central African coasts to Charleston and coastal Georgia · sea paths schematic",
+          "center": [
+            -16.58,
+            13.45
+          ],
+          "mapLabel": "Captives to Carolina and Georgia",
+          "summary": "Charleston dealers favoured captives from the River Gambia, mainly Mandinka according to Phillips.",
+          "note": "Buyers’ preferences, not a count of arrivals.",
+          "sources": [
+            [
+              "Elizabeth Donnan (ed.) · Documents Illustrative of the History of the Slave Trade to America, vol. 4: The Border Colonies and the Southern Colonies, p. 243",
+              "https://archive.org/details/documentsillustr00donn_2"
+            ],
+            [
+              "Elizabeth Donnan (ed.) · Documents Illustrative of the History of the Slave Trade to America, vol. 4: The Border Colonies and the Southern Colonies, p. 326",
+              "https://archive.org/details/documentsillustr00donn_2"
+            ],
+            [
+              "Elizabeth Donnan (ed.) · Documents Illustrative of the History of the Slave Trade to America, vol. 4: The Border Colonies and the Southern Colonies, p. 350",
+              "https://archive.org/details/documentsillustr00donn_2"
+            ],
+            [
+              "Elizabeth Donnan (ed.) · Documents Illustrative of the History of the Slave Trade to America, vol. 4: The Border Colonies and the Southern Colonies, pp. 347, 352, 355–356",
+              "https://archive.org/details/documentsillustr00donn_2"
+            ],
+            [
+              "Elizabeth Donnan (ed.) · Documents Illustrative of the History of the Slave Trade to America, vol. 4: The Border Colonies and the Southern Colonies, p. 244",
+              "https://archive.org/details/documentsillustr00donn_2"
+            ],
+            [
+              "Ulrich B. Phillips · American Negro Slavery: A Survey of the Supply, Employment and Control of Negro Labor as Determined by the Plantation Régime, p. 44",
+              "https://archive.org/details/americannegrosla00phil"
+            ]
+          ],
+          "atlasEntry": "captives-to-south-carolina",
+          "atlasYear": 1756
+        },
         {
           "id": "gold-bure-upper-niger",
           "date": "c. 12th century onward in medieval trade reconstructions",
@@ -168838,6 +170110,32 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "intro": "Trace Akan histories from Bono and Begho through the rise of coastal Fante states, Denkyira, and Asante. Explore Adanse, Akyem, and Kwahu, Baule settlement in Côte d’Ivoire, and ties with coastal Guan, Etsi, and other communities.",
       "polity": "asante",
       "chapters": [
+        {
+          "id": "akan-guyana-coromante",
+          "date": "1740s CE",
+          "label": "Coromante leaders in Guyana",
+          "place": "Dutch Guyana (Essequibo, Berbice and Demerara) · regional reference",
+          "center": [
+            -0.98,
+            5.2
+          ],
+          "mapLabel": "Coromante resistance, Guyana",
+          "summary": "In the 1740s the Dutch in Guyana signed a treaty with the Coromante leader Adoe; Coromante was a trade name for captives from the Gold Coast.",
+          "note": "A name connection, not a traced voyage; Akan (Twi) words in Suriname’s Komanti ritual language are the nearest linguistic evidence.",
+          "sources": [
+            [
+              "J. E. Harris · UNESCO General History of Africa V, pp. 118, 120",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=147"
+            ]
+          ],
+          "atlasEntry": "guyana-coromante-resistance-1740s",
+          "atlasYear": 1745,
+          "destination": "Guyana",
+          "destinationCenter": [
+            -58,
+            6.2
+          ]
+        },
         {
           "id": "akan-captive-descent-incorporation",
           "date": "15th–19th centuries CE · historical model",
@@ -176161,6 +177459,47 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         "Ibo"
       ],
       "chapters": [
+        {
+          "id": "igbo-georgia-ebo-name",
+          "date": "About 1750–1775 CE",
+          "label": "“Ebo” in Georgia runaway notices",
+          "place": "From several West and West Central African coasts to Charleston and coastal Georgia · sea paths schematic",
+          "center": [
+            7,
+            5
+          ],
+          "mapLabel": "Captives to Carolina and Georgia",
+          "summary": "Georgia runaway advertisements described some people who spoke no English as “Ebo”, a name for the Igbo country; Charleston dealers avoided Calabar cargoes.",
+          "note": "A country name used by enslavers; numbers are not known.",
+          "sources": [
+            [
+              "Elizabeth Donnan (ed.) · Documents Illustrative of the History of the Slave Trade to America, vol. 4: The Border Colonies and the Southern Colonies, p. 243",
+              "https://archive.org/details/documentsillustr00donn_2"
+            ],
+            [
+              "Elizabeth Donnan (ed.) · Documents Illustrative of the History of the Slave Trade to America, vol. 4: The Border Colonies and the Southern Colonies, p. 326",
+              "https://archive.org/details/documentsillustr00donn_2"
+            ],
+            [
+              "Elizabeth Donnan (ed.) · Documents Illustrative of the History of the Slave Trade to America, vol. 4: The Border Colonies and the Southern Colonies, p. 350",
+              "https://archive.org/details/documentsillustr00donn_2"
+            ],
+            [
+              "Elizabeth Donnan (ed.) · Documents Illustrative of the History of the Slave Trade to America, vol. 4: The Border Colonies and the Southern Colonies, pp. 347, 352, 355–356",
+              "https://archive.org/details/documentsillustr00donn_2"
+            ],
+            [
+              "Elizabeth Donnan (ed.) · Documents Illustrative of the History of the Slave Trade to America, vol. 4: The Border Colonies and the Southern Colonies, p. 244",
+              "https://archive.org/details/documentsillustr00donn_2"
+            ],
+            [
+              "Ulrich B. Phillips · American Negro Slavery: A Survey of the Supply, Employment and Control of Negro Labor as Determined by the Plantation Régime, p. 44",
+              "https://archive.org/details/americannegrosla00phil"
+            ]
+          ],
+          "atlasEntry": "captives-to-south-carolina",
+          "atlasYear": 1760
+        },
         {
           "id": "igbo-ukwu-metalwork",
           "date": "Late 9th–13th centuries CE · archaeological context",
@@ -192766,6 +194105,16 @@ const guidedJourneys = [
         ]
       },
       {
+        "entry": "north-america-african-plots-1730",
+        "year": 1730,
+        "text": "In 1730 conspiracies were uncovered in Virginia, Carolina and Louisiana. Harris writes that they were led by Africans who had already taken part in revolts in West Africa."
+      },
+      {
+        "entry": "slave-ship-revolts-1730s",
+        "year": 1731,
+        "text": "Resistance also broke out at sea. The next year captives mutinied aboard a slave ship off Rhode Island, and four years later the captives on the slaver Dolphin destroyed themselves and their captors."
+      },
+      {
         "entry": "st-john-akwamu-insurrection-1733",
         "year": 1733,
         "text": "Some Akwamu captives sold at Danish forts after Akyem defeated Akwamu in 1730 were carried to the Danish West Indies. On St. John, on 23 November 1733, fighters seized the Danish fort at Coral Bay; Akwamu leaders included King Juni (June), Kanta and King Claes. They held much of the island for months until Danish authorities regained control in 1734 with French troops from Martinique."
@@ -192782,6 +194131,21 @@ const guidedJourneys = [
         "entry": "jamaica-windward-maroons-1739",
         "year": 1739,
         "text": "In eastern Jamaica the Windward Maroons kept fighting after British forces captured Nanny Town in 1734. Nanny and Quao are remembered as leaders. Negotiations ended the fighting, and Nanny’s community received a land grant at New Nanny Town in 1740."
+      },
+      {
+        "entry": "cato-rebellion-south-carolina-1739",
+        "year": 1739,
+        "text": "In the same year as Cudjoe’s treaty, enslaved people in South Carolina rose in what Harris calls the most serious North American revolt of the period, recorded as Cato’s Rebellion."
+      },
+      {
+        "entry": "guyana-coromante-resistance-1740s",
+        "year": 1745,
+        "text": "In Guyana, resistance forced the Dutch to sign a treaty of friendship with Adoe, a leader described as Coromante, a trade name for captives from the Gold Coast."
+      },
+      {
+        "entry": "seminole-maroon-refuge-florida",
+        "year": 1750,
+        "text": "Where there were no mountains or forests to hide in, some escaped people found refuge among Native Americans, such as the Seminole in Florida, and raided plantations with them."
       },
       {
         "entry": "tacky-revolt-jamaica",
@@ -192828,6 +194192,11 @@ const guidedJourneys = [
         "entry": "trelawny-maroons-deportation",
         "year": 1796,
         "text": "After the flogging of two Trelawny Town Maroons helped spark the Second Maroon War in 1795, the Maroons surrendered on an assurance against deportation. Governor Balcarres treated a missed deadline as grounds for expulsion, and the community was deported to Nova Scotia in 1796."
+      },
+      {
+        "entry": "guyana-revolt-1823",
+        "year": 1823,
+        "text": "In Guyana, where enslaved people made up about nine in ten of the population, a century of revolts culminated in the largest in 1823."
       },
       {
         "entry": "amistad-havana-revolt",
@@ -195182,11 +196551,14 @@ const guidedJourneys = [
       {entry:'omani-mombasa-fort-jesus-siege',year:1696,text:"Oman and Pate sacked Portuguese Mombasa in 1660. In 1696–1698 an Omani force besieged Fort Jesus until it surrendered."},
       {entry:'giriama-kamba-caravans',year:1800,text:"Inland, Giriama and then Kamba caravans linked the hinterland of Mombasa with the Kamba of Kitui."},
       {entry:'busaidi-zanzibar',year:1822,text:"Sayyid Said of the Busa‘idi extended Omani rule from Zanzibar, installing a friendly sultan and a garrison at Pate in 1822."},
+      {entry:'zigula-famine-enslavement-1836',year:1836,text:"Zanzibar’s plantations drew enslaved labour from the mainland. In a famine of about 1836 many Zigula sold themselves as slaves; most were taken to Zanzibar, and some to Somalia by Brava traders."},
       {entry:'busaidi-mombasa-expeditions',year:1837,text:"His expeditions against the Mazrui of Mombasa failed in 1829 and 1833. In 1837 the Mazrui surrendered."},
       {entry:'nyamwezi-coast-caravan-routes',year:1841,text:"Nyamwezi and Sumbwa traders had opened caravan routes to the coast around 1800. Coastal caravans followed, crossing Lake Tanganyika to Kazembe in 1841."},
       {entry:'mogadishu-city-state',year:1842,text:"Sayyid Said appointed a representative at Mogadishu only in 1842. The Benadir ports remained largely self-governing under Somali shaykhs."},
       {entry:'geledi-ivory-trade',year:1845,text:"Inland from Mogadishu, the Geledi sultans controlled the ivory trade from Lugh."},
-      {entry:'kilwa-lake-nyasa-slave-trade',year:1850,text:"Captives from the Lake Nyasa region came through Kilwa Kivinje to Zanzibar. By 1850, Isaacman writes, Zanzibar imported at least 20,000 a year."}
+      {entry:'zigula-zanzibar-dhow-escape',year:1845,text:"Some enslaved Zigula escaped. One party seized dhows on the shore north of the Zanzibar roadstead, overpowered the crews and sailed home to the mainland."},
+      {entry:'kilwa-lake-nyasa-slave-trade',year:1850,text:"Captives from the Lake Nyasa region came through Kilwa Kivinje to Zanzibar. By 1850, Isaacman writes, Zanzibar imported at least 20,000 a year."},
+      {entry:'kisabengo-runaway-town-morogoro',year:1860,text:"Kisabengo, a Zigula, led runaway slaves on the coast and, to escape the Sultan of Zanzibar, moved inland to Morogoro, where he built a walled town of several thousand people on the caravan route."}
     ]
   },
   {
@@ -195300,6 +196672,7 @@ const guidedJourneys = [
       {entry:'palmares-quilombo',year:1650,text:"In Brazil, Palmares sheltered an autonomous community of about 20,000 people, originally from the Congo–Angola region, who resisted the Dutch and the Portuguese until 1695."},
       {entry:'suriname-slave-coast-captives',year:1690,text:"From 1677 captives embarked on the Slave Coast were shipped to Suriname."},
       {entry:'mahi-dahomey-wars',year:1740,text:"In the mid-eighteenth century the Mahi and the Nago were the main victims of Dahomey’s slave raids."},
+      {entry:'captives-to-south-carolina',year:1750,text:"Charleston dealers bought captives from the Gambia, Sierra Leone, the Windward and Gold Coasts and Angola. Georgia runaway notices named people by country: Angola, Congo, Ebo, Cormantine, Foulah."},
       {entry:'malembo-cap-francais-forced-crossing',year:1753,text:"The recorded voyage of the Alemene carried enslaved people from Malembo, a Kakongo port, to Cap-Français in Saint-Domingue."},
       {entry:'french-captives-saint-domingue',year:1760,text:"French traders bought captives on the Slave Coast, in Senegal and on the Cameroon and Loango coasts. Saint-Domingue, the largest French colony, received nearly 800,000 enslaved Africans."},
       {entry:'sakalava-comoros-raids',year:1790,text:"Short of labour, Sakalava and Betsimisaraka fleets raided all four Comoro Islands for captives until about 1825."},
@@ -195310,6 +196683,7 @@ const guidedJourneys = [
       {entry:'chamba-benue-grassfields-raids',year:1840,text:"Alagoa and Elango write that most slaves reaching the Cameroon coast in the 1840s had been taken in Bali-Chamba raids in the Bamenda grasslands."},
       {entry:'dahomey-egbado-campaigns-1830s',year:1831,text:"Dahomey razed Ijanna in 1831 and Refurefu in 1836, in wars driven partly by demand for slaves."},
       {entry:'quelimane-brazil-slave-exports',year:1835,text:"Annual slave exports from Quelimane to Brazil had grown by 400 per cent since 1800."},
+      {entry:'zigula-famine-enslavement-1836',year:1836,text:"On the East African mainland a famine in about 1836 drove many Zigula to sell themselves as slaves. Most were taken to Zanzibar’s plantations; some were carried to Somalia, where they kept their language into the twentieth century."},
       {entry:'amistad-havana-revolt',year:1839,text:"Africans kidnapped in present-day Sierra Leone were carried to Havana in 1839. On La Amistad, led by Sengbe Pieh, they seized the schooner."},
       {entry:'freetown-liberated-africans',year:1840,text:"People freed from intercepted slave ships were resettled around Freetown from 1808. Their descendants helped shape Krio society."},
       {entry:'kilwa-lake-nyasa-slave-trade',year:1850,text:"Yao and Bisa traders brought captives from the Lake Nyasa region to Kilwa Kivinje, from where they were shipped to Zanzibar. By 1850 Zanzibar imported at least 20,000 a year."},
@@ -195331,7 +196705,10 @@ const guidedJourneys = [
       {entry:'futa-jallon-southern-rivers-slave-revolts',year:1790,text:"In Futa Jallon and the Southern Rivers, enslaved people concentrated in farming villages rose in a series of revolts at the end of the eighteenth century."},
       {entry:'zambezi-prazo-slave-rebellions',year:1790,text:"On the Zambezi prazos, slaves rebelled and fugitives built strongholds called mussitos in the late 1700s."},
       {entry:'tongo-hills-raiding-refuge',year:1820,text:"Talensi histories recall people sheltering in the rocks and caves of the Tongo Hills during slave raids."},
+      {entry:'zigula-famine-enslavement-1836',year:1836,text:"Famine could also drive people into slavery. In about 1836 many Zigula sold themselves to survive and were taken to Zanzibar and Somalia."},
+      {entry:'zigula-zanzibar-dhow-escape',year:1845,text:"Some enslaved Zigula escaped from Zanzibar by seizing dhows and sailing back to the mainland."},
       {entry:'calabar-bloodmen',year:1850,text:"At Calabar, plantation slaves bound by a blood oath, the Bloodmen, forced an Ekpe law against the sacrifice of slaves in 1850–1851."},
+      {entry:'kisabengo-runaway-town-morogoro',year:1860,text:"On the mainland, Kisabengo led runaway slaves inland to Morogoro and built a walled town on the caravan route."},
       {entry:'gwollu-defensive-walls',year:1860,text:"At Gwollu, Sisala communities built earth walls against nineteenth-century slave raiding."}
     ]
   },
@@ -195815,9 +197192,16 @@ function showJourneyOverview(journey) {
       item.setAttribute('aria-current','step');
       item.append(make('small',' · Current stop'));
     }
+    const link = make('button','Copy link','journey-stop-link');
+    link.type = 'button';
+    link.setAttribute('aria-label','Copy a link to stop '+(index+1)+', '+entry.name);
+    link.addEventListener('click',()=>shareJourneyLink(link,journeyStopLink(journey.id,index),journey.title+' · '+entry.name));
+    item.append(link);
     stops.append(item);
   });
   renderJourneyPreview(journey);
+  const share = byId('journey-preview-share');
+  share.onclick = ()=>shareJourneyLink(share,journeyStopLink(journey.id,0),journey.title);
   const start = byId('journey-preview-start');
   start.textContent = activeJourney?.id===journey.id ? 'Resume journey' : 'Start journey';
   start.onclick = ()=>{
@@ -195892,6 +197276,52 @@ function renderJourney() {
     });
     branches.append(button);
   }
+}
+
+// A short link that opens a guided journey at one stop (stop counts from 0, as in the toolbar's
+// Copy link). Layers and camera are left out: the journey turns on its own layers and fits the
+// map to the stop when the link opens. A branch journey link rebuilds its parent journeys.
+function journeyStopLink(journeyId,index) {
+  const url = new URL(location.pathname,location.href);
+  url.searchParams.set('journey',journeyId);
+  url.searchParams.set('stop',String(index));
+  return url.href;
+}
+// Phones and tablets offer their share sheet; elsewhere the link goes to the clipboard, or to the
+// address bar when the clipboard is unavailable. The button says what happened for a moment.
+async function shareJourneyLink(button,link,title) {
+  const label = button.dataset.label || (button.dataset.label = button.textContent);
+  let result;
+  if (canShareLinks()) {
+    try {
+      await navigator.share({title,url:link});
+      result = 'Link shared';
+    } catch (error) {
+      if (error?.name==='AbortError') return;
+    }
+  }
+  if (!result) {
+    try {
+      await navigator.clipboard.writeText(link);
+      result = 'Link copied';
+    } catch {
+      const field = document.createElement('textarea');
+      field.value = link;
+      field.setAttribute('readonly','');
+      field.style.cssText = 'position:fixed;left:-9999px';
+      (button.closest('dialog') || document.body).append(field);
+      field.select();
+      try { if (document.execCommand('copy')) result = 'Link copied'; } catch {}
+      field.remove();
+    }
+  }
+  if (!result) {
+    history.replaceState(history.state,'',link);
+    result = 'Link in address bar';
+  }
+  button.textContent = result;
+  clearTimeout(button.shareTimer);
+  button.shareTimer = setTimeout(()=>{ button.textContent = label; },2200);
 }
 
 function goToJourneyStop(index) {
@@ -195992,6 +197422,12 @@ byId('journey-parent').addEventListener('click',()=>{
   byId('journey-title').focus();
 });
 byId('journey-next').addEventListener('click',()=>goToJourneyStop(activeJourney.index+1));
+byId('journey-share').addEventListener('click',()=>{
+  if (!activeJourney) return;
+  const journey = journeysById.get(activeJourney.id);
+  const entry = entries.find(item=>item.id===journey.stops[activeJourney.index].entry);
+  shareJourneyLink(byId('journey-share'),journeyStopLink(journey.id,activeJourney.index),journey.title+' · '+entry.name);
+});
 byId('journey-return').addEventListener('click',()=>goToJourneyStop(activeJourney.index));
 byId('journey-end').addEventListener('click',()=>{
   for (const id of journeyLayerIds) byId(id).checked = activeJourney.layerSettings.includes(id);
@@ -196297,7 +197733,13 @@ byId('clear-layers').addEventListener('click',()=>{
   byId('phone-later').addEventListener('click',()=>later.click());
   byId('phone-search').addEventListener('click',()=>byId('atlas-search-open').click());
   const copySource = byId('copy-view-link'), copy = byId('phone-copy-link');
-  new MutationObserver(()=>{ copy.textContent = copySource.textContent; }).observe(copySource,{childList:true,characterData:true,subtree:true});
+  // With a share sheet the phone menu names the action Share link.
+  const mirror = ()=>{
+    const text = copySource.textContent;
+    copy.textContent = text==='Copy link' && canShareLinks() ? 'Share link' : text;
+  };
+  new MutationObserver(mirror).observe(copySource,{childList:true,characterData:true,subtree:true});
+  mirror();
   copy.addEventListener('click',()=>copySource.click());
 
   function showTime(open) {
@@ -196698,10 +198140,26 @@ function applyLinkedMapView(params) {
   }
   if (basemap || globe || lon!==undefined) scheduleMap();
 }
+// Touch screens with a system share sheet share links through it rather than the clipboard.
+function canShareLinks() {
+  return Boolean(navigator.share) && matchMedia('(pointer:coarse)').matches;
+}
 async function copyViewLink() {
   const button = byId('copy-view-link');
   const link = currentViewLink();
   let copied = false;
+  // Phones and tablets open their share sheet first; closing it without choosing does nothing.
+  if (canShareLinks()) {
+    try {
+      await navigator.share({title:document.title,url:link});
+      button.textContent = 'Link shared';
+      clearTimeout(copyViewLink.timer);
+      copyViewLink.timer = setTimeout(()=>{ button.textContent = 'Copy link'; },2200);
+      return;
+    } catch (error) {
+      if (error?.name==='AbortError') return;
+    }
+  }
   try {
     await navigator.clipboard.writeText(link);
     copied = true;
