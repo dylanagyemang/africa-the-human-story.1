@@ -195,10 +195,20 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 .demographic-route.administration{stroke:#d7b8ff;stroke-dasharray:2 5}
 .demographic-route.contact{stroke:#7de8bc;stroke-dasharray:7 5}
 .demographic-route.ancestry{stroke:#f2c46d;stroke-dasharray:1 7}
+.demographic-route.campaign.slave-raid:not(.route-outline){stroke:#e0857d;stroke-dasharray:9 4 2 4}
 .religion-route-key.campaign{border-color:#ff9e80;border-top-style:solid}
 .religion-route-key.contact{border-color:#7de8bc}
 .religion-route-key.administration{border-color:#d7b8ff;border-top-style:dotted}
 .religion-route-key.ancestry{border-color:#f2c46d;border-top-style:dotted}
+.religion-route-key.slave-raid{border-color:#e0857d;border-top-style:dashed}
+.slave-raid-note{border-left:3px solid #e0857d;padding-left:.55rem}
+.raided-area{fill:#e0857d;fill-opacity:.16;stroke:#e0857d;stroke-width:1.6;stroke-dasharray:4 3;vector-effect:non-scaling-stroke;pointer-events:none}
+.captive-destination{fill:#152830;stroke:#e0857d;stroke-width:2;vector-effect:non-scaling-stroke;pointer-events:none}
+.demographic-route.captive-route:not(.route-outline){stroke:#e0857d}
+.demographic-route.captive-route.tentative:not(.route-outline){stroke-dasharray:2 6}
+.raided-key{display:inline-block;width:.8rem;height:.8rem;border:1.5px dashed #e0857d;border-radius:50%;background:#e0857d29;margin-right:.35rem;vertical-align:-.1rem}
+.captive-destination-key{display:inline-block;width:.6rem;height:.6rem;border:2px solid #e0857d;background:#152830;margin-right:.35rem;vertical-align:-.05rem}
+.trade-legend.migration-key.forced.captive-key{border-top-color:#e0857d}
 .migration-link{stroke:var(--gold);stroke-width:2;stroke-dasharray:4 5}
 .migration-link.migration-tentative{stroke-dasharray:1 6;opacity:.65}
 .trade-route{stroke:#d7addf;stroke-width:2;stroke-dasharray:8 4;pointer-events:none}
@@ -981,7 +991,7 @@ body{top:0!important}
 <div id="map-marker-tooltip" class="map-marker-tooltip" aria-hidden="true" hidden></div>
 <div class="map-canvas"><svg viewBox="0 0 650 640" tabindex="0" role="group" aria-label="Historical atlas of Africa" aria-describedby="map-desc">
 <desc id="map-desc">Colored markers show approximate regions or documented sites at the selected time. Optional overlays show modern rivers and sourced studies of past landscapes and climate. Dashed outlines indicate approximate study areas.</desc>
-<defs><linearGradient id="land-tone" x1="0" y1="24.6" x2="0" y2="615" gradientUnits="userSpaceOnUse"><stop stop-color="#a68856"/><stop offset=".42" stop-color="#766946"/><stop offset=".66" stop-color="#3c5e3e"/><stop offset="1" stop-color="#6d6341"/></linearGradient><marker id="demographic-arrow-campaign" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#ff9e80" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-administration" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#d7b8ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-contact" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#7de8bc" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="trade-arrow" viewBox="-1 -1 12 12" refX="15" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#d7addf" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-0" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#8dd7bc" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-1" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#f2c46d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-2" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#b9a7ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-3" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#ff9e9e" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-4" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#9fd0ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow-forced" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#f5c0ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="connection-arrow" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#9af3e3" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker></defs>
+<defs><linearGradient id="land-tone" x1="0" y1="24.6" x2="0" y2="615" gradientUnits="userSpaceOnUse"><stop stop-color="#a68856"/><stop offset=".42" stop-color="#766946"/><stop offset=".66" stop-color="#3c5e3e"/><stop offset="1" stop-color="#6d6341"/></linearGradient><marker id="demographic-arrow-campaign" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#ff9e80" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-slave-raid" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-administration" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#d7b8ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="demographic-arrow-contact" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#7de8bc" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="trade-arrow" viewBox="-1 -1 12 12" refX="15" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#d7addf" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-0" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#8dd7bc" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-1" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#f2c46d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-2" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#b9a7ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-3" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#ff9e9e" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="possible-arrow-4" viewBox="-1 -1 12 12" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#9fd0ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow-forced" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#e0857d" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="migration-arrow" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#f5c0ff" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker><marker id="connection-arrow" viewBox="-1 -1 12 12" refX="12" refY="5" markerWidth="5" markerHeight="5" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10Z" fill="#9af3e3" stroke="#152830" stroke-width="1.3" stroke-linejoin="round"/></marker></defs>
 <g class="flat-layer"><defs><clipPath id="land-mask"><path d="M474.8,335.8L476.2,336.7L505.9,353.4L506.5,358.2L518.3,366.3L514.5,376.4L515.0,381.1L520.2,384.1L520.4,386.2L518.2,391.2L518.7,393.7L518.1,397.6L521.0,402.7L524.4,410.8L527.4,412.6L520.9,417.3L511.9,420.5L507.0,420.4L504.1,422.9L498.4,423.1L496.2,424.1L486.3,421.8L480.2,422.5L477.9,411.3L475.1,407.5L473.5,405.2L465.4,403.7L460.8,401.2L455.6,399.8L452.3,398.5L448.9,396.4L444.4,386.1L439.7,381.5L438.1,376.7L438.9,372.4L437.4,364.9L440.8,364.5L443.8,361.5L446.9,357.3L449.0,355.5L448.9,352.9L447.1,351.0L446.6,347.8L449.0,346.8L449.5,341.9L446.2,337.3L449.1,336.3L458.1,336.4L474.8,335.8Z"/>
 <path d="M125.7,101.2L125.8,101.8L125.6,103.4L125.6,115.8L98.7,115.3L98.9,136.3L91.2,137.1L89.2,141.3L90.8,153.1L58.7,153.1L56.9,155.8L57.2,152.3L57.4,152.4L75.8,151.7L76.8,148.7L80.2,145.1L82.9,133.7L94.3,124.9L98.2,114.6L100.7,113.9L103.4,107.6L110.3,106.7L113.2,107.7L117.0,107.7L119.6,105.9L124.7,105.6L124.5,101.2L125.7,101.2Z"/>
 <path d="M437.4,364.9L438.9,372.4L438.1,376.7L439.7,381.5L444.4,386.1L448.9,396.4L445.6,395.6L434.6,396.9L432.4,397.9L430.1,403.1L431.9,406.8L430.5,416.5L429.5,424.7L431.7,426.2L437.4,429.4L439.6,427.9L440.3,436.7L434.1,436.6L430.7,432.1L427.7,428.6L421.4,427.5L419.5,423.2L414.5,425.8L408.0,424.6L405.2,420.9L400.0,420.2L396.2,420.4L395.7,417.8L392.9,417.6L389.1,417.1L384.1,418.3L380.5,418.1L378.5,418.9L378.9,409.1L376.2,406.1L375.6,401.1L376.8,396.1L375.1,392.9L375.0,387.8L365.0,387.9L365.7,384.9L361.5,384.9L361.1,386.4L356.0,386.7L354.0,391.4L352.7,393.5L348.2,392.4L345.5,393.5L340.1,394.2L336.9,389.9L335.1,387.2L332.7,382.3L330.7,376.2L306.5,376.1L303.6,377.1L301.2,376.9L297.8,378.0L296.7,375.5L298.8,374.6L299.0,371.0L300.4,368.9L303.4,367.2L305.5,368.0L308.3,364.9L312.8,365.0L313.3,367.3L316.4,368.8L321.2,363.6L326.0,359.6L328.1,357.0L327.8,350.2L331.3,342.3L335.1,338.1L340.5,334.1L341.4,331.5L341.6,328.5L343.0,325.6L342.6,321.0L343.6,313.7L345.2,308.6L347.6,304.2L348.1,299.3L348.8,293.5L352.0,289.4L356.4,286.7L363.2,289.5L368.4,292.5L374.4,293.4L380.5,295.0L383.0,290.0L384.1,289.4L387.8,290.2L397.0,286.1L400.2,287.8L402.9,287.6L404.1,285.6L407.1,284.9L413.3,285.8L418.6,286.0L421.3,285.1L426.2,291.9L429.9,292.8L432.1,291.5L435.9,292.0L440.5,290.3L442.4,293.8L449.6,299.2L449.2,308.8L452.4,309.9L449.8,312.8L446.6,315.0L443.5,319.3L441.8,323.1L441.3,329.7L439.4,332.8L439.4,339.0L437.0,341.3L436.7,346.2L435.6,346.8L434.8,351.3L436.9,355.0L437.4,364.9Z"/>
@@ -7691,6 +7701,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         {
           "entry": "ayyubid-egypt",
           "year": 1171
+        },
+        {
+          "entry": "saharan-captive-trade-north-africa",
+          "year": 1050
         }
       ],
       "citations": [
@@ -13424,7 +13438,29 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
             -11.7
           ]
         ],
-        "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=898"
+        "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=898",
+        "slaveRaid": true,
+        "slaveRaidNote": "Kent writes that the Sakalava raided the Comoro Islands and south-eastern Africa for captives when agricultural labour grew scarce in Madagascar.",
+        "raidedFrom": [
+          {
+            "label": "Comoro Islands",
+            "center": [
+              43.33,
+              -11.7
+            ]
+          }
+        ],
+        "captiveDestinations": [
+          {
+            "label": "Sakalava states of western Madagascar · farm labour",
+            "center": [
+              46.32,
+              -15.72
+            ],
+            "mapLabel": "Sakalava farms"
+          }
+        ],
+        "captiveNote": "Kent links the raids to the Sakalava states’ need for people to plant and harvest, so captives were brought back to Sakalava country. Where they were settled is not recorded; the square at Iboina is a reference point. The raids on south-eastern Africa are not drawn."
       }
     },
     {
@@ -34269,6 +34305,115 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ]
     },
     {
+      "id": "songhay-gurma-slave-raids",
+      "reviewStatus": "Pending",
+      "evidenceClassification": "direct-evidence",
+      "name": "Songhay raids for captives in Gurma",
+      "era": "kingdoms",
+      "kind": "event",
+      "start": 1464,
+      "end": 1591,
+      "center": [
+        -1.6,
+        15.3
+      ],
+      "region": "Gurma, the land inside the Niger bend south of Timbuktu and Gao · marker approximate",
+      "mapLabel": "Songhay slave raids in Gurma",
+      "period": "c. 1464–1591 CE",
+      "milestoneDate": "Reign of Askiya Muhammad (1493–1528)",
+      "summary": "Enslaved people became increasingly important to the economy of the Songhay empire. Royal farms spread from Dendi in the east to the Sahel west of the Niger bend, with most in the lake region south of Timbuktu. Under headmen who were themselves slaves, enslaved workers grew large quantities of grain, mainly rice, for the royal granaries, and the askiyas granted land and slaves to favoured Muslim scholars. Levtzion writes that Askiya Muhammad increased the number of slaves, and that, as in Sonni ʿAli’s earlier wars of conquest, the land of Gurma inside the Niger bend remained a reservoir of slaves not far from the capital. A son of Askiya Dawud boasted that a royal prince could bring back a thousand slaves in one day by raiding “the land of the pagans”, and after one raid on Gurma so many captives reached the market that the price of slaves fell considerably. Gao had a busy slave market visited by traders from the Maghrib.",
+      "researchCaution": "This record concerns raids for captives and enslaved labour. The boast of a thousand slaves in a day and the fall in prices come from the Timbuktu chronicles as reported by Levtzion and are not figures that can be checked. The chronicles call the raided people “pagans” and do not name them; Gurma here is the region inside the Niger bend, not the Gulmance kingdoms further south. The arrow from Gao is schematic.",
+      "sourceLabel": "N. Levtzion · The western Maghrib and Sudan, The Cambridge History of Africa, vol. 3 (1977), p. 447",
+      "source": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=461",
+      "additionalSources": [],
+      "citations": [
+        {
+          "title": "The western Maghrib and Sudan",
+          "author": "Nehemia Levtzion",
+          "publisher": "Cambridge University Press",
+          "year": 1977,
+          "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=461",
+          "pages": "447",
+          "locator": "Chapter 5 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+          "supports": "Slave labour on Songhay royal farms; Askiya Muhammad increased the number of slaves; Gurma a reservoir of slaves; a prince could bring back a thousand slaves in a day; prices fell after a raid on Gurma; Gao’s slave market"
+        }
+      ],
+      "editorialReviewNote": "Preliminary. One academic book (Levtzion, Cambridge History of Africa 3), drawing on the Timbuktu chronicles.",
+      "peopleContext": [
+        "songhai-people"
+      ],
+      "demographicRoute": {
+        "kind": "campaign",
+        "points": [
+          [
+            -0.05,
+            16.27
+          ],
+          [
+            -1.6,
+            15.3
+          ]
+        ],
+        "label": "Raids from Gao into Gurma, inside the Niger bend. The arrow is schematic and does not trace any particular raid.",
+        "source": "N. Levtzion · The western Maghrib and Sudan, The Cambridge History of Africa, vol. 3 (1977), p. 447",
+        "slaveRaid": true,
+        "slaveRaidNote": "Levtzion writes that Gurma was a reservoir of slaves for the Songhay rulers, who raided it for captives.",
+        "raidedFrom": [
+          {
+            "label": "Gurma, inside the Niger bend",
+            "center": [
+              -1.6,
+              15.3
+            ],
+            "mapLabel": "Gurma"
+          }
+        ],
+        "captiveDestinations": [
+          {
+            "label": "Gao · slave market",
+            "center": [
+              -0.05,
+              16.27
+            ],
+            "mapLabel": "Gao market"
+          },
+          {
+            "label": "Royal farms, lake region south of Timbuktu (approximate)",
+            "center": [
+              -3.6,
+              16
+            ],
+            "mapLabel": "Royal farms (approx.)"
+          }
+        ],
+        "captiveNote": "Levtzion writes that so many slaves were put on the market after one raid on Gurma that prices fell, and that Gao had a busy slave market visited by traders from the Maghrib. He also describes royal farms worked by slaves, most of them in the lake region south of Timbuktu. He does not say which market or farms received the Gurma captives, so the squares show where enslaved people in Songhay were sold and put to work."
+      },
+      "polityContact": {
+        "year": 1520,
+        "kind": "Slave raids",
+        "polities": [
+          "songhai"
+        ],
+        "profiles": [
+          "songhai-people"
+        ],
+        "summary": "Songhay princes raided Gurma inside the Niger bend for captives, who worked the royal farms or were sold at Gao."
+      },
+      "relatedTimeline": [
+        {
+          "entry": "songhai",
+          "year": 1520
+        },
+        {
+          "entry": "saharan-captive-trade-scale",
+          "year": 1450
+        }
+      ],
+      "linkedPolities": [
+        "songhai"
+      ]
+    },
+    {
       "id": "air-sultanate-origins",
       "name": "The first sultans of Aïr and the rise of Agadez",
       "mapLabel": "Aïr sultanate · origins",
@@ -48966,7 +49111,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "period": "1353 CE - Ibn Battuta itinerary",
       "mapLabel": "Timbuktu-Gao-Takedda corridor",
       "milestoneDate": "1353 CE - Ibn Battuta itinerary",
-      "summary": "Ibn Battuta traveled from Timbuktu to Gao and onward with a caravan toward Takedda, where he described copper processing and trade. The journey documents an eastward link from the Niger bend before the fifteenth-century Songhay Empire.",
+      "summary": "Ibn Battuta traveled from Timbuktu to Gao and onward with a caravan toward Takedda, where he described copper processing and trade. The journey documents an eastward link from the Niger bend before the fifteenth-century Songhay Empire. Fisher, summarising Ibn Battuta, adds that slaves, men and women, cast Takedda’s copper, that its people vied in the number of slaves they owned, and that Ibn Battuta travelled north from Takedda with a caravan that included 600 enslaved women.",
       "researchCaution": "This shows a documented itinerary with schematic lines. Takedda is shown at an approximate Azelik-area reference based on its archaeological identification.",
       "sourceLabel": "Ibn Battuta - Travels in Asia and Africa, 1325-1354",
       "source": "https://sourcebooks.web.fordham.edu/source/1354-ibnbattuta.asp",
@@ -48978,6 +49123,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         [
           "Azelik Takedda et le cuivre medieval dans la region d’Agadez",
           "https://www.si.edu/object/siris_sil_752653"
+        ],
+        [
+          "H. J. Fisher · The eastern Maghrib and the central Sudan, The Cambridge History of Africa, vol. 3 (1977), p. 279",
+          "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=293"
         ]
       ],
       "tradeStops": [
@@ -49002,6 +49151,24 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         {
           "entry": "agadez-caravan-salt-trade",
           "year": 1500
+        }
+      ],
+      "citations": [
+        {
+          "title": "The eastern Maghrib and the central Sudan",
+          "author": "H. J. Fisher",
+          "publisher": "Cambridge University Press",
+          "year": 1977,
+          "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=293",
+          "pages": "279",
+          "locator": "Chapter 4 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+          "supports": "Slave labour in Takedda’s copper working; Ibn Battuta’s northbound caravan with 600 slave women"
+        }
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "saharan-captive-trade-scale",
+          "year": 1353
         }
       ]
     },
@@ -49150,6 +49317,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         {
           "entry": "ali-bey-al-kabir-egypt",
           "year": 1770
+        },
+        {
+          "entry": "coffee-ethiopia-yemen",
+          "year": 1560
         }
       ],
       "tradeOriginCenter": [
@@ -49190,6 +49361,114 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         }
       ],
       "editorialReviewNote": "One source consulted. Not cross-verified against a second independent book."
+    },
+    {
+      "id": "coffee-ethiopia-yemen",
+      "reviewStatus": "Pending",
+      "evidenceClassification": "supported-reconstruction",
+      "name": "Coffee · from an Ethiopian plant to Yemen’s export crop",
+      "era": "kingdoms",
+      "kind": "trade",
+      "start": 1500,
+      "end": 1599,
+      "center": [
+        44.2,
+        15
+      ],
+      "radius": [
+        3,
+        3
+      ],
+      "tradeOriginCenter": [
+        38.5,
+        8.5
+      ],
+      "tradeOriginLabel": "Ethiopian highlands · source area not specified",
+      "tradeStops": [
+        {
+          "label": "Highland Yemen",
+          "center": [
+            44.2,
+            15
+          ]
+        }
+      ],
+      "tradeDirection": true,
+      "tradeRouteUncertain": true,
+      "region": "From the Ethiopian highlands to the mountains of Yemen · route not documented",
+      "mapLabel": "Coffee to Yemen",
+      "period": "16th century CE",
+      "milestoneDate": "1543 (alleged arrival of coffee in Yemen)",
+      "summary": "Coffee is an African plant. Portères and Barrau list the Arabian coffee shrub (Coffea arabica) among the characteristic crops of the Abyssinian centre of cultivated plants, with ensete, teff and noug, and Topik and Clarence-Smith write that sub-Saharan Africa was the original home of wild coffee, with a great diversity of species. Bernard Haykel calls the arrival of coffee the most important economic development in Ottoman-period Yemen: it is alleged to have come in 950 AH (1543 CE), most likely from Ethiopia. For about a century and a half cultivation was restricted to small terraced gardens in the mountains of Yemen, and coffee became a major traded good from the sixteenth century. Muslims did most of the spreading of the drink in its first three centuries, and a recurring question was whether coffee was lawful under Islamic law; it was soon accepted. In the seventeenth century coffee became Yemen’s main export, carried through Mocha and Egypt.",
+      "researchCaution": "The sources consulted do not say where in Ethiopia coffee was first used or how it reached Yemen; the map line is schematic. Haykel gives the date of 1543 as alleged. Coffee drinking is often said to have begun among Sufis in Yemen in the fifteenth century; Ralph Hattox’s study of this (1985) and Éric Geoffroy’s chapter on Sufis and coffee (2001) have not been consulted, so no fifteenth-century date is given here. Portères and Barrau’s 1981 chapter also says Ethiopia developed coffee cultivation in prehistory; that claim is not repeated here because no evidence for it was found.",
+      "sourceLabel": "B. Haykel · Western Arabia and Yemen during the Ottoman period, The New Cambridge History of Islam, vol. 2 (2010), p. 444",
+      "source": "https://ghayb.com/wp-content/uploads/2021/03/The_New_Cambridge_History_Of_Islam_Volum-2.pdf",
+      "additionalSources": [
+        [
+          "S. Topik and W. G. Clarence-Smith · Introduction, The Global Coffee Economy in Africa, Asia, and Latin America, 1500–1989 (Cambridge University Press, 2003), pp. 2, 4–5",
+          "https://assets.cambridge.org/97805218/18513/sample/9780521818513ws.pdf"
+        ],
+        [
+          "R. Portères and J. Barrau · Origins, development and expansion of agricultural techniques, UNESCO General History of Africa I (1981), p. 693",
+          "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_i.pdf#page=716"
+        ]
+      ],
+      "citations": [
+        {
+          "title": "Western Arabia and Yemen during the Ottoman period",
+          "author": "Bernard Haykel",
+          "publisher": "Cambridge University Press",
+          "year": 2010,
+          "url": "https://ghayb.com/wp-content/uploads/2021/03/The_New_Cambridge_History_Of_Islam_Volum-2.pdf",
+          "pages": "444",
+          "locator": "Chapter 15 in The New Cambridge History of Islam, vol. 2: The Western Islamic World, Eleventh to Eighteenth Centuries, ed. Maribel Fierro",
+          "supports": "The arrival of coffee in Yemen, allegedly in 1543, most likely from Ethiopia; Yemen’s monopoly and seventeenth-century coffee exports through Mocha"
+        },
+        {
+          "title": "Introduction: Coffee and Global Development",
+          "author": "Steven Topik and William Gervase Clarence-Smith",
+          "publisher": "Cambridge University Press",
+          "year": 2003,
+          "url": "https://assets.cambridge.org/97805218/18513/sample/9780521818513ws.pdf",
+          "pages": "2",
+          "locator": "In W. G. Clarence-Smith and S. Topik (eds), The Global Coffee Economy in Africa, Asia, and Latin America, 1500–1989",
+          "supports": "Coffee spread out from sub-Saharan Africa and has been a major traded good since the sixteenth century"
+        },
+        {
+          "title": "Introduction: Coffee and Global Development",
+          "author": "Steven Topik and William Gervase Clarence-Smith",
+          "publisher": "Cambridge University Press",
+          "year": 2003,
+          "url": "https://assets.cambridge.org/97805218/18513/sample/9780521818513ws.pdf",
+          "pages": "4–5",
+          "locator": "In W. G. Clarence-Smith and S. Topik (eds), The Global Coffee Economy in Africa, Asia, and Latin America, 1500–1989",
+          "supports": "Cultivation restricted to terraced gardens in Yemen for a century and a half; Muslims diffused coffee and debated its lawfulness; sub-Saharan Africa the original home of wild coffee"
+        },
+        {
+          "title": "Origins, development and expansion of agricultural techniques",
+          "author": "R. Portères and J. Barrau",
+          "publisher": "UNESCO / Heinemann",
+          "year": 1981,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_i.pdf#page=716",
+          "pages": "693",
+          "locator": "Chapter 27 in UNESCO General History of Africa, vol. I: Methodology and African Prehistory, ed. J. Ki-Zerbo",
+          "supports": "Coffea arabica among the characteristic cultivated species of the Abyssinian centre"
+        }
+      ],
+      "editorialReviewNote": "Cross-verified for coffee’s African origin (Portères and Barrau, UNESCO GHA I; Topik and Clarence-Smith, Cambridge University Press 2003) and for its likely Ethiopian source (Portères and Barrau; Haykel, New Cambridge History of Islam 2). The 1543 date and the Yemeni monopoly rest on Haykel alone.",
+      "relatedTimeline": [
+        {
+          "entry": "egypt-red-sea-coffee-transit",
+          "year": 1557
+        },
+        {
+          "entry": "ethiopia",
+          "year": 1543
+        }
+      ],
+      "linkedPolities": [
+        "ethiopia"
+      ]
     },
     {
       "reviewStatus": "Pending",
@@ -51291,6 +51570,163 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ],
       "peopleContextNote": "The relationship is archaeological and concerns early food production and plant use.",
       "researchCaution": "Approximate dates and location. Preliminary."
+    },
+    {
+      "id": "african-crops-south-asia",
+      "reviewStatus": "Pending",
+      "evidenceClassification": "direct-evidence",
+      "name": "African crops reach India · sorghum, pearl millet, cowpea and hyacinth bean",
+      "era": "kingdoms",
+      "kind": "region",
+      "start": -2000,
+      "end": -800,
+      "center": [
+        76.5,
+        15.4
+      ],
+      "radius": [
+        7,
+        6
+      ],
+      "tradeOriginCenter": [
+        41,
+        8
+      ],
+      "tradeOriginLabel": "Northeast and eastern Africa · source areas uncertain",
+      "tradeStops": [
+        {
+          "label": "Across the Arabian Sea · route unknown",
+          "center": [
+            60,
+            14
+          ]
+        },
+        {
+          "label": "Western and southern India",
+          "center": [
+            76.5,
+            15.4
+          ],
+          "showInOverview": true
+        }
+      ],
+      "tradeDirection": true,
+      "tradeRouteUncertain": true,
+      "region": "Archaeological sites in western, northern and southern India · the African source areas and the route are unknown",
+      "mapLabel": "African crops in India",
+      "period": "c. 2000–800 BCE",
+      "milestoneDate": "By c. 1800–1500 BCE",
+      "summary": "Several crops first domesticated in Africa were being grown in India by the second millennium BCE, making them among Africa’s earliest and most lasting exports. In a critical review of every published find, the archaeobotanist Dorian Fuller accepts well-identified remains of four African crops in secure, dated contexts. Hyacinth bean (Lablab purpureus), probably of East African origin, is the most widely found; at the South Indian Neolithic hilltop site of Sanganakallu it is often the most common seed, from about 1800 BCE. Fuller himself identified pearl millet at Hallur in southern India, in a sequence that may go back to about 2000 BCE; finds in Gujarat may be late third millennium BCE. Sorghum is accepted from several Indian sites of the first half of the second millennium BCE, first in the north-west, and cowpea from Daimabad and Hulas, implying it was domesticated well before 1500 BCE. Finger millet (Eleusine coracana) is different: Fuller finds most early reports, including the long-cited Hallur find, to be probable misidentifications of native millets, and the first convincing specimens, from Malhar in the Ganges region, predate 800 BCE and may be considerably older. The crops arrived piecemeal rather than as a package and were added to farming systems already based on summer crops of South Asian origin. Because some Indian finds are older than the earliest evidence of the same crops in Africa, they also show that domestication in Africa must have happened earlier than the African record yet shows.",
+      "researchCaution": "How and by which route the crops reached India is unknown; the line on the map is schematic. Fuller notes that archaeological evidence for contact with Africa in this period is lacking, and that the absence of African crops in Oman and eastern Arabia argues against transit through Arabia, though Yemen is unclear. He suggests the distribution of some crops might point to coastal regions south of the Horn, where early farming is not yet archaeologically established. Several site dates rest on single radiocarbon dates or ceramic comparison. The Cambridge History of Africa (1978) reported finger millet and pearl millet at Hallur around 1800 BCE from 1969 identifications; Fuller later rejected the finger millet identification.",
+      "sourceLabel": "Dorian Q. Fuller · African crops in prehistoric South Asia: a critical review, in Food, Fuel and Fields (Africa Praehistorica 15, 2003), pp. 239–271",
+      "source": "https://www.homepages.ucl.ac.uk/~tcrndfu/articles/African%20SA%201%20250.pdf",
+      "additionalSources": [
+        [
+          "R. Oliver and B. M. Fagan · The emergence of Bantu Africa, The Cambridge History of Africa, vol. 2 (1978), p. 349 n. 2",
+          "https://sahistory.org.za/sites/default/files/archive-files3/j._d._fage_the_cambridge_history_of_africa_volubook4you.pdf#page=367"
+        ]
+      ],
+      "citations": [
+        {
+          "title": "African crops in prehistoric South Asia: a critical review",
+          "author": "Dorian Q. Fuller",
+          "publisher": "Heinrich-Barth-Institut",
+          "year": 2003,
+          "url": "https://www.homepages.ucl.ac.uk/~tcrndfu/articles/African%20SA%201%20250.pdf",
+          "pages": "239",
+          "locator": "In K. Neumann, A. Butler and S. Kahlheber (eds), Food, Fuel and Fields: Progress in African Archaeobotany (Africa Praehistorica 15), Cologne, pp. 239–271",
+          "supports": "Several African crops securely present in India by the first half of the second millennium BCE, perhaps the later third; finger millet reports often dubious; piecemeal adoption"
+        },
+        {
+          "title": "African crops in prehistoric South Asia: a critical review",
+          "author": "Dorian Q. Fuller",
+          "publisher": "Heinrich-Barth-Institut",
+          "year": 2003,
+          "url": "https://www.homepages.ucl.ac.uk/~tcrndfu/articles/African%20SA%201%20250.pdf",
+          "pages": "242",
+          "locator": "In K. Neumann, A. Butler and S. Kahlheber (eds), Food, Fuel and Fields: Progress in African Archaeobotany (Africa Praehistorica 15), Cologne, pp. 239–271",
+          "supports": "Cowpea at Daimabad and Hulas; domesticated well before 1500 BCE"
+        },
+        {
+          "title": "African crops in prehistoric South Asia: a critical review",
+          "author": "Dorian Q. Fuller",
+          "publisher": "Heinrich-Barth-Institut",
+          "year": 2003,
+          "url": "https://www.homepages.ucl.ac.uk/~tcrndfu/articles/African%20SA%201%20250.pdf",
+          "pages": "244",
+          "locator": "In K. Neumann, A. Butler and S. Kahlheber (eds), Food, Fuel and Fields: Progress in African Archaeobotany (Africa Praehistorica 15), Cologne, pp. 239–271",
+          "supports": "Hyacinth bean the most widely found African crop in South Asia; abundant at Sanganakallu from about 1800 BCE"
+        },
+        {
+          "title": "African crops in prehistoric South Asia: a critical review",
+          "author": "Dorian Q. Fuller",
+          "publisher": "Heinrich-Barth-Institut",
+          "year": 2003,
+          "url": "https://www.homepages.ucl.ac.uk/~tcrndfu/articles/African%20SA%201%20250.pdf",
+          "pages": "249",
+          "locator": "In K. Neumann, A. Butler and S. Kahlheber (eds), Food, Fuel and Fields: Progress in African Archaeobotany (Africa Praehistorica 15), Cologne, pp. 239–271",
+          "supports": "Pearl millet at Hallur, possibly from about 2000 BCE; possible late third-millennium finds in Gujarat; Indian finds older than the earliest African evidence"
+        },
+        {
+          "title": "African crops in prehistoric South Asia: a critical review",
+          "author": "Dorian Q. Fuller",
+          "publisher": "Heinrich-Barth-Institut",
+          "year": 2003,
+          "url": "https://www.homepages.ucl.ac.uk/~tcrndfu/articles/African%20SA%201%20250.pdf",
+          "pages": "254–256",
+          "locator": "In K. Neumann, A. Butler and S. Kahlheber (eds), Food, Fuel and Fields: Progress in African Archaeobotany (Africa Praehistorica 15), Cologne, pp. 239–271",
+          "supports": "Accepted sorghum finds from the first half of the second millennium BCE, earliest in the north-west; Arabian sorghum reports not convincing"
+        },
+        {
+          "title": "African crops in prehistoric South Asia: a critical review",
+          "author": "Dorian Q. Fuller",
+          "publisher": "Heinrich-Barth-Institut",
+          "year": 2003,
+          "url": "https://www.homepages.ucl.ac.uk/~tcrndfu/articles/African%20SA%201%20250.pdf",
+          "pages": "262",
+          "locator": "In K. Neumann, A. Butler and S. Kahlheber (eds), Food, Fuel and Fields: Progress in African Archaeobotany (Africa Praehistorica 15), Cologne, pp. 239–271",
+          "supports": "Indian finger millet evidence largely unsatisfactory; first convincing specimens from Malhar predate 800 BCE"
+        },
+        {
+          "title": "African crops in prehistoric South Asia: a critical review",
+          "author": "Dorian Q. Fuller",
+          "publisher": "Heinrich-Barth-Institut",
+          "year": 2003,
+          "url": "https://www.homepages.ucl.ac.uk/~tcrndfu/articles/African%20SA%201%20250.pdf",
+          "pages": "263–265",
+          "locator": "In K. Neumann, A. Butler and S. Kahlheber (eds), Food, Fuel and Fields: Progress in African Archaeobotany (Africa Praehistorica 15), Cologne, pp. 239–271",
+          "supports": "Selective uptake into existing summer-crop farming; no archaeological evidence for contact; route through Arabia doubtful; implications for domestication in Africa"
+        },
+        {
+          "title": "The emergence of Bantu Africa",
+          "author": "Roland Oliver; Brian M. Fagan",
+          "publisher": "Cambridge University Press",
+          "year": 1978,
+          "url": "https://sahistory.org.za/sites/default/files/archive-files3/j._d._fage_the_cambridge_history_of_africa_volubook4you.pdf#page=367",
+          "pages": "349 n. 2",
+          "locator": "Chapter 6 in The Cambridge History of Africa, vol. 2: from c. 500 BC to AD 1050, ed. J. D. Fage",
+          "supports": "African cereals, Eleusine and Pennisetum, reported at Hallur and Paiyampalli in southern India in contexts of about 1800 BCE"
+        }
+      ],
+      "editorialReviewNote": "Cross-verified only for pearl millet in southern India in the second millennium BCE (Fuller 2003; Oliver and Fagan, Cambridge History of Africa 2, citing Allchin 1969). The other crop identifications and dates rest on Fuller’s review of the primary reports, which is a published academic book chapter. Finger millet’s early presence is disputed.",
+      "relatedTimeline": [
+        {
+          "entry": "tilemsi-pearl-millet",
+          "year": -2000
+        },
+        {
+          "entry": "jebel-moya-sorghum",
+          "year": -2200
+        },
+        {
+          "entry": "kintampo-domestic-cowpea",
+          "year": -1700
+        },
+        {
+          "entry": "kadzi-finger-millet",
+          "year": 500
+        }
+      ]
     },
     {
       "id": "cowpea-overseas-dispersal",
@@ -62639,7 +63075,59 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
             7.15
           ]
         ],
-        "source": "https://bokundoli.org/wp-content/uploads/2021/12/T6-29.pdf#page=13"
+        "source": "https://bokundoli.org/wp-content/uploads/2021/12/T6-29.pdf#page=13",
+        "slaveRaid": true,
+        "slaveRaidNote": "Dahomey’s invasions of Yoruba country were driven partly by demand for captives, for export, for farm labour and for the sacrifices of the annual customs (Asiwaju).",
+        "raidedFrom": [
+          {
+            "label": "Abeokuta (Egba), 1851 and 1864",
+            "center": [
+              3.35,
+              7.15
+            ],
+            "mapLabel": "Abeokuta"
+          },
+          {
+            "label": "Egbado towns, e.g. Iṣaga 1862 (approximate)",
+            "center": [
+              2.95,
+              6.9
+            ],
+            "mapLabel": "Egbado towns"
+          }
+        ],
+        "captiveRoute": {
+          "points": [
+            [
+              1.99,
+              7.18
+            ],
+            [
+              2.08,
+              6.36
+            ]
+          ],
+          "label": "Captives for export taken to Whydah, Dahomey’s port. The path is schematic."
+        },
+        "captiveDestinations": [
+          {
+            "label": "Abomey · farm labour and the annual customs",
+            "center": [
+              1.99,
+              7.18
+            ],
+            "mapLabel": "Abomey"
+          },
+          {
+            "label": "Whydah · export",
+            "center": [
+              2.08,
+              6.36
+            ],
+            "mapLabel": "Whydah"
+          }
+        ],
+        "captiveNote": "Daget describes the slave trade as a mainstay of Dahomey’s ruling house, run at Whydah by the chacha and supplied by annual military expeditions, principally against the Yoruba. Asiwaju writes that Whydah, “the Dahomey port”, did not really stop exporting slaves until Brazil abolished slavery in 1888. Other captives were kept for farm labour and the annual customs. Both authors write in the same UNESCO volume, so this is not cross-verified."
       },
       "peopleContext": [
         "fon-dahomey",
@@ -62654,6 +63142,38 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         {
           "entry": "dahomey-allada-ouidah-conquest",
           "year": 1727
+        }
+      ],
+      "citations": [
+        {
+          "title": "The abolition of the slave trade (General History of Africa VI, ed. J. F. Ade Ajayi, UNESCO/Heinemann, 1989, ch. 4)",
+          "author": "S. Daget",
+          "publisher": "UNESCO / Heinemann",
+          "year": "1989",
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_vi.pdf#page=102",
+          "pages": "75",
+          "locator": "",
+          "supports": "The slave trade a mainstay of Dahomey’s ruling house; the chacha as administrator of the Whydah trade from 1818; supply by annual military expeditions, principally against the Yoruba."
+        },
+        {
+          "title": "Dahomey, Yorubaland, Borgu and Benin in the nineteenth century (General History of Africa VI, ed. J. F. Ade Ajayi, UNESCO/Heinemann, 1989, ch. 29)",
+          "author": "A. I. Asiwaju",
+          "publisher": "UNESCO / Heinemann",
+          "year": "1989",
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_vi.pdf#page=737",
+          "pages": "710",
+          "locator": "",
+          "supports": "Dahomey’s invasions of Yorubaland driven by security and by demand for slaves for export, for farm labour and for the annual customs; Aja and Mahi communities and Porto-Novo also affected."
+        },
+        {
+          "title": "Dahomey, Yorubaland, Borgu and Benin in the nineteenth century (General History of Africa VI, ed. J. F. Ade Ajayi, UNESCO/Heinemann, 1989, ch. 29)",
+          "author": "A. I. Asiwaju",
+          "publisher": "UNESCO / Heinemann",
+          "year": "1989",
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_vi.pdf#page=747",
+          "pages": "720",
+          "locator": "",
+          "supports": "Whydah, the Dahomey port, continued to export slaves until the abolition of slavery in Brazil in 1888."
         }
       ]
     },
@@ -65440,7 +65960,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "mapLabel": "Jukun towns conquered",
       "period": "c. 1800–1854 CE",
       "milestoneDate": "c. 1817–1841 CE",
-      "summary": "In the early nineteenth century the Jukun towns were broken up by two forces. Chamba groups, according to Meek, devastated the south side of the Benue between Yola and Katsina Ala before the Fulani arrived, building walled towns as they went. The Wurbo fishing people of Kundi built a town on piles in Kundi lake to escape them around 1800, and the Jibu Jukun came so far under Chamba influence that their chiefs took the Chamba title Gang. Then the jihad commanders appointed by Usuman dan Fodio moved in. Yakubu of Bauchi, through his lieutenant at Wase, conquered the Jukun of Wase, Dampar and nearby; Buba Yero of Gombe took Pindiga and Gwana; and the Muri Fulani under Hamarua (1817–33) attacked Kona and destroyed the many Jukun towns around the abandoned Kororofa. At Aka, near Wurio, destroyed about 1833, the Fulani chief of Wurio told Meek that his grandmother was a Jukun survivor. Meek concludes that many Jukun who survived the wars were taken as slaves to Sokoto and other northern cities. In 1854 Baikie reported that Wukari paid tribute, chiefly in slaves, to the Fulani of Muri. Meek counted about 25,000 Jukun speakers in the late 1920s, divided among Wukari, Fulani-ruled Kona and Wase Tofa, and Pindiga and Gwana under Bauchi Province.",
+      "summary": "In the early nineteenth century the Jukun towns were broken up by two forces. Chamba groups, according to Meek, devastated the south side of the Benue between Yola and Katsina Ala before the Fulani arrived, building walled towns as they went. The Wurbo fishing people of Kundi built a town on piles in Kundi lake to escape them around 1800, and the Jibu Jukun came so far under Chamba influence that their chiefs took the Chamba title Gang. Then the jihad commanders appointed by Usuman dan Fodio moved in. Yakubu of Bauchi, through his lieutenant at Wase, conquered the Jukun of Wase, Dampar and nearby; Buba Yero of Gombe took Pindiga and Gwana; and the Muri Fulani under Hamarua (1817–33) attacked Kona and destroyed the many Jukun towns around the abandoned Kororofa. At Aka, near Wurio, destroyed about 1833, the Fulani chief of Wurio told Meek that his grandmother was a Jukun survivor. Meek concludes that many Jukun who survived the wars were found their way as slaves to Sokoto and other northern regions. In 1854 Baikie reported that Wukari paid tribute, chiefly in slaves, to the Fulani of Muri. Meek counted about 25,000 Jukun speakers in the late 1920s, divided among Wukari, Fulani-ruled Kona and Wase Tofa, and Pindiga and Gwana under Bauchi Province.",
       "researchCaution": "Preliminary: the account comes from Meek (1931), drawing on local traditions, Baikie and the emirate histories, and has not yet been cross-verified against a second independent book. The dates of Yakubu, Buba Yero and Hamarua are Meek’s. H. R. Palmer, in his introduction to the same book, gives a different sequence, with the Fulani taking over the Jukun kingdom of Kalam about 1785 and sacking Kororofa about 1755; see the Wukari record. These were political conquests and destruction of towns. Meek describes deaths, enslavement and flight, and the survival of scattered communities, not the replacement of the Jukun population. Kona survived repeated attacks. Meek was a colonial government anthropologist; his book rests on a few months of fieldwork in the late 1920s, and his speculative comparisons with ancient Egypt are not used here.",
       "sourceLabel": "C. K. Meek · A Sudanese Kingdom: an ethnographical study of the Jukun-speaking peoples of Nigeria (1931), pp. 53–55",
       "source": "https://archive.org/details/in.ernet.dli.2015.36396",
@@ -65533,7 +66053,51 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
             7.87
           ]
         ],
-        "source": "https://archive.org/details/in.ernet.dli.2015.36396"
+        "source": "https://archive.org/details/in.ernet.dli.2015.36396",
+        "slaveRaid": true,
+        "slaveRaidNote": "Meek concludes that many Jukun survivors of these conquests were taken as slaves to Sokoto and other northern regions; Wukari later paid tribute chiefly in slaves.",
+        "raidedFrom": [
+          {
+            "label": "Jukun towns around the abandoned Kororofa",
+            "center": [
+              9.78,
+              7.87
+            ],
+            "mapLabel": "Jukun towns near Kororofa"
+          }
+        ],
+        "captiveRoute": {
+          "points": [
+            [
+              9.78,
+              7.87
+            ],
+            [
+              5.25,
+              13.06
+            ]
+          ],
+          "label": "Jukun survivors taken as slaves to Sokoto and other northern regions (Meek). The path is schematic."
+        },
+        "captiveDestinations": [
+          {
+            "label": "Sokoto and other northern regions",
+            "center": [
+              5.25,
+              13.06
+            ],
+            "mapLabel": "Sokoto"
+          },
+          {
+            "label": "Muri · Wukari’s tribute in slaves, 1854",
+            "center": [
+              11.37,
+              8.9
+            ],
+            "mapLabel": "Muri (tribute)"
+          }
+        ],
+        "captiveNote": "Meek concludes that large numbers of Jukun who escaped death in the wars “found their way as slaves to Sokoto and other northern regions”, the heartland of the caliphate to which the Muri, Bauchi and Gombe commanders belonged. Baikie, cited by Meek, reported in 1854 that Wukari paid tribute, chiefly in slaves, to the Fulani of Muri. One source; not cross-verified."
       },
       "peopleMilestone": {
         "year": 1833,
@@ -65843,7 +66407,51 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
             5.96
           ]
         ],
-        "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=545"
+        "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=545",
+        "slaveRaid": true,
+        "slaveRaidNote": "M’Bokolo and Alagoa and Elango write that the Chamba wars and raids in the grasslands supplied many of the captives sold on the Cameroon coast.",
+        "raidedFrom": [
+          {
+            "label": "Bamenda grasslands",
+            "center": [
+              10.15,
+              5.96
+            ]
+          }
+        ],
+        "captiveRoute": {
+          "points": [
+            [
+              10.15,
+              5.96
+            ],
+            [
+              9.6,
+              4.6
+            ],
+            [
+              9.7,
+              4.05
+            ]
+          ],
+          "label": "Captives from the grassland wars taken down the Mungo river to the Douala coast. The path is schematic.",
+          "stops": [
+            null,
+            "Mungo river (approximate)",
+            null
+          ]
+        },
+        "captiveDestinations": [
+          {
+            "label": "Douala coast · Atlantic sale",
+            "center": [
+              9.7,
+              4.05
+            ],
+            "mapLabel": "Douala coast"
+          }
+        ],
+        "captiveNote": "M’Bokolo writes that from about 1750 the Chamba wars in the grasslands supplied numerous slaves to the Douala coast by way of the Mungo river; Alagoa and Elango add that most slaves reaching the Cameroon coast in the 1840s came from Bali-Chamba raids in the Bamenda grasslands. Both chapters belong to the UNESCO General History, so the destination is not cross-verified."
       },
       "peopleMilestone": {
         "year": 1840,
@@ -66049,7 +66657,28 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
             11.95
           ]
         ],
-        "source": "https://bokundoli.org/wp-content/uploads/2021/12/T4-16.pdf#page=6"
+        "source": "https://bokundoli.org/wp-content/uploads/2021/12/T4-16.pdf#page=6",
+        "slaveRaid": true,
+        "slaveRaidNote": "Barry describes Bijagó society as organised for slave raiding, with war canoes attacking the mainland.",
+        "raidedFrom": [
+          {
+            "label": "Nalu (approximate)",
+            "center": [
+              -15.05,
+              11.25
+            ],
+            "mapLabel": "Nalu"
+          },
+          {
+            "label": "Balanta (approximate)",
+            "center": [
+              -15.4,
+              12.05
+            ],
+            "mapLabel": "Balanta"
+          }
+        ],
+        "captiveNote": "Wondji names the mainland Nalu and Balanta as the Bijagó’s targets. Barry writes that the Portuguese reduced the Bijagó to slave raiders or brokers in the Atlantic trade, but the sources consulted do not say where Bijagó captives were sold, so no destination is drawn. The rings mark approximate homelands, not boundaries."
       },
       "peopleContext": [
         "bijago",
@@ -66063,6 +66692,38 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         {
           "entry": "rio-cacheu-slave-raiding",
           "year": 1650
+        }
+      ],
+      "citations": [
+        {
+          "title": "The states and cultures of the Upper Guinea coast (General History of Africa V, ed. B. A. Ogot, UNESCO/Heinemann, 1992, ch. 14)",
+          "author": "C. Wondji",
+          "publisher": "UNESCO / Heinemann",
+          "year": "1992",
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=405",
+          "pages": "378",
+          "locator": "",
+          "supports": "The Bijagó and Beafada of the islands attacked the mainland Nalu and Balanta; the Mande and their Kasanga vassals harassed the Bijagó, Joola, Balanta and Bainuk."
+        },
+        {
+          "title": "Senegambia from the sixteenth to the eighteenth century (General History of Africa V, ed. B. A. Ogot, UNESCO/Heinemann, 1992, ch. 10)",
+          "author": "B. Barry",
+          "publisher": "UNESCO / Heinemann",
+          "year": "1992",
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=293",
+          "pages": "266",
+          "locator": "",
+          "supports": "Bijagó men built almadies, war canoes that spread terror in the Southern Rivers; the Bainuk, Joola, Papel, Balanta, Nalu, Landuma and Baga were the first victims of the overseas slave trade."
+        },
+        {
+          "title": "Senegambia from the sixteenth to the eighteenth century (General History of Africa V, ed. B. A. Ogot, UNESCO/Heinemann, 1992, ch. 10)",
+          "author": "B. Barry",
+          "publisher": "UNESCO / Heinemann",
+          "year": "1992",
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=294",
+          "pages": "267",
+          "locator": "",
+          "supports": "The Portuguese reduced the Beafada, the Bainuk and especially the Mande and the Bijagó to slave-hunters or brokers in the Atlantic trade."
         }
       ]
     },
@@ -66109,7 +66770,50 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
             12.27
           ]
         ],
-        "source": "https://bokundoli.org/wp-content/uploads/2021/12/T5-16.pdf#page=12"
+        "source": "https://bokundoli.org/wp-content/uploads/2021/12/T5-16.pdf#page=12",
+        "slaveRaid": true,
+        "slaveRaidNote": "Barry calls Kaabu’s ruler, the farim, the region’s most active slave raider; coastal peoples fled the raids into the swamps.",
+        "raidedFrom": [
+          {
+            "label": "Bainuk, Joola, Papel and Balanta of the Rio Cacheu",
+            "center": [
+              -15.85,
+              12.2
+            ],
+            "mapLabel": "Rio Cacheu peoples"
+          }
+        ],
+        "captiveDestinations": [
+          {
+            "label": "Cacheu",
+            "center": [
+              -16.17,
+              12.27
+            ]
+          },
+          {
+            "label": "Farim",
+            "center": [
+              -15.22,
+              12.48
+            ]
+          },
+          {
+            "label": "Ziguinchor",
+            "center": [
+              -16.27,
+              12.58
+            ]
+          },
+          {
+            "label": "Bissau",
+            "center": [
+              -15.6,
+              11.86
+            ]
+          }
+        ],
+        "captiveNote": "Wondji writes that Kaabu controlled the trade of the Gambia, Casamance, Cacheu and Geba rivers, on which stood the European trading stations of Cacheu, Farim, Ziguinchor, Bissau, Geba, Albreda and Fort James, and that at the end of the seventeenth century Mansa Biram was selling 600 slaves a year. The squares mark four of those stations; the sources do not say which station received which captives. Some captives shipped from Cacheu went on to Santiago in Cabo Verde (see that record)."
       },
       "peopleContext": [
         "jola",
@@ -66141,6 +66845,38 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         {
           "entry": "cabo-verde-cacheu-atlantic-networks",
           "year": 1590
+        }
+      ],
+      "citations": [
+        {
+          "title": "The states and cultures of the Upper Guinea coast (General History of Africa V, ed. B. A. Ogot, UNESCO/Heinemann, 1992, ch. 14)",
+          "author": "C. Wondji",
+          "publisher": "UNESCO / Heinemann",
+          "year": "1992",
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=419",
+          "pages": "392",
+          "locator": "",
+          "supports": "Kaabu controlled the trade of the Gambia valley and the Casamance, Rio Cacheu and Rio Geba, with the European stations of Cacheu, Farim, Ziguinchor, Bissau, Geba, Albreda and Fort James; Mansa Biram sold 600 slaves a year at the end of the seventeenth century."
+        },
+        {
+          "title": "Senegambia from the sixteenth to the eighteenth century (General History of Africa V, ed. B. A. Ogot, UNESCO/Heinemann, 1992, ch. 10)",
+          "author": "B. Barry",
+          "publisher": "UNESCO / Heinemann",
+          "year": "1992",
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=293",
+          "pages": "266",
+          "locator": "",
+          "supports": "Mande slave-hunting consolidated Kaabu, which imposed its rule over most of the Southern Rivers to take advantage of the sea-borne trade."
+        },
+        {
+          "title": "Senegambia from the sixteenth to the eighteenth century (General History of Africa V, ed. B. A. Ogot, UNESCO/Heinemann, 1992, ch. 10)",
+          "author": "B. Barry",
+          "publisher": "UNESCO / Heinemann",
+          "year": "1992",
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_v.pdf#page=294",
+          "pages": "267",
+          "locator": "",
+          "supports": "The Farim of Kaabu the most active slave-hunters in the area."
         }
       ]
     },
@@ -73042,7 +73778,501 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "kanembu"
         ],
         "summary": "Kanem connected to Fezzan and the Mediterranean coast through the Kawar caravan corridor."
+      },
+      "relatedTimeline": [
+        {
+          "entry": "saharan-captive-trade-zawila",
+          "year": 1050
+        }
+      ]
+    },
+    {
+      "id": "saharan-captive-trade-zawila",
+      "reviewStatus": "Pending",
+      "evidenceClassification": "direct-evidence",
+      "name": "Captives across the central Sahara · Kanem, Kawar and Zawila",
+      "era": "kingdoms",
+      "kind": "trade",
+      "start": 750,
+      "end": 1500,
+      "center": [
+        15.12,
+        26.17
+      ],
+      "radius": [
+        6,
+        5
+      ],
+      "tradeOriginCenter": [
+        15.55,
+        14.1
+      ],
+      "tradeOriginLabel": "Kanem area",
+      "tradeStops": [
+        {
+          "label": "Kawar oases",
+          "center": [
+            12.92,
+            18.69
+          ]
+        },
+        {
+          "label": "Zawila (Fezzan)",
+          "center": [
+            15.12,
+            26.17
+          ]
+        },
+        {
+          "label": "Tripoli and the Mediterranean coast",
+          "center": [
+            13.19,
+            32.89
+          ]
+        }
+      ],
+      "tradeDirection": true,
+      "region": "From the Lake Chad basin through Kawar and Zawila in the Fezzan to Tripolitania · markers approximate",
+      "mapLabel": "Captive trade via Zawila",
+      "period": "c. 750–1500 CE",
+      "milestoneDate": "Mid-8th century (Zawila emerges as the main slave market)",
+      "summary": "Enslaved people were the main export that crossed the central Sahara from the Lake Chad region. Levtzion writes that from antiquity until the mid-nineteenth century slaves were the staple commodity of the Chad–Tripoli route, and that by the mid-eighth century Zawila in the Fezzan had become the principal centre of the slave trade. The geographer al-Istakhri, in the mid-tenth century, said that most of the Black slaves sold in Muslim countries passed through Zawila. Lewicki writes that the Zawila traders mainly exported captives taken from the peoples of Miri, Murru, the Zaghawa and others, most of whom he places in the Teda-Daza group. Ibadi Berber merchants led the trade at Zawila and also traded for slaves further south in Kawar. On the Chad side, Lange writes that the king of Kanem needed a considerable number of slaves for his external trade and must have captured most of them from neighbouring peoples; Levtzion calls Kanem a slave-raiding empire, unlike Ghana, where gold drove the trade. Slaves were exchanged for horses brought south, which in turn made raiding more intense. Fisher notes that the Bornu chronicle credits Mai Arki of Kanem, in the second quarter of the eleventh century, with settling 300 slaves in each of three places in Kawar and the Fezzan, and that al-Bakri, writing in the eleventh century, mentioned slaves sent from Zawila to Ifriqiya. The journey was very hard: an eleventh-century Ibadi trader from Wargla complained that of his captives “this woman had grown thin, this one was hungry, this one was sick, this one had run away, this one was afflicted by the guinea worm.” The route stayed important to the end of the period.",
+      "researchCaution": "This record concerns a trade in enslaved people. The Arabic sources describe it from the side of North African buyers and traders; the people taken from the Lake Chad region left no account of it. The tradition that ʿUqba ibn Nafiʿ imposed a tribute of 360 slaves on Kawar in the seventh century is reported in both Cambridge volumes, and Fisher calls it perhaps apocryphal. The horse-for-slave exchange and the eleventh-century traveller’s account come from Levtzion alone. Lewicki’s grouping of the captives’ peoples as Teda-Daza is his identification. Numbers of captives are not known; see the record on the scale of the trans-Saharan trade.",
+      "sourceLabel": "N. Levtzion · The Sahara and the Sudan, The Cambridge History of Africa, vol. 2 (1978), pp. 638–639, 643, 669",
+      "source": "https://sahistory.org.za/sites/default/files/archive-files3/j._d._fage_the_cambridge_history_of_africa_volubook4you.pdf#page=656",
+      "additionalSources": [
+        [
+          "T. Lewicki · The role of the Sahara and Saharians, UNESCO General History of Africa III (1988), p. 289",
+          "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=311"
+        ],
+        [
+          "H. J. Fisher · The eastern Maghrib and the central Sudan, The Cambridge History of Africa, vol. 3 (1977), pp. 262–263, 269–270, 279",
+          "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=276"
+        ],
+        [
+          "D. Lange · The Chad region as a crossroads, UNESCO General History of Africa III (1988), p. 451",
+          "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=473"
+        ]
+      ],
+      "citations": [
+        {
+          "title": "The Sahara and the Sudan from the Arab conquest of the Maghrib to the rise of the Almoravids",
+          "author": "Nehemia Levtzion",
+          "publisher": "Cambridge University Press",
+          "year": 1978,
+          "url": "https://sahistory.org.za/sites/default/files/archive-files3/j._d._fage_the_cambridge_history_of_africa_volubook4you.pdf#page=656",
+          "pages": "638",
+          "locator": "Chapter 11 in The Cambridge History of Africa, vol. 2: from c. 500 BC to AD 1050, ed. J. D. Fage",
+          "supports": "Slaves the staple of the Chad–Tripoli route; Zawila the principal slave-trading centre by the mid-eighth century; al-Istakhri on slaves imported through Zawila; ʿUqba’s slave tribute on Kawar"
+        },
+        {
+          "title": "The Sahara and the Sudan from the Arab conquest of the Maghrib to the rise of the Almoravids",
+          "author": "Nehemia Levtzion",
+          "publisher": "Cambridge University Press",
+          "year": 1978,
+          "url": "https://sahistory.org.za/sites/default/files/archive-files3/j._d._fage_the_cambridge_history_of_africa_volubook4you.pdf#page=657",
+          "pages": "639",
+          "locator": "Chapter 11 in The Cambridge History of Africa, vol. 2: from c. 500 BC to AD 1050, ed. J. D. Fage",
+          "supports": "The hard journey of an eleventh-century Ibadi slave trader from Wargla; horses traded for slaves; Kanem a slave-raiding empire"
+        },
+        {
+          "title": "The Sahara and the Sudan from the Arab conquest of the Maghrib to the rise of the Almoravids",
+          "author": "Nehemia Levtzion",
+          "publisher": "Cambridge University Press",
+          "year": 1978,
+          "url": "https://sahistory.org.za/sites/default/files/archive-files3/j._d._fage_the_cambridge_history_of_africa_volubook4you.pdf#page=661",
+          "pages": "643",
+          "locator": "Chapter 11 in The Cambridge History of Africa, vol. 2: from c. 500 BC to AD 1050, ed. J. D. Fage",
+          "supports": "The Ibadites of Zawila led the slave trade"
+        },
+        {
+          "title": "The role of the Sahara and Saharians in relationships between north and south",
+          "author": "T. Lewicki",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1988,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=311",
+          "pages": "289",
+          "locator": "Chapter 11 in UNESCO General History of Africa, vol. III: Africa from the Seventh to the Eleventh Century, ed. M. El Fasi",
+          "supports": "From the start of the Muslim era the Fezzanis traded in Black slaves; Zawila traders mainly exported captives from Miri, Murru, the Zaghawa and others of the Teda-Daza group"
+        },
+        {
+          "title": "The eastern Maghrib and the central Sudan",
+          "author": "H. J. Fisher",
+          "publisher": "Cambridge University Press",
+          "year": 1977,
+          "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=276",
+          "pages": "262–263",
+          "locator": "Chapter 4 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+          "supports": "Zawila’s fame from its slave trade; Ibadi Berbers trading in slaves in Kawar; al-Istakhri; Mai Arki’s slave settlements; al-Bakri on slaves sent from Zawila to Ifriqiya"
+        },
+        {
+          "title": "The eastern Maghrib and the central Sudan",
+          "author": "H. J. Fisher",
+          "publisher": "Cambridge University Press",
+          "year": 1977,
+          "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=283",
+          "pages": "269",
+          "locator": "Chapter 4 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+          "supports": "Slaves the central Sudan’s main export throughout the period"
+        },
+        {
+          "title": "The Chad region as a crossroads",
+          "author": "D. Lange",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1988,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=473",
+          "pages": "451",
+          "locator": "Chapter 15 in UNESCO General History of Africa, vol. III: Africa from the Seventh to the Eleventh Century, ed. M. El Fasi",
+          "supports": "The king of Kanem needed many slaves for his external trade and captured them from neighbouring peoples"
+        }
+      ],
+      "editorialReviewNote": "Cross-verified for Zawila as the main market of the central Saharan slave trade, supplied from the Lake Chad region by Ibadi merchants (Lewicki, UNESCO GHA III; Levtzion, Cambridge History of Africa 2; Fisher, Cambridge History of Africa 3), and for Kanem’s capture of slaves for export (Lange, GHA III; Levtzion). Other details rest on one book.",
+      "peopleContext": [
+        "kanembu",
+        "toubou",
+        "amazigh"
+      ],
+      "polityContact": {
+        "year": 900,
+        "kind": "Captive trade",
+        "polities": [
+          "kanem"
+        ],
+        "profiles": [
+          "kanembu",
+          "toubou",
+          "amazigh"
+        ],
+        "summary": "Kanem raided its neighbours for captives, whom Ibadi merchants took north through Kawar and Zawila; horses came south in exchange."
+      },
+      "relatedTimeline": [
+        {
+          "entry": "zaghawa-kingdom-kanem",
+          "year": 900
+        },
+        {
+          "entry": "trade-fezzan-kanem",
+          "year": 1050
+        },
+        {
+          "entry": "kanem",
+          "year": 900
+        },
+        {
+          "entry": "saharan-captive-trade-north-africa",
+          "year": 900
+        },
+        {
+          "entry": "saharan-captive-trade-scale",
+          "year": 1000
+        }
+      ],
+      "linkedPolities": [
+        "kanem"
+      ]
+    },
+    {
+      "id": "saharan-captive-trade-north-africa",
+      "reviewStatus": "Pending",
+      "evidenceClassification": "direct-evidence",
+      "name": "Enslaved Africans in Ifriqiya and Egypt · soldiers, servants and concubines",
+      "era": "kingdoms",
+      "kind": "region",
+      "start": 800,
+      "end": 1500,
+      "center": [
+        20.2,
+        30.5
+      ],
+      "radius": [
+        11,
+        3.5
+      ],
+      "region": "Ifriqiya (Tunisia) and Egypt · schematic area of the main North African destinations",
+      "mapLabel": "Enslaved Africans in North Africa",
+      "period": "c. 800–1500 CE",
+      "milestoneDate": "800–812 (Ibrahim ibn al-Aghlab’s corps of 5,000)",
+      "summary": "Captives brought across the Sahara and down the Nile were put to many uses in North Africa. Some remained in Ifriqiya as domestic servants and labourers, and Levtzion notes evidence of Black communities there in the ninth and tenth centuries. Rulers formed corps of Black slave soldiers known as ʿabid: Ibrahim ibn al-Aghlab (800–812), founder of the Aghlabid dynasty, is said to have bought 5,000, and the Zirid emir al-Muʿizz (1016–1051) to have bought 30,000; the ʿabid remained prominent until the Zirid defeat by the Hilali in 1052. Al-Muʿizz also received slaves as part of a gift from a king of the Sudan; Lange notes that this may have been the king of Kanem, but the sources do not name him. Some Black people who settled in North Africa in this period became Ibadi Muslims: Ibadi sources mention a community in Jebel Nefusa called Ijnawun, which Levtzion reads as Ignaun, “Blacks”. It produced eminent shaykhs, among them Abu ʿUbayda ʿAbd al-Hamid al-Janawni, whom the imam of Tahert appointed his representative in Jebel Nefusa in 811/12, and who is said to have spoken Arabic, Berber and the language of Kanem. In Fatimid Egypt Black soldiers were among the troops in Cairo under al-Hakim (996–1021), and they sacked the northern quarters of Fustat; the traveller Nasir-i Khusraw counted 30,000 Black troops in mid-eleventh-century Cairo. When the last Fatimid caliph, al-ʿAdid, fell out with Salah al-Din, the Black guard of Cairo mutinied and was massacred. Fisher argues that a considerable majority of the enslaved people crossing the Sahara became concubines in North Africa and the Middle East; eunuchs, fewer and far more expensive, were also in demand. The trade ran in both directions. Bathily writes that there were Berber and Arab slaves, and no doubt slaves of European origin, at the royal courts of the Sudan; Hrbek notes that the people of Mali bought Turkish and Ethiopian slave-women, eunuchs and Turkish boys in Cairo, and that the Maghrib exported Black slaves to Egypt, occasionally as many as 2,000 a year, in the Mamluk period.",
+      "researchCaution": "This record concerns enslaved people. The figures of 5,000 and 30,000 for the ʿabid and Nasir-i Khusraw’s count of Black troops come from medieval writers and are not verified. That most captives became concubines is Fisher’s argument. Hrbek stresses that Mamluk sources almost never mention Black slaves from the western Sudan, so their numbers in Egypt are unknown. Levtzion suggests that Abu ʿUbayda’s knowledge of the language of Kanem might indicate where the Ijnawun came from; the sources do not say whether the community descended from enslaved people.",
+      "sourceLabel": "N. Levtzion · The Sahara and the Sudan, The Cambridge History of Africa, vol. 2 (1978), pp. 638–639, 643, 669",
+      "source": "https://sahistory.org.za/sites/default/files/archive-files3/j._d._fage_the_cambridge_history_of_africa_volubook4you.pdf#page=656",
+      "additionalSources": [
+        [
+          "H. J. Fisher · The eastern Maghrib and the central Sudan, The Cambridge History of Africa, vol. 3 (1977), pp. 262–263, 269–270, 279",
+          "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=276"
+        ],
+        [
+          "T. Bianquis · Egypt from the Arab conquest until the end of the Fatimid state, UNESCO General History of Africa III (1988), pp. 182–183, 188",
+          "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=204"
+        ],
+        [
+          "A. Bathily with C. Meillassoux · Relations between the different regions of Africa, UNESCO General History of Africa III (1988), pp. 739–740",
+          "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=761"
+        ],
+        [
+          "I. Hrbek · Egypt, Nubia and the Eastern Deserts, The Cambridge History of Africa, vol. 3 (1977), pp. 88, 90–91",
+          "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=102"
+        ],
+        [
+          "D. T. Niane · UNESCO General History of Africa IV (1984), pp. 3, 618",
+          "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=642"
+        ],
+        [
+          "D. Lange · The Chad region as a crossroads, UNESCO General History of Africa III (1988), p. 451",
+          "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=473"
+        ]
+      ],
+      "citations": [
+        {
+          "title": "The Sahara and the Sudan from the Arab conquest of the Maghrib to the rise of the Almoravids",
+          "author": "Nehemia Levtzion",
+          "publisher": "Cambridge University Press",
+          "year": 1978,
+          "url": "https://sahistory.org.za/sites/default/files/archive-files3/j._d._fage_the_cambridge_history_of_africa_volubook4you.pdf#page=656",
+          "pages": "638–639",
+          "locator": "Chapter 11 in The Cambridge History of Africa, vol. 2: from c. 500 BC to AD 1050, ed. J. D. Fage",
+          "supports": "Slaves sent to Egypt and the east and kept in Ifriqiya; Black communities in Ifriqiya; the ʿabid corps of the Aghlabids, Fatimids and Zirids, with the figures of 5,000 and 30,000; the defeat of 1052"
+        },
+        {
+          "title": "Egypt from the Arab conquest until the end of the Fatimid state (1171)",
+          "author": "T. Bianquis",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1988,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=204",
+          "pages": "182–183, 188",
+          "locator": "Chapter 7 in UNESCO General History of Africa, vol. III: Africa from the Seventh to the Eleventh Century, ed. M. El Fasi",
+          "supports": "Black soldiers in Cairo under al-Hakim; they sack the northern quarters of Fustat; the Black guard of Cairo mutinies and is massacred under al-ʿAdid"
+        },
+        {
+          "title": "The eastern Maghrib and the central Sudan",
+          "author": "H. J. Fisher",
+          "publisher": "Cambridge University Press",
+          "year": 1977,
+          "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=283",
+          "pages": "269–270",
+          "locator": "Chapter 4 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+          "supports": "Black troops in Fatimid Cairo, including Nasir-i Khusraw’s count of 30,000; their suppression by Salah al-Din; eunuchs; the argument that most captives became concubines"
+        },
+        {
+          "title": "Relations between the different regions of Africa",
+          "author": "A. Bathily with C. Meillassoux",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1988,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=761",
+          "pages": "739",
+          "locator": "Chapter 27 in UNESCO General History of Africa, vol. III: Africa from the Seventh to the Eleventh Century, ed. M. El Fasi",
+          "supports": "The slave trade worked both ways, with Berber and Arab slaves, and no doubt European ones, at the courts of the Sudan"
+        },
+        {
+          "title": "Egypt, Nubia and the Eastern Deserts",
+          "author": "I. Hrbek",
+          "publisher": "Cambridge University Press",
+          "year": 1977,
+          "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=102",
+          "pages": "88, 90–91",
+          "locator": "Chapter 1 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+          "supports": "The Maghrib exports Black slaves to Egypt, occasionally 2,000 a year; Mali’s demand for Turkish and Ethiopian slaves; the trade went in both directions; western Sudanese slaves rarely mentioned"
+        },
+        {
+          "title": "Introduction",
+          "author": "D. T. Niane",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1984,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=27",
+          "pages": "3",
+          "locator": "Chapter 1 in UNESCO General History of Africa, vol. IV: Africa from the Twelfth to the Sixteenth Century, ed. D. T. Niane",
+          "supports": "Sudanese pilgrims also purchased slaves in Cairo; the Sudan exported women for harems and men for ceremonial guards"
+        },
+        {
+          "title": "The Sahara and the Sudan from the Arab conquest of the Maghrib to the rise of the Almoravids",
+          "author": "Nehemia Levtzion",
+          "publisher": "Cambridge University Press",
+          "year": 1978,
+          "url": "https://sahistory.org.za/sites/default/files/archive-files3/j._d._fage_the_cambridge_history_of_africa_volubook4you.pdf#page=661",
+          "pages": "643",
+          "locator": "Chapter 11 in The Cambridge History of Africa, vol. 2: from c. 500 BC to AD 1050, ed. J. D. Fage",
+          "supports": "Black Ibadis in North Africa; the Ijnawun of Jebel Nefusa; Abu ʿUbayda al-Janawni, appointed in 811/12, spoke the language of Kanem, which might indicate the group’s origin"
+        },
+        {
+          "title": "The Chad region as a crossroads",
+          "author": "D. Lange",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1988,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=473",
+          "pages": "451",
+          "locator": "Chapter 15 in UNESCO General History of Africa, vol. III: Africa from the Seventh to the Eleventh Century, ed. M. El Fasi",
+          "supports": "Al-Muʿizz received a present of slaves from a king of the Sudan, perhaps but not certainly the king of Kanem"
+        }
+      ],
+      "editorialReviewNote": "Cross-verified for Black slave soldiers in Fatimid Cairo (Bianquis, UNESCO GHA III; Fisher, Cambridge History of Africa 3) and for slaves being traded in both directions across the Sahara (Bathily, GHA III; Hrbek, Cambridge History of Africa 3). The Ifriqiyan ʿabid rest on Levtzion alone. The gift of slaves to al-Muʿizz from a Sudanese king is also cross-verified (Levtzion; Lange). The Ijnawun rest on Levtzion alone.",
+      "peopleContext": [
+        "amazigh",
+        "maghrebi-arabic-communities",
+        "nafusa-amazigh",
+        "kanembu"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "fatimid-egypt",
+          "year": 1050
+        },
+        {
+          "entry": "saharan-captive-trade-zawila",
+          "year": 900
+        },
+        {
+          "entry": "makuria-baqt",
+          "year": 652
+        },
+        {
+          "entry": "saharan-captive-trade-scale",
+          "year": 1000
+        }
+      ],
+      "linkedPolities": [
+        "egypt",
+        "kanem"
+      ],
+      "polityContact": {
+        "year": 1050,
+        "kind": "Captives as soldiers, servants and gifts",
+        "polities": [
+          "fatimid-egypt"
+        ],
+        "profiles": [
+          "amazigh",
+          "kanembu"
+        ],
+        "summary": "Fatimid Egypt and the Zirids of Ifriqiya kept large corps of Black slave soldiers, recruited through the Saharan trade and through gifts from kings of the Sudan."
       }
+    },
+    {
+      "id": "saharan-captive-trade-scale",
+      "reviewStatus": "Pending",
+      "evidenceClassification": "disputed-interpretation",
+      "name": "How large was the trans-Saharan slave trade? · a scholarly debate",
+      "era": "kingdoms",
+      "kind": "region",
+      "start": 800,
+      "end": 1500,
+      "center": [
+        6,
+        22
+      ],
+      "radius": [
+        16,
+        8
+      ],
+      "region": "The Sahara between the Sudanic belt and North Africa · schematic",
+      "mapLabel": "Scale of the Saharan slave trade (disputed)",
+      "period": "c. 800–1500 CE",
+      "summary": "Arabic writers show that enslaved people were taken north across the Sahara throughout the medieval period, but how many is disputed. Raymond Mauny estimated about 20,000 a year, or two million a century, and Tadeusz Lewicki suggested that 12–16 million Black slaves passed through Cairo in the sixteenth century alone. Writing in the UNESCO General History, Bathily and Meillassoux call such figures obviously exaggerated: the Muslim economy of the time could not have absorbed so many people, the risks of the desert crossing kept slaves expensive, and, apart from the Zanj of lower Iraq, no large body of Black people linked to the trans-Saharan trade existed anywhere in the Arab world. Devisse also thinks demand for slaves from West Africa has probably been greatly exaggerated: following Claude Cahen, he sees the slave trade as a definite flow but not the main driving force of trans-Saharan trade, and he notes that the Baqt treaty with Nubia brought at most about 500 slaves a year to Aswan. Niane, in the next UNESCO volume, adds that gold, needed for Mediterranean coinage, mattered more than slaves to North African traders. Fisher, in the Cambridge History, takes a different view: he suggests that the total flow across the Sahara was possibly greater than that across the Atlantic, and that the large share of women taken as concubines may help explain why it did not lead to a racial confrontation in North Africa comparable to that of the Atlantic world. Sources for the western routes are thinner than for the central Sahara. Al-Bakri, in the eleventh century, says nothing of a slave trade in Ghana; al-Idrisi, a century later, writes that the people of Ghana, Takrur and Silla raided the “Lamlam” to the south and sold the captives to merchants from the Maghrib.",
+      "researchCaution": "This is a disputed question of scale. All the published estimates are reconstructions; no medieval source gives totals. Mauny’s and Lewicki’s figures are known here only through the UNESCO chapters that criticise them. Ralph Austen’s 1979 census of the trans-Saharan slave trade, cited in GHA III, has not been consulted. The Lamlam raids rest on one book’s reading of al-Idrisi, and the location of the Lamlam is not known, so they are not mapped.",
+      "sourceLabel": "A. Bathily with C. Meillassoux · Relations between the different regions of Africa, UNESCO General History of Africa III (1988), pp. 739–740",
+      "source": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=761",
+      "additionalSources": [
+        [
+          "J. Devisse · Trade and trade routes in West Africa, UNESCO General History of Africa III (1988), pp. 372, 381",
+          "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=394"
+        ],
+        [
+          "D. T. Niane · UNESCO General History of Africa IV (1984), pp. 3, 618",
+          "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=642"
+        ],
+        [
+          "H. J. Fisher · The eastern Maghrib and the central Sudan, The Cambridge History of Africa, vol. 3 (1977), pp. 262–263, 269–270, 279",
+          "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=276"
+        ],
+        [
+          "N. Levtzion · The Sahara and the Sudan, The Cambridge History of Africa, vol. 2 (1978), pp. 638–639, 643, 669",
+          "https://sahistory.org.za/sites/default/files/archive-files3/j._d._fage_the_cambridge_history_of_africa_volubook4you.pdf#page=656"
+        ]
+      ],
+      "citations": [
+        {
+          "title": "Relations between the different regions of Africa",
+          "author": "A. Bathily with C. Meillassoux",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1988,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=761",
+          "pages": "739–740",
+          "locator": "Chapter 27 in UNESCO General History of Africa, vol. III: Africa from the Seventh to the Eleventh Century, ed. M. El Fasi",
+          "supports": "Mauny’s estimate of 20,000 a year and Lewicki’s of 12–16 million through Cairo in the sixteenth century called obviously exaggerated, with three reasons"
+        },
+        {
+          "title": "Trade and trade routes in West Africa",
+          "author": "J. Devisse",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1988,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=403",
+          "pages": "381",
+          "locator": "Chapter 14 in UNESCO General History of Africa, vol. III: Africa from the Seventh to the Eleventh Century, ed. M. El Fasi",
+          "supports": "Demand for slaves probably greatly exaggerated; following Cahen, a definite flow but not the driving force of trans-Saharan trade; the Baqt delivered at most 500 slaves a year"
+        },
+        {
+          "title": "Relationships and exchanges among the different regions",
+          "author": "D. T. Niane",
+          "publisher": "UNESCO / Heinemann / University of California Press",
+          "year": 1984,
+          "url": "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iv.pdf#page=642",
+          "pages": "618",
+          "locator": "Chapter 25 in UNESCO General History of Africa, vol. IV: Africa from the Twelfth to the Sixteenth Century, ed. D. T. Niane",
+          "supports": "An unwarranted importance attributed to slave exports; gold was the main interest; Mauny’s estimate of 20,000 a year"
+        },
+        {
+          "title": "The eastern Maghrib and the central Sudan",
+          "author": "H. J. Fisher",
+          "publisher": "Cambridge University Press",
+          "year": 1977,
+          "url": "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=284",
+          "pages": "270",
+          "locator": "Chapter 4 in The Cambridge History of Africa, vol. 3: From c. 1050 to c. 1600, ed. Roland Oliver",
+          "supports": "A flow of slaves across the Sahara possibly greater in total than that across the Atlantic"
+        },
+        {
+          "title": "The Sahara and the Sudan from the Arab conquest of the Maghrib to the rise of the Almoravids",
+          "author": "Nehemia Levtzion",
+          "publisher": "Cambridge University Press",
+          "year": 1978,
+          "url": "https://sahistory.org.za/sites/default/files/archive-files3/j._d._fage_the_cambridge_history_of_africa_volubook4you.pdf#page=687",
+          "pages": "669",
+          "locator": "Chapter 11 in The Cambridge History of Africa, vol. 2: from c. 500 BC to AD 1050, ed. J. D. Fage",
+          "supports": "Al-Bakri silent on a slave trade in Ghana; al-Idrisi on raids by Ghana, Takrur and Silla on the Lamlam and the sale of captives to Maghribi merchants"
+        }
+      ],
+      "editorialReviewNote": "Disputed. Bathily and Meillassoux, Devisse and Niane (all UNESCO General History) reject the high estimates; Fisher (Cambridge History of Africa 3) suggests a very large total. That enslaved people were exported north throughout the period is cross-verified (UNESCO GHA III and IV; Cambridge History of Africa 2 and 3).",
+      "peopleContext": [
+        "kanembu",
+        "soninke",
+        "haalpulaar"
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "saharan-captive-trade-zawila",
+          "year": 1000
+        },
+        {
+          "entry": "saharan-captive-trade-north-africa",
+          "year": 1000
+        },
+        {
+          "entry": "ghana",
+          "year": 1150
+        },
+        {
+          "entry": "takrur",
+          "year": 1150
+        },
+        {
+          "entry": "makuria-baqt",
+          "year": 652
+        }
+      ],
+      "linkedPolities": [
+        "kanem",
+        "ghana",
+        "takrur"
+      ]
     },
     {
       "id": "trade-fezzan-bornu",
@@ -76438,7 +77668,9 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "end": 1400,
       "period": "c. 9th–14th centuries",
       "era": "kingdoms",
-      "groups": ["kingdoms"],
+      "groups": [
+        "kingdoms"
+      ],
       "orientation": "Chad, Nigeria, Niger",
       "trade": "Salt, livestock, trans-Saharan trade",
       "change": "Dynastic struggles and Bulala attacks; ruling dynasty relocated to Bornu",
@@ -76468,7 +77700,13 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "https://pronacampo.mec.gov.br/images/pdf/hga_IV_africa_do_seculo_XII_ao_XVI.pdf#page=303"
         ]
       ],
-      "researchCaution": "The 13th-century snapshot distinguishes the Lake Chad political core from wider reported influence. The influence area is schematic, and the eastern limit is uncertain."
+      "researchCaution": "The 13th-century snapshot distinguishes the Lake Chad political core from wider reported influence. The influence area is schematic, and the eastern limit is uncertain.",
+      "relatedTimeline": [
+        {
+          "entry": "saharan-captive-trade-zawila",
+          "year": 900
+        }
+      ]
     },
     {
       "id": "almoravid",
@@ -76985,6 +78223,10 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         {
           "entry": "songhai-agadez-tribute",
           "year": 1500
+        },
+        {
+          "entry": "songhay-gurma-slave-raids",
+          "year": 1520
         }
       ]
     },
@@ -78294,7 +79536,43 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
             -7.08
           ]
         ],
-        "source": "https://sahistory.org.za/sites/default/files/archive-files3/john_e._flint_the_cambridge_history_of_africa_vbook4you.pdf#page=268"
+        "source": "https://sahistory.org.za/sites/default/files/archive-files3/john_e._flint_the_cambridge_history_of_africa_vbook4you.pdf#page=268",
+        "slaveRaid": true,
+        "slaveRaidNote": "The divided Luba kingdom became a raiding ground for Yeke and Swahili-Arab slavers, and Luba rulers themselves raided their own country for slaves to sell for guns.",
+        "raidedFrom": [
+          {
+            "label": "Luba kingdom",
+            "center": [
+              25.59,
+              -7.08
+            ]
+          }
+        ],
+        "captiveRoute": {
+          "points": [
+            [
+              25.59,
+              -7.08
+            ],
+            [
+              29.68,
+              -4.92
+            ]
+          ],
+          "label": "Captives sold east across Lake Tanganyika toward Ujiji, the base of the Swahili-Arab traders. The path is schematic.",
+          "tentative": true
+        },
+        "captiveDestinations": [
+          {
+            "label": "Ujiji · Swahili-Arab trade",
+            "center": [
+              29.68,
+              -4.92
+            ],
+            "mapLabel": "Ujiji"
+          }
+        ],
+        "captiveNote": "Birmingham writes that slaves already went across Lake Tanganyika to Ujiji before 1870, and that by 1870 Swahili-Arabs from Ujiji were the main foreign traders in the north. Where captives taken by the Yeke went is not stated in the sources consulted, so no Yeke route is drawn. The arrow to Ujiji is tentative."
       },
       "peopleContext": [
         "luba-people",
@@ -83220,6 +84498,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
   ],
   "peopleMapConnections": {
     "migration": [
+      ["toubou","saharan-captive-trade-zawila","Lake Chad basin → Kawar → Zawila → Tripoli · captives taken north across the Sahara, c. 750–1500, forced (Lewicki places most in the Teda-Daza group)",["kanembu","amazigh"]],
       ["oromo","oromo-highland-migrations","Bale highlands → Shoa, Amhara and Adal · gada groups after 1530; settlement and assimilation (Haberland)",["amhara"]],
       ["oromo","oromo-southern-migrations","Bale highlands → Tana mouth · Gugi, Boran and Orma before 1500 (Haberland)",[]],
       ["oromo","inariya-king-flight-to-kaffa","Inariya → Kaffa · the king and some of his people flee the Oromo conquest of 1710, forced",[]],
@@ -83663,6 +84942,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ["aja","allada-fall-1724","Allada → Whydah · about 3,000 refugees after the Dahomian conquest of 1724 (Law)",["fon-dahomey"]]
     ],
     "connection": [
+      ["nafusa-amazigh","saharan-captive-trade-north-africa","Kanem and Jebel Nefusa · the Ijnawun, a Black Ibadi community whose shaykh spoke the language of Kanem · possible origin (Levtzion), not demonstrated descent",["kanembu"]],
       ["nyankore","hinda-dynasties-from-karagwe","Karagwe → Nkore · Hinda dynastic tradition of origin, not a population movement",[]],
       ["lozi","lozi-kololo-language","Kololo → Bulozi · the Lozi adopt the Kololo language after conquest, language not descent",["basotho"]],
       ["chewa","maravi-tumbuka-tonga-chiefdoms","Maravi heartland → Tonga country · Chewa chiefdoms over the Tumbuka form the Tonga people and language (Phiri, Kalinga and Bhila)",[]],
@@ -97732,6 +99012,34 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
               "https://books.google.com/books/about/The_Arabic_Influence_on_Northern_Berber.html?id=Se-BAAAAQBAJ"
             ]
           ]
+        },
+        {
+          "id": "saharan-captive-trade-north-africa",
+          "label": "The Ijnawun · Black Ibadis of Jebel Nefusa",
+          "date": "9th century CE",
+          "place": "Jebel Nefusa",
+          "center": [
+            12,
+            31.95
+          ],
+          "mapLabel": "The Ijnawun of Jebel Nefusa",
+          "summary": "Ibadi sources mention a community in Jebel Nefusa called Ijnawun, which Levtzion reads as Ignaun, “Blacks”. Its shaykh Abu ʿUbayda ʿAbd al-Hamid al-Janawni became the imam of Tahert’s representative in Jebel Nefusa in 811/12, and is said to have spoken Arabic, Berber and the language of Kanem.",
+          "note": "Levtzion suggests the language of Kanem might indicate the community’s origin; the line to Kanem marks that possibility, not demonstrated descent. Preliminary, one book.",
+          "sources": [
+            [
+              "N. Levtzion · The Sahara and the Sudan, The Cambridge History of Africa, vol. 2 (1978), pp. 639, 643",
+              "https://sahistory.org.za/sites/default/files/archive-files3/j._d._fage_the_cambridge_history_of_africa_volubook4you.pdf#page=661"
+            ]
+          ],
+          "destination": "Kanem · possible origin",
+          "destinationCenter": [
+            15.55,
+            14.1
+          ],
+          "destinationLabel": "Kanem (possible origin)",
+          "atlasEntry": "saharan-captive-trade-north-africa",
+          "atlasEra": "kingdoms",
+          "atlasYear": 811
         }
       ],
       "context": [
@@ -116818,6 +118126,28 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "atlasEntry": "french-conquest-segou-1890",
           "atlasYear": 1890,
           "atlasEra": "modern"
+        },
+        {
+          "id": "saharan-captive-trade-scale",
+          "label": "Takrur and the raids on the “Lamlam”",
+          "date": "12th century CE",
+          "place": "Takrur · Senegal valley",
+          "center": [
+            -14.3,
+            16.3
+          ],
+          "mapLabel": "Takrur and the raids on the “Lamlam”",
+          "summary": "Al-Idrisi included Takrur, with Ghana and Silla, among the states whose people raided the “Lamlam” to the south and sold captives to merchants from the Maghrib.",
+          "note": "Preliminary: one academic book’s reading of al-Idrisi (Levtzion). This concerns the Takrur state, not the descent of any present-day group.",
+          "sources": [
+            [
+              "N. Levtzion · The Sahara and the Sudan, The Cambridge History of Africa, vol. 2 (1978), p. 669",
+              "https://sahistory.org.za/sites/default/files/archive-files3/j._d._fage_the_cambridge_history_of_africa_volubook4you.pdf#page=687"
+            ]
+          ],
+          "atlasEntry": "saharan-captive-trade-scale",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1150
         }
       ],
       "context": [
@@ -127255,6 +128585,50 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "atlasEntry": "toubou-kawar-caravans",
           "atlasEra": "modern",
           "atlasYear": 1870
+        },
+        {
+          "id": "saharan-captive-trade-zawila",
+          "label": "Raided for the Zawila trade",
+          "date": "c. 750–1100 CE",
+          "place": "Lake Chad basin and Kawar to Tripoli",
+          "center": [
+            15,
+            15.6
+          ],
+          "mapLabel": "Raided for the Zawila trade",
+          "summary": "Lewicki writes that the Zawila traders mainly exported captives from the peoples of Miri, Murru, the Zaghawa and others, most of whom he places in the Teda-Daza group.",
+          "note": "Lewicki’s identification of the captives’ peoples; preliminary, one book. The starting point is a broad reference: the sources name peoples, not places.",
+          "sources": [
+            [
+              "T. Lewicki · The role of the Sahara and Saharians, UNESCO General History of Africa III (1988), p. 289",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=311"
+            ]
+          ],
+          "atlasEntry": "saharan-captive-trade-zawila",
+          "atlasEra": "kingdoms",
+          "atlasYear": 950,
+          "destination": "Tripoli and Ifriqiya",
+          "destinationCenter": [
+            13.19,
+            32.89
+          ],
+          "destinationLabel": "Tripoli",
+          "migrationWaypoints": [
+            [
+              12.92,
+              18.69
+            ],
+            [
+              15.12,
+              26.17
+            ]
+          ],
+          "migrationWaypointLabels": [
+            "Kawar",
+            "Zawila"
+          ],
+          "migrationForced": true,
+          "migrationTentative": true
         }
       ]
     },
@@ -141104,6 +142478,32 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
               "https://bokundoli.org/wp-content/uploads/2021/12/T3-12.pdf#page=18"
             ]
           ]
+        },
+        {
+          "id": "saharan-captive-trade-zawila",
+          "label": "Ibadi merchants of Zawila",
+          "date": "c. 750–1200 CE",
+          "place": "Zawila (Fezzan) and Kawar",
+          "center": [
+            15.12,
+            26.17
+          ],
+          "mapLabel": "Ibadi merchants of Zawila",
+          "summary": "Ibadi Berber traders ran the slave trade at Zawila in the Fezzan and traded for captives further south in Kawar; some Black people who settled in North Africa became Ibadis themselves.",
+          "note": "Cross-verified (Lewicki, UNESCO GHA III; Levtzion and Fisher, Cambridge History of Africa).",
+          "sources": [
+            [
+              "T. Lewicki · The role of the Sahara and Saharians, UNESCO General History of Africa III (1988), p. 289",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=311"
+            ],
+            [
+              "N. Levtzion · The Sahara and the Sudan, The Cambridge History of Africa, vol. 2 (1978), pp. 638–639, 643, 669",
+              "https://sahistory.org.za/sites/default/files/archive-files3/j._d._fage_the_cambridge_history_of_africa_volubook4you.pdf#page=656"
+            ]
+          ],
+          "atlasEntry": "saharan-captive-trade-zawila",
+          "atlasEra": "kingdoms",
+          "atlasYear": 900
         }
       ],
       "regions": [
@@ -147890,6 +149290,32 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
               "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=467"
             ]
           ]
+        },
+        {
+          "id": "saharan-captive-trade-zawila",
+          "label": "Captives for the Zawila trade",
+          "date": "c. 750–1500 CE",
+          "place": "Kanem, Kawar and Zawila",
+          "center": [
+            15.55,
+            14.1
+          ],
+          "mapLabel": "Captives for the Zawila trade",
+          "summary": "Kanem’s rulers captured people from neighbouring groups and sold them north through Kawar and Zawila, receiving horses in return. Levtzion calls Kanem a slave-raiding empire.",
+          "note": "Cross-verified (Lange, UNESCO GHA III; Levtzion, Cambridge History of Africa 2).",
+          "sources": [
+            [
+              "D. Lange · The Chad region as a crossroads, UNESCO General History of Africa III (1988), p. 451",
+              "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=473"
+            ],
+            [
+              "N. Levtzion · The Sahara and the Sudan, The Cambridge History of Africa, vol. 2 (1978), pp. 638–639, 643, 669",
+              "https://sahistory.org.za/sites/default/files/archive-files3/j._d._fage_the_cambridge_history_of_africa_volubook4you.pdf#page=656"
+            ]
+          ],
+          "atlasEntry": "saharan-captive-trade-zawila",
+          "atlasEra": "kingdoms",
+          "atlasYear": 900
         }
       ],
       "languageFamily": "saharan",
@@ -150592,6 +152018,28 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
               "supports": "Relations between Songhai and Mali in the sixteenth century."
             }
           ]
+        },
+        {
+          "id": "songhay-gurma-slave-raids",
+          "label": "Raids for captives in Gurma",
+          "date": "c. 1464–1591 CE",
+          "place": "Gurma, inside the Niger bend",
+          "center": [
+            -1.6,
+            15.3
+          ],
+          "mapLabel": "Raids for captives in Gurma",
+          "summary": "Songhay rulers and princes raided Gurma for captives. Enslaved people worked the royal farms that fed the askiyas’ granaries, and Gao had a busy slave market.",
+          "note": "Preliminary: one academic book (Levtzion).",
+          "sources": [
+            [
+              "N. Levtzion · The western Maghrib and Sudan, The Cambridge History of Africa, vol. 3 (1977), p. 447",
+              "https://sahistory.org.za/sites/default/files/archive-files3/roland_oliver_the_cambridge_history_of_africa_vbook4you.pdf#page=461"
+            ]
+          ],
+          "atlasEntry": "songhay-gurma-slave-raids",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1520
         }
       ],
       "regions": [
@@ -159308,6 +160756,28 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
               "https://www.sahistory.org.za/sites/default/files/archive_files/general_history_africa_iii.pdf#page=497"
             ]
           ]
+        },
+        {
+          "id": "saharan-captive-trade-scale",
+          "label": "Raids on the “Lamlam”",
+          "date": "12th century CE",
+          "place": "South of Ghana · location unknown",
+          "center": [
+            -8.5,
+            14.5
+          ],
+          "mapLabel": "Raids on the “Lamlam”",
+          "summary": "Al-Idrisi wrote that the people of Ghana, Takrur and Silla raided the “Lamlam”, stateless peoples to the south, and sold the captives to merchants from the Maghrib. Al-Bakri, a century earlier, says nothing of a slave trade in Ghana.",
+          "note": "Preliminary: one academic book’s reading of al-Idrisi (Levtzion). The Lamlam’s location is unknown; the marker is a broad reference.",
+          "sources": [
+            [
+              "N. Levtzion · The Sahara and the Sudan, The Cambridge History of Africa, vol. 2 (1978), p. 669",
+              "https://sahistory.org.za/sites/default/files/archive-files3/j._d._fage_the_cambridge_history_of_africa_volubook4you.pdf#page=687"
+            ]
+          ],
+          "atlasEntry": "saharan-captive-trade-scale",
+          "atlasEra": "kingdoms",
+          "atlasYear": 1150
         }
       ],
       "eraHighlights": [
@@ -173198,6 +174668,31 @@ function nearestGeographyStudy() {
   return nearest;
 }
 
+function appendSlaveRaidKey(legend, records) {
+  // Campaigns whose sources say they took captives get their own key, separate from conquest and settlement.
+  if (!records.some(record=>record?.demographicRoute?.slaveRaid) || legend.querySelector('.religion-route-key.slave-raid')) return;
+  const key = make('small','Campaign that took captives · slave raid (schematic)');
+  key.prepend(make('i','','trade-legend religion-route-key slave-raid'));
+  legend.append(key);
+  const raid = records.find(record=>record?.id===selected)?.demographicRoute;
+  if (!raid?.slaveRaid) return;
+  if (raid.raidedFrom?.length) {
+    const raided = make('small','Raided community or polity (approximate location)');
+    raided.prepend(make('i','','raided-key'));
+    legend.append(raided);
+  }
+  if (raid.captiveRoute) {
+    const route = make('small','Where captives were taken (forced, schematic)');
+    route.prepend(make('i','','trade-legend migration-key forced captive-key'));
+    legend.append(route);
+  }
+  if (raid.captiveDestinations?.length) {
+    const place = make('small','Where captives were sold or put to work');
+    place.prepend(make('i','','captive-destination-key'));
+    legend.append(place);
+  }
+}
+
 function appendLayerLegend(legend, active = []) {
   const influenceKinds = new Set(visibleInfluenceRoutes(active).map(entry=>entry.demographicRoute.kind));
   for (const [kind,label] of [['campaign','Military campaign'],['contact','Contact, commerce, pilgrimage or scholarship'],['administration','Administrative influence']]) {
@@ -173206,6 +174701,7 @@ function appendLayerLegend(legend, active = []) {
     key.prepend(make('i','','trade-legend religion-route-key '+kind));
     legend.append(key);
   }
+  appendSlaveRaidKey(legend, visibleInfluenceRoutes(active));
   if (visibleAncestryLinks(active).length) {
     const key = make('small','Shared ancestry from ancient DNA · schematic link, no direction (Migration routes layer)');
     key.prepend(make('i','','trade-legend religion-route-key ancestry'));
@@ -173404,6 +174900,7 @@ function drawLegend(active) {
       key.prepend(make('i','','trade-legend religion-route-key '+kind));
       legend.append(key);
     }
+    appendSlaveRaidKey(legend, religious);
     if (religious.some(entry=>entry.demographicRoute || entry.migration || entry.tradeStops)) {
       legend.append(make('small','Religion routes span different dates. Select a route to open its event.'));
     }
@@ -173850,6 +175347,12 @@ function appendEvidenceDetails(container,entry,chapter) {
   const rawNotes = [chapter?.note,entry?.researchCaution].filter(Boolean);
   const notes = [...new Set(rawNotes.map(specificResearchCaution).filter(Boolean))];
   if (!entry && !classification && !review && !rawNotes.length) return;
+  if (entry?.demographicRoute?.slaveRaid) {
+    const raid = entry.demographicRoute;
+    container.append(make('p','Slave raid · '+(raid.slaveRaidNote || 'The sources describe this campaign as taking captives.'),'slave-raid-note'));
+    if (raid.raidedFrom?.length) container.append(make('p','Raided · '+raid.raidedFrom.map(target=>target.label).join('; '),'slave-raid-note'));
+    if (raid.captiveNote) container.append(make('p','Where captives went · '+raid.captiveNote,'slave-raid-note'));
+  }
   const details = make('details','');
   details.append(make('summary',classification ? 'Evidence · '+classification[0] : 'Evidence and review'));
   if (classification) details.append(make('p',classification[1],'muted'));
@@ -175734,6 +177237,7 @@ function drawDateComparisonLegend(legend) {
       item.prepend(make('i','','trade-legend religion-route-key '+kind));
       legend.append(item);
     }
+    appendSlaveRaidKey(legend, layers.influence);
   }
   if (comparison.items.some(item=>item.outline)) legend.append(make('small','Faded markers inside the outline: location only, not linked to '+comparison.kingdom.name));
   if (!comparison.shapeCount) {
@@ -175938,14 +177442,65 @@ function drawDemographicRoute(markers, entry, open) {
       }
       const line = svg('polyline',{
         points:segment.map(pair=>pair.join(',')).join(' '),
-        class:'demographic-route outlined-route ' + route.kind,
+        class:'demographic-route outlined-route ' + route.kind + (route.slaveRaid ? ' slave-raid' : ''),
         'aria-hidden':'true'
       });
-      if (index === points.length && !route.undirected) line.setAttribute('marker-end','url(#demographic-arrow-' + route.kind + ')');
+      if (index === points.length && !route.undirected) line.setAttribute('marker-end','url(#demographic-arrow-' + (route.slaveRaid ? 'slave-raid' : route.kind) + ')');
       action ??= mapRouteAction(markers,entry.name,open);
       appendRouteStroke(action,line);
     }
     segment = [];
+  }
+  if (route.slaveRaid && entry.id===selected) drawCaptiveLayers(markers,route);
+}
+
+// For the selected slave raid: rings mark who was raided, squares and red arrows where the sources say captives were taken.
+function drawCaptiveLayers(markers, route) {
+  const labelAt = (x,y,text,dx,dy,centred = false)=>{
+    const label = svg('text',{class:'map-label raid-map-label',x:x+labelGap(dx),y:y+labelGap(dy),...(centred ? {'text-anchor':'middle'} : {})});
+    label.textContent = text;
+    markers.append(label);
+    // Labels that would run off the right edge go on the left of their point.
+    const box = label.getBoundingClientRect(), frame = markers.ownerSVGElement?.getBoundingClientRect();
+    if (!centred && frame && box.width && box.right>frame.right-4) {
+      label.setAttribute('text-anchor','end');
+      label.setAttribute('x',x-labelGap(dx));
+    }
+  };
+  const captive = route.captiveRoute;
+  const points = captive?.points.map(point=>mapPoint(...point)) ?? [];
+  if (captive && points.every(Boolean)) {
+    const [x,y] = points.at(-1);
+    const [fromX,fromY] = points.at(-2);
+    const distance = Math.hypot(x-fromX,y-fromY);
+    const trim = distance ? Math.min(9 / (distance * (globeMode ? 1 : flat.zoom)), 0.45) : 0;
+    const trimmed = [...points.slice(0,-1),[x+(fromX-x)*trim,y+(fromY-y)*trim]];
+    const line = svg('polyline',{points:trimmed.map(pair=>pair.join(',')).join(' '),
+      class:'demographic-route outlined-route captive-route'+(captive.tentative ? ' tentative' : ''),
+      'marker-end':'url(#migration-arrow-forced)','aria-hidden':'true'});
+    appendRouteStroke(mapRouteAction(markers,'Where captives were taken · '+captive.label),line);
+    for (const [index,name] of (captive.stops ?? []).entries()) {
+      if (!name || !points[index]) continue;
+      const [sx,sy] = points[index];
+      markers.append(svg('circle',{cx:sx,cy:sy,r:3*mapPinScale(),class:'captive-destination'}));
+      labelAt(sx,sy,name,8,4);
+    }
+  }
+  for (const target of route.raidedFrom ?? []) {
+    const point = mapPoint(...target.center);
+    if (!point) continue;
+    const [x,y] = point;
+    markers.append(svg('circle',{cx:x,cy:y,r:15*mapPinScale(),class:'raided-area','aria-hidden':'true'}));
+    // Centred below the ring, clear of the selected record's own label.
+    labelAt(x,y,'Raided · '+(target.mapLabel ?? target.label),0,32,true);
+  }
+  for (const place of route.captiveDestinations ?? []) {
+    const point = mapPoint(...place.center);
+    if (!point) continue;
+    const [x,y] = point;
+    const size = 9*mapPinScale();
+    markers.append(svg('rect',{x:x-size/2,y:y-size/2,width:size,height:size,class:'captive-destination','aria-hidden':'true'}));
+    labelAt(x,y,'Captives → '+(place.mapLabel ?? place.label),9,13);
   }
 }
 
@@ -178711,7 +180266,7 @@ function placeMapLabels() {
     let rect = measure(label), flip = false, shift;
     const pin = group.classList.contains('marker') && pins.get(group);
     const priority = label.closest('[aria-pressed="true"],.story-site') ? 2
-      : label.closest('.political-site,[data-geography-study]') || label.classList.contains('comparison-region-label') ? 1
+      : label.closest('.political-site,[data-geography-study]') || label.classList.contains('comparison-region-label') || label.classList.contains('raid-map-label') ? 1
       : group.dataset.labelTier==='major' ? .5 : 0;
     const cost = pin && rect.width ? sideCost(group,rect) : 0;
     if (cost) {
@@ -179680,6 +181235,7 @@ function renderPeopleLayerList(legend, layers, showEvents) {
         key.prepend(make('i','','trade-legend religion-route-key '+routeKind));
         legend.append(key);
       }
+      appendSlaveRaidKey(legend, routes.map(layer=>peopleInfluenceEntry(layer.chapter)));
       continue;
     }
     if (kind==='migration') {
@@ -184165,6 +185721,7 @@ const guidedJourneys = [
     stops:[
       {"entry":"ottoman-conquest-egypt-1517","year":1517,"text":"In 1517 Ottoman forces ended the Mamluk sultanate. Egypt became one Ottoman province, but much of the Mamluk administration and many of its officials stayed in place."},
       {"entry":"ottoman-nubia-habesh-frontier","year":1557,"text":"Ottoman governors pushed south to a fortress on Say Island in Nubia and, in 1557, to Massawa on the Red Sea, the centre of the province of Habesh."},
+      {entry:"coffee-ethiopia-yemen",year:1560,text:"Coffee, an African plant grown in Yemen and most likely brought there from Ethiopia, became a major traded good in the sixteenth century."},
       {"entry":"egypt-red-sea-coffee-transit","year":1650,"text":"With the spice trade lost to the Portuguese, Egypt’s Red Sea transit trade turned to coffee. Coffee merchants and the Ottoman military corps grew rich together."},
       {"entry":"ali-bey-al-kabir-egypt","year":1768,"text":"In 1768 the Mamluk grandee ʿAli Bey deposed the Ottoman governor and ruled Egypt himself, though still formally under the sultan."},
       {"entry":"murad-ibrahim-beys-hasan-pasha","year":1786,"text":"Murad Bey and Ibrahim Bey took control of Egypt’s revenues. An Ottoman expedition landed at Alexandria in 1786 but could not subdue them."},
@@ -184594,6 +186151,7 @@ const guidedJourneys = [
   {
     id:'horses-lake-chad-hausaland',title:'Kanem–Bornu and Hausaland',branchOnly:true,layers:['trade-routes','political-influence'],
     stops:[
+      {entry:"saharan-captive-trade-zawila",year:900,text:"Horses reached Kanem from the north in exchange for captives. Levtzion writes that horses, like firearms in the later Atlantic trade, made slave raiding more intense."},
       {entry:'kanem-cavalry',year:1240,text:'Kanem’s cavalry operated around Lake Chad. Follow the mapped caravan corridor north toward Fezzan.'},
       {entry:'kano-kanajeji-cavalry',year:1400,text:'Kano’s court chronicle credits Kanajeji with introducing protective equipment for his forces. It also records an exchange of horses for enslaved people.'},
       {entry:'bornu-horse-trade',year:1550,text:'Bornu supplied its cavalry through regional horse breeding and imports along the Fezzan–Lake Chad corridor.'},
@@ -184959,6 +186517,7 @@ const guidedJourneys = [
       {entry:'tariq-ibn-ziyad-iberia-711',year:711,frame:[[-11,30],[6,43]],text:'Tariq ibn Ziyad, a Berber general, led a mostly Sanhaja army across the strait to Iberia. Thousands of Berbers followed.'},
       {entry:'amazigh-revolts-740s',year:740,text:'Amazigh coalitions challenged Umayyad governors. Kharijite movements helped shape part of the opposition and the political landscape that followed.'},
       {entry:'rustamid-tahert',year:780,branches:['islam-soninke'],text:'Tahert became a center of Ibadi government and exchange. Follow the Soninke branch to see the communities at the other end of Saharan trade connections.'},
+      {entry:"saharan-captive-trade-north-africa",year:811,text:"Ibadi communities included Black Muslims. In 811/12 the imam of Tahert appointed Abu ʿUbayda al-Janawni, of the Ijnawun community, as his representative in Jebel Nefusa; he is said to have spoken the language of Kanem."},
       {entry:'fatimid-kutama-ifriqiya',year:909,branches:['islam-fatimid-egypt'],text:'Kutama support helped an Ismaʿili movement overthrow the Aghlabids. The Egypt branch follows the Fatimids east to Cairo.'},
       {entry:'ibn-yasin-sanhaja-reform',year:1039,text:'Among the Juddala and Lamtuna Sanhaja, the Maliki teacher ʿAbd Allah ibn Yasin began the reform movement that became the Almoravids.'},
       {entry:'wargla-mzab-ibadi-settlement',year:1050,text:'Ibadi families helped build communities in the M’Zab. Their oasis settlements show how religious affiliation shaped migration and the built environment.'},
@@ -185028,6 +186587,7 @@ const guidedJourneys = [
       {entry:'fatimid-conquest-egypt',year:969,text:'The Fatimid conquest led to the founding of Cairo and the establishment of new Ismaʿili institutions.'},
       {entry:'al-azhar-mosque',year:972,text:'Al-Azhar was built as a congregational mosque under the Fatimids and grew into a center of teaching.'},
       {entry:'fatimid-ismaili-egypt',year:1050,text:"The Fatimids were Ismaʿili imams, but their creed did not spread widely among Egypt’s Muslims, who seemed indifferent to the form of Islam in power."},
+      {entry:"saharan-captive-trade-north-africa",year:1050,text:"Black slave soldiers, brought across the Sahara and down the Nile, formed a large part of the Fatimid army in Cairo until Salah al-Din broke their power."},
       {entry:'ayyubid-sunni-madrasas',year:1180,text:"Saladin ended the Fatimid caliphate and founded madrasas to rebuild Sunni Islam in Egypt."}
     ]
   },
@@ -185168,7 +186728,8 @@ const guidedJourneys = [
       {entry:'fayum-neolithic',year:-5200,text:"Cereals and livestock domesticated in Southwest Asia were in use around Egypt’s Fayum."},
       {entry:'western-sahara-humid-end',year:-3730,text:"Windblown dust off the western Sahara rose sharply as humid conditions ended in its source region."},
       {entry:'atbara-sorghum',year:-3500,text:"Sorghum impressions in Sudanese pottery show an African cereal partway through domestication."},
-      {entry:'tilemsi-pearl-millet',year:-2500,text:"Domesticated pearl millet in the Tilemsi Valley marks an African crop that later spread far beyond the Sahel."}
+      {entry:'tilemsi-pearl-millet',year:-2500,text:"Domesticated pearl millet in the Tilemsi Valley marks an African crop that later spread far beyond the Sahel."},
+      {entry:"african-crops-south-asia",year:-1800,text:"End in India. By the second millennium BCE hyacinth bean, sorghum, pearl millet and cowpea, all first domesticated in Africa, were grown there. How they crossed the Arabian Sea is unknown."}
     ]
   },
   {
@@ -185518,6 +187079,7 @@ const guidedJourneys = [
       {entry:'songhay-borgu-wars',year:1504,frame:[[-1.5,9],[6,17]],text:'To the south-east, Borgu held Songhay off. Sunni Ali failed to subdue it, and in 1504 Askia Muhammad was badly defeated there.'},
       {"entry":"askia-hausaland-campaign","year":1514,"branches":["islam-hausa"],"text":"Askia Muhammad pushed east. Historians disagree on whether he conquered the Hausa states or only sent an expedition against Katsina in 1514."},
       {"entry":"kebbi-kanta-independence","year":1516,"text":"Kanta of Kebbi broke with Songhay after a quarrel over booty from Agadez. Songhay never brought Kebbi back, and its eastern frontier stopped there."},
+      {entry:"songhay-gurma-slave-raids",year:1520,text:"Songhay’s wealth also rested on captives. Levtzion writes that Gurma, inside the Niger bend, was a reservoir of slaves: princes raided it, and enslaved workers farmed the royal estates that fed the askiyas’ granaries."},
       {entry:'mali',year:1525,text:'Compare Mali’s later western heartland with Songhai’s wider reach. Mali retained a political core after losing much of its former influence.'},
       {entry:'saadian-songhay-conquest',year:1591,text:'The Saadian victory at Tondibi broke Songhai’s imperial control of the Middle Niger. Songhay political authority continued in Dendi.'},
       {entry:'trade-kebbi-niger-passage',year:1593,text:"After Tondibi, Kebbi sheltered the Songhay resistance. Al-Mansur demanded the river boats Kebbi had once paid to Songhay and accused it of blocking travellers from Kano and Katsina."},
@@ -185583,6 +187145,7 @@ const guidedJourneys = [
       {entry:'hadiya-sultanate',year:1400,text:"Hadya, between the upper Awash and the Rift Valley lakes, remained a Muslim principality paying tribute to the Christian kings."},
       {entry:'oromo-southern-migrations',year:1495,text:"Before 1500, Oromo groups (the Gugi, Boran and Orma) had moved south from the Bale highlands as far as the mouth of the Tana."},
       {entry:'ahmad-gran-jihad-campaigns',year:1529,text:"Imam Ahmad of Adal destroyed the Christian army at Shimbra Kure in 1529 and occupied much of the highlands. He was killed in 1543."},
+      {entry:"coffee-ethiopia-yemen",year:1543,text:"Coffee, a plant native to Africa, reached Yemen, allegedly in 1543 and most likely from Ethiopia. Yemen’s terraced gardens long held a monopoly on its cultivation."},
       {entry:'oromo-highland-migrations',year:1560,text:"From the Bale highlands, Oromo gada groups moved into a central Ethiopia emptied by war. Haberland writes that a third of the empire came to be settled by the Oromo, who assimilated many neighbours."},
       {entry:'gondarine-ethiopia',year:1636,text:"Fasiladas made Gondar the imperial residence in 1636. After about 1755 power passed to regional lords."},
       {entry:'shewa-kingdom',year:1700,text:"Around 1700, Amhara communities that had held out in Shoa’s lowland pockets began to retake the plateau under their own dynasty."},
@@ -185701,7 +187264,8 @@ const guidedJourneys = [
     intro:'Follow the Sefuwa state from Kanem to Bornu: its wars, the peoples who moved west of Lake Chad, the goods it traded and its contacts with Egypt, Istanbul and Morocco.',
     layers:['political-influence','people-migration-layer','trade-routes'],
     stops:[
-      {entry:'kanem-westward-bornu-migration',year:1150,text:'Begin with movement west. By the twelfth century at the latest, peoples of Kanem were settling in Bornu among Chadic-speaking peoples. Barkindo traces the Kanuri to intermarriage between the two.'},
+      {entry:"saharan-captive-trade-zawila",year:900,text:"Begin with the trade that brought Kanem its wealth. Its rulers raided neighbouring peoples for captives, who were taken north through Kawar and Zawila; horses came south in exchange."},
+      {entry:'kanem-westward-bornu-migration',year:1150,text:'Next, follow movement west. By the twelfth century at the latest, peoples of Kanem were settling in Bornu among Chadic-speaking peoples. Barkindo traces the Kanuri to intermarriage between the two.'},
       {entry:'kanem-tubu-war',year:1230,text:'Under Dunama Dibalemi a long war broke out with the Tubu. The sources give religious and political explanations.'},
       {entry:'kanem-dunama-reforms',year:1250,text:'Dunama Dibalemi extended Kanem’s influence toward the Sahara and exchanged embassies with Hafsid Tunis.'},
       {entry:'sefuwa-sao-wars',year:1350,text:'Four mais in succession fell fighting the Sao south of Lake Chad. Lange tentatively places two of the deaths at Ngala.'},
@@ -185727,9 +187291,11 @@ const guidedJourneys = [
       {entry:'ghana-land-of-gold-arabic-sources',year:800,text:'By the late eighth or early ninth century, news of Ghana’s gold had travelled along the desert routes to geographers in the Islamic world.'},
       {entry:'senegal-valley-burial-mounds',year:850,frame:[[-18,12],[-8,22]],text:'Copper vessels of Moroccan workmanship in burial mounds of the Senegal valley point to exchange with the north.'},
       {entry:'tadmakka-gold-moulds',year:900,text:'Tadmakka’s gold-working evidence links a southern Saharan market to wider exchange. It preserves evidence of local processing.'},
+      {entry:"saharan-captive-trade-zawila",year:950,text:"Farther east, enslaved people were the main export of the central Sahara. Captives from the Lake Chad region were taken north through Kawar to Zawila in the Fezzan, the chief slave market, and on to the Mediterranean."},
       {entry:'sanhaja-camel-caravans',year:1000,frame:[[-17,12],[-2,33]],text:'Sanhaja camel caravans linked western desert communities with markets on either side of the Sahara.'},
       {entry:'trade-wagadu-caravans',year:1050,text:'Follow the Awdaghost–Sijilmasa route, one of the western corridors linking the Sahel and the Maghreb.'},
       {entry:'trade-tadmakka-ouargla-kairouan',year:1075,text:'Compare a central corridor linking Tadmakka with Ouargla and Kairouan. Caravans used routes that shifted over time.'},
+      {entry:"saharan-captive-trade-scale",year:1100,text:"How many people were taken across the desert is disputed. Some historians proposed about 20,000 a year; others argue that demand was far smaller and that gold mattered more to the trade."},
       {entry:'trade-fezzan-kanem',year:1250,text:'Farther east, trade linked Tripoli and the Fezzan with Kanem near Lake Chad, creating another corridor across the desert.'},
       {entry:'marinid-sijilmasa-ceuta-trade',year:1274,text:'In Morocco, the Marinids fought the Zayyanids of Tlemcen for Sijilmasa, the main northern terminus of the western route, and took Ceuta to control the road to the Mediterranean. Portugal’s capture of Ceuta in 1415 cut that outlet.'},
       {entry:'trade-onions-west-africa',year:1337,text:'Al-Umari records onions in Mali. Arabic loanwords in West African languages support a northern introduction, and excavated wheat offers separate evidence for crop exchange.'},
