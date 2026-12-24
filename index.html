@@ -17,7 +17,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.48 system-ui,san
 .mast p{margin:0;color:var(--muted)}
 .atlas-tutorial{margin:0 0 .55rem;color:var(--muted);font-size:.85rem}
 .atlas-tutorial a{color:var(--gold);text-underline-offset:.18em}
-.atlas-tutorial a:hover{color:var(--ink)}
+.atlas-tutorial a:hover{color:var(--ink)}.tour-start.link-button{background:none;border:0;padding:0;color:var(--gold);font:inherit;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}.tour-start.link-button:hover{color:var(--ink)}.tour-frame{position:fixed;z-index:2000;border:2px solid var(--gold);border-radius:8px;box-shadow:0 0 0 200vmax rgba(4,8,10,.62);pointer-events:none;transition:left .2s,top .2s,width .2s,height .2s}.tour-frame.untargeted{border-color:transparent}.tour-card,.tour-invite{position:fixed;z-index:2001;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.55)}.tour-card{width:min(360px,calc(100vw - 24px));padding:1rem 1.1rem}.tour-card h2{margin:0 0 .45rem;font-size:1.12rem;color:var(--gold)}.tour-card h2:focus{outline:none}.tour-card p{margin:0 0 .85rem;line-height:1.45}.tour-actions{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.tour-count{margin-right:auto;color:var(--muted);font-size:.82rem}.tour-card button,.tour-invite button{background:#18252b;border:1px solid #566465;border-radius:.35rem;padding:.32rem .7rem;color:var(--ink)}.tour-card button.primary,.tour-invite button.primary{background:var(--gold);border-color:var(--gold);color:#11191c;font-weight:600}.tour-card button:focus-visible,.tour-invite button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.tour-invite{left:16px;bottom:72px;z-index:1500;max-width:min(320px,calc(100vw - 32px));padding:.8rem .95rem}.tour-invite p{margin:0 0 .6rem;line-height:1.4}@media (prefers-reduced-motion:reduce){.tour-frame{transition:none}}@media (max-width:1060px),(max-height:500px) and (pointer:coarse){.tour-invite{top:76px;bottom:auto;left:50%;transform:translateX(-50%);width:max-content}}
 .eras{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:.7rem;overflow:hidden}
 button,input{font:inherit}
 button{cursor:pointer;color:inherit}
@@ -952,8 +952,8 @@ body{top:0!important}
 <button id="phone-copy-link" class="phone-menu-action" type="button">Copy link</button>
 <div id="phone-menu-bottom"></div>
 </nav>
-<header class="mast"><button class="top-menu" id="top-menu" type="button" aria-expanded="true" aria-label="Hide the era tabs and timeline controls" title="Hide the era tabs and timeline controls"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><h1 class="brand"><a id="atlas-home" href="index.html" aria-label="Africa: The Human Story home">AFRICA<span>THE HUMAN STORY</span></a></h1><div class="view-controls" aria-label="Atlas views"><button id="atlas-view" type="button" aria-pressed="true">Timeline</button><button id="people-view" type="button" aria-pressed="false">Peoples</button><button id="atlas-search-open" type="button" aria-haspopup="dialog">Search</button><button id="journeys-open" type="button" aria-haspopup="dialog">Guided journeys</button><button id="batch-open" type="button" aria-haspopup="dialog">Archaeology catalog</button><button id="more-open" type="button" aria-expanded="false" aria-controls="more-menu">More ▾</button></div><div class="more-menu" id="more-menu" hidden><button id="books-open" type="button">Books &amp; references</button><a href="about.html">About the Atlas</a><a href="feedback.html" aria-haspopup="dialog">Feedback</a><button id="shortcuts-open" type="button" aria-haspopup="dialog">Keyboard shortcuts</button><a class="more-tutorial" href="https://www.youtube.com/watch?v=nBc3v-dM8OE&amp;t=4s" target="_blank" rel="noopener">Website tutorial (YouTube)</a><div class="more-language" role="group" aria-labelledby="more-language-title" translate="no"><p class="more-language-title" id="more-language-title">Language</p><button type="button" data-lang="en" lang="en" aria-pressed="true">English</button><button type="button" data-lang="fr" lang="fr" aria-pressed="false">Français</button><button type="button" data-lang="ar" lang="ar" dir="rtl" aria-pressed="false">العربية</button><button type="button" data-lang="es" lang="es" aria-pressed="false">Español</button><button type="button" data-lang="pt" lang="pt" aria-pressed="false">Português</button><p class="more-language-note">Other languages are translated automatically by Google</p></div></div></header>
-<p class="atlas-tutorial">New to the atlas? <a href="https://www.youtube.com/watch?v=nBc3v-dM8OE&amp;t=4s" target="_blank" rel="noopener">Watch the website tutorial on YouTube</a></p>
+<header class="mast"><button class="top-menu" id="top-menu" type="button" aria-expanded="true" aria-label="Hide the era tabs and timeline controls" title="Hide the era tabs and timeline controls"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><h1 class="brand"><a id="atlas-home" href="index.html" aria-label="Africa: The Human Story home">AFRICA<span>THE HUMAN STORY</span></a></h1><div class="view-controls" aria-label="Atlas views"><button id="atlas-view" type="button" aria-pressed="true">Timeline</button><button id="people-view" type="button" aria-pressed="false">Peoples</button><button id="atlas-search-open" type="button" aria-haspopup="dialog">Search</button><button id="journeys-open" type="button" aria-haspopup="dialog">Guided journeys</button><button id="batch-open" type="button" aria-haspopup="dialog">Archaeology catalog</button><button id="more-open" type="button" aria-expanded="false" aria-controls="more-menu">More ▾</button></div><div class="more-menu" id="more-menu" hidden><button id="books-open" type="button">Books &amp; references</button><a href="about.html">About the Atlas</a><a href="feedback.html" aria-haspopup="dialog">Feedback</a><button id="shortcuts-open" type="button" aria-haspopup="dialog">Keyboard shortcuts</button><button type="button" class="tour-start">Quick tour</button><a class="more-tutorial" href="https://www.youtube.com/watch?v=nBc3v-dM8OE&amp;t=4s" target="_blank" rel="noopener">Website tutorial (YouTube)</a><div class="more-language" role="group" aria-labelledby="more-language-title" translate="no"><p class="more-language-title" id="more-language-title">Language</p><button type="button" data-lang="en" lang="en" aria-pressed="true">English</button><button type="button" data-lang="fr" lang="fr" aria-pressed="false">Français</button><button type="button" data-lang="ar" lang="ar" dir="rtl" aria-pressed="false">العربية</button><button type="button" data-lang="es" lang="es" aria-pressed="false">Español</button><button type="button" data-lang="pt" lang="pt" aria-pressed="false">Português</button><p class="more-language-note">Other languages are translated automatically by Google</p></div></div></header>
+<p class="atlas-tutorial">New to the atlas? <button type="button" class="tour-start link-button">Take the quick tour</button> or <a href="https://www.youtube.com/watch?v=nBc3v-dM8OE&amp;t=4s" target="_blank" rel="noopener">watch the website tutorial on YouTube</a></p>
 <section id="people-search" hidden><label for="people-region">Region</label><select id="people-region"><option value="west">West Africa</option><option value="north">North Africa</option><option value="central">Central Africa</option><option value="east">East Africa</option><option value="southern">Southern Africa</option><option value="all">All regions</option></select><label for="people-browse">Browse by</label><select id="people-browse"><option value="language">Language family</option><option value="polity">Kingdoms &amp; empires</option><option value="prehistoric">Prehistoric peoples &amp; hominins</option></select><label for="people-family" id="people-family-label">Language family</label><select id="people-family"></select><label for="people-group" id="people-group-label">Group</label><select id="people-group"></select><label for="people-polity" id="people-polity-label" hidden>Kingdom or state</label><select id="people-polity" hidden></select><label for="people-branch" id="people-branch-label" hidden>Within group</label><select id="people-branch" hidden></select><button id="people-region-map" type="button">Show overview map</button><button id="people-multi-select" type="button" aria-pressed="false">Select multiple peoples</button><small id="people-selection-count" role="status"></small><label for="people-query">Find a people</label><input id="people-query" type="search" placeholder="Search names, places, or kingdoms"><details id="people-directory"><summary id="people-directory-label">Browse profiles</summary><small id="people-site-key" class="muted" hidden>(H) Historical center or archaeological site</small><div id="people-results"></div></details></section>
 <nav class="eras" id="eras" aria-label="Historical eras"></nav>
 <main class="atlas">
@@ -203756,6 +203756,139 @@ openAtlasFromLocation();
   }
   new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
   update();
+})();
+</script>
+
+<div id="tour-invite" class="tour-invite" role="region" aria-label="Quick tour" hidden>
+<p>New here? A one-minute tour shows how the atlas works.</p>
+<div class="tour-actions"><button type="button" class="tour-start primary">Take the tour</button><button type="button" id="tour-invite-close">Not now</button></div>
+</div>
+<div id="tour-frame" class="tour-frame" hidden></div>
+<div id="tour-card" class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-title" aria-describedby="tour-text" hidden>
+<h2 id="tour-title" tabindex="-1"></h2>
+<p id="tour-text"></p>
+<div class="tour-actions"><span id="tour-count" class="tour-count"></span><button type="button" id="tour-back">Back</button><button type="button" id="tour-next" class="primary">Next</button><button type="button" id="tour-skip">Skip tour</button></div>
+</div>
+<script>
+// Quick tour: a short spotlight walkthrough of the main controls. Each step lists the elements
+// it can point at; the first one visible on screen is used (phones move the controls into a
+// bottom bar and a menu), and the card is centred when none is visible.
+(()=>{
+  const KEY = 'atlas-tour';
+  const phone = matchMedia('(max-width:1060px), (max-height:500px) and (pointer:coarse)');
+  const allSteps = [
+    {title:'Welcome to Africa: The Human Story',text:'This atlas follows Africa’s peoples from human origins to the present: where they lived, how they moved, and what the evidence says. This tour takes about a minute.'},
+    {targets:['#eras','#phone-bar'],title:'Six eras',text:'Choose an era, from Human Origins to Africa and the Modern World. The map, timeline and records change with it.',
+      phoneText:'Tap the bar at the top to open the six eras and the timeline. The map and records change with the era you pick.'},
+    {targets:['.timeline','#phone-bar'],title:'Move through time',text:'Drag the slider, or use Play, the hundred-year steps and Next event. Compare dates puts two moments side by side.'},
+    {targets:['section.map'],title:'The map',text:'Click a marker for a summary, then open it for the full record. Dashed lines and shaded areas are approximate: they show direction or reach, not exact routes or borders.',
+      phoneText:'Tap a marker for a summary, then open it for the full record. Dashed lines and shaded areas are approximate: they show direction or reach, not exact routes or borders.'},
+    {targets:['#map-layers-summary'],title:'Layers and map views',text:'Switch between the standard, satellite and terrain maps or the 3D globe, and turn on layers such as political influence, trade routes and migrations. Red lines mark forced migrations.'},
+    {targets:['aside.rail'],phoneSkip:true,title:'Timeline and milestones',text:'Every record in the current era, in date order. Milestones gathers key themes. Pick one to jump to it.'},
+    {targets:['section.detail'],phoneTargets:[],title:'Read the evidence',text:'The details panel shows the selected record. Labels such as direct evidence, supported reconstruction, historical tradition or disputed interpretation show how firm a claim is, and each record lists its citations.',
+      phoneText:'Records open in a panel that slides up from the bottom, with the timeline beside them. Labels such as direct evidence, supported reconstruction, historical tradition or disputed interpretation show how firm a claim is, and each record lists its citations.'},
+    {targets:['#people-view','#phone-menu-open'],title:'Peoples',text:'Profiles follow individual peoples through time: origins, migrations, connections, religion and language, with each chapter linked to the map.',
+      phoneText:'Open the menu for Peoples. Profiles follow individual peoples through time, with each chapter linked to the map.'},
+    {targets:['#journeys-open','#phone-menu-open'],title:'Guided journeys and search',text:'Guided journeys tell a story stop by stop across the map. Search finds any record, place, person or people.',
+      phoneText:'The menu also holds Guided journeys, which tell a story stop by stop, and Search.'},
+    {title:'You’re ready',text:'Open this tour again any time from More, then Quick tour. Where the evidence is uncertain, each record says so in its cautions.'}
+  ];
+  const frame = document.getElementById('tour-frame'), card = document.getElementById('tour-card');
+  const title = document.getElementById('tour-title'), text = document.getElementById('tour-text');
+  const count = document.getElementById('tour-count'), back = document.getElementById('tour-back'), next = document.getElementById('tour-next');
+  const invite = document.getElementById('tour-invite');
+  let index = -1, returnFocus = null, steps = allSteps;
+  const remember = value=>{ try { localStorage.setItem(KEY,value); } catch {} };
+  const visible = element=>{
+    if (!element) return null;
+    const rect = element.getBoundingClientRect();
+    return rect.width>4 && rect.height>4 && rect.bottom>0 && rect.right>0 && rect.top<innerHeight && rect.left<innerWidth ? rect : null;
+  };
+  const target = step=>{
+    for (const selector of (phone.matches && step.phoneTargets) || step.targets || []) {
+      const element = document.querySelector(selector), rect = visible(element);
+      if (rect) return rect;
+    }
+    return null;
+  };
+  const place = ()=>{
+    if (index<0) return;
+    const rect = target(steps[index]), pad = 6, gap = 12;
+    if (rect) {
+      const left = Math.max(2,rect.left-pad), top = Math.max(2,rect.top-pad);
+      Object.assign(frame.style,{left:left+'px',top:top+'px',
+        width:Math.min(innerWidth-4,rect.right+pad)-left+'px',height:Math.min(innerHeight-4,rect.bottom+pad)-top+'px'});
+      frame.classList.remove('untargeted');
+    } else {
+      Object.assign(frame.style,{left:innerWidth/2+'px',top:innerHeight/2+'px',width:'0px',height:'0px'});
+      frame.classList.add('untargeted');
+    }
+    const width = card.offsetWidth, height = card.offsetHeight;
+    let x = (innerWidth-width)/2, y = (innerHeight-height)/2;
+    if (rect) {
+      x = Math.min(Math.max(12,rect.left+rect.width/2-width/2),innerWidth-width-12);
+      if (rect.bottom+gap+height<innerHeight-8) y = rect.bottom+gap;
+      else if (rect.top-gap-height>8) y = rect.top-gap-height;
+      else if (rect.right+gap+width<innerWidth-8) { x = rect.right+gap; y = Math.min(Math.max(12,rect.top),innerHeight-height-12); }
+      else if (rect.left-gap-width>8) { x = rect.left-gap-width; y = Math.min(Math.max(12,rect.top),innerHeight-height-12); }
+      else y = innerHeight-height-12;
+    }
+    card.style.left = Math.round(x)+'px';
+    card.style.top = Math.round(Math.max(8,y))+'px';
+  };
+  const show = i=>{
+    index = i;
+    const step = steps[i];
+    title.textContent = step.title;
+    text.textContent = phone.matches && step.phoneText ? step.phoneText : step.text;
+    count.textContent = (i+1)+' of '+steps.length;
+    back.hidden = i===0;
+    next.textContent = i===0 ? 'Start' : i===steps.length-1 ? 'Finish' : 'Next';
+    place();
+    title.focus();
+  };
+  const start = ()=>{
+    invite.hidden = true;
+    const more = document.getElementById('more-menu');
+    if (more && !more.hidden) { more.hidden = true; document.getElementById('more-open')?.setAttribute('aria-expanded','false'); }
+    returnFocus = document.activeElement;
+    steps = allSteps.filter(step=>!(phone.matches && step.phoneSkip));
+    frame.hidden = card.hidden = false;
+    show(0);
+  };
+  const finish = ()=>{
+    frame.hidden = card.hidden = true;
+    index = -1;
+    remember('done');
+    if (returnFocus && document.contains(returnFocus) && visible(returnFocus)) returnFocus.focus();
+  };
+  document.addEventListener('click',event=>{
+    if (!event.target.closest('.tour-start')) return;
+    event.preventDefault();
+    if (document.getElementById('phone-menu') && !document.getElementById('phone-menu').hidden) document.getElementById('phone-menu-close')?.click();
+    start();
+  });
+  next.addEventListener('click',()=>index===steps.length-1 ? finish() : show(index+1));
+  back.addEventListener('click',()=>index>0 && show(index-1));
+  document.getElementById('tour-skip').addEventListener('click',finish);
+  document.getElementById('tour-invite-close').addEventListener('click',()=>{ invite.hidden = true; remember('dismissed'); });
+  card.addEventListener('keydown',event=>{
+    if (event.key==='Escape') { event.preventDefault(); event.stopPropagation(); finish(); }
+    else if (event.key==='ArrowRight' && !event.target.matches('button')) { event.preventDefault(); next.click(); }
+    else if (event.key==='ArrowLeft' && !event.target.matches('button')) { event.preventDefault(); back.click(); }
+    else if (event.key==='Tab') {
+      const items = [...card.querySelectorAll('button:not([hidden])')];
+      const first = items[0], last = items.at(-1);
+      if (event.shiftKey && (document.activeElement===first || document.activeElement===title)) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement===last) { event.preventDefault(); first.focus(); }
+    }
+    event.stopPropagation();
+  });
+  addEventListener('resize',place);
+  addEventListener('scroll',place,true);
+  let seen = null;
+  try { seen = localStorage.getItem(KEY); } catch {}
+  if (!seen) setTimeout(()=>{ if (index<0) invite.hidden = false; },1500);
 })();
 </script>
 </body>
