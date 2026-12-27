@@ -54,6 +54,9 @@ h2,h3{font:1.35rem/1.13 Georgia,serif;margin:0}
 /* The map area clips the moved map, so map content drawn beyond the edges during a drag
    cannot cover the toolbar or the panels above it. */
 .map-canvas{overflow:hidden;position:relative}
+#map-status{position:absolute;z-index:4;left:50%;bottom:.75rem;transform:translateX(-50%);max-width:calc(100% - 8rem);padding:.35rem .65rem;border-radius:.45rem;background:#10191ef0;color:var(--ink);font-size:.85rem;text-align:center;pointer-events:none}
+#map-status:empty{display:none}
+body.phone-app #map-status{bottom:calc(.75rem + var(--sheet-peek,6.5rem));max-width:calc(100% - 6rem)}
 /* The map keeps a drag offset until its next redraw, so a focus outline on the map itself
    would move into view as a stray rectangle. The map panel shows the keyboard focus instead. */
 .map-canvas>svg:focus,.map-canvas>svg:focus-visible{outline:none}
@@ -253090,10 +253093,9 @@ const webglCanvas = byId("globe-webgl");
 let webglPilot, webglLoading, webglFailed = false;
 const globeDetailMinZoom = 5;
 const globeDetailCacheLimit = 6;
-function stopEnhancedGlobe(message) {
+function stopEnhancedGlobe() {
   webglFailed = true;
   webglCanvas.hidden = true;
-  byId("map-status").textContent = message;
   scheduleMap();
 }
 function createEnhancedGlobe(THREE) {
@@ -253296,18 +253298,18 @@ function drawEnhancedGlobe(texture,cameraMoving) {
     webglCanvas.hidden = false;
     return true;
   } catch {
-    stopEnhancedGlobe("The enhanced globe could not draw this view. The standard globe is active.");
+    stopEnhancedGlobe();
     return false;
   }
 }
-webglCanvas.addEventListener("webglcontextlost",()=>stopEnhancedGlobe("The WebGL context was lost. The standard globe is active."));
+webglCanvas.addEventListener("webglcontextlost",()=>stopEnhancedGlobe());
 function loadEnhancedGlobe() {
   if (webglLoading || webglPilot || webglFailed) return;
   webglLoading = import("https://cdn.jsdelivr.net/npm/three@0.179.1/build/three.module.js").then(THREE=>{
     webglPilot = createEnhancedGlobe(THREE);
     if (dimensionSelect.value==="globe") scheduleMap();
   }).catch(()=>{
-    stopEnhancedGlobe("The enhanced globe is unavailable. The standard map renderer is active.");
+    stopEnhancedGlobe();
   });
 }
 function drawSphere(texture,cameraMoving) {
@@ -253443,6 +253445,7 @@ function moveMapGesture() {
 async function refreshMap(panOnly = false, settled = false) {
   const base = baseSelect.value;
   globeMode = dimensionSelect.value === 'globe';
+  if (!globeMode) byId('map-status').textContent = '';
   if (panOnly && !settled && !globeMode && !flat.extended && drawnView && !drawnView.globe && !drawnView.extended) {
     moveMapGesture();
     return;
@@ -253491,9 +253494,12 @@ async function refreshMap(panOnly = false, settled = false) {
   loadingTexture=true;
   try {
     const texture=await (base==='satellite' ? satelliteWithAtlasSea() : loadTexture(base));
-    if (globeMode && base===baseSelect.value) drawSphere(texture,globeMoving);
+    if (globeMode && base===baseSelect.value) {
+      byId('map-status').textContent = '';
+      drawSphere(texture,globeMoving);
+    }
   } catch {
-    byId('map-status').textContent='Globe imagery could not load.';
+    if (globeMode && base===baseSelect.value) byId('map-status').textContent = 'Globe imagery could not load.';
   } finally {
     loadingTexture=false;
     if (globeMode && base!==baseSelect.value) scheduleMap();
