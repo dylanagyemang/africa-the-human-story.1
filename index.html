@@ -252907,6 +252907,7 @@ let globeBoundaryRings;
 let globeMode = false;
 let frame = 0;
 let loadingTexture = false;
+let lastGlobeTexture, globeHasImagery = false;
 function sphereRadius() { return 296*sphere.zoom; }
 function flatMapPoint(lon,lat) { return [(lon+24)*8.2,(40-lat)*8.2]; }
 function globePoint(lon,lat,camera) {
@@ -253027,6 +253028,7 @@ function fitGlobeCanvas() {
   layer.setAttribute('x',-padX); layer.setAttribute('y',-padY);
   layer.setAttribute('width',650+2*padX); layer.setAttribute('height',640+2*padY);
   canvas.width = 650+2*padX; canvas.height = 640+2*padY;
+  globeHasImagery = false;
 }
 // Islands from the flat map's island outlines, filled with the colour of the nearest mainland
 // land in the current texture, so they match the standard, terrain and satellite globes.
@@ -253320,6 +253322,8 @@ function drawSphere(texture,cameraMoving) {
   } else {
     drawCanvasSphere(texture,cameraMoving);
   }
+  lastGlobeTexture = texture;
+  globeHasImagery = true;
   drawGlobeDetails(texture);
 }
 function drawCanvasSphere(texture,cameraMoving) {
@@ -253499,7 +253503,12 @@ async function refreshMap(panOnly = false, settled = false) {
       drawSphere(texture,globeMoving);
     }
   } catch {
-    if (globeMode && base===baseSelect.value) byId('map-status').textContent = 'Globe imagery could not load.';
+    if (globeMode && base===baseSelect.value && lastGlobeTexture) {
+      try { drawSphere(lastGlobeTexture,globeMoving); } catch {}
+    }
+    if (globeMode && base===baseSelect.value) {
+      byId('map-status').textContent = globeHasImagery ? '' : 'Globe imagery could not load.';
+    }
   } finally {
     loadingTexture=false;
     if (globeMode && base!==baseSelect.value) scheduleMap();
