@@ -42,9 +42,13 @@ h2,h3{font:1.35rem/1.13 Georgia,serif;margin:0}
 .milestones time{display:block;color:var(--gold);font-size:.78rem;margin-bottom:.18rem}
 .timeline-tabs,.profile-tabs{display:flex;flex-wrap:wrap;gap:.25rem;margin:.4rem 0}
 .timeline-tabs[hidden]{display:none}
-.timeline-tabs button,.profile-tabs button,.profile-chapter-picker,#milestone-topic{font:inherit;color:var(--ink);background:#18252b;border:1px solid #566465;border-radius:.35rem;padding:.3rem .45rem}
+.timeline-tabs button,.profile-tabs button,.profile-chapter-picker,#milestone-topic,#milestone-viewer{font:inherit;color:var(--ink);background:#18252b;border:1px solid #566465;border-radius:.35rem;padding:.3rem .45rem}
 .timeline-tabs button[aria-selected=true],.profile-tabs button[aria-pressed=true]{color:var(--gold);border-color:#9c8250}
-#milestone-filter:not([hidden]){display:grid;gap:.25rem;margin-top:.45rem}
+#milestone-filter:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);gap:.35rem;margin-top:.45rem}
+.milestone-filter-field{display:grid;min-width:0;gap:.2rem}
+.milestone-filter-field select{box-sizing:border-box;width:100%;min-width:0}
+@media(min-width:421px) and (max-width:1060px){#milestone-filter:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1060px), (pointer:coarse){.milestone-filter-field select,.artifact-open{min-height:44px}}
 .map{position:relative;overflow:hidden;background:radial-gradient(ellipse at 53% 38%,#1a3a40,#0a1d28 72%)}
 .map svg{width:100%;height:clamp(420px,63vh,730px);display:block}
 /* While the flat map is dragged or zoomed, the drawn map moves as one composited image and is
@@ -119,6 +123,52 @@ footer{padding:.65rem 0 1.25rem;color:var(--muted);font-size:.78rem}
 .view-controls a{color:inherit;text-decoration:none}
 .view-controls a:hover,.view-controls button[aria-pressed=true],.profile-link:hover,.profile-trail button:hover{color:var(--gold);border-color:#9c8250;background:#30291c}
 .profile-link{margin-top:.65rem}
+.artifact-viewer{box-sizing:border-box;width:min(800px,calc(100% - 2rem));max-height:calc(100dvh - 2rem);padding:0 1rem 1rem;overflow:auto;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:.75rem}
+.artifact-viewer::backdrop{background:rgb(3 10 14 / .72)}
+.artifact-viewer.field-viewer{width:min(1180px,calc(100% - 1rem));max-width:none}
+.field-viewer .artifact-stage{height:clamp(15rem,62vh,43rem);height:clamp(15rem,62dvh,43rem);background:#26342b}
+.artifact-viewer.field-viewer.viewer-expanded{width:100%;height:100%;max-height:100%;margin:0;border-radius:0}
+.viewer-expanded .artifact-stage{height:calc(100dvh - 10rem);min-height:12rem;max-height:none}
+.field-viewer-details{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+.iya-comparison-stage{display:grid;min-width:0}
+.iya-comparison-stage:has(.iya-survey-side:not([hidden])){grid-template-columns:minmax(0,2.5fr) minmax(0,1fr);gap:.7rem;align-items:start}
+.iya-comparison-stage .artifact-stage{min-width:0}
+.iya-survey-side{min-width:0;background:#172722;border-radius:.35rem;padding:.45rem}
+.iya-survey-side :is(h3,p){margin:.35rem 0}
+.iya-survey-side p{font-size:.86rem}
+.iya-comparison-stage .artifact-stage{position:relative}
+.iya-geographic-scale{position:absolute;left:.7rem;bottom:.7rem;border-bottom:2px solid #f7dec0;background:#14221fe8;color:#f7dec0;text-align:center;white-space:nowrap;font-size:.75rem;pointer-events:none}
+.iya-selectable-trace{cursor:pointer}
+.iya-selectable-trace:hover,.iya-selectable-trace:focus-visible,.iya-selected-trace{stroke:#79451e;stroke-width:3.5}
+@media(max-width:700px){.iya-comparison-stage:has(.iya-survey-side:not([hidden])){grid-template-columns:minmax(0,1fr)}.iya-survey-side svg{max-height:270px}}
+.field-viewer-details button{flex:0 1 auto}
+.field-viewer-details button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.field-viewer-evidence{margin:.6rem 0 .9rem;padding:.55rem .75rem;border:1px solid var(--line);border-radius:.42rem}
+.artifact-survey-figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem;margin-top:1rem}
+.artifact-survey-figures figure{margin:0;min-width:0}
+.artifact-survey-figures img{display:block;width:100%;height:auto;border-radius:.35rem}
+.artifact-survey-figures figcaption{margin-top:.45rem}
+@media(max-width:600px){.field-viewer-details button{flex:1 1 8rem}.field-viewer .artifact-stage{height:54dvh;min-height:12rem}.field-viewer.viewer-expanded .artifact-stage{height:calc(100dvh - 11rem)}}
+.artifact-viewer-header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.85rem 0;background:var(--panel);border-bottom:1px solid var(--line)}
+.artifact-viewer-header h2{margin:0;line-height:1.2}
+.artifact-stage{height:min(54vh,440px);height:min(54dvh,440px);min-height:10rem}
+.artifact-stage canvas{display:block;max-width:100%}
+.artifact-embed{display:block;width:100%;height:100%;border:0;border-radius:.42rem;background:#10242d}
+.artifact-stage:has(iframe){margin-top:.75rem}
+@media(max-width:600px){
+  .artifact-viewer{width:calc(100% - 1rem);max-width:none;max-height:calc(100dvh - 1rem);padding-inline:.75rem;overscroll-behavior:contain}
+  .artifact-viewer-header h2{min-width:0;overflow-wrap:anywhere;font-size:1.22rem}
+  .artifact-viewer-header button{flex:none}
+  .artifact-viewer-toolbar select{flex:1 1 14rem;min-width:0}
+  .artifact-viewer :is(button,select){min-height:44px}
+}
+.artifact-viewer-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:.75rem}
+.artifact-viewer :is(button,select){box-sizing:border-box;min-height:2.5rem;max-width:100%;font:inherit;color:var(--ink);background:#18252b;border:1px solid #566465;border-radius:.42rem;padding:.4rem .68rem}
+.artifact-viewer select{padding-inline-end:1.25rem}
+.artifact-viewer :is(button,select):enabled:hover{color:var(--gold);border-color:#a68750;background:#2a261c}
+.artifact-viewer :is(button,select,canvas):focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.artifact-viewer :is(button,select):disabled{opacity:.55}
+@media(pointer:coarse){.artifact-viewer :is(button,select){min-height:44px}}
 .map-options{position:absolute;z-index:2;right:.65rem;top:.65rem;display:grid;justify-items:end;gap:.35rem;max-width:60%}
 .map-options label,.map-options span{border-radius:.4rem;background:#10191eec;border:1px solid #566064;padding:.28rem .48rem;color:var(--ink);font-size:.73rem}
 .map-options input{accent-color:var(--gold);vertical-align:middle}
@@ -1016,7 +1066,16 @@ body{top:0!important}
       <li><strong>Chronology still open at this date</strong> · Secure evidence for iron metallurgy and large West African urban settlements comes from later periods.</li>
     </ul>
   </details>
-  <div id="milestone-filter" hidden><label for="milestone-topic">Topic</label><select id="milestone-topic"></select></div>
+  <div id="milestone-filter" hidden>
+<div class="milestone-filter-field"><label for="milestone-topic">Topic</label><select id="milestone-topic"></select></div>
+<div class="milestone-filter-field"><label for="milestone-viewer">3D viewer</label>
+<select id="milestone-viewer">
+  <option value="all">All milestones</option>
+  <option value="any">With a 3D viewer</option>
+  <option value="onsite">In-atlas 3D viewers</option>
+  <option value="external">External 3D viewers</option>
+</select></div>
+</div>
   <ol class="milestones" id="milestones"></ol>
 </div></aside>
 <section class="map with-relief" aria-label="Map of Africa">
@@ -39842,6 +39901,29 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
     },
     {
       "id": "australopithecus-afarensis-lucy",
+      "artifactMedia": {
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Australopithecus_afarensis_reconstruction.JPG/500px-Australopithecus_afarensis_reconstruction.JPG",
+          "alt": "Museum reconstruction of Lucy’s skull",
+          "caption": "Museum reconstruction of Lucy’s skull",
+          "credit": "Pbuergler",
+          "source": "https://commons.wikimedia.org/wiki/File:Australopithecus_afarensis_reconstruction.JPG",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+        },
+        "model": {
+          "url": "https://sketchfab.com/3d-models/lucy-skull-replica-australopithecus-afarensis-a80f8558371d46649a718f109bf956fe",
+          "sketchfabId": "a80f8558371d46649a718f109bf956fe",
+          "title": "Lucy skull replica",
+          "label": "Open the model on Sketchfab",
+          "credit": "Anatomía Humana 3D",
+          "description": "A skull replica attributed to Lucy by the model provider. The separate comparative lab shows a cast-based model of Lucy’s pelvis.",
+          "relatedViewer": {
+            "url": "https://hominin.anthropology.wisc.edu/virtual-lab-afarensis-pelvis.html",
+            "label": "Compare Lucy’s pelvis in 3D"
+          }
+        }
+      },
       "evidenceClassification": "direct-evidence",
       "reviewStatus": "Pending",
       "editorialReviewNote": "Smithsonian Human Origins Program species page consulted. Not cross-verified against two independent academic books.",
@@ -39947,6 +40029,17 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
     },
     {
       "id": "ledi-geraru-early-homo",
+      "artifactMedia": {
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/LD-350-1.svg",
+          "alt": "Illustration of the LD 350-1 mandible from Ledi-Geraru",
+          "caption": "Illustration of the LD 350-1 mandible from Ledi-Geraru",
+          "credit": "Brobt",
+          "source": "https://commons.wikimedia.org/wiki/File:LD-350-1.svg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      },
       "evidenceClassification": "direct-evidence",
       "reviewStatus": "Pending",
       "editorialReviewNote": "Primary research article consulted (abstract). Not cross-verified against two independent academic books.",
@@ -40041,6 +40134,17 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
     },
     {
       "id": "turkana-boy-homo-erectus",
+      "artifactMedia": {
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Turkana_Boy.jpg/500px-Turkana_Boy.jpg",
+          "alt": "Turkana Boy (KNM-WT 15000) skeleton display",
+          "caption": "Turkana Boy (KNM-WT 15000) skeleton display",
+          "credit": "Claire Houck",
+          "source": "https://commons.wikimedia.org/wiki/File:Turkana_Boy.jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+        }
+      },
       "evidenceClassification": "direct-evidence",
       "reviewStatus": "Pending",
       "editorialReviewNote": "Primary research article consulted (abstract). Not cross-verified against two independent academic books.",
@@ -40149,6 +40253,17 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         ]
       ],
       "id": "sterkfontein-little-foot",
+      "artifactMedia": {
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Littlle_Foot-1.jpg/500px-Littlle_Foot-1.jpg",
+          "alt": "The Little Foot skeleton (StW 573) in place at Sterkfontein in 2006",
+          "caption": "The Little Foot skeleton (StW 573) in place at Sterkfontein in 2006",
+          "credit": "120 / V. Mourre",
+          "source": "https://commons.wikimedia.org/wiki/File:Littlle_Foot-1.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      },
       "name": "Sterkfontein · “Little Foot” and early stone tools",
       "mapLabel": "Sterkfontein · Little Foot",
       "era": "origins",
@@ -40182,6 +40297,30 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "reviewStatus": "Pending",
       "additionalSources": [],
       "id": "taung-child",
+      "artifactMedia": {
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Australopithecus_africanus_-_Cast_of_taung_child.jpg/500px-Australopithecus_africanus_-_Cast_of_taung_child.jpg",
+          "alt": "Cast of the Taung Child",
+          "caption": "Cast of the Taung Child",
+          "credit": "Didier Descouens",
+          "source": "https://commons.wikimedia.org/wiki/File:Australopithecus_africanus_-_Cast_of_taung_child.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        "model": {
+          "url": "https://sketchfab.com/3d-models/taung-child-endocast-2c6333543347461693e73413e311f08c",
+          "sketchfabId": "2c6333543347461693e73413e311f08c",
+          "title": "Taung Child endocast",
+          "label": "Open the model on Sketchfab",
+          "credit": "University of Pisa Anthropology Unit",
+          "description": "A model of the endocast, which preserves the shape of the interior of the skull. The comparative lab also shows the face and jaw.",
+          "license": "CC BY",
+          "relatedViewer": {
+            "url": "https://hominin.anthropology.wisc.edu/virtual-lab-taung.html",
+            "label": "View the Taung Child in 3D"
+          }
+        }
+      },
       "name": "Taung Child · Australopithecus africanus",
       "mapLabel": "Taung Child",
       "era": "origins",
@@ -40216,6 +40355,23 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "editorialReviewNote": "Drafted 26 December 2026 from the cited article or museum page. Awaiting the project owner’s review.",
       "kind": "fossil",
       "id": "malapa-australopithecus-sediba",
+      "artifactMedia": {
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/MH1_(Au._sediba).png/500px-MH1_(Au._sediba).png",
+          "alt": "Australopithecus sediba skull from Malapa",
+          "caption": "Australopithecus sediba skull from Malapa",
+          "credit": "John Hawks et al.",
+          "source": "https://commons.wikimedia.org/wiki/File:MH1_(Au._sediba).png",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "model": {
+          "url": "https://hominin.anthropology.wisc.edu/virtual-lab-sediba-mh1.html",
+          "label": "Compare the MH1 skull in 3D",
+          "credit": "John Hawks Laboratory, UW–Madison",
+          "description": "The MH1 skullcap and jaw models are based on surface scans of the Malapa fossils, curated at the University of the Witwatersrand."
+        }
+      },
       "name": "Malapa · Australopithecus sediba",
       "mapLabel": "Malapa · Australopithecus sediba, c. 1.98 million years ago",
       "era": "origins",
@@ -40412,6 +40568,25 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         ]
       ],
       "id": "laetoli-footprints",
+      "artifactMedia": {
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/LaetoliS1prints4TC.jpg/500px-LaetoliS1prints4TC.jpg",
+          "alt": "Footprints from the Laetoli Site S trackway reported in 2016",
+          "caption": "Footprints from the Laetoli Site S trackway reported in 2016",
+          "credit": "Masao et al., edited by Dennis Pietras",
+          "source": "https://commons.wikimedia.org/wiki/File:LaetoliS1prints4TC.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        "model": {
+          "url": "https://sketchfab.com/3d-models/laetoli-footprint-replica-1127ea966f004268ab5090c8dcf16972",
+          "sketchfabId": "1127ea966f004268ab5090c8dcf16972",
+          "title": "Laetoli footprint replica",
+          "label": "Open the model on Sketchfab",
+          "credit": "UCL Biological Anthropology",
+          "description": "A section of a replica of the Laetoli tracks."
+        }
+      },
       "name": "Laetoli footprints",
       "mapLabel": "Laetoli footprints",
       "era": "origins",
@@ -53456,6 +53631,23 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
     },
     {
       "id": "dmanisi-early-homo",
+      "artifactMedia": {
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Dmanisi_skull.JPG/500px-Dmanisi_skull.JPG",
+          "alt": "Dmanisi skull on display at Naturalis, Leiden",
+          "caption": "Dmanisi skull on display at Naturalis, Leiden",
+          "credit": "Esv / Eduard Solà",
+          "source": "https://commons.wikimedia.org/wiki/File:Dmanisi_skull.JPG",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+        },
+        "model": {
+          "url": "https://hominin.anthropology.wisc.edu/virtual-lab-sediba-mh1.html",
+          "label": "View Dmanisi specimen D2700 in 3D",
+          "credit": "John Hawks Laboratory, UW–Madison",
+          "description": "The D2700 model in this comparative lab comes from a surface scan of a cast. The original is curated at the National Museum of Georgia."
+        }
+      },
       "evidenceClassification": "direct-evidence",
       "editorialReviewNote": "Evidence class assigned in the December 2026 audit from this entry’s own summary, sources and caution; awaiting owner review.",
       "name": "Dmanisi · early Homo outside Africa",
@@ -57784,6 +57976,26 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
     },
     {
       "id": "rosetta-decree-scripts",
+      "artifactMedia": {
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Rosetta_Stone_-_British_Museum_(2931856207).jpg/500px-Rosetta_Stone_-_British_Museum_(2931856207).jpg",
+          "alt": "The Rosetta Stone on display at the British Museum",
+          "caption": "The Rosetta Stone on display at the British Museum",
+          "credit": "Cristian Bortes",
+          "source": "https://commons.wikimedia.org/wiki/File:Rosetta_Stone_-_British_Museum_(2931856207).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        },
+        "model": {
+          "url": "https://sketchfab.com/3d-models/the-rosetta-stone-1e03509704a3490e99a173e53b93e282",
+          "sketchfabId": "1e03509704a3490e99a173e53b93e282",
+          "title": "The Rosetta Stone",
+          "label": "Open the 3D model on Sketchfab",
+          "credit": "The Trustees of the British Museum",
+          "license": "CC BY-NC-SA 4.0",
+          "description": "Scan of the inscribed stone bearing the decree in hieroglyphs, Demotic and Greek."
+        }
+      },
       "gazetteer": {"pleiades":{"id":"727085","title":"Bolbitine","url":"https://pleiades.stoa.org/places/727085"},"wikidata":{"id":"Q97649178","title":"Bolbitine","url":"https://www.wikidata.org/wiki/Q97649178","note":"Linked through the Pleiades identifier recorded on the Wikidata item (property P1584)."}},
       "altNames": [{"name":"Bolbitine","language":"Language not recorded in Pleiades","note":"Name recorded in Pleiades · Pleiades period 550 BCE–640 CE","source":"Pleiades","url":"https://pleiades.stoa.org/places/727085"},{"name":"رشيد","transliteration":"Rashīd","lang":"arz","language":"Egyptian Arabic","note":"Modern name recorded in Pleiades · Pleiades period 1700 CE–2100 CE","source":"Pleiades","url":"https://pleiades.stoa.org/places/727085"},{"name":"Reşīd","lang":"ota","language":"Ottoman Turkish","note":"Name recorded in Pleiades · Pleiades period 1500 CE–1599 CE","source":"Pleiades","url":"https://pleiades.stoa.org/places/727085"}],
       "evidenceClassification": "direct-evidence",
@@ -96194,6 +96406,28 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
     },
     {
       "id": "narmer-early-egypt",
+      "artifactMedia": {
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/The_Narmer_Palette_%2853250074700%29.jpg/500px-The_Narmer_Palette_%2853250074700%29.jpg",
+          "width": 500,
+          "height": 749,
+          "alt": "Carved stone face of the Narmer Palette on display in Cairo",
+          "caption": "The Narmer Palette at the Egyptian Museum in Cairo",
+          "credit": "Mustang Joe",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Narmer_Palette_(53250074700).jpg",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        "model": {
+          "url": "https://sketchfab.com/3d-models/the-narmer-palette-cdd70f3f6c0a4c8ab99db6ec9194f7da",
+          "sketchfabId": "cdd70f3f6c0a4c8ab99db6ec9194f7da",
+          "title": "The Narmer Palette",
+          "label": "Open the model on Sketchfab",
+          "credit": "Peter Der Manuelian",
+          "description": "Photogrammetry of the Narmer Palette at the Egyptian Museum in Cairo.",
+          "license": "CC BY-NC-SA"
+        }
+      },
       "evidenceClassification": "direct-evidence",
       "editorialReviewNote": "Evidence class assigned in the December 2026 audit from this entry’s own summary, sources and caution; awaiting owner review.",
       "linkedPolities": ["egypt"],
@@ -101078,6 +101312,25 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
     {
       "kind": "site",
       "id": "hatshepsut-karnak-obelisks",
+      "artifactMedia": {
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Chapelle_Rouge.jpg/500px-Chapelle_Rouge.jpg",
+          "alt": "The reconstructed Red Chapel of Hatshepsut at Karnak",
+          "caption": "The reconstructed Red Chapel of Hatshepsut at Karnak",
+          "credit": "Neithsabes",
+          "source": "https://commons.wikimedia.org/wiki/File:Chapelle_Rouge.jpg",
+          "license": "Public domain"
+        },
+        "model": {
+          "url": "https://sketchfab.com/3d-models/red-chapel-of-hatshepsut-29670903b73f4f93883d9cda7f2760f0",
+          "sketchfabId": "29670903b73f4f93883d9cda7f2760f0",
+          "title": "The Red Chapel of Hatshepsut",
+          "label": "Open the 3D model on Sketchfab",
+          "credit": "danderson4",
+          "license": "CC BY-NC",
+          "description": "The Red Chapel illustrates Hatshepsut’s wider building program at Karnak."
+        }
+      },
       "name": "Hatshepsut’s building works: obelisks at Karnak and a temple at Faras",
       "mapLabel": "Hatshepsut’s obelisks, Karnak",
       "era": "kingdoms",
@@ -102344,6 +102597,17 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
     },
     {
       "id": "jebel-irhoud-fossils",
+      "artifactMedia": {
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Jebel_Irhoud-1_NMNH.jpg/500px-Jebel_Irhoud-1_NMNH.jpg",
+          "alt": "Cast of the Jebel Irhoud 1 cranium on display at the Smithsonian",
+          "caption": "Cast of the Jebel Irhoud 1 cranium on display at the Smithsonian",
+          "credit": "Jonathan Chen",
+          "source": "https://commons.wikimedia.org/wiki/File:Jebel_Irhoud-1_NMNH.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      },
       "chronology": {
         "dates": [
           {
@@ -102438,6 +102702,23 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
     },
     {
       "id": "rising-star-homo-naledi",
+      "artifactMedia": {
+        "image": {
+          "url": "https://hominin.anthropology.wisc.edu/images/neo-cranium-square.jpg",
+          "alt": "Three-quarter view of the LES1 Homo naledi cranium",
+          "caption": "LES1 cranium from the Lesedi Chamber",
+          "credit": "John Hawks",
+          "provider": "John Hawks Laboratory, UW–Madison",
+          "source": "https://hominin.anthropology.wisc.edu/virtual-lab-naledi-crania.html",
+          "license": "CC BY-NC"
+        },
+        "model": {
+          "url": "https://hominin.anthropology.wisc.edu/virtual-lab-naledi-crania.html",
+          "label": "Open the Homo naledi crania virtual lab",
+          "credit": "John Hawks Laboratory, UW–Madison",
+          "description": "Compare the surface-scan models of DH1 and DH3 from the Dinaledi Chamber and LES1 from the Lesedi Chamber. The original fossils are curated at the University of the Witwatersrand, South Africa."
+        }
+      },
       "evidenceClassification": "direct-evidence",
       "name": "Rising Star Cave · Homo naledi fossils",
       "era": "sapiens",
@@ -103295,7 +103576,9 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       "id": "benin-royal-palace",
       "evidenceClassification": "supported-reconstruction",
       "editorialReviewNote": "Evidence class assigned in the December 2026 audit from this entry’s own summary, sources and caution; awaiting owner review.",
-      "peopleContext": ["edo"],
+      "peopleContext": [
+        "edo"
+      ],
       "name": "Royal palace of Benin",
       "era": "modern",
       "kind": "site",
@@ -103307,14 +103590,83 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ],
       "region": "Benin City, Edo State, Nigeria · approximate city reference",
       "period": "c. 1600 CE",
-      "summary": "Early modern accounts describe a large Edo royal compound with courtyards, galleries and ancestral shrines. Cast-brass relief plaques decorated wooden pillars, and surviving plaques preserve details of court architecture. The British occupation of Benin City in 1897 damaged the palace and led to the removal of court objects.",
-      "researchCaution": "The milestone marks the period documented in early modern accounts and surviving plaques. The founding date and the layout of the earliest compound are uncertain.",
+      "summary": "Early modern accounts describe a large Edo royal compound with courtyards, galleries and ancestral shrines. Cast-brass relief plaques decorated wooden pillars, and surviving plaques preserve details of court architecture. The British occupation of Benin City in 1897 damaged the palace and led to the removal of court objects. Early modern descriptions emphasize wide approaches and a royal compound organized around courts and covered galleries. Olfert Dapper’s 1668 compilation preserves an earlier description comparing the galleries to Amsterdam’s exchange. Archaeological work documents parts of the palace landscape and continuity in the orientation of some buildings. The hereditary brass-casting guild, Ìgún Ẹ́rọ̀nmwọ̀n, produced court works including cast-brass plaques.",
+      "researchCaution": "The milestone marks the period documented in early modern accounts and surviving plaques. The founding date and the layout of the earliest compound are uncertain. The Amsterdam comparison is a report of scale and is not a measurement. A 1691 deposition attributed to the Portuguese captain Lourenço Pinto is cited in later literature for its comparison with Lisbon and its account of civic order. The original deposition has not been checked here. Claims about universally doorless homes, an exact number of guilds, and their organization under the Ogiso rulers require separate evidence.",
       "sourceLabel": "Metropolitan Museum of Art · Plaque with Warrior and Attendants",
       "source": "https://www.metmuseum.org/art/collection/search/316393",
       "evidenceLabel": "Art Institute of Chicago · The Royal Altars",
       "evidenceSource": "https://archive.artic.edu/benin/royal/",
       "mapLabel": "Royal palace of Benin",
-      "milestoneDate": "c. 1600 CE"
+      "milestoneDate": "c. 1600 CE",
+      "additionalSources": [
+        [
+          "Kate Ezra · Royal Art of Benin: early accounts and palace galleries",
+          "https://resources.metmuseum.org/resources/metpublications/pdf/Royal_Art_of_Benin_The_Perls_Collection.pdf"
+        ],
+        [
+          "Atlas of Mutual Heritage · Olfert Dapper’s description of Benin (1668)",
+          "https://www.atlasofmutualheritage.nl/page/7215/view-of-the-city-of-benin"
+        ],
+        [
+          "History in Africa · Reconstructing the Old Palace Landscape of Benin City",
+          "https://www.cambridge.org/core/journals/history-in-africa/article/reconstructing-the-old-palace-landscape-of-benin-city-nigeria-utilizing-a-j-h-goodwins-archive-at-the-university-of-cape-town-as-a-resource-on-edo-history-and-archaeology/76ABF91F5585B625E5165CFA46CC7C17"
+        ],
+        [
+          "Pitt Rivers Museum · Benin and the hereditary brass-casting guild",
+          "https://www.prm.ox.ac.uk/kingdom-benin"
+        ],
+        [
+          "A. F. C. Ryder · Benin and the Europeans, 1485–1897 (bibliographic lead for Pinto’s deposition)",
+          "https://nigeriareposit.nln.gov.ng/items/da1a5da4-1952-4b26-90a4-f89fdb24ee10/full"
+        ],
+        [
+          "Art Institute of Chicago · The Oba’s Palace",
+          "https://archive.artic.edu/benin/palace/"
+        ],
+        [
+          "Art Institute of Chicago · Edo Spaces, European Images",
+          "https://www.artic.edu/pdf/static/download-collection.publications.digital-publications-articles.show-14.pdf"
+        ],
+        [
+          "Art Institute of Chicago · Plaque of a Palace Interior",
+          "https://archive.artic.edu/benin/artwork/189829"
+        ],
+        [
+          "Metropolitan Museum of Art · Plaque with Warrior and Attendants",
+          "https://www.metmuseum.org/art/collection/search/316393"
+        ],
+        [
+          "Ekhaese, Amole and Izobo-Martins · Prefiguring Houses in a Traditional City",
+          "https://backendrepo.covenantuniversity.edu.ng/server/api/core/bitstreams/9a9906ae-92a7-4060-998f-aa22c5962068/content"
+        ]
+      ],
+      "relatedTimeline": [
+        {
+          "entry": "benin-city-earthworks",
+          "year": 1450
+        },
+        {
+          "entry": "benin-court-bronzes",
+          "year": 1550
+        }
+      ],
+      "artifactMedia": {
+        "model": {
+          "title": "Benin City street and palace in 3D",
+          "reconstruction": "benin",
+          "url": "https://link.springer.com/article/10.1007/s10437-025-09630-y",
+          "label": "Read the archaeological survey",
+          "credit": "Africa: The Human Story",
+          "reconstructionSource": "https://ehrafarchaeology.yale.edu/traditions/fa77/documents/002",
+          "relatedViewer": {
+            "url": "https://ediss.sub.uni-hamburg.de/bitstream/ediss/3156/2/Disse.pdf#page=133",
+            "label": "Read Pereira’s account as quoted in the historical study"
+          },
+          "description": "Illustrative street and palace courtyard studies based on early modern descriptions and archaeological evidence.",
+          "regionalMap": "https://storymaps.arcgis.com/stories/073a63abff98451eb46af491dd271400",
+          "initialView": "court"
+        }
+      }
     },
     {
       "id": "gonja-arabic-chronicles",
@@ -104038,6 +104390,26 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
     },
     {
       "id": "djoser-step-pyramid",
+      "artifactMedia": {
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Saqqara1_Djoser's_step_pyramid.jpg/500px-Saqqara1_Djoser's_step_pyramid.jpg",
+          "alt": "Djoser’s Step Pyramid at Saqqara",
+          "caption": "Djoser’s Step Pyramid at Saqqara",
+          "credit": "Magellan",
+          "source": "https://commons.wikimedia.org/wiki/File:Saqqara1_Djoser's_step_pyramid.jpg",
+          "license": "CC BY-SA 2.5",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/"
+        },
+        "model": {
+          "url": "https://sketchfab.com/3d-models/step-pyramid-complex-architectural-detail-0a5c1381b79f4f4aa0900d505afced62",
+          "sketchfabId": "0a5c1381b79f4f4aa0900d505afced62",
+          "title": "Architectural detail from Djoser’s Step Pyramid complex",
+          "label": "Open the 3D model on Sketchfab",
+          "credit": "danderson4",
+          "license": "CC BY-NC",
+          "description": "A stone detail at Saqqara that imitates wooden joinery."
+        }
+      },
       "gazetteer": {"pleiades":{"id":"922537087","title":"Pyramid of Djoser","url":"https://pleiades.stoa.org/places/922537087"},"wikidata":{"id":"Q192418","title":"Pyramid of Djoser","url":"https://www.wikidata.org/wiki/Q192418","note":"Linked through the Pleiades identifier recorded on the Wikidata item (property P1584)."}},
       "altNames": [{"name":"kbhw-ntrw","lang":"egy","language":"Egyptian","note":"Name recorded in Pleiades","source":"Pleiades","url":"https://pleiades.stoa.org/places/922537087"},{"name":"هرم زوسر","lang":"ar","language":"Arabic","note":"Modern name in Wikidata, not a historical attestation","source":"Wikidata","url":"https://www.wikidata.org/wiki/Q192418"}],
       "evidenceClassification": "direct-evidence",
@@ -104066,6 +104438,29 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
     },
     {
       "id": "giza-pyramid-complexes",
+      "artifactMedia": {
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Giza-pyramids.JPG/500px-Giza-pyramids.JPG",
+          "alt": "Aerial view of the Giza pyramid complex",
+          "caption": "Aerial view of the Giza pyramid complex",
+          "credit": "Robster1983",
+          "source": "https://commons.wikimedia.org/wiki/File:Giza-pyramids.JPG",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        "model": {
+          "url": "https://commons.wikimedia.org/wiki/File:Giza3D.stl",
+          "mesh": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Giza3D.stl",
+          "label": "Open the Giza model source",
+          "title": "Giza pyramid complex in 3D",
+          "reconstruction": "giza",
+          "waterfrontSource": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9477388/",
+          "reconstructionSource": "https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/egypt_age_of_pyramids.pdf",
+          "description": "Simplified overview of the site in its current state, including the pyramids and Sphinx.",
+          "credit": "Drummyfish",
+          "license": "CC0 1.0"
+        }
+      },
       "gazetteer": {"pleiades":{"id":"442962448","title":"Giza","url":"https://pleiades.stoa.org/places/442962448"},"wikidata":{"id":"Q12508","title":"Giza pyramid complex","url":"https://www.wikidata.org/wiki/Q12508","note":"Linked through the Pleiades identifier recorded on the Wikidata item (property P1584)."}},
       "altNames": [{"name":"الجيزة‎","transliteration":"Giza, Gizah, Gizeh, Giseh","lang":"ar","language":"Arabic","note":"Modern name recorded in Pleiades · Pleiades period 1700 CE–2100 CE","source":"Pleiades","url":"https://pleiades.stoa.org/places/442962448"},{"name":"مجمع أهرامات الجيزة","lang":"ar","language":"Arabic","note":"Modern name in Wikidata, not a historical attestation","source":"Wikidata","url":"https://www.wikidata.org/wiki/Q12508"},{"name":"Tsarin pyramid na Giza","lang":"ha","language":"Hausa","note":"Modern name in Wikidata, not a historical attestation","source":"Wikidata","url":"https://www.wikidata.org/wiki/Q12508"},{"name":"Piramidi za Giza","lang":"sw","language":"Swahili","note":"Modern name in Wikidata, not a historical attestation","source":"Wikidata","url":"https://www.wikidata.org/wiki/Q12508"},{"name":"Giza Pyramids","lang":"so","language":"Somali","note":"Modern name in Wikidata, not a historical attestation","source":"Wikidata","url":"https://www.wikidata.org/wiki/Q12508"}],
       "evidenceClassification": "direct-evidence",
@@ -125973,6 +126368,30 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
     },
     {
       "id": "HOM-001",
+      "artifactMedia": {
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Toumai_-_MCN_4129.jpg/500px-Toumai_-_MCN_4129.jpg",
+          "alt": "Replica of the Toumaï cranium at the Museum of Black Civilisations in Dakar",
+          "caption": "Replica of the Toumaï cranium at the Museum of Black Civilisations in Dakar",
+          "credit": "GuillaumeG",
+          "source": "https://commons.wikimedia.org/wiki/File:Toumai_-_MCN_4129.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        "model": {
+          "url": "https://sketchfab.com/3d-models/sahelanthropus-tchadensis-cranium-fd44d410a4f94143b3de5ce582d2e600",
+          "sketchfabId": "fd44d410a4f94143b3de5ce582d2e600",
+          "title": "Toumaï cranium",
+          "label": "Open the model on Sketchfab",
+          "credit": "Hannah Teush / Digital Atlas of Ancient Life",
+          "description": "A digital model of a Cornell University cast of TM 266-01-060-1.",
+          "license": "CC BY-NC-SA",
+          "relatedViewer": {
+            "url": "https://www.si.edu/object/3d/sahelanthropus-tchadensis-cranium%3A9730a62f-a649-44fb-8494-aa7c9b6eb1f8",
+            "label": "View the Toumaï cranium in 3D"
+          }
+        }
+      },
       "evidenceClassification": "direct-evidence",
       "editorialReviewNote": "Evidence class assigned in the December 2026 audit from this entry’s own summary, sources and caution; awaiting owner review.",
       "era": "origins",
@@ -126053,6 +126472,17 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
     },
     {
       "id": "HOM-002",
+      "artifactMedia": {
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Orrorin_NMNH.jpg/500px-Orrorin_NMNH.jpg",
+          "alt": "Cast of the Orrorin tugenensis femur BAR 1002’00 on display at the Smithsonian",
+          "caption": "Cast of the Orrorin tugenensis femur BAR 1002’00 on display at the Smithsonian",
+          "credit": "Jonathan Chen",
+          "source": "https://commons.wikimedia.org/wiki/File:Orrorin_NMNH.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      },
       "evidenceClassification": "direct-evidence",
       "editorialReviewNote": "Evidence class assigned in the December 2026 audit from this entry’s own summary, sources and caution; awaiting owner review.",
       "era": "origins",
@@ -126077,6 +126507,17 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
     },
     {
       "id": "HOM-003",
+      "artifactMedia": {
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Ardipithecus_kadabba_specimens.jpg/500px-Ardipithecus_kadabba_specimens.jpg",
+          "alt": "Ardipithecus kadabba specimens on display",
+          "caption": "Ardipithecus kadabba specimens on display",
+          "credit": "Chartep",
+          "source": "https://commons.wikimedia.org/wiki/File:Ardipithecus_kadabba_specimens.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      },
       "evidenceClassification": "direct-evidence",
       "editorialReviewNote": "Evidence class assigned in the December 2026 audit from this entry’s own summary, sources and caution; awaiting owner review.",
       "era": "origins",
@@ -126101,6 +126542,26 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
     },
     {
       "id": "HOM-004",
+      "artifactMedia": {
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Ardipithecus_(finger_bones).jpg/500px-Ardipithecus_(finger_bones).jpg",
+          "alt": "Casts of Ardi’s finger bones",
+          "caption": "Casts of Ardi’s finger bones",
+          "credit": "Gerbil",
+          "source": "https://commons.wikimedia.org/wiki/File:Ardipithecus_(finger_bones).jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+        },
+        "model": {
+          "url": "https://sketchfab.com/3d-models/ardi-ardipithecus-ramidus-0592109ecb774e3d94f628630bae2ecf",
+          "sketchfabId": "0592109ecb774e3d94f628630bae2ecf",
+          "title": "Ardi reconstruction",
+          "label": "Open the 3D model on Sketchfab",
+          "credit": "Keith Chan",
+          "license": "CC BY",
+          "description": "An interpretive Blender reconstruction of Ardipithecus ramidus based on Ardi (ARA-VP-6/500)."
+        }
+      },
       "evidenceClassification": "direct-evidence",
       "editorialReviewNote": "Evidence class assigned in the December 2026 audit from this entry’s own summary, sources and caution; awaiting owner review.",
       "era": "origins",
@@ -126125,6 +126586,26 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
     },
     {
       "id": "HOM-005",
+      "artifactMedia": {
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Australopithecus_anamensis_5476.JPG/500px-Australopithecus_anamensis_5476.JPG",
+          "alt": "Australopithecus anamensis exhibit at the Royal Belgian Institute of Natural Sciences",
+          "caption": "Australopithecus anamensis exhibit at the Royal Belgian Institute of Natural Sciences",
+          "credit": "Ghedoghedo",
+          "source": "https://commons.wikimedia.org/wiki/File:Australopithecus_anamensis_5476.JPG",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        "model": {
+          "url": "https://sketchfab.com/3d-models/australopithecus-anamensis-2c9065a5b3d44843b487a7406604de81",
+          "sketchfabId": "2c9065a5b3d44843b487a7406604de81",
+          "title": "Australopithecus anamensis",
+          "label": "Open the model on Sketchfab",
+          "credit": "Jiwe Studio",
+          "description": "An educational model. The provider does not identify a specimen number.",
+          "license": "CC BY-NC-SA"
+        }
+      },
       "evidenceClassification": "direct-evidence",
       "era": "origins",
       "kind": "fossil",
@@ -128895,6 +129376,25 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
     },
     {
       "id": "great-zimbabwe",
+      "artifactMedia": {
+        "model": {
+          "url": "https://sketchfab.com/3d-models/the-hill-complex-great-zimbabwe-6815a28837ad484a9b8b19bdb45bb065",
+          "sketchfabId": "6815a28837ad484a9b8b19bdb45bb065",
+          "title": "Great Zimbabwe Hill Complex",
+          "label": "Open the model on Sketchfab",
+          "credit": "Zamani Project / University of Cape Town",
+          "description": "A survey model of the Hill Complex at Great Zimbabwe."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/The_Great_Zimbabwe_Hill_Complex.jpg/500px-The_Great_Zimbabwe_Hill_Complex.jpg",
+          "alt": "Stone walls of the Hill Complex at Great Zimbabwe",
+          "caption": "The Hill Complex at Great Zimbabwe",
+          "credit": "andryn2006",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Great_Zimbabwe_Hill_Complex.jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+        }
+      },
       "gazetteer": {
         "pleiades": {
           "id": "322739224",
@@ -132325,6 +132825,26 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
     },
     {
       "id": "benin-court-bronzes",
+      "artifactMedia": {
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Plaque_Equestrian_Oba_and_Attendants_MET_DP295360.jpg/500px-Plaque_Equestrian_Oba_and_Attendants_MET_DP295360.jpg",
+          "alt": "A Benin plaque depicting a mounted oba and attendants (Met 1978.412.309)",
+          "caption": "A Benin plaque depicting a mounted oba and attendants (Met 1978.412.309)",
+          "credit": "The Metropolitan Museum of Art",
+          "source": "https://commons.wikimedia.org/wiki/File:Plaque_Equestrian_Oba_and_Attendants_MET_DP295360.jpg",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        "model": {
+          "url": "https://sketchfab.com/3d-models/benin-relief-plaque-f1408ab3dc4e4c1b90d6e084627a349f",
+          "sketchfabId": "f1408ab3dc4e4c1b90d6e084627a349f",
+          "title": "Benin relief plaque",
+          "label": "Open the 3D model on Sketchfab",
+          "credit": "Daniel Pett",
+          "license": "CC BY",
+          "description": "A scan of a lost-wax cast brass plaque depicting a mounted oba with attendants."
+        }
+      },
       "evidenceClassification": "historical-tradition",
       "editorialReviewNote": "Evidence class assigned in the December 2026 audit from this entry’s own summary, sources and caution; awaiting owner review.",
       "name": "Benin Bronzes and ties to Ilé-Ifẹ̀",
@@ -132591,6 +133111,62 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
     },
     {
       "id": "benin-city-earthworks",
+      "artifactMedia": {
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Remains_of_the_Benin_City_Iya.png/500px-Remains_of_the_Benin_City_Iya.png",
+          "alt": "Documented remains of the Benin City earthworks",
+          "caption": "Surviving sections of Benin City’s Iya",
+          "credit": "Christian Schepers and colleagues, with material from Graham Connah",
+          "source": "https://commons.wikimedia.org/wiki/File:Remains_of_the_Benin_City_Iya.png",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "model": {
+          "title": "Benin City Inner Iya in 3D",
+          "reconstruction": "benin",
+          "url": "https://link.springer.com/article/10.1007/s10437-025-09630-y",
+          "label": "Read the archaeological survey",
+          "credit": "Africa: The Human Story",
+          "reconstructionSource": "https://ehrafarchaeology.yale.edu/traditions/fa77/documents/002",
+          "relatedViewer": {
+            "url": "https://ediss.sub.uni-hamburg.de/bitstream/ediss/3156/2/Disse.pdf#page=133",
+            "label": "Read Pereira’s account as quoted in the historical study"
+          },
+          "description": "Illustrative reconstruction of one entrance and a dry ditch with an inner earthen bank. Gate and vegetation placement are schematic.",
+          "regionalMap": "https://storymaps.arcgis.com/stories/073a63abff98451eb46af491dd271400",
+          "surveyViewer": {
+            "url": "https://storymaps.arcgis.com/stories/073a63abff98451eb46af491dd271400",
+            "title": "Edo|cation survey maps and 3D models",
+            "credit": "MOWAA and the German Archaeological Institute",
+            "images": [
+              {
+                "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Benin_Moat_1.png/500px-Benin_Moat_1.png",
+                "source": "https://commons.wikimedia.org/wiki/File:Benin_Moat_1.png",
+                "caption": "A well-preserved surveyed section of the Benin City earthworks"
+              },
+              {
+                "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Benin_Moat_2.png/500px-Benin_Moat_2.png",
+                "source": "https://commons.wikimedia.org/wiki/File:Benin_Moat_2.png",
+                "caption": "Another surveyed section of the Benin City earthworks"
+              }
+            ]
+          },
+          "cityImagery": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/A_Glimpse_of_History_in_Benin_City_(154894).jpg/960px-A_Glimpse_of_History_in_Benin_City_(154894).jpg",
+            "source": "https://science.nasa.gov/earth/earth-observatory/a-glimpse-of-history-in-benin-city/",
+            "date": "11 January 2025",
+            "credit": "NASA Earth Observatory image by Lauren Dauphin, using USGS Landsat 9 data"
+          },
+          "contemporaryTerrain": {
+            "center": [
+              5.62,
+              6.34
+            ],
+            "imagery": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+            "elevation": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
+          }
+        }
+      },
       "evidenceClassification": "direct-evidence",
       "editorialReviewNote": "Evidence class assigned in the December 2026 audit from this entry’s own summary, sources and caution; awaiting owner review.",
       "name": "Igodomigodo / Benin City earthworks",
@@ -132609,8 +133185,8 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ],
       "region": "Benin City, Edo State, Nigeria · approximate city center",
       "mapLabel": "Benin City · Iya earthworks",
-      "summary": "Edo oral traditions use Igodomigodo for the early polity associated with the Ogiso rulers. Benin City was later enclosed by Iya, deep ditches and raised earthen banks. Across the wider Edo region, interconnected enclosures marked settlement and agricultural boundaries. Patrick Darling’s often-cited estimate of about 16,000 km adds together earthworks across that regional network.",
-      "researchCaution": "Igodomigodo comes from oral tradition, and the dates of the early rulers are uncertain. Traditions associate the city earthworks with Oba Oguola and Oba Ewuare. Excavation supports a mid-15th-century date for the inner enclosure, a working date for this milestone. The wider network developed in multiple phases. The marker locates the city center.",
+      "summary": "Edo oral traditions use Igodomigodo for the early polity associated with the Ogiso rulers. Benin City was later enclosed by Iya, deep ditches and raised earthen banks. Across the wider Edo region, interconnected enclosures marked settlement and agricultural boundaries. Patrick Darling’s often-cited estimate of about 16,000 km adds together earthworks across that regional network. Edo|cation’s regional mapping compares earthworks recorded in Darling’s survey with stretches visible in satellite imagery. The mapped enclosures extend well beyond the Inner Iya, and satellite visibility varies with vegetation and subsequent development.",
+      "researchCaution": "Igodomigodo comes from oral tradition, and the dates of the early rulers are uncertain. Traditions associate the city earthworks with Oba Oguola and Oba Ewuare. Excavation supports a mid-15th-century date for the inner enclosure, a working date for this milestone. The wider network developed in multiple phases. The marker locates the city center. The historical and satellite traces record different kinds of evidence. The regional map also shows streams as geographic context. The 16,000 km figure is a regional estimate. The age of individual outer earthworks varies, and the earliest date for the network as a whole is uncertain.",
       "sourceLabel": "Graham Connah · The Archaeology of Benin (1975)",
       "source": "https://ehrafarchaeology.yale.edu/traditions/fa77/documents/002",
       "evidenceLabel": "Field survey · Current Condition of the Iya in Benin City",
@@ -132619,6 +133195,22 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
         [
           "Patrick J. Darling · A Legacy in Earth: Ancient Benin and Ishan, Southern Nigeria",
           "https://www.si.edu/object/legacy-earth-ancient-benin-and-ishan-southern-nigeria-patrick-j-darling%3Asiris_sil_832503"
+        ],
+        [
+          "Edo|cation (MOWAA and German Archaeological Institute) · Benin City’s Moat (Iya) System",
+          "https://storymaps.arcgis.com/stories/073a63abff98451eb46af491dd271400"
+        ],
+        [
+          "NASA Earth Observatory · A Glimpse of History in Benin City",
+          "https://science.nasa.gov/earth/earth-observatory/a-glimpse-of-history-in-benin-city/"
+        ],
+        [
+          "EOX · Sentinel-2 cloudless mosaic (2016–2017, CC BY 4.0)",
+          "https://eox.at/2017/08/sentinel-2-global-cloudless-mosaic"
+        ],
+        [
+          "Mapzen / Tilezen · Terrain Tiles and elevation source credits",
+          "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
         ]
       ],
       "peopleMilestone": {
@@ -132634,6 +133226,11 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "entry": "ewuare-seizure-and-reforms",
           "year": 1450,
           "label": "Oba Ewuare"
+        },
+        {
+          "entry": "benin-royal-palace",
+          "year": 1668,
+          "label": "The royal palace and early modern descriptions"
         }
       ],
       "peopleContext": [
@@ -141530,6 +142127,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ["modern",1765,"sereer-saafen-refuge-villages","Sereer refuge villages beyond the reach of the Wolof kings"]
     ],
     "Early human origins": [
+      ["origins",-1820000,"dmanisi-early-homo","Dmanisi · early Homo outside Africa"],
       ["origins",-3600000,"laetoli-footprints","Laetoli footprints"],
       ["origins",-1000000,"wonderwerk-acheulean-fire","Burning at Wonderwerk Cave"],
       ["origins",-476000,"kalambo-falls-wood-structure","Notched logs at Kalambo Falls"],
@@ -142369,6 +142967,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
       ["kingdoms",400,"daima-iron-arrival","Daima · iron reaches the Lake Chad plains"]
     ],
     "Crafts & art": [
+      ["farmers",-3100,"narmer-early-egypt","Narmer · emergence of dynastic Egypt"],
       [
         "kingdoms",
         -750,
@@ -258440,6 +259039,18 @@ for (const type of ['wheel','touchmove','pointerdown']) {
     if (event.target.closest?.('#milestones')) milestoneUserScroll = performance.now();
   },{passive:true,capture:true});
 }
+const milestoneViewerModels = new Map(entries.flatMap(entry=>
+  entry.artifactMedia?.model?.url ? [[entry.id,entry.artifactMedia.model]] : []));
+
+function matchesMilestoneViewer(entryId, filter) {
+  if (filter === 'all') return true;
+  const model = milestoneViewerModels.get(entryId);
+  if (!model) return false;
+  if (filter === 'any') return true;
+  const onsite = Boolean(model.mesh || model.glb || model.sketchfabId || model.reconstruction);
+  return filter === 'onsite' ? onsite : !onsite;
+}
+
 function renderTimelineMilestones() {
   const thematic = timelinePane === 'milestones';
   byId('early-holocene-guide').hidden = era.id !== 'farmers' || timelinePane !== 'timeline';
@@ -258451,7 +259062,8 @@ function renderTimelineMilestones() {
     : 'Jump to a year or site.';
   const topics = Object.keys(thematicMilestones).filter(topic=>themeStops(topic).length);
   populateFilter('milestone-topic','All topics',topics,topic=>topic);
-  const stops = thematic ? themeStops(byId('milestone-topic').value)
+  const viewerFilter = thematic ? byId('milestone-viewer').value : 'all';
+  const stops = thematic ? themeStops(byId('milestone-topic').value).filter(stop=>matchesMilestoneViewer(stop.entry,viewerFilter))
     : (landmarks[era.id] || []).filter(stop=>chapterIncludesYear(stop.year));
   const unique = new Map(stops.map(stop=>[[stop.entry,stop.year].join(),stop]));
   byId('milestones').replaceChildren();
@@ -258474,7 +259086,8 @@ function renderTimelineMilestones() {
     li.append(button);
     byId('milestones').append(li);
   }
-  if (!byId('milestones').childElementCount) byId('milestones').append(make('li',eraChapter
+  if (!byId('milestones').childElementCount) byId('milestones').append(make('li',viewerFilter !== 'all'
+    ? 'No milestones match this topic and 3D viewer filter here.' : eraChapter
     ? 'No entries in this chapter for the current view.' : thematic ? 'No thematic milestones in this era yet.' : 'Milestones to be added.','muted'));
 }
 
@@ -258752,6 +259365,2394 @@ function appendArchaeologicalChronology(container, chronology) {
   container.append(details);
 }
 
+function gizaStoneMaterial(THREE,color,roughness,detail) {
+  const material = new THREE.MeshStandardMaterial({color,roughness});
+  material.customProgramCacheKey = ()=>"giza-stone-"+detail;
+  material.onBeforeCompile = shader=>{
+    shader.vertexShader = "varying vec3 gizaPosition;\n"+shader.vertexShader.replace(
+      "#include <begin_vertex>", "#include <begin_vertex>\ngizaPosition = (modelMatrix * vec4(transformed, 1.0)).xyz;");
+    shader.fragmentShader = "varying vec3 gizaPosition;\n"+shader.fragmentShader.replace(
+      "#include <color_fragment>", "#include <color_fragment>\n"+detail);
+  };
+  return material;
+}
+
+function buildGizaReconstruction(THREE) {
+  const group = new THREE.Group();
+  const courses = (width,height,joint,contrast)=>
+    "vec3 stoneNormal = abs(cross(dFdx(gizaPosition),dFdy(gizaPosition)));\n"+
+    "float horizontal = stoneNormal.x > stoneNormal.z ? gizaPosition.z : gizaPosition.x;\n"+
+    "vec2 brick = vec2(horizontal, gizaPosition.y) / vec2("+width+","+height+");\n"+
+    "brick.x += mod(floor(brick.y), 2.0) * 0.5;\n"+
+    "vec2 pixel = max(fwidth(brick), vec2(0.0001));\n"+
+    "vec2 edge = min(fract(brick), 1.0-fract(brick));\n"+
+    "vec2 seam = (1.0-smoothstep(vec2(0.0),vec2("+joint+")+pixel,edge)) * (1.0-smoothstep(vec2(0.15),vec2(0.65),pixel));\n"+
+    "float shade = fract(sin(dot(mod(floor(brick), 101.0),vec2(12.9898,78.233)))*4375.8545);\n"+
+    "diffuseColor.rgb *= 1.0-"+contrast+" * (0.45 * shade + max(seam.x,seam.y));";
+  const limestone = gizaStoneMaterial(THREE,'#e7dbc3',.84,courses('2.3','1.0','0.018','0.055'));
+  const granite = gizaStoneMaterial(THREE,'#a47669',.92,courses('2.1','1.2','0.022','0.135'));
+  const sand = gizaStoneMaterial(THREE,'#c9ad81',1,
+    "float bands = sin(gizaPosition.x*0.025 + sin(gizaPosition.z*0.039)) * sin(gizaPosition.z*0.017);\n"+
+    "diffuseColor.rgb *= 1.0 + bands*0.038;");
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(6000,6000),sand);
+  ground.rotation.x = -Math.PI/2;
+  ground.receiveShadow = true;
+  group.add(ground);
+  const pyramid = (x,z,base,height,graniteHeight=0)=>{
+    const halfDiagonal = base/Math.sqrt(2);
+    const transition = halfDiagonal*(1-graniteHeight/height);
+    const section = (top,bottom,span,elevation,material)=>{
+      const mesh = new THREE.Mesh(new THREE.CylinderGeometry(top,bottom,span,4,1,false,Math.PI/4),material);
+      mesh.position.set(x,elevation+span/2,z);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      group.add(mesh);
+    };
+    if (graniteHeight) section(transition,halfDiagonal,graniteHeight,0,granite);
+    section(0,transition,height-graniteHeight,graniteHeight,limestone);
+  };
+  // Relative locations are schematic. Major pyramid dimensions are in metres.
+  pyramid(265,-370,230,147);
+  pyramid(-40,-30,215,144,2);
+  pyramid(-280,370,104,65,15);
+
+  const masonry = gizaStoneMaterial(THREE,'#be9c74',.94,courses('2.8','1.3','0.035','0.20'));
+  const paving = new THREE.MeshStandardMaterial({color:"#d8bd96",roughness:1});
+  const block = (x,z,width,depth,height,material,elevation = 0)=>{
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(width,height,depth),material);
+    mesh.position.set(x,elevation+height/2,z);
+    mesh.castShadow = height > 2;
+    mesh.receiveShadow = true;
+    group.add(mesh);
+    return mesh;
+  };
+  const court = (x,z,width,depth)=>{
+    block(x,z,width,depth,1,paving);
+    block(x-width/2,z,3,depth,6,masonry);
+    block(x,z-depth/2,width,3,6,masonry);
+    block(x,z+depth/2,width,3,6,masonry);
+    const wing = depth/2-5;
+    for (const direction of [-1,1]) {
+      block(x+width/2,z+direction*(depth-wing)/2,4,wing,6,masonry);
+    }
+  };
+  // Generalized temple courts and eastward causeways for the three complexes.
+  for (const [x,z,width,depth,valleyX,valleyZ,pathWidth] of [
+    [405,-370,38,48,710,-475,10],
+    [103,-30,65,74,520,45,13],
+    [-203,370,42,58,432,440,10]
+  ]) {
+    court(x,z,width,depth);
+    court(valleyX,valleyZ,44,48);
+    const dx = valleyX-x, dz = valleyZ-z;
+    const path = block(x+dx/2,z+dz/2,Math.hypot(dx,dz),pathWidth,1.2,paving);
+    path.rotation.y = -Math.atan2(dz,dx);
+  }
+
+  for (const z of [-300,-243,-186]) pyramid(433,z,46,27);
+  pyramid(-328,464,45,27,4);
+  for (const x of [-278,-228]) {
+    for (let tier=0;tier<4;tier++) {
+      const size = 34-tier*7;
+      block(x,464,size,size,4,masonry,tier*4);
+    }
+  }
+  // A sample of the western mastaba field conveys its regular layout.
+  for (const x of [38,70,102]) for (const z of [-455,-412,-369,-326,-283]) {
+    block(x,z,23,32,4,masonry);
+  }
+  return group;
+}
+
+function buildGizaWaterfront(THREE) {
+  const waterfront = new THREE.Group();
+  const river = gizaStoneMaterial(THREE,'#518c9e',.38,
+    'float ripple = sin(gizaPosition.x*3.1 + sin(gizaPosition.z*0.3)*2.0);\n'+
+    'float softRipple = sin(gizaPosition.x*0.52+gizaPosition.z*0.06);\n'+
+    'float clarity = 1.0-smoothstep(0.4,1.5,fwidth(gizaPosition.x));\n'+
+    'diffuseColor.rgb *= 1.0 + 0.11*softRipple + 0.17*ripple*clarity;');
+  const shore = new THREE.Shape();
+  const banks = [[-3100,770,1150],[-740,780,1150],[-550,770,1162],[-450,780,1125],
+    [-320,804,1140],[-180,778,1165],[20,774,1145],[210,785,1155],[460,770,1160],[3100,770,1150]];
+  banks.forEach(([z,west],i)=>i ? shore.lineTo(west,-z) : shore.moveTo(west,-z));
+  for (const [z,,east] of [...banks].reverse()) shore.lineTo(east,-z);
+  shore.closePath();
+  const water = new THREE.Mesh(new THREE.ShapeGeometry(shore),river);
+  water.rotation.x = -Math.PI/2;
+  water.position.y = .16;
+  waterfront.add(water);
+  const mudbrick = new THREE.MeshStandardMaterial({color:'#c9a176',roughness:1});
+  const wood = new THREE.MeshStandardMaterial({color:'#6a3d25',roughness:.9});
+  const linen = new THREE.MeshStandardMaterial({color:'#f4e5c5',roughness:.9,side:THREE.DoubleSide});
+  const reeds = new THREE.MeshStandardMaterial({color:'#60733c',roughness:1});
+  const box = (group,material,width,height,depth,x,y,z)=>{
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(width,height,depth),material);
+    mesh.position.set(x,y,z);
+    group.add(mesh);
+  };
+  // Quay and buildings are schematic, with no claim about their original footprints.
+  for (const [x,z,length] of [[765,-450,180],[760,-100,108],[764,240,150]]) {
+    box(waterfront,mudbrick,16,3,length,x,1.5,z);
+  }
+  for (const [x,z,w,d,tall] of [[727,-435,28,21,9],[732,-405,23,15,6],[720,-527,20,19,7],[731,-499,22,21,10],
+    [720,-232,28,18,7],[739,-204,22,16,6],[731,-180,21,18,7],[721,125,27,19,8],[737,153,21,20,6]]) {
+    box(waterfront,mudbrick,w,tall,d,x,tall/2,z);
+  }
+  const hullGeometry = new THREE.SphereGeometry(1,16,8);
+  for (const [x,z,size,bearing,sailed] of [[1090,-451,1.4,.25,true],[1020,-340,.9,-.44,true],[950,-530,1.2,.2,false],
+    [885,-410,.95,-.3,true],[821,-205,1.15,.1,false],[982,-170,.8,.25,true]]) {
+    const boat = new THREE.Group();
+    const hull = new THREE.Mesh(hullGeometry,wood);
+    hull.scale.set(2.2,1.1,9);
+    hull.position.y = .35;
+    boat.add(hull);
+    box(boat,mudbrick,3.5,.28,11,0,1.15,0);
+    if (sailed) {
+      box(boat,wood,.23,10,.23,0,5.5,-.4);
+      box(boat,wood,9,.17,.17,0,10.2,-.4);
+      const sail = new THREE.Mesh(new THREE.PlaneGeometry(8.3,5.4),linen);
+      sail.position.set(0,7.35,-.4);
+      boat.add(sail);
+    }
+    boat.position.set(x,.42,z);
+    boat.rotation.y = bearing;
+    boat.scale.setScalar(size);
+    waterfront.add(boat);
+  }
+  for (let i=0;i<20;i++) {
+    const x = 1150+(i%4)*2.1;
+    const z = -485+i*7.7;
+    box(waterfront,reeds,.5,1.5+(i%3)*.7,.6,x,1,z);
+  }
+  // Floodplain foliage is set in clusters, leaving the plateau and temple courts open.
+  let seed = 340;
+  const random = ()=>{
+    seed = (Math.imul(seed,1664525)+1013904223) >>> 0;
+    return seed/4294967296;
+  };
+  const treeSites = [];
+  for (const [x,z,spreadX,spreadZ,count] of [
+    [1202,-650,64,180,34],[1225,-150,100,155,42],[1210,306,78,170,38],
+    [749,-680,18,115,20],[752,-180,14,60,16],[741,200,20,70,24],[758,530,18,110,26]
+  ]) for (let i=0;i<count;i++) {
+    treeSites.push([x+(random()-.5)*spreadX,z+(random()-.5)*spreadZ,.65+random()*.85]);
+  }
+  const treeBark = new THREE.MeshStandardMaterial({color:"#604a31",roughness:1});
+  const treeLeaves = new THREE.MeshStandardMaterial({color:"#ffffff",roughness:1});
+  const trunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(.32,.48,6.5,6),treeBark,treeSites.length);
+  const crowns = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(3.2,1),treeLeaves,treeSites.length);
+  const stamp = new THREE.Object3D();
+  const greens = ["#527342","#42663d","#687e44","#657c52"];
+  treeSites.forEach(([x,z,size],i)=>{
+    stamp.position.set(x,3.25*size,z);
+    stamp.scale.setScalar(size);
+    stamp.updateMatrix();
+    trunks.setMatrixAt(i,stamp.matrix);
+    stamp.position.y = 6.4*size;
+    stamp.scale.set(1.4*size,.9*size,1.18*size);
+    stamp.updateMatrix();
+    crowns.setMatrixAt(i,stamp.matrix);
+    crowns.setColorAt(i,new THREE.Color(greens[i%greens.length]));
+  });
+  waterfront.add(trunks,crowns);
+  return waterfront;
+}
+
+function buildBeninCityStudy(THREE, lowDetail=false) {
+  const group=new THREE.Group();
+  const material=(color,roughness=.97)=>new THREE.MeshStandardMaterial({color,roughness});
+  const clay=material('#a06c4b'), warmClay=material('#ae7956'), darkClay=material('#895c43');
+  const earth=material('#aa8862'), yard=material('#b49572'), timber=material('#593e2c',.87);
+  const thatch=material('#776044'), shingle=material('#664d3c'), bronze=material('#987042',.53);
+  const reliefBrass=material('#b28b54',.57), patina=material('#765c3d',.72);
+  bronze.metalness=.45;
+  reliefBrass.metalness=.35;
+  // Small generated surface maps keep this study self-contained and load only when opened.
+  const textureSize=64, pixels=new Uint8Array(textureSize*textureSize*4);
+  const rough=new Uint8Array(pixels.length);
+  function grain(x,y) {
+    const u=2*Math.PI*x/textureSize, v=2*Math.PI*y/textureSize;
+    return .38*Math.sin(9*u+2*Math.sin(3*v))+.28*Math.sin(13*v+2*Math.cos(4*u))+
+      .16*Math.cos(19*u+17*v);
+  }
+  for(let y=0;y<textureSize;y++) for(let x=0;x<textureSize;x++) {
+    const index=(y*textureSize+x)*4;
+    const dx=grain(x-1,y)-grain(x+1,y), dy=grain(x,y-1)-grain(x,y+1);
+    const length=Math.hypot(dx,dy,1);
+    pixels.set([127.5+127.5*dx/length,127.5+127.5*dy/length,127.5+127.5/length,255],index);
+    const value=221+Math.round(27*grain(x,y));
+    rough.set([value,value,value,255],index);
+  }
+  function surfaceMap(bytes) {
+    const texture=new THREE.DataTexture(bytes,textureSize,textureSize,THREE.RGBAFormat);
+    texture.wrapS=texture.wrapT=THREE.RepeatWrapping;
+    texture.magFilter=THREE.LinearFilter;
+    texture.minFilter=THREE.LinearMipmapLinearFilter;
+    texture.generateMipmaps=true;
+    texture.needsUpdate=true;
+    return texture;
+  }
+  const normals=surfaceMap(pixels), roughness=surfaceMap(rough);
+  for(const finish of [clay,warmClay,darkClay,thatch,shingle,timber,bronze]){
+    finish.normalMap=normals;
+    finish.roughnessMap=roughness;
+    finish.normalScale.set(.27,.27);
+  }
+  // Staggered courses suggest individual roof pieces without adding thousands of meshes.
+  const roofColors=new Uint8Array(pixels.length);
+  for(let y=0;y<textureSize;y++) for(let x=0;x<textureSize;x++){
+    const course=Math.floor(x/8);
+    const stagger=y+(course%2)*4;
+    const joint=x%8===0 || stagger%8===0;
+    const tone=joint?170:226+Math.round(10*Math.sin(course*13.7+Math.floor(stagger/8)*6.9)+9*grain(x,y));
+    roofColors.set([tone,tone,tone,255],(y*textureSize+x)*4);
+  }
+  shingle.map=surfaceMap(roofColors);
+  shingle.map.colorSpace=THREE.SRGBColorSpace;
+  const box=new THREE.BoxGeometry(1,1,1);
+  const round=new THREE.SphereGeometry(1,lowDetail?8:12,lowDetail?5:8);
+  const pole=new THREE.CylinderGeometry(.44,.5,1,lowDetail?6:10);
+  const stamp=new THREE.Object3D();
+  const batches=new Map();
+  function part(geometry,finish,x,y,z,w,h,d,angle=0,shadow=true,tilt=0) {
+    if(!batches.has(geometry))batches.set(geometry,new Map());
+    const materials=batches.get(geometry);
+    if(!materials.has(finish))materials.set(finish,{forms:[],shadow:false});
+    const batch=materials.get(finish);
+    batch.shadow ||= shadow;
+    batch.forms.push([x,y,z,w,h,d,angle,tilt]);
+  }
+  const beam=(finish,x,y,z,w,h,d,angle=0)=>part(box,finish,x,y,z,w,h,d,angle);
+  // Roof strips overhang walls and meet at a raised ridge. Changes of pitch mark eaves.
+  function roof(x,z,width,depth,eave,rise,finish,axis=0) {
+    const rw=width/2, rh=rise;
+    const geometry=new THREE.BufferGeometry();
+    const vertices=[];
+    const ring=[[-rw,-.13],[-rw*.79,rh*.31],[0,rh],[rw*.79,rh*.31],[rw,-.13]];
+    for(let i=1;i<ring.length;i++) {
+      const [a,ay]=ring[i-1], [b,by]=ring[i];
+      vertices.push(a,ay,-.5,a,ay,.5,b,by,-.5,b,by,-.5,a,ay,.5,b,by,.5);
+    }
+    for(const end of [-.5,.5]) for(let i=1;i<ring.length;i++){
+      const [a,ay]=ring[i-1], [b,by]=ring[i];
+      vertices.push(a,ay,end,b,by,end,0,-.12,end);
+    }
+    geometry.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+    const uv=[];
+    for(let i=0;i<vertices.length;i+=3)uv.push(vertices[i]/4,vertices[i+2]*depth/4);
+    geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+    geometry.computeVertexNormals();
+    const roofMaterial=finish;
+    roofMaterial.side=THREE.DoubleSide;
+    part(geometry,roofMaterial,x,eave,z,1,1,depth,axis);
+    const stripCount=lowDetail?7:13;
+    for(let i=0;i<stripCount;i++){
+      const offset=(i+.5)/stripCount*depth-depth/2;
+      part(box,finish,x+Math.sin(axis)*offset,eave+rh+.025,z+Math.cos(axis)*offset,
+        .105,.08,depth/stripCount*.94,axis,false);
+    }
+  }
+  function wall(x,z,length,h,finish,axis=0,fluted=false){
+    beam(finish,x,h/2-.05,z,length,h+.1,.46,axis);
+    beam(darkClay,x,.16,z,length+.12,.32,.56,axis);
+    if(!fluted)return;
+    const courses=lowDetail?5:9;
+    for(let j=0;j<courses;j++){
+      const y=.55+j*(h-.76)/courses;
+      beam(finish,x,y,z,length+.02,.045,.58,axis);
+    }
+  }
+  const raisedClay=material('#c18a62');
+  function galleryFrieze(x,z,width,axis,facing) {
+    const count=Math.max(2,Math.floor(width/2.5));
+    const span=width/count;
+    for(let i=0;i<count;i++){
+      const offset=(i+.5)*span-width/2;
+      const px=x+Math.cos(axis)*offset, pz=z-Math.sin(axis)*offset;
+      beam(darkClay,px,2.98,pz,span-.12,.62,.5,axis);
+      for(const y of [2.71,3.25])beam(raisedClay,px,y,pz,span-.18,.06,.56,axis);
+      for(const side of [-1,1]){
+        const face=.29*facing;
+        part(box,raisedClay,px+Math.sin(axis)*face,2.98,pz+Math.cos(axis)*face,
+          span*.74,.065,.075,axis,false,side*.27);
+      }
+    }
+  }
+  function opening(x,z,width,height,finish,axis=0) {
+    for(const side of [-1,1]){
+      beam(timber,x+Math.cos(axis)*side*width/2,height/2,z-Math.sin(axis)*side*width/2,.22,height,.58,axis);
+    }
+    beam(timber,x,height,z,width+.37,.22,.62,axis);
+    beam(finish,x,.077,z,width+.18,.16,1.05,axis);
+  }
+  const ground=new THREE.BufferGeometry();
+  const vertices=[], tints=[], indices=[], groundUV=[];
+  const color=new THREE.Color(), compacted=new THREE.Color('#b18053'), foliageSoil=new THREE.Color('#827044');
+  const claySoil=new THREE.Color('#905e42');
+  function soilNoise(x,z) {
+    const ix=Math.floor(x), iz=Math.floor(z);
+    const sample=(i,j)=>{
+      let n=Math.imul(i,374761393)+Math.imul(j,668265263);
+      n=Math.imul(n^(n>>>13),1274126177);
+      return ((n^(n>>>16))>>>0)/4294967295;
+    };
+    const fx=x-ix,fz=z-iz,u=fx*fx*(3-2*fx),v=fz*fz*(3-2*fz);
+    return (sample(ix,iz)*(1-u)+sample(ix+1,iz)*u)*(1-v)+
+      (sample(ix,iz+1)*(1-u)+sample(ix+1,iz+1)*u)*v;
+  }
+  const columns=65, rows=100;
+  for(let j=0;j<rows;j++) for(let i=0;i<columns;i++) {
+    const x=-76+i*152/(columns-1), z=-66+j*191/(rows-1);
+    const verge=Math.max(0,Math.min(1,(Math.abs(x)-7)/33));
+    const patch=soilNoise(x*.085,z*.093);
+    const grit=soilNoise(x*.49+14,z*.46);
+    const worn=Math.max(0,1-Math.abs(x-3*(soilNoise(z*.051,11)-.5))/8);
+    const y=-.16+(.22*(patch-.5)+.11*(grit-.5))*(1-.64*worn);
+    vertices.push(x,y,z);
+    groundUV.push(x/5,z/5);
+    color.copy(compacted).lerp(claySoil,patch*(1-.7*worn));
+    color.lerp(foliageSoil,verge*soilNoise(x*.14+6,z*.16)*.7);
+    color.multiplyScalar(.9+.16*grit);
+    tints.push(color.r,color.g,color.b);
+  }
+  for(let i=0;i<(rows-1)*columns;i++) if((i+1)%columns)indices.push(i,i+columns,i+1,i+1,i+columns,i+columns+1);
+  ground.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+  ground.setAttribute('color',new THREE.Float32BufferAttribute(tints,3));
+  ground.setAttribute('uv',new THREE.Float32BufferAttribute(groundUV,2));
+  ground.setIndex(indices);
+  ground.computeVertexNormals();
+  const soilPixels=new Uint8Array(pixels.length);
+  for(let z=0;z<textureSize;z++)for(let x=0;x<textureSize;x++){
+    const tone=213+Math.round(31*soilNoise(x*.39,z*.44)+11*soilNoise(x,z));
+    soilPixels.set([tone,tone,tone,255],(z*textureSize+x)*4);
+  }
+  const soilMap=surfaceMap(soilPixels);
+  soilMap.colorSpace=THREE.SRGBColorSpace;
+  const floorFinish=new THREE.MeshStandardMaterial({vertexColors:true,map:soilMap,normalMap:normals,roughness:1});
+  floorFinish.normalScale.set(.18,.18);
+  const floorMesh=new THREE.Mesh(ground,floorFinish);
+  floorMesh.receiveShadow=true;
+  group.add(floorMesh);
+
+  function residence(x,z,width,depth,entrySide,finish,h){
+    const flank=z-depth/2, rear=z+depth/2, edge=x+entrySide*width/2;
+    for(const end of [flank,rear]) {
+      wall(x,end,width,h,finish,0,true);
+      roof(x,end,5.4,width+1,h,1.45,thatch,Math.PI/2);
+      for(let bay=-1;bay<=1;bay++)beam(timber,x+bay*width*.25,h*.47,end+(end===flank?2.28:-2.28),.22,h*.94,.22);
+    }
+    wall(x-entrySide*width/2,z,depth,h,finish,Math.PI/2);
+    roof(x-entrySide*(width/2-1.4),z,4.45,depth-1,h*.96,1.43,thatch);
+    const gap=2.1, wing=(depth-gap)/2;
+    for(const side of [-1,1])wall(edge,z+side*(gap+wing)/2,wing,h,finish,Math.PI/2,true);
+    opening(edge,z,gap,h*.8,earth,Math.PI/2);
+    for(const side of [-1,1])beam(timber,edge+entrySide*.27,h*.49,z+side*(gap/2+.26),.12,h*.9,.13);
+    roof(edge,z,2.6,depth+.5,h,1.1,thatch);
+    const streetSide=edge+entrySide*.85;
+    for(const side of [-1,1]){
+      const bay=z+side*(gap/2+Math.min(3,wing/2));
+      beam(timber,streetSide,h-.25,bay,1.32,.15,.27);
+      beam(darkClay,edge+entrySide*.26,.38,bay,.2,.19,1.46);
+      beam(yard,edge+entrySide*.55,.019,bay,.93,.08,1.55);
+    }
+    beam(darkClay,edge+entrySide*.86,-.07,z,1.45,.13,gap+.25);
+    beam(yard,x,-.075,z,width-5,.12,depth-4);
+    beam(darkClay,x,-.009,z+.65,2,.022,1.55);
+  }
+  const plots=[
+    [-25,-46,24,15,1,clay,2.75],[-29,-23,27,18,1,warmClay,3.1],[-24,1,23,17,1,darkClay,2.55],
+    [-30,22,29,16,1,clay,2.9],[25,-44,22,17,-1,warmClay,2.65],[28,-20,26,16,-1,clay,2.95],
+    [25,3,22,17,-1,warmClay,3.2],[31,26,28,19,-1,darkClay,2.7],
+    [-54,-37,17,19,1,darkClay,2.55],[54,-26,17,16,-1,clay,2.75],[-57,12,17,18,1,clay,2.6]
+  ];
+  for(const plot of plots)residence(...plot);
+  // The exposed courtyard outlet is illustrative. Written accounts describe buried street drains.
+  for(const x of [-10.7,10.7]){
+    for(const z of [-31,-8,15])beam(darkClay,x,-.02,z,.33,.05,11);
+  }
+
+  function plaque(x,y,z,style){
+    beam(patina,x,y,z,.62,.87,.055);
+    beam(bronze,x,y,z-.034,.56,.81,.052);
+    const figure=(dx,dy,s)=>{
+      part(round,reliefBrass,x+dx,y+dy+.14*s,z-.095,.076*s,.087*s,.053*s);
+      part(pole,reliefBrass,x+dx,y+dy-.029*s,z-.092,.15*s,.24*s,.05*s);
+      part(round,reliefBrass,x+dx,y+dy-.12*s,z-.102,.12*s,.044*s,.026*s);
+      for(const side of [-1,1]){
+        part(round,reliefBrass,x+dx+side*.045*s,y+dy-.196*s,z-.092,.023*s,.07*s,.025*s);
+        part(round,reliefBrass,x+dx+side*.093*s,y+dy-.033*s,z-.094,.029*s,.081*s,.029*s,0,true,side*.35);
+      }
+    };
+    figure(0,.018,1.16);
+    if(style!==1){figure(-.177,-.068,.63);figure(.177,-.068,.63);}
+    if(style===1)part(pole,reliefBrass,x+.164,y+.033,z-.093,.026,.53,.03);
+    if(style===2){
+      for(const side of [-1,1])part(round,bronze,x+side*.19,y+.259,z-.082,.036,.057,.023);
+    }
+  }
+  function palaceCourt(zFront,zBack,width,withPlaques){
+    const half=width/2, span=zBack-zFront, mid=(zFront+zBack)/2;
+    beam(yard,0,-.08,mid,width-.5,.13,span);
+    for(const z of [zFront,zBack]){
+      if(z===76&&!withPlaques)continue;
+      for(const sign of [-1,1]){
+        const x=sign*(half+1.9)/2;
+        wall(x,z,half-1.9,3.85,warmClay,0,true);
+        galleryFrieze(x,z,half-2.2,0,z===zFront?1:-1);
+      }
+      opening(0,z,3.8,3.6,yard);
+      roof(0,z,6.4,width+1.6,4.08,2.35,shingle,Math.PI/2);
+    }
+    for(const side of [-1,1]){
+      wall(side*half,mid,span,3.9,clay,Math.PI/2,true);
+      galleryFrieze(side*half,mid,span-1,Math.PI/2,-side);
+      roof(side*(half-1.25),mid,5.8,span-4.2,4.08,1.9,shingle);
+      beam(yard,side*(half-1.45),.16,mid,4.2,.32,span-5);
+      const bays=lowDetail?3:5;
+      for(let i=0;i<bays;i++){
+        const z=zFront+5+(span-10)*i/(bays-1);
+        part(pole,timber,side*(half-3.6),2.18,z,.63,3.73,.63);
+        beam(timber,side*(half-3.6),4.02,z,.86,.27,.89);
+      }
+    }
+    for(const z of [zFront+3,zBack-3]){
+      beam(yard,0,.16,z,width-2,.32,4.2);
+      for(const x of [-half+3,-half+7,half-7,half-3]){
+        part(pole,timber,x,2.2,z,.72,3.76,.72);
+        beam(timber,x,4.02,z,.94,.3,.95);
+      }
+    }
+    if(withPlaques)for(const [index,x] of [-half+3,-half+7,half-7,half-3].entries()){
+      for(let i=0;i<2;i++)plaque(x,1.7+i*.94,zBack-3.39,(index+i)%3);
+    }
+  }
+  palaceCourt(42,76,40,true);
+  palaceCourt(76,106,33,false);
+  // Interpretive roof ornaments, based on the silhouettes in the reference drawings.
+  const turret=new THREE.CylinderGeometry(.62,1.8,4.4,4,1,false,Math.PI/4);
+  part(turret,shingle,0,7.15,76,1,1,1);
+  for(let i=0;i<11;i++){
+    const t=i/10;
+    part(round,bronze,Math.sin(i*.79)*.22,5.7+t*3.8,74.7+t*.77,.11,.28,.1);
+  }
+  part(round,reliefBrass,.05,9.6,75.46,.17,.22,.13);
+  function roofBird(x,y,z,scale){
+    part(pole,bronze,x,y+.23*scale,z,.15*scale,.48*scale,.15*scale);
+    part(round,patina,x,y+.65*scale,z,.16*scale,.34*scale,.18*scale);
+    part(round,bronze,x+.06*scale,y+.98*scale,z,.14*scale,.16*scale,.15*scale);
+    for(const side of [-1,1]){
+      part(round,bronze,x+side*.42*scale,y+.73*scale,z,.46*scale,.095*scale,.16*scale,0,true,side*-.22);
+      part(round,patina,x+side*.77*scale,y+.61*scale,z,.23*scale,.058*scale,.13*scale,0,true,side*-.38);
+    }
+  }
+  roofBird(0,9.32,76,1);
+  part(turret,shingle,0,6.63,106,.74,.77,.74);
+  roofBird(0,8.3,106,.82);
+
+  const ceramic=material('#976448'), cloth=material('#c0ab89'), skin=material('#674231');
+  const jar=new THREE.CylinderGeometry(.19,.24,.36,lowDetail?8:14);
+  for(const [x,z] of [[-20,-23],[-22,-24],[11.3,-17],[20,60],[-17,69]]) {
+    part(round,ceramic,x,.28,z,.29,.32,.29);
+    part(jar,ceramic,x,.55,z,1,.5,1);
+  }
+  for(const [x,z] of [[-13,-41],[14,-20],[-12,3],[15,21]]){
+    beam(timber,x,.34,z,.53,.14,1.57);
+    for(const end of [-.53,.53])beam(timber,x,.08,z+end,.38,.43,.14);
+    part(round,ceramic,x+.63,.15,z+.56,.22,.31,.22);
+    part(jar,ceramic,x+.63,.44,z+.56,.77,.4,.77);
+  }
+  const vergeGrass=material('#6e7043'), dryGrass=material('#998151');
+  for(let i=0;i<(lowDetail?96:210);i++){
+    const side=i%2?1:-1;
+    const z=-52+91*soilNoise(i,32);
+    const x=side*(9+2.6*soilNoise(i,71));
+    if(soilNoise(x*.41,z*.25)<.43)continue;
+    const size=.09+.18*soilNoise(i,21);
+    for(let blade=-1;blade<=1;blade++)part(pole,i%3?vergeGrass:dryGrass,
+      x+blade*.085,-.13+size*.47,z,.028,size,.028,0,false,blade*.42);
+  }
+  // Small neutral figures indicate human scale. Placement and clothing color are illustrative.
+  for(const [x,z,angle,scale] of [[-5,-31,.32,1],[5,9,-.18,.96],[-26,-24,1,.95],[6,58,.5,1.03]]){
+    part(pole,cloth,x,.57*scale,z,.54,1.01*scale,.43,angle);
+    part(round,skin,x,1.49*scale,z,.12,.147,.112);
+    part(round,cloth,x,1.18*scale,z,.245,.25,.137,angle);
+    for(const side of [-1,1]) {
+      part(round,skin,x+side*.233,.99*scale,z,.046,.232*scale,.049,angle,true,-side*.12);
+      part(round,skin,x+side*.092,.135*scale,z,.068,.18*scale,.073,angle);
+    }
+  }
+  const treeFinish=material('#536744');
+  for(const [x,z,size] of [[-47,-49,1],[44,-44,.9],[-46,-8,1.22],[51,6,1],[-47,37,1.2],[46,40,1.1],[-32,68,.95],[31,96,1.1]]){
+    part(pole,timber,x,size*2.72,z,.45*size,5.5*size,.45*size);
+    for(let j=0;j<7;j++){
+      const a=j*2.399;
+      part(round,treeFinish,x+Math.cos(a)*size*1.55,size*(5.3+(j%3)*.34),z+Math.sin(a)*size*1.55,
+        1.9*size,.59*size,.78*size,a,true,.22);
+    }
+  }
+  for(const [geometry,materials] of batches)for(const [finish,{forms,shadow}] of materials){
+    const mesh=new THREE.InstancedMesh(geometry,finish,forms.length);
+    forms.forEach(([x,y,z,w,h,d,angle,tilt],i)=>{
+      stamp.position.set(x,y,z);
+      stamp.rotation.set(0,angle,tilt);
+      stamp.scale.set(w,h,d);
+      stamp.updateMatrix();
+      mesh.setMatrixAt(i,stamp.matrix);
+    });
+    mesh.castShadow=shadow;
+    mesh.receiveShadow=true;
+    group.add(mesh);
+  }
+  return group;
+}
+
+const beninCityViews = {
+  street:{label:'City street · Street-level approach',position:[4,2.9,-57],target:[0,2.7,17],note:'Illustrative late sixteenth- to seventeenth-century street. Accounts describe broad approaches, and Edo courtyard architecture informs the compounds. Entrances, roofing, people and objects are interpretive.'},
+  streetOverview:{label:'City street · Elevated overview',position:[31,41,-42],target:[-2,1,7],note:'The varied courtyard compounds and side passages suggest a built-up district. The street grid and footprints are schematic.'},
+  residence:{label:'City street · Residential courtyard',position:[-27,5,-30],target:[-26,1.6,-20],note:'An open courtyard surrounded by roofed rooms and a sheltered approach. The dark inset suggests a court drain. Its location and dimensions are illustrative.'},
+  precinct:{label:'City street · Toward the palace',position:[-4,3,11],target:[0,4.5,54],note:'The avenue frames a passage toward the palace precinct. Its placement relative to the compounds is illustrative.'},
+  court:{label:'Palace gallery · Courtyard overview',position:[26,35,36],target:[-1,2,64],note:'A late sixteenth- to seventeenth-century palace study, informed by Edo artworks and the description preserved in Dapper’s 1668 compilation. Dapper compiled earlier accounts. The court layout is illustrative.'},
+  gallery:{label:'Palace gallery · Covered walk',position:[-13,2.15,69],target:[5,2.7,72.3],note:'Shingled galleries shelter timber pillars displaying cast-brass plaques. The scale, sequence and placement here are interpretive.'},
+  plaque:{label:'Palace gallery · Brass relief close-up',position:[-13.1,2.72,69.1],target:[-13,2.65,72.62],note:'Original low-poly studies of documented compositions, including a central court figure with smaller attendants. These evoke Edo brass reliefs. The palace plaque tradition expanded during the sixteenth century.'},
+  successiveCourts:{label:'Palace gallery · Through the courts',position:[-.2,2.75,58],target:[0,3,96],note:'The connected courtyards illustrate the palace’s succession of spaces, with a shingled passage and stylized serpent drawn from documented Edo palace imagery.'}
+};
+
+const beninCameraViews = {
+  ...beninCityViews,
+  regionalSatellite:{label:'Satellite context',position:[0,300,.01],target:[0,0,0]},
+  regional:{label:'Regional Iya network · Archaeological survey',position:[0,300,.01],target:[0,0,0]},
+  overhead:{label:'Aerial overview',position:[78,105,-112],target:[0,0,9]},
+  entrance:{label:'Entrance approach',position:[-13,6,-39],target:[0,1,17]},
+  section:{label:'Ditch and bank cross-section',position:[173,27,10],target:[70,-1,3]},
+  ground:{label:'Ground-level perspective',position:[-37,2,-20],target:[-24,0,6]}
+};
+
+const beninAnnotations = {
+  ditch:{label:'Dry ditch',position:[-28,5,-17],target:[-22,-6,-6],note:'Documented evidence. Excavations and surveys record a deep ditch beside the earthen bank. Depth varies between recorded sections.'},
+  bank:{label:'Earthen bank',position:[33,14,-3],target:[41,5,16],note:'Documented evidence. The raised bank lies on the city side. Its form here is interpolated for a representative section.'},
+  entrance:{label:'Entrance crossing',...beninCameraViews.entrance,note:'Reasoned reconstruction. Accounts and surveys identify controlled entrances. The broad earth crossing is schematic.'},
+  city:{label:'Settlement side',position:[-20,13,51],target:[5,1,42],note:'Illustrative detail. The vegetation and clearing suggest the city side of the bank. Their placement is hypothetical.'}
+};
+
+const beninRepresentativeProfile = [[-30,0],[-22,.15],[-16,-1.45],[-11,-5.65],[-6,-8.85],[-2,-8.7],
+    [3,-5.35],[9,.25],[15,5.1],[20,7],[24,6.3],[31,2.7],[39,.35],[49,0]];
+
+function buildBeninEarthworks(THREE, lowDetail = false) {
+  const site = new THREE.Group();
+  const clamp = value=>Math.max(0,Math.min(1,value));
+  const mix = (a,b,t)=>a+(b-a)*t;
+  const smooth = value=>{ const t=clamp(value); return t*t*(3-2*t); };
+  function hash(x,z) {
+    let n = Math.imul(x,374761393)+Math.imul(z,668265263);
+    n = Math.imul(n^(n>>>13),1274126177);
+    return ((n^(n>>>16))>>>0)/4294967295;
+  }
+  function noise(x,z,period=0) {
+    const ix=Math.floor(x), iz=Math.floor(z);
+    const u=smooth(x-ix), v=smooth(z-iz);
+    const sample = (a,b)=>period ? hash((a%period+period)%period,(b%period+period)%period) : hash(a,b);
+    return mix(mix(sample(ix,iz),sample(ix+1,iz),u),mix(sample(ix,iz+1),sample(ix+1,iz+1),u),v);
+  }
+  const profile = beninRepresentativeProfile;
+  const crossing = (x,z)=>Math.abs(x-1.8*(noise(z*.037,86)-.5)-.027*z);
+  function height(x,z) {
+    const bend=8*(noise(x*.036,29)-.5)+2.7*(noise(x*.11,93)-.5);
+    const along=(z-bend)/mix(.89,1.11,noise(x*.037,72));
+    let base=0;
+    for (let i=1;i<profile.length;i++) {
+      const [a,y0]=profile[i-1], [b,y1]=profile[i];
+      if (along<a || along>b) continue;
+      const t=(along-a)/(b-a);
+      const [p,yp]=profile[i-2] || profile[i-1], [q,yq]=profile[i+1] || profile[i];
+      const m0=(y1-yp)/(b-p)*(b-a), m1=(yq-y0)/(q-a)*(b-a);
+      base=mix(y0,y1,smooth(t))+t*(1-t)*((1-t)*m0-t*m1);
+      break;
+    }
+    const slopeBand=smooth((along+17)/5)*(1-smooth((along-33)/10));
+    const gullies=smooth((.55-noise(x*.39+noise(z*.12,34),z*.046))*3);
+    const land=(noise(x*.043,z*.046)-.5)*2.1+(noise(x*.15,z*.17)-.5)*.68+
+      (noise(x*.44,z*.57)-.5)*.25;
+    const bankVariation=mix(.9,1.1,noise(x*.053,21));
+    const eroded=base*bankVariation+land-gullies*slopeBand*.69;
+    return mix((noise(z*.081,55)-.5)*.39,eroded,smooth((crossing(x,z)-3.5)/6.2));
+  }
+
+  const step=lowDetail ? 2 : 1;
+  const columns=152/step+1, rows=140/step+1;
+  const vertices=[], uv=[], detailUV=[], indices=[];
+  for (let row=0;row<rows;row++) for (let col=0;col<columns;col++) {
+    const x=-76+col*step, z=-55+row*step;
+    vertices.push(x,height(x,z),z);
+    uv.push(col/(columns-1),row/(rows-1));
+    detailUV.push(x*1.4+noise(x*.17,z*.17)*.7,z*1.4+noise(x*.18+14,z*.16)*.7);
+  }
+  for (let i=0;i<(rows-1)*columns;i++) if ((i+1)%columns) {
+    indices.push(i,i+columns,i+1,i+1,i+columns,i+columns+1);
+  }
+  const geometry=new THREE.BufferGeometry();
+  geometry.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+  geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  geometry.setAttribute('uv1',new THREE.Float32BufferAttribute(detailUV,2));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+
+  function texture(pixels,size) {
+    const image=new THREE.DataTexture(pixels,size,size,THREE.RGBAFormat);
+    image.magFilter=THREE.LinearFilter;
+    image.minFilter=THREE.LinearMipmapLinearFilter;
+    image.generateMipmaps=true;
+    image.needsUpdate=true;
+    return image;
+  }
+  const slopes=new Float32Array(columns*rows);
+  const elevation=(col,row)=>vertices[(row*columns+col)*3+1];
+  for (let row=0;row<rows;row++) for (let col=0;col<columns;col++) {
+    const left=Math.max(0,col-1), right=Math.min(columns-1,col+1);
+    const near=Math.max(0,row-1), far=Math.min(rows-1,row+1);
+    const dx=(elevation(right,row)-elevation(left,row))/((right-left)*step);
+    const dz=(elevation(col,far)-elevation(col,near))/((far-near)*step);
+    slopes[row*columns+col]=Math.hypot(dx,dz);
+  }
+  const size=lowDetail ? 192 : 384;
+  const albedo=new Uint8Array(size*size*4), roughness=new Uint8Array(albedo.length);
+  const clay=[145,85,60], loam=[103,74,52], leaf=[107,90,58], grass=[91,104,62], track=[157,117,83];
+  for (let row=0;row<size;row++) for (let col=0;col<size;col++) {
+    const x=-76+152*col/(size-1), z=-55+140*row/(size-1);
+    const u=col*(columns-1)/(size-1), v=row*(rows-1)/(size-1);
+    const left=Math.min(columns-2,Math.floor(u)), near=Math.min(rows-2,Math.floor(v));
+    const corner=near*columns+left;
+    const incline=mix(mix(slopes[corner],slopes[corner+1],u-left),
+      mix(slopes[corner+columns],slopes[corner+columns+1],u-left),v-near);
+    const slope=smooth((incline-.22)/.94);
+    const approach=1-smooth((crossing(x,z)-2)/2.25);
+    const patches=.55*noise(x*.17,z*.18)+.32*noise(x*.61,z*.62)+.13*hash(col,row);
+    const cover=(1-slope)*smooth((patches-.29)/.43);
+    const litter=(1-slope)*smooth((noise(x*.31+19,z*.29)-.32)/.54);
+    const grain=.91+.14*noise(x*.92,z*.93)+.12*(hash(col+581,row+273)-.5);
+    const index=(row*size+col)*4;
+    for (let component=0;component<3;component++) {
+      const substrate=mix(loam[component],clay[component],slope*.8+.14);
+      const covered=mix(mix(substrate,leaf[component],litter*.72),grass[component],cover*.86);
+      albedo[index+component]=Math.round(mix(covered,track[component],approach*.88)*grain);
+      roughness[index+component]=Math.round(mix(.88+cover*.08,.72,approach)*255);
+    }
+    albedo[index+3]=roughness[index+3]=255;
+  }
+  const map=texture(albedo,size);
+  map.colorSpace=THREE.SRGBColorSpace;
+  const roughnessMap=texture(roughness,size);
+  const normalSize=64;
+  const grains=new Float32Array(normalSize*normalSize);
+  for (let row=0;row<normalSize;row++) for (let col=0;col<normalSize;col++) {
+    grains[row*normalSize+col]=noise(col/8,row/8,8)*.52+noise(col/4,row/4,16)*.28+
+      noise(col/2,row/2,32)*.13+hash(col,row)*.07;
+  }
+  const normalPixels=new Uint8Array(normalSize*normalSize*4);
+  for (let row=0;row<normalSize;row++) for (let col=0;col<normalSize;col++) {
+    const sample=(x,z)=>grains[((z+normalSize)%normalSize)*normalSize+(x+normalSize)%normalSize];
+    const dx=2*(sample(col-1,row)-sample(col+1,row));
+    const dy=2*(sample(col,row-1)-sample(col,row+1));
+    const length=Math.hypot(dx,dy,1);
+    normalPixels.set([127.5+127.5*dx/length,127.5+127.5*dy/length,127.5+127.5/length,255],(row*normalSize+col)*4);
+  }
+  const normalMap=texture(normalPixels,normalSize);
+  normalMap.wrapS=normalMap.wrapT=THREE.RepeatWrapping;
+  normalMap.channel=1;
+  const surface=new THREE.MeshStandardMaterial({map,roughnessMap,normalMap,roughness:1});
+  surface.normalScale.set(.57,.57);
+  const terrain=new THREE.Mesh(geometry,surface);
+  terrain.receiveShadow=terrain.castShadow=true;
+  site.add(terrain);
+
+  // The cut uses the same vertices as the terrain edge, including on lower-detail devices.
+  const cut=new THREE.Shape();
+  for (let z=-55;z<=85;z+=step) {
+    if (z===-55) cut.moveTo(z,height(76,z));
+    else cut.lineTo(z,height(76,z));
+  }
+  cut.lineTo(85,-12.5);
+  cut.lineTo(-55,-12.5);
+  cut.closePath();
+  const sectionMaterial=new THREE.MeshStandardMaterial({color:'#79503d',roughness:.96,side:THREE.DoubleSide});
+  const face=new THREE.Mesh(new THREE.ShapeGeometry(cut),sectionMaterial);
+  face.rotation.y=-Math.PI/2;
+  face.position.x=76;
+  face.receiveShadow=true;
+  site.add(face);
+  const tickGeometry=new THREE.BoxGeometry(.12,.32,2);
+  const ticks=['#f0d59c','#352b22'].map(color=>new THREE.MeshBasicMaterial({color}));
+  for (let i=0;i<5;i++) {
+    const tick=new THREE.Mesh(tickGeometry,ticks[i%2]);
+    tick.position.set(76.12,-10.9,-12+i*2);
+    site.add(tick);
+  }
+  const reference=new THREE.Mesh(new THREE.BoxGeometry(.11,1.7,.11),
+    new THREE.MeshStandardMaterial({color:'#cfbb93',roughness:.95}));
+  reference.position.set(5.2,height(5.2,-23)+.80,-23);
+  reference.castShadow=true;
+  site.add(reference);
+
+  let seed=9723;
+  const random=()=>{
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    return seed/4294967296;
+  };
+  const canopyMaterial=new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.91,side:THREE.DoubleSide});
+  const barkMaterial=new THREE.MeshStandardMaterial({color:'#6f5844',roughness:1});
+  const stamp=new THREE.Object3D();
+  function instances(points,geometry,material,shadows) {
+    const mesh=new THREE.InstancedMesh(geometry,material,points.length);
+    for (const [i,plant] of points.entries()) {
+      const [x,z,scale,angle,tint]=plant;
+      stamp.position.set(x,height(x,z)-.15,z);
+      stamp.rotation.set(0,angle,0);
+      stamp.scale.setScalar(scale);
+      stamp.updateMatrix();
+      mesh.setMatrixAt(i,stamp.matrix);
+      if (tint) mesh.setColorAt(i,new THREE.Color(tint));
+    }
+    mesh.receiveShadow=true;
+    mesh.castShadow=shadows;
+    site.add(mesh);
+  }
+  function leafGeometry(kind) {
+    const vertices=[];
+    const leaf=(x,y,z,w,l,angle,pitch)=>{
+      const dx=Math.cos(angle), dz=Math.sin(angle), vx=-dz*w, vz=dx*w;
+      const ex=x+dx*l, ey=y+pitch*l, ez=z+dz*l;
+      const mx=(x+ex)/2, my=(y+ey)/2+.115*l, mz=(z+ez)/2;
+      vertices.push(x,y,z,mx+vx,my,mz+vz,mx,my+.093*l,mz,
+        x,y,z,mx,my+.093*l,mz,mx-vx,my,mz-vz,
+        mx+vx,my,mz+vz,ex,ey,ez,mx,my+.093*l,mz,
+        mx,my+.093*l,mz,ex,ey,ez,mx-vx,my,mz-vz);
+    };
+    if (kind==='palm') {
+      for (let fan=0;fan<(lowDetail ? 7 : 10);fan++) {
+        const angle=fan*2.399, length=2+random()*1.55;
+        const dx=Math.cos(angle), dz=Math.sin(angle);
+        for (let i=0;i<9;i++) {
+          const t=(i+.5)/9;
+          const x=dx*t*length, z=dz*t*length, y=5.7+1.15*t-1.38*t*t;
+          for (const side of [-1,1]) leaf(x,y,z,.13,(1-t)*.74+.23,angle+side*.87,-.38*t);
+        }
+      }
+    } else {
+      const tree=kind==='tree';
+      if (!tree) for (let i=0;i<8;i++) {
+        const angle=i*2.399;
+        leaf(.11*Math.cos(angle),.11,.11*Math.sin(angle),.13,.46+random()*.26,angle,.47);
+      }
+      const n=tree ? (lowDetail ? 115 : 280) : (lowDetail ? 28 : 52);
+      for (let i=0;i<n;i++) {
+        const angle=random()*Math.PI*2, radius=Math.sqrt(random());
+        const crown=tree ? 2.7 : .8;
+        const x=Math.cos(angle)*radius*crown, z=Math.sin(angle)*radius*crown;
+        const y=tree ? 4.8+(1-radius)*1.3+random()*1.5 : .26+(1-radius)*.55+random()*.41;
+        leaf(x,y,z,tree ? .24+random()*.22 : .1+random()*.11,
+          tree ? .48+random()*.68 : .24+random()*.35,random()*Math.PI*2,(random()-.5)*.76);
+      }
+    }
+    const geometry=new THREE.BufferGeometry();
+    geometry.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+    geometry.computeVertexNormals();
+    return geometry;
+  }
+  function woodGeometry(palm) {
+    const positions=[], sides=lowDetail ? 5 : 7;
+    function limb(start,end,base,tip) {
+      const [x,y,z]=start, [ex,ey,ez]=end;
+      const dx=ex-x, dy=ey-y, dz=ez-z;
+      const horizontal=Math.hypot(dx,dy), length=Math.hypot(dx,dy,dz);
+      const u=[dy/horizontal,-dx/horizontal,0];
+      const v=[dz*u[1]/length,-dz*u[0]/length,(dx*u[1]-dy*u[0])/length];
+      function ring(point,r,j) {
+        const a=j*Math.PI*2/sides;
+        return point.map((value,i)=>value+r*(u[i]*Math.cos(a)+v[i]*Math.sin(a)));
+      }
+      for (let j=0;j<sides;j++) positions.push(...ring(start,base,j),...ring(start,base,j+1),...ring(end,tip,j),
+        ...ring(start,base,j+1),...ring(end,tip,j+1),...ring(end,tip,j));
+    }
+    const joints=palm ? [[0,0,0],[.07,1.8,0],[.25,3.8,.12],[.55,5.9,.24]] :
+      [[0,0,0],[-.05,1.58,0],[.16,3.15,-.18],[.25,4.96,-.25],[.05,6.05,-.1]];
+    const radii=palm ? [.27,.19,.15,.12] : [.43,.31,.24,.13,.045];
+    for(let i=1;i<joints.length;i++) limb(joints[i-1],joints[i],radii[i-1],radii[i]);
+    if (!palm) for (let j=0;j<5;j++) {
+      const a=j*2.399, joint=joints[j%2+2];
+      const elbow=[Math.cos(a)*.96,4.58+j*.12,Math.sin(a)*.96];
+      limb(joint,elbow,.11,.07);
+      limb(elbow,[Math.cos(a)*2.03,5.3+j*.17,Math.sin(a)*2.03],.07,.026);
+    }
+    const geometry=new THREE.BufferGeometry();
+    geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+    geometry.computeVertexNormals();
+    return geometry;
+  }
+  const trees=[], palms=[], shrubs=[];
+  const tones=['#3d512f','#536940','#66774a','#435f3a','#59663b'];
+  const count=lowDetail ? 135 : 250;
+  for (let i=0;i<count;i++) {
+    const x=(random()-.5)*139, z=-51+random()*130;
+    if (crossing(x,z)<7 || (z>-19 && z<35) || (x>63 && Math.abs(z)<39)) continue;
+    const density=noise(x*.092+32,z*.085);
+    if (density<.27) continue;
+    const isPalm=random()<.24;
+    (isPalm?palms:trees).push([x,z,.58+random()*.96,random()*Math.PI*2,tones[i%tones.length]]);
+  }
+  for (let i=0;i<(lowDetail ? 220 : 495);i++) {
+    const x=(random()-.5)*146, z=-53+random()*135;
+    const steep=Math.abs(height(x,z+.55)-height(x,z-.55));
+    if (crossing(x,z)<3.7 || steep>1.15 || noise(x*.21+17,z*.23)<.39) continue;
+    shrubs.push([x,z,.44+random()*.8,random()*Math.PI*2,tones[i%tones.length]]);
+  }
+  for (const [plants,kind] of [[trees,'tree'],[palms,'palm']]) {
+    instances(plants.map(([x,z,scale,angle])=>[x,z,scale,angle]),woodGeometry(kind==='palm'),barkMaterial,true);
+    instances(plants,leafGeometry(kind),canopyMaterial,!lowDetail);
+  }
+  instances(shrubs,leafGeometry('shrub'),canopyMaterial,false);
+  return site;
+}
+
+async function openArtifactViewer(model) {
+  const dialog = make('dialog','','artifact-viewer');
+  const heading = make('h2',model.title);
+  heading.id = 'artifact-viewer-title';
+  dialog.setAttribute('aria-labelledby',heading.id);
+  const close = make('button','Close');
+  close.addEventListener('click',()=>dialog.close());
+  const selector = make('select','');
+  const benin = model.reconstruction === 'benin';
+  const terrainConfig = benin ? model.contemporaryTerrain || entries.find(entry=>entry.id==='benin-city-earthworks')?.artifactMedia?.model?.contemporaryTerrain : null;
+  const nativeViewer = Boolean(model.mesh || model.glb || model.reconstruction);
+  if (benin) dialog.classList.add('field-viewer');
+  selector.setAttribute('aria-label','Reconstruction view');
+  const area = benin ? make('select','') : null;
+  const areas = {
+    network:{label:'Regional network',views:['regional','regionalSatellite']},
+    earthworks:{label:'Inner Iya earthworks',views:['section','overhead','entrance','ground']},
+    street:{label:'City street',views:['street','streetOverview','residence','precinct']},
+    palace:{label:'Royal palace',views:['court','gallery','plaque','successiveCourts']}
+  };
+  let shownArea;
+  function syncViewOptions(mode) {
+    if (area) {
+      const selected=Object.keys(areas).find(key=>areas[key].views.includes(mode));
+      if (selected!==shownArea) {
+        selector.replaceChildren(...areas[selected].views.map(id=>new Option(beninCameraViews[id].label.split(' \u00b7 ').at(-1),id)));
+        shownArea=selected;
+      }
+      area.value=selected;
+    }
+    selector.hidden=Boolean(area && areas.network.views.includes(mode));
+    selector.value=mode;
+  }
+  const initialMode = benin ? (/^regional/.test(model.initialView || '') ? 'regional' : model.initialView || 'regional') : model.reconstruction === 'giza' ? 'aerial' : 'present';
+  if (area) {
+    area.setAttribute('aria-label','Benin area');
+    area.disabled=true;
+    for (const [key,group] of Object.entries(areas)) area.add(new Option(group.label,key));
+    syncViewOptions(initialMode);
+  } else for (const [label,value] of [['Old Kingdom aerial view','aerial'],['Old Kingdom waterfront','waterfront'],
+    ['Pyramids and temples overview','reconstruction'],['Present-day site model','present']]) {
+    selector.add(new Option(label,value));
+  }
+  selector.disabled = true;
+  const satelliteContext=benin ? make('button','Satellite context') : null;
+  const reset = make('button','Reset view');
+  reset.disabled = true;
+  const status = make('p','Loading 3D model…','muted');
+  status.setAttribute('role','status');
+  const stage = make('div','');
+  const comparisonStage=make('div','','iya-comparison-stage');
+  comparisonStage.append(stage);
+  const surveySide=make('aside','','iya-survey-side');
+  surveySide.hidden=true;
+  if(benin)comparisonStage.append(surveySide);
+  let comparisonOutline;
+  const source = make('a',model.label);
+  source.href = model.url;
+  source.target = '_blank';
+  source.rel = 'noopener';
+  const description = make('p',model.description,'muted');
+  const reconstructionLink = make('a','Historical reference for the reconstruction');
+  if (model.reconstructionSource) reconstructionLink.href = model.reconstructionSource;
+  const header = make('header','','artifact-viewer-header');
+  close.autofocus = true;
+  header.append(heading,close);
+  const toolbar = make('div','','artifact-viewer-toolbar');
+  if (area) toolbar.append(area);
+  if (model.reconstruction) toolbar.append(selector);
+  if (nativeViewer) toolbar.append(reset);
+  if(satelliteContext)toolbar.append(satelliteContext);
+  const annotationButtons = new Map();
+  const annotationNote = make('p','','muted');
+  annotationNote.setAttribute('aria-live','polite');
+  const annotationBar = make('div','','field-viewer-details');
+  const surveyPanel = make('section','','field-viewer-evidence');
+  surveyPanel.hidden = true;
+  const regionalLegend = make('div','','field-viewer-evidence');
+  regionalLegend.hidden = true;
+  const regionalToggles = new Map();
+  const regionalScale = make('p','','muted');
+  const geographicScaleBar=make('span','','iya-geographic-scale');
+  geographicScaleBar.hidden=true;
+  if(benin)stage.append(geographicScaleBar);
+  const regionalProvenance = make('p','','muted');
+  const traceNote = make('p','','muted');
+  let reliefInset, reliefButton;
+  if (benin) {
+    reliefInset=make('details','','field-viewer-evidence');
+    reliefInset.hidden=true;
+    const sketch=svg('svg',{viewBox:'0 0 300 132',role:'img','aria-label':'Earthen bank above ground level beside an excavated ditch, with a person for scale'});
+    const points=beninRepresentativeProfile.map(([distance,elevation])=>[115+distance*3,64-elevation*3.65]);
+    const edge=points.map((point,i)=>(i?'L':'M')+point.join(' ')).join(' ');
+    sketch.style.cssText='display:block;width:100%;height:auto';
+    sketch.append(svg('path',{d:edge+' L262 115 L25 115 Z',fill:'#715040'}),
+      svg('path',{d:'M18 64 H280',stroke:'#e4d4ba','stroke-dasharray':'4 4',opacity:.68}),
+      svg('path',{d:edge,fill:'none',stroke:'#d7ac76','stroke-width':2}),
+      svg('circle',{cx:45,cy:57.5,r:1.4,fill:'#f6ddaf'}),
+      svg('path',{d:'M45 59 v3 m-2 2 2-2 2 2 m-4-3 2-1 2 1',stroke:'#f6ddaf','stroke-width':1.1,fill:'none'}));
+    for(const [label,tx,ty,lx,ly] of [['Original ground',59,42,65,64],['Ditch floor',96,121,97,97],['Bank crest',195,17,175,38]]){
+      sketch.append(svg('path',{d:'M'+tx+' '+(ty+(ty>ly?-10:3))+' L'+lx+' '+ly,stroke:'#d8c7ac','stroke-width':.8}));
+      const text=svg('text',{x:tx,y:ty,'text-anchor':'middle',fill:'#f1e0c3','font-size':10});
+      text.textContent=label;
+      sketch.append(text);
+    }
+    reliefButton=make('button','Explore in 3D');
+    reliefInset.append(make('summary','Representative Iya cross-section \u2014 illustrative, not a surveyed profile.'),sketch,traceNote,
+      make('p','Explore a representative reconstruction of the Inner Iya. The selected trace identifies the regional feature.','muted'),reliefButton);
+  }
+  traceNote.setAttribute('aria-live','polite');
+  if (benin) {
+    const fullscreen = make('button','Full screen');
+    fullscreen.setAttribute('aria-pressed','false');
+    fullscreen.addEventListener('click',()=>{
+      const expanded = dialog.classList.toggle('viewer-expanded');
+      fullscreen.textContent = expanded ? 'Exit full screen' : 'Full screen';
+      fullscreen.setAttribute('aria-pressed',expanded);
+    });
+    toolbar.append(fullscreen);
+    annotationBar.setAttribute('role','group');
+    annotationBar.setAttribute('aria-label','Earthwork annotations');
+    for (const [key,style] of Object.entries(beninRegionalLayers)) {
+      const row = make('label','');
+      row.style.cssText = 'display:inline-flex;align-items:center;gap:.4rem;min-height:44px;margin-right:.8rem';
+      const toggle = make('input','');
+      toggle.type = 'checkbox';
+      toggle.checked = true;
+      regionalToggles.set(key,{toggle,row});
+      const sample = make('span','');
+      sample.setAttribute('aria-hidden','true');
+      sample.style.cssText = 'width:1.1rem;border-top:3px '+(style.dash?'dashed ':'solid ')+style.color;
+      row.append(toggle,sample,style.label);
+      regionalLegend.append(row);
+    }
+    regionalLegend.append(regionalScale,regionalProvenance);
+    for (const [id,item] of Object.entries(beninAnnotations)) {
+      const button = make('button',item.label);
+      button.disabled = true;
+      button.setAttribute('aria-pressed','false');
+      annotationButtons.set(id,button);
+      annotationBar.append(button);
+    }
+  }
+  dialog.append(header);
+  if (toolbar.childElementCount) dialog.append(toolbar);
+  if (nativeViewer) dialog.append(status);
+  dialog.append(comparisonStage);
+  if (benin) {
+    const evidence = make('details','','field-viewer-evidence');
+    evidence.append(make('summary','Evidence and scale'),
+      make('p','Documented evidence: the ditch and earthen bank, recorded entrances, and published measurements.'),
+      make('p','Reasoned reconstruction: terrain profile and an earth crossing at the entrance.'),
+      make('p','Illustrative detail: vegetation, erosion and the appearance of the settlement side.'),
+      make('p','The striped scale bar on the cross-section spans 10 m, with 2 m intervals. The representative profile rises about 16 m from ditch floor to crest. Individual surveyed sections differ. The 1.7 m post by the approach is a scale reference.'));
+    if(model.cityImagery){
+      const link=make('a','Modern satellite reference from NASA');
+      link.href=model.cityImagery.source;
+      link.target='_blank';
+      link.rel='noopener';
+      evidence.append(link);
+    }
+    dialog.append(annotationBar,annotationNote,regionalLegend,evidence);
+  }
+  dialog.append(description);
+  if (model.surveyViewer) {
+    const survey = model.surveyViewer;
+    const button = make('button','Compare with the survey');
+    const returnButton = make('button','Back to the reconstruction');
+    const credit = make('p',survey.credit,'muted');
+    const sourceLink = make('a','Open the interactive StoryMap in a new tab');
+    sourceLink.href = survey.url;
+    sourceLink.target = '_blank';
+    sourceLink.rel = 'noopener';
+    surveyPanel.id = 'artifact-survey-comparison';
+    button.setAttribute('aria-controls',surveyPanel.id);
+    button.setAttribute('aria-expanded','false');
+    surveyPanel.append(make('h3','Published survey figures'),credit,sourceLink);
+    const figures = make('div','','artifact-survey-figures');
+    for (const item of survey.images) {
+      const figure = make('figure','');
+      const img = make('img','');
+      img.src = item.url;
+      img.alt = item.caption;
+      img.loading = 'lazy';
+      img.addEventListener('error',()=>img.remove(),{once:true});
+      const caption = make('figcaption',item.caption+' · Schepers and colleagues, with material from Connah. ');
+      const attribution = make('a','Source and CC BY 4.0 license');
+      attribution.href = item.source;
+      caption.append(attribution);
+      figure.append(img,caption);
+      figures.append(figure);
+    }
+    surveyPanel.append(figures,returnButton);
+    function toggleSurvey() {
+      const opening = surveyPanel.hidden;
+      surveyPanel.hidden = !opening;
+      button.setAttribute('aria-expanded',opening);
+      button.textContent = opening ? 'Hide survey comparison' : 'Compare with the survey';
+      if (opening) {
+        returnButton.focus({preventScroll:true});
+        surveyPanel.scrollIntoView({block:'nearest'});
+      } else button.focus();
+    }
+    button.addEventListener('click',toggleSurvey);
+    returnButton.addEventListener('click',toggleSurvey);
+    toolbar.append(button);
+    dialog.append(surveyPanel);
+  }
+  if (model.reconstructionSource) dialog.append(reconstructionLink,' · ');
+  if (model.waterfrontSource) {
+    const link = make('a','Giza waterfront evidence');
+    link.href = model.waterfrontSource;
+    dialog.append(link,' · ');
+  }
+  dialog.append(source);
+  if (model.regionalMap) {
+    const map = make('a','Explore the regional Iya maps and survey models');
+    map.href = model.regionalMap;
+    map.target = '_blank';
+    map.rel = 'noopener';
+    const row = make('p','');
+    row.append(map);
+    dialog.append(row);
+  }
+  if (benin) {
+    const sources = make('p','');
+    const palaceSource = make('a','Palace galleries and court art');
+    palaceSource.href = 'https://www.metmuseum.org/met-publications/royal-art-of-benin-the-perls-collection';
+    const citySource = make('a','Dapper’s 1668 account');
+    citySource.href = 'https://www.atlasofmutualheritage.nl/page/7215/view-of-the-city-of-benin';
+    sources.append(palaceSource,' · ',citySource);
+    dialog.append(sources);
+  }
+  document.body.append(dialog);
+  dialog.showModal();
+
+  if (model.sketchfabId) {
+    const frame = make('iframe','','artifact-embed');
+    frame.title = model.title+' interactive 3D model';
+    frame.allowFullscreen = true;
+    frame.src = 'https://sketchfab.com/models/'+model.sketchfabId+'/embed';
+    stage.classList.add('artifact-stage');
+    stage.append(frame);
+    dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+    return;
+  }
+
+  const listeners = new AbortController();
+  let renderer, present, reconstruction, regionalScene, cityStudy, controls, observer, frameId, shadow;
+  const regionalScenes=new Map();
+  let geographicTerrain, geographicAttempt;
+  const disposeModel = object=>{
+    const geometries = new Set(), materials = new Set(), textures = new Set(), images = new Set();
+    object?.traverse(part=>{
+      if (!part.material) return;
+      if (part.geometry && !part.isSprite) geometries.add(part.geometry);
+      for (const material of Array.isArray(part.material) ? part.material : [part.material]) materials.add(material);
+      if (part.isInstancedMesh) part.dispose();
+    });
+    for (const geometry of geometries) geometry.dispose();
+    for (const material of materials) {
+      for (const value of Object.values(material)) if (value?.isTexture) textures.add(value);
+      material.dispose();
+    }
+    for (const texture of textures) {
+      if (texture.image?.close) images.add(texture.image);
+      texture.dispose();
+    }
+    for (const image of images) image.close();
+  };
+  let cancelFocus;
+  dialog.addEventListener('close',()=>{
+    listeners.abort();
+    cancelFocus?.();
+    observer?.disconnect();
+    controls?.dispose();
+    if (frameId) cancelAnimationFrame(frameId);
+    shadow?.dispose();
+    disposeModel(present);
+    disposeModel(reconstruction);
+    for (const scene of regionalScenes.values()) disposeModel(scene.root);
+    disposeModel(geographicTerrain?.root);
+    disposeModel(cityStudy);
+    renderer?.dispose();
+    renderer?.forceContextLoss();
+    dialog.remove();
+  },{once:true});
+  try {
+    const cdn = 'https://cdn.jsdelivr.net/npm/three@0.179.1/';
+    const [THREE,{STLLoader},{OrbitControls}] = await Promise.all([
+      import(cdn+'+esm'),
+      model.mesh ? import(cdn+'examples/jsm/loaders/STLLoader.js/+esm') : {},
+      import(cdn+'examples/jsm/controls/OrbitControls.js/+esm')
+    ]);
+    if (listeners.signal.aborted) return;
+    let radius = 570;
+    let displayed, waterfront, displayedMode;
+    const scene = new THREE.Scene();
+    const perspective = new THREE.PerspectiveCamera(42,1,2,10000);
+    const camera = perspective;
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const lowDetail = matchMedia('(pointer:coarse), (max-width: 700px)').matches;
+    const light = new THREE.DirectionalLight('#fff4e0',benin ? 1.85 : 2.3);
+    light.position.set(...(benin ? [-65,92,-38] : [500,620,-520]));
+    light.castShadow = true;
+    shadow = light.shadow;
+    const shadowExtent = benin ? 112 : 700;
+    Object.assign(shadow.camera,{left:-shadowExtent,right:shadowExtent,top:shadowExtent,bottom:-shadowExtent,near:1,far:benin ? 285 : 2000});
+    const shadowSize = lowDetail ? 1024 : 2048;
+    shadow.mapSize.set(shadowSize,shadowSize);
+    shadow.normalBias = benin ? .15 : .65;
+    const hemisphere = new THREE.HemisphereLight(benin ? '#d9eaf3' : '#fff4de',benin ? '#6c503d' : '#8c7362',benin ? 1.35 : 1.6);
+    scene.add(light,hemisphere);
+    renderer = new THREE.WebGLRenderer({antialias:!lowDetail});
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1,lowDetail ? 1.25 : 2));
+    renderer.domElement.tabIndex = 0;
+    renderer.domElement.setAttribute('aria-label',model.title+' interactive view');
+    stage.classList.add('artifact-stage');
+    stage.append(renderer.domElement);
+    controls = new OrbitControls(camera,renderer.domElement);
+    controls.maxPolarAngle = Math.PI*.49;
+    const draw = ()=>{
+      const modern=regionalScene?.modern && displayed===regionalScene.root;
+      if (modern) {
+        fitGeographicOrbit();
+        geographicTerrain.update(camera,stage.clientHeight);
+      }
+      if(benin){
+        const height=stage.clientHeight;
+        const distance=camera.position.y-controls.target.y;
+        const overhead=modern && height>0 && distance>0 && Math.hypot(camera.position.x-controls.target.x,camera.position.z-controls.target.z)<distance*.05;
+        geographicScaleBar.hidden=!overhead;
+        if(overhead){
+          const mpp=2*distance*Math.tan(camera.fov*Math.PI/360)*geographicTerrain.metresPerUnit/height;
+          const step=10**Math.floor(Math.log10(110*mpp));
+          const metres=[.5,1,2,5,10].map(value=>value*step).filter(value=>value<=110*mpp).at(-1);
+          geographicScaleBar.style.width=(metres/mpp)+'px';
+          geographicScaleBar.textContent='\u2248 '+(metres>=1000?metres/1000+' km':metres+' m');
+        }
+      }
+      renderer.render(scene,camera);
+    };
+    controls.enableDamping = benin;
+    function queueDraw() {
+      if (frameId || listeners.signal.aborted) return;
+      frameId = requestAnimationFrame(()=>{
+        frameId = undefined;
+        if (controls.enableDamping) controls.update();
+        draw();
+      });
+    }
+    controls.addEventListener('change',queueDraw);
+    let focusFrame;
+    cancelFocus=()=>{if(focusFrame)cancelAnimationFrame(focusFrame);focusFrame=undefined;};
+    controls.addEventListener('start',cancelFocus);
+    renderer.domElement.addEventListener('webglcontextlost',event=>{
+      if (listeners.signal.aborted) return;
+      event.preventDefault();
+      status.textContent = '3D rendering was interrupted. Close and reopen the viewer to retry.';
+    });
+    function moveTo(view) {
+      camera.position.set(...view.position);
+      controls.target.set(...view.target);
+      controls.update();
+      queueDraw();
+    }
+    for (const [id,button] of annotationButtons) {
+      button.addEventListener('click',()=>{
+        for (const [key,item] of annotationButtons) item.setAttribute('aria-pressed',key===id);
+        const annotation = beninAnnotations[id];
+        annotationNote.textContent = annotation.note;
+        moveTo(annotation);
+      });
+    }
+    reset.disabled = false;
+    reset.addEventListener('click',()=>{cancelFocus();controls.reset();});
+    renderer.domElement.addEventListener('keydown',event=>{
+      const rotation = {ArrowLeft:-.12,ArrowRight:.12}[event.key];
+      const zoom = {'+':.85,'=':.85,'-':1.18}[event.key];
+      if (!rotation && !zoom) return;
+      event.preventDefault();
+      cancelFocus();
+      const offset = camera.position.clone().sub(controls.target);
+      if (rotation) offset.applyAxisAngle(camera.up,rotation);
+      if (zoom && camera.isOrthographicCamera) {
+        camera.zoom = THREE.MathUtils.clamp(camera.zoom/zoom,controls.minZoom,controls.maxZoom);
+        camera.updateProjectionMatrix();
+      } else if (zoom) offset.setLength(THREE.MathUtils.clamp(offset.length()*zoom,controls.minDistance,controls.maxDistance));
+      camera.position.copy(controls.target).add(offset);
+      controls.update();
+    });
+    observer = new ResizeObserver(()=>{
+      const width = Math.max(1,stage.clientWidth), height = Math.max(1,stage.clientHeight);
+      renderer.setSize(width,height);
+      perspective.aspect = width/height;
+      perspective.updateProjectionMatrix();
+      draw();
+    });
+    observer.observe(stage);
+    const instructions = 'Drag to orbit, right-drag or use two fingers to pan, and scroll or pinch to zoom. Focus the canvas to use ←, →, + and −.';
+    let assetNotice = '';
+    let regionalData, lineToolsPromise;
+    function loadSurveyLineTools(){
+      lineToolsPromise ??= Promise.all(['LineSegments2','LineSegmentsGeometry','LineMaterial'].map(name=>
+        import(cdn+'examples/jsm/lines/'+name+'.js/+esm').then(module=>[name,module[name]])))
+        .then(Object.fromEntries).catch(()=>null);
+      return lineToolsPromise;
+    }
+    async function loadRegionalScene(tier) {
+      let data=regionalData;
+      if (!data && model.regionalGeoJson) try {
+        const {url,crs}=model.regionalGeoJson;
+        const response=await fetch(url,{signal:listeners.signal});
+        if (!response.ok) throw new Error('Regional data download failed');
+        regionalData=data=prepareBeninRegionalData(await response.json(),crs);
+      } catch {
+        assetNotice='Georeferenced data unavailable. Showing the provisional traces. ';
+      }
+      const config=model.regionalTerrain;
+      const tiles=config ? await loadBeninTerrainTiles(THREE,data,config[tier],config.datumMetres,listeners.signal) : [];
+      if(listeners.signal.aborted){for(const tile of tiles)tile.map.dispose();return;}
+      if(config?.[tier]?.length && !tiles.length)assetNotice='Registered terrain unavailable. Showing the schematic surface. ';
+      const tools=await loadSurveyLineTools();
+      if(listeners.signal.aborted){for(const tile of tiles)tile.map.dispose();return;}
+      return buildBeninRegionalScene(THREE,data,tiles,!lowDetail,tools);
+    }
+    function fitGeographicOrbit() {
+      const target=controls.target;
+      const {left,right,top,bottom}=geographicTerrain.bounds;
+      const dx=camera.position.x-target.x, dy=camera.position.y-target.y, dz=camera.position.z-target.z;
+      const distance=Math.hypot(dx,dy,dz);
+      if(!distance || dy<=0)return;
+      const vertical=Math.tan(camera.fov*Math.PI/360);
+      const horizontal=vertical*camera.aspect;
+      const cosTilt=dy/distance, sinTilt=Math.hypot(dx,dz)/distance;
+      // Bound the farthest corner ray at ground level, independent of orbit heading.
+      const depth=cosTilt-vertical*sinTilt;
+      const footprint=Math.hypot(horizontal*cosTilt,vertical)/depth;
+      const edge=Math.min(target.x-left,right-target.x,target.z-top,bottom-target.z);
+      const limit=Math.max(controls.minDistance,.92*edge/footprint);
+      controls.maxDistance=limit;
+      if(distance>limit){
+        const scale=limit/distance;
+        camera.position.set(target.x+dx*scale,target.y+dy*scale,target.z+dz*scale);
+      }
+    }
+    function frameRegional() {
+      const bounds=regionalScene.modern ? geographicTerrain.bounds : regionalScene.bounds;
+      const [x,z]=regionalScene.modern ? regionalScene.focus : [(bounds.left+bounds.right)/2,(bounds.top+bounds.bottom)/2];
+      const aspect=Math.max(.3,(stage.clientWidth || 800)/(stage.clientHeight || 540));
+      const halfWidth=(bounds.right-bounds.left)/2, halfDepth=(bounds.bottom-bounds.top)/2;
+      const tangent=Math.tan(perspective.fov*Math.PI/360);
+      const fit=Math.max(halfDepth,halfWidth/aspect)/tangent;
+      const distance=regionalScene.modern
+        ? .97*Math.min(z-bounds.top,bounds.bottom-z,(x-bounds.left)/aspect,(bounds.right-x)/aspect)/tangent
+        : fit*1.12;
+      controls.minPolarAngle=0;
+      controls.maxPolarAngle=Math.PI*(regionalScene.modern?.29:.36);
+      controls.cursor?.set(x,0,z);
+      controls.maxTargetRadius=regionalScene.modern
+        ? Math.min(x-bounds.left,bounds.right-x,z-bounds.top,bounds.bottom-z)*.55
+        : Math.hypot(halfWidth,halfDepth);
+      controls.maxDistance=Math.max(distance,fit*1.12);
+      moveTo({position:[x,distance,z+.01],target:[x,0,z]});
+    }
+    async function loadBeninReconstruction() {
+      if (model.glb) {
+        try {
+          // A replacement asset must use metres, Y-up, and the Benin scene coordinates for views and annotations.
+          const {GLTFLoader} = await import(cdn+'examples/jsm/loaders/GLTFLoader.js/+esm');
+          const response = await fetch(model.glb,{signal:listeners.signal});
+          if (!response.ok) throw new Error('Model download failed');
+          const bytes = await response.arrayBuffer();
+          if (listeners.signal.aborted) return;
+          const asset = await new GLTFLoader().parseAsync(bytes,new URL('.',new URL(model.glb,location.href)).href);
+          if (listeners.signal.aborted) { disposeModel(asset.scene); return; }
+          return asset.scene;
+        } catch {
+          if (listeners.signal.aborted) return;
+          assetNotice = 'The detailed asset could not load. Showing the illustrative terrain. ';
+        }
+      }
+      return buildBeninEarthworks(THREE,lowDetail);
+    }
+    async function showModel(mode) {
+      cancelFocus();
+      const regional = benin && mode.startsWith('regional');
+      const city = beninCityViews[mode];
+      const aerial = mode === 'aerial';
+      const harbor = aerial || mode === 'waterfront';
+      const ancient = mode !== 'present';
+      selector.disabled = true;
+      if (area) area.disabled = true;
+      status.textContent = 'Loading 3D model…';
+      try {
+        if (mode==='regionalSatellite' && terrainConfig && !model.regionalGeoJson) {
+          geographicAttempt ??= openBeninTerrainPrototype(THREE,terrainConfig,lowDetail,listeners.signal,queueDraw)
+            .catch(()=>null);
+          geographicTerrain ??= await geographicAttempt;
+          if (listeners.signal.aborted) return;
+          if (!geographicTerrain) assetNotice='Modern imagery or elevation could not load. Showing the survey diagram. ';
+        }
+        if (mode==='regionalSatellite' && geographicTerrain) {
+          regionalScene={root:geographicTerrain.root,layers:{},targets:[],focus:[0,0],tiles:[],modern:true};
+        } else if (regional) {
+          const tier='regional';
+          if (!regionalScenes.has(tier)) {
+            const loaded=await loadRegionalScene(tier);
+            if(listeners.signal.aborted)return;
+            regionalScenes.set(tier,loaded);
+          }
+          regionalScene=regionalScenes.get(tier);
+          if(mode==='regionalSatellite')mode='regional';
+        } else if (city) {
+          cityStudy ??= buildBeninCityStudy(THREE,lowDetail);
+        } else if (ancient) {
+          if (!reconstruction) {
+            reconstruction = benin ? await loadBeninReconstruction() : buildGizaReconstruction(THREE);
+            if (listeners.signal.aborted) return;
+          }
+          if (harbor && !waterfront) {
+            waterfront = buildGizaWaterfront(THREE);
+            reconstruction.add(waterfront);
+          }
+        }
+        else if (!present) {
+          const response = await fetch(model.mesh,{signal:listeners.signal});
+          if (!response.ok) throw new Error('Model download failed');
+          const bytes = await response.arrayBuffer();
+          if (listeners.signal.aborted) return;
+          const geometry = new STLLoader().parse(bytes);
+          geometry.rotateX(-Math.PI/2).center();
+          geometry.computeBoundingSphere();
+          geometry.computeVertexNormals();
+          present = new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({color:'#cdb393',roughness:.95,side:THREE.DoubleSide}));
+        }
+        const next = regional ? regionalScene.root : city ? cityStudy : ancient ? reconstruction : present;
+        const nextRadius = regional ? 125 : ancient ? (benin ? 92 : 570) : present.geometry.boundingSphere?.radius;
+        if (!(nextRadius > 0)) throw new Error('Empty model');
+        if (displayed) scene.remove(displayed);
+        displayed = next;
+        displayedMode = mode;
+        if (waterfront) waterfront.visible = harbor;
+        scene.add(displayed);
+        radius = nextRadius;
+        syncViewOptions(mode);
+        if(satelliteContext){
+          satelliteContext.hidden=!(regional && terrainConfig && !model.regionalGeoJson);
+          satelliteContext.textContent=regionalScene?.modern?'Return to survey relief':'Satellite context';
+        }
+        const sky = regional ? '#111e20' : benin ? '#adc6c5' : harbor ? '#91bfd7' : ancient ? '#d7c5a8' : '#10242d';
+        scene.background = new THREE.Color(sky);
+        const localIya = benin && !regional && !city;
+        scene.fog = ancient && !regional ? new THREE.FogExp2(sky,localIya ? .0025 : benin ? .0036 : harbor ? .00019 : .00025) : null;
+        if (benin) {
+          light.position.set(...(localIya ? [-67,73,-34] : [-65,92,-38]));
+          light.intensity = localIya ? 2.05 : city ? 2.0 : 1.85;
+          hemisphere.intensity = localIya ? 1.05 : city ? 1.04 : 1.35;
+          shadow.normalBias = localIya ? .075 : city ? .055 : .15;
+          shadow.bias = localIya ? -.00021 : 0;
+          renderer.toneMapping = localIya ? THREE.NeutralToneMapping : THREE.NoToneMapping;
+          renderer.toneMappingExposure = localIya ? 1.08 : 1;
+        }
+        if (regional && regionalScene.modern) {
+          geographicTerrain.setRelief(1);
+          light.position.set(-55,58,-42);
+          light.intensity=1.4;
+          hemisphere.intensity=1.2;
+          renderer.toneMapping=THREE.NeutralToneMapping;
+        }
+        renderer.shadowMap.enabled = ancient && !regional;
+        description.textContent = ancient ? 'Schematic reconstruction after completion of the three main pyramids. Pale limestone casing is shown on all three, with a granite base on Khafre and a larger granite lower section on Menkaure. The layout, stone courses and joints are illustrative. It shows simplified mortuary and valley temples, causeways, subsidiary pyramids and part of the western mastaba cemetery.' : model.description;
+        if (benin) description.textContent = regional ? 'Regional map of the documented courses and reported satellite traces. Gaps show where the displayed evidence is incomplete. Subtle relief is illustrative.' : 'An illustrative earthen ditch, bank and entrance approach. The roughly 16 m profile is a scenario, and the survey records variation between real sections. Vegetation and erosion details are illustrative.';
+        if (harbor) description.textContent = 'Illustrative view from the floodplain toward the pyramids. Sediment and archaeological evidence support a Nile branch and harbor facilities at Giza in the Old Kingdom. The shoreline, vegetation, boats and waterfront buildings are illustrative. The pyramids are shown with smooth pale casing.';
+        perspective.fov = regional ? 43 : aerial ? 39 : harbor ? 32 : 42;
+        camera.near = radius/250;
+        camera.far = radius*30;
+        camera.updateProjectionMatrix();
+        if (!regional) {
+          camera.position.set(radius*(ancient ? 1.95 : 1.55),radius*(ancient ? 1.65 : 1.55),radius*(ancient ? 1.35 : 2.25));
+          controls.target.set(ancient ? 120 : 0,ancient ? 38 : 0,0);
+        }
+        if (aerial) {
+          camera.position.set(1480,575,-15);
+          controls.target.set(410,50,0);
+        } else if (harbor) {
+          camera.position.set(1180,37,-475);
+          controls.target.set(340,64,-355);
+        }
+        controls.enablePan = ancient;
+        controls.enableRotate = true;
+        controls.zoomToCursor = ancient;
+        controls.maxPolarAngle = Math.PI*(harbor || benin ? .515 : .49);
+        controls.cursor?.set(0,0,0);
+        controls.maxTargetRadius = ancient ? radius*1.35 : Infinity;
+        controls.minDistance = city ? .85 : benin ? 2.5 : radius*(ancient ? .06 : .5);
+        controls.maxDistance = radius*(benin ? 3.5 : 8);
+        if (benin) {
+          annotationBar.hidden = Boolean(regional || city);
+          regionalLegend.hidden = !regional;
+          surveySide.hidden = !regional;
+          if(regional){
+            if(regionalScene.modern && !comparisonOutline){
+              const schematic=make('details','','iya-schematic');
+              schematic.open=true;
+              schematic.append(make('summary','Archaeological survey schematic'),
+                make('p','Select a trace to inspect a representative section. The shaded edges illustrate the bank and ditch. The published traces use image coordinates and appear separately from the geographic terrain.','muted'));
+              comparisonOutline=appendBeninIyaOutline(schematic,model.regionalMap,true,selectRegionalFeature);
+              surveySide.append(schematic);
+            }
+            surveySide.append(reliefInset);
+            if(comparisonOutline){
+              surveySide.querySelector('.iya-schematic').hidden=!regionalScene.modern;
+              for(const [key,{toggle}] of regionalToggles)comparisonOutline.setLayer(key,toggle.checked);
+            }
+          }
+          selectedRegionalFeature=null;
+          reliefInset.hidden=!regional;
+          reliefInset.open=regional && !lowDetail;
+          traceNote.textContent='Select a survey trace to see its evidence.';
+          if (regional) {
+            function updateOverlayStyle() {
+              const {layers}=regionalScene;
+              layers.satellite?.userData.compare?.(Boolean(layers.survey?.visible));
+              queueDraw();
+            }
+            for (const [key,{toggle,row}] of regionalToggles) {
+              const layer=regionalScene.layers[key];
+              const companion=regionalScene.modern && (key==='survey'||key==='satellite');
+              row.hidden=!layer&&!companion;
+              if(companion)toggle.onchange=()=>comparisonOutline.setLayer(key,toggle.checked);
+              if (layer) {
+                const sync=()=>{layer.visible=toggle.checked;queueDraw();};
+                toggle.onchange=()=>{
+                  regionalScene.highlight(null);
+                  selectedRegionalFeature=null;
+                  traceNote.textContent='Select a survey trace to see its evidence.';
+                  sync();
+                  updateOverlayStyle();
+                };
+                sync();
+              }
+            }
+            const data=regionalScene.data;
+            regionalScale.textContent=data ? 'Scale bar: '+regionalScene.scaleText : regionalScene.modern ? '' : 'Schematic scale is approximate.';
+            regionalProvenance.textContent=data ? [...new Set(data.features.map(feature=>feature.source))].join(' | ') :
+              'Survey schematic derived from the published Schepers et al. comparison. Solid lines show field-survey traces. Dashed lines show satellite-visible stretches.';
+            updateOverlayStyle();
+            regionalScene.highlight?.(null);
+            if (regionalScene.modern) {
+              regionalProvenance.textContent='Modern imagery: Sentinel-2 cloudless by EOX, modified Copernicus Sentinel data. Elevation: Mapzen / Tilezen Terrain Tiles.';
+              description.textContent='The satellite terrain shows the landscape around Benin City. Select a course in the survey schematic to see how the ditch and bank were built.';
+            }
+            if(!regionalScene.modern && !data)description.textContent='Illustrative relief of the published survey schematic. The enlarged ditch and raised earth help show the network from above. The profiles and shading are illustrative.';
+            frameRegional();
+            if (listeners.signal.aborted) return;
+          } else moveTo(beninCameraViews[mode]);
+          annotationNote.textContent = city?.note || '';
+          if (city) description.textContent = 'Interpretive study of the seventeenth-century city. Late sixteenth- to seventeenth-century architectural study. Read the annotations for the evidence behind the courtyards, galleries and figurative plaques. The plan, dimensions, roof finials, wall patterns and staging are illustrative.';
+          for (const button of annotationButtons.values()) {
+            button.disabled = false;
+            button.setAttribute('aria-pressed','false');
+          }
+        } else controls.update();
+        controls.saveState();
+        status.textContent = (regional ? assetNotice+'Drag to tilt or rotate. Right-drag or use two fingers to pan. Scroll or pinch to zoom.' : instructions);
+        draw();
+      } catch {
+        if (!listeners.signal.aborted) {
+          syncViewOptions(displayedMode || initialMode);
+          status.textContent = 'This model could not load. You can open the original model source below.';
+        }
+      } finally {
+        if (!listeners.signal.aborted) {
+          selector.disabled = false;
+          if (area) area.disabled = false;
+        }
+      }
+    }
+    selector.addEventListener('change',()=>showModel(selector.value));
+    satelliteContext?.addEventListener('click',()=>{
+      if(!selector.disabled)showModel(regionalScene?.modern?'regional':'regionalSatellite');
+    });
+    if (area) area.addEventListener('change',()=>showModel(areas[area.value].views[0]));
+    let selectedRegionalFeature;
+    function centerEnclosure(feature){
+      if(!feature.points?.length || regionalScene.modern)return;
+      cancelFocus();
+      const bounds={minX:Infinity,minZ:Infinity,maxX:-Infinity,maxZ:-Infinity};
+      for(const [x,z] of feature.points){
+        bounds.minX=Math.min(bounds.minX,x);bounds.minZ=Math.min(bounds.minZ,z);
+        bounds.maxX=Math.max(bounds.maxX,x);bounds.maxZ=Math.max(bounds.maxZ,z);
+      }
+      const base=[controls.target.x,controls.target.y,controls.target.z];
+      const offset=[camera.position.x-base[0],camera.position.y-base[1],camera.position.z-base[2]];
+      const next=[(bounds.minX+bounds.maxX)/2,0,(bounds.minZ+bounds.maxZ)/2];
+      const width=Math.hypot(bounds.maxX-bounds.minX,bounds.maxZ-bounds.minZ);
+      const fit=width/Math.tan(camera.fov*Math.PI/360)/Math.min(camera.aspect,1);
+      const zoom=Math.min(controls.maxDistance,Math.max(Math.hypot(...offset),fit))/Math.hypot(...offset);
+      const start=performance.now();
+      const tick=now=>{
+        if(listeners.signal.aborted)return;
+        const phase=reduceMotion.matches?1:Math.min(1,(now-start)/460);
+        const eased=phase*phase*(3-2*phase);
+        const target=base.map((value,i)=>value+(next[i]-value)*eased);
+        const scale=1+(zoom-1)*eased;
+        moveTo({target,position:target.map((value,i)=>value+offset[i]*scale)});
+        focusFrame=phase<1?requestAnimationFrame(tick):undefined;
+      };
+      if(reduceMotion.matches)tick(start);
+      else focusFrame=requestAnimationFrame(tick);
+    }
+    function selectRegionalFeature(feature) {
+      if(!feature || selector.disabled)return;
+      traceNote.textContent=[feature.label || beninRegionalLayers[feature.kind].label,feature.source,feature.notes].filter(Boolean).join(' \u00b7 ');
+      selectedRegionalFeature=feature;
+      regionalScene.highlight?.(feature);
+      centerEnclosure(feature);
+      reliefInset.hidden=false;
+      reliefInset.open=true;
+      surveySide.hidden=false;
+      queueDraw();
+    }
+    if (benin) {
+      reliefButton.addEventListener('click',()=>{if(!selector.disabled)showModel('section');});
+      let startPoint;
+      const canvas=renderer.domElement;
+      canvas.addEventListener('pointerdown',event=>{startPoint=event.isPrimary ? [event.clientX,event.clientY,event.pointerId] : undefined;});
+      canvas.addEventListener('pointercancel',()=>{startPoint=undefined;});
+      function pickTrace(event) {
+        const bounds=canvas.getBoundingClientRect();
+        const point=new THREE.Vector2(2*(event.clientX-bounds.left)/bounds.width-1,1-2*(event.clientY-bounds.top)/bounds.height);
+        const ray=new THREE.Raycaster();
+        ray.setFromCamera(point,camera);
+        const meshes=Object.values(regionalScene.layers).filter(layer=>layer.visible).map(layer=>layer.userData.activePick || layer.userData.pickMesh);
+        const hit=ray.intersectObjects(meshes)[0];
+        return hit?.object.userData.features.find(item=>hit.faceIndex>=item.first && hit.faceIndex<item.last)?.feature;
+      }
+      let preview;
+      canvas.addEventListener('pointermove',event=>{
+        if(displayedMode!=='regional' || regionalScene.modern || selector.disabled || event.buttons || event.pointerType==='touch')return;
+        const feature=pickTrace(event);
+        if(preview===feature)return;
+        preview=feature;
+        regionalScene.highlight(feature || selectedRegionalFeature);
+        canvas.style.cursor=feature?'pointer':'';
+        queueDraw();
+      });
+      canvas.addEventListener('pointerleave',()=>{
+        if(!preview)return;
+        preview=null;
+        canvas.style.cursor='';
+        if(displayedMode==='regional')regionalScene.highlight?.(selectedRegionalFeature);
+        queueDraw();
+      });
+      canvas.addEventListener('pointerup',event=>{
+        const start=startPoint;
+        startPoint=undefined;
+        if (displayedMode!=='regional' || regionalScene.modern || selector.disabled || !start || start[2]!==event.pointerId ||
+          event.button!==0 || Math.hypot(event.clientX-start[0],event.clientY-start[1])>7) return;
+        selectRegionalFeature(pickTrace(event));
+      });
+    }
+    await showModel(initialMode);
+  } catch {
+    if (!listeners.signal.aborted) status.textContent = 'The model could not load here. You can still open its source below.';
+  }
+}
+
+const beninSurveyTraces = [
+    'M72 162 L79 150 96 148 111 158 117 176 109 187 89 190 76 180 Z',
+    'M365 120 L387 103 422 101 438 108 438 125 419 143 396 147 372 138 Z',
+    'M366 153 L396 152 424 163 438 181 429 200 417 216 390 209 373 190 361 171 Z',
+    'M438 158 L453 160 467 174 461 190 472 209 460 229 442 218 430 201',
+    'M457 188 L487 182 502 201 495 221 478 233 461 223',
+    'M403 234 L431 227 458 238 463 255 447 269 429 263 411 267 392 252 Z',
+    'M370 291 L394 277 415 280 431 287 439 303 424 316 403 319 390 329 373 317 Z',
+    'M415 280 L436 274 458 276 486 287 492 306 473 315 446 313 424 316',
+    'M390 329 L399 349 390 365 367 373 360 359 368 344 Z',
+    'M367 373 L385 368 402 376 400 393 392 405 370 409 352 398 Z',
+    'M370 409 L392 405 407 413 398 429 379 432 359 423 Z',
+    'M401 349 L423 333 445 343 455 362 446 384 429 398 405 389 402 376',
+    'M449 345 L473 339 492 350 504 373 494 390 478 404 457 390 447 373 Z',
+    'M429 398 L447 390 457 403 463 424 484 437 481 455 463 461 442 451 432 434 Z',
+    'M463 424 L482 412 501 404 522 405 540 420 531 440 513 455 481 455',
+    'M481 455 L513 455 530 470 516 482 492 486 469 480 454 465',
+    'M513 455 L531 440 555 434 580 446 579 466 560 482 529 481',
+    'M555 434 L580 423 603 428 621 439 632 453 613 467 579 466',
+    'M560 482 L579 466 609 470 633 468 646 486 627 506 600 508 577 521 565 510 Z',
+    'M451 473 L467 480 492 486 499 506 482 517 461 503 443 493 Z',
+    'M482 517 L498 506 521 495 545 503 553 521 532 535 510 529 491 537 Z',
+    'M545 503 L565 510 577 521 570 542 548 552 531 544 532 535',
+    'M570 542 L589 530 615 537 627 554 612 569 588 567 574 559 Z',
+    'M548 580 L569 575 584 589 584 612 567 622 545 617 537 596 Z',
+    'M557 650 L574 655 577 673 560 682 548 672 Z',
+    'M674 582 L697 576 721 584 733 603 720 621 692 620 671 606 Z',
+    'M518 239 L545 235 560 249 558 266 536 271 519 258 Z',
+    'M521 271 L554 267 574 284 569 307 543 315 523 302 Z',
+    'M558 310 L577 301 595 313 606 336 584 351 566 341 553 328 Z'
+  ];
+const beninSatelliteTraces = [
+    'M73 161 L80 150 96 150 111 161 115 177 106 187 90 188 78 180',
+    'M365 120 L386 104 421 101 435 108 M436 124 L419 143 394 146',
+    'M365 153 L395 153 423 164 435 184 427 204 416 216 391 207 373 191',
+    'M466 188 L485 183 501 200 496 218 479 231',
+    'M392 244 L407 234 432 229 451 237 462 251 444 265',
+    'M367 290 L386 281 405 279 421 291 431 306 417 319 392 319',
+    'M378 337 L390 329 402 347 393 365 371 370',
+    'M358 378 L375 370 391 372 404 386 397 404 375 412 360 404',
+    'M361 410 L372 419 365 427 388 430 404 419',
+    'M430 400 L428 420 435 444 453 455 473 453',
+    'M486 416 L508 409 529 409 539 422 M535 435 L518 448',
+    'M547 440 L570 438 586 451 578 469 603 463 628 477 638 491 624 500',
+    'M576 516 L591 510 615 514 629 523 643 518',
+    'M453 471 L439 477 445 492 460 498 M496 507 L483 516 473 515',
+    'M541 581 L566 576 580 588 M551 652 L569 656 572 671 559 678',
+    'M675 580 L687 581 692 589 681 594',
+    'M595 184 L609 180 622 193 622 204 M583 203 L599 199 615 212 608 225 588 224 579 215',
+    'M648 201 L664 195 676 206 670 221 655 224 647 214',
+    'M684 198 L697 193 712 203 707 217 690 220 M728 213 L742 213 745 228 731 231',
+    'M871 203 L883 193 899 201 899 216 883 224 867 217 Z',
+    'M520 236 L537 235 552 243 549 255 530 261 M552 258 L568 248 575 260 570 272',
+    'M522 272 L542 265 559 271 569 287 560 301 548 289 534 292 525 283',
+    'M562 275 L577 264 590 274 585 290 598 304 583 313 572 302',
+    'M594 285 L608 281 621 290 613 307 599 310 M553 313 L566 321 567 339 581 343',
+    'M704 290 L716 280 732 286 736 300 725 312 708 309 M713 316 L724 322 717 335',
+    'M747 373 L760 362 773 371 773 387 759 397 M770 369 L785 359 799 365 810 380 800 393 783 392',
+    'M801 393 L811 403 805 415 792 407 M926 420 L940 415 950 426 942 438 928 435'
+  ];
+
+const beninRegionalStyle = {
+  ground:'#172b28', relief:'#394b3c', casing:'#10211e',
+  survey:'#d5c8a9', satellite:'#b77a51', river:'#83adb3', selected:'#d8ad61',
+  label:'#e2d9bd', city:'#e2c384'
+};
+
+const beninRegionalLayers = {
+  survey:{label:'Earlier field-survey traces',color:beninRegionalStyle.survey},
+  satellite:{label:'Satellite-visible stretches',color:beninRegionalStyle.satellite,dash:true},
+  inner:{label:'Inner City Iya',color:'#fff1a7'},
+  outer:{label:'Outer City Iya',color:'#b8a9ed'},
+  river:{label:'Modern waterways',color:beninRegionalStyle.river}
+};
+
+// Export line features from QGIS in WGS84 or a documented metre grid. Each feature
+// requires properties.layer, source, confidence and chronology (null if undated).
+// A sourced Point with layer "city" may identify the focus for the local study.
+function prepareBeninRegionalData(collection,crs='EPSG:4326') {
+  const geographic=crs==='EPSG:4326';
+  if (collection.type!=='FeatureCollection' || !Array.isArray(collection.features) || !['EPSG:4326','EPSG:32631','EPSG:32632'].includes(crs)) {
+    throw new Error('Unsupported regional coordinate reference system or GeoJSON');
+  }
+  const features=[];
+  for (const feature of collection.features) {
+    const {geometry,properties}=feature;
+    if (!properties?.source || !properties.confidence || !Object.hasOwn(properties,'chronology')) {
+      throw new Error('Regional features require source, confidence and chronology metadata');
+    }
+    const kind=properties.layer;
+    let lines;
+    if (kind==='city' && geometry?.type==='Point') lines=[[geometry.coordinates]];
+    else if (Object.hasOwn(beninRegionalLayers,kind) && geometry?.type==='LineString') lines=[geometry.coordinates];
+    else if (Object.hasOwn(beninRegionalLayers,kind) && geometry?.type==='MultiLineString') lines=geometry.coordinates;
+    else throw new Error('Unsupported regional feature');
+    for (const line of lines) {
+      if (line.length<(kind==='city'?1:2) || line.some(([x,y])=>!Number.isFinite(x)||!Number.isFinite(y)||
+        (geographic && (Math.abs(x)>180 || Math.abs(y)>90)))) throw new Error('Invalid regional coordinates');
+      features.push({kind,points:line,source:properties.source,confidence:properties.confidence,chronology:properties.chronology,
+        label:properties.label,preservation:properties.preservation,notes:properties.notes});
+    }
+  }
+  if (!features.some(feature=>feature.kind!=='city')) throw new Error('No regional linework');
+  const bounds=[[Infinity,Infinity],[-Infinity,-Infinity]];
+  for (const feature of features) for (const [x,y] of feature.points) {
+    bounds[0][0]=Math.min(x,bounds[0][0]);bounds[1][0]=Math.max(x,bounds[1][0]);
+    bounds[0][1]=Math.min(y,bounds[0][1]);bounds[1][1]=Math.max(y,bounds[1][1]);
+  }
+  const [cx,cy]=bounds[0].map((value,i)=>(value+bounds[1][i])/2);
+  const northMetres=geographic ? Math.PI*6371008.8/180 : 1;
+  const eastMetres=geographic ? northMetres*Math.cos(cy*Math.PI/180) : 1;
+  const width=(bounds[1][0]-bounds[0][0])*eastMetres;
+  const depth=(bounds[1][1]-bounds[0][1])*northMetres;
+  const metresPerUnit=Math.max(width/175,depth/118);
+  if (!(metresPerUnit>0)) throw new Error('Empty regional extent');
+  const project=(x,y)=>[(x-cx)*eastMetres/metresPerUnit,(cy-y)*northMetres/metresPerUnit];
+  for (const feature of features) feature.points=feature.points.map(([x,y])=>project(x,y));
+  const step=10**Math.floor(Math.log10(metresPerUnit*48));
+  const scaleMetres=[1,2,5].map(value=>value*step).filter(value=>value/metresPerUnit<=48).at(-1);
+  return {features,metresPerUnit,scaleMetres,project,crs};
+}
+
+function beninTerrainTilePlan(center,lowDetail=false) {
+  const [lon,lat]=center;
+  const latitude=lat*Math.PI/180;
+  const u=(lon+180)/360, v=(1-Math.asinh(Math.tan(latitude))/Math.PI)/2;
+  const metresPerWorld=2*Math.PI*6378137*Math.cos(latitude);
+  const metresPerUnit=420;
+  const tile=(level,x,y)=>{
+    const n=2**level;
+    const id=level+'/'+x+'/'+y;
+    const left=(x/n-u)*metresPerWorld/metresPerUnit, top=(y/n-v)*metresPerWorld/metresPerUnit;
+    const span=metresPerWorld/(n*metresPerUnit);
+    return {id,level,x,y,left,top,span,parent:level>10?(level-1)+'/'+Math.floor(x/2)+'/'+Math.floor(y/2):null};
+  };
+  const z=10, n=2**z;
+  const base=[];
+  for(let y=Math.floor(v*n)-1;y<=Math.floor(v*n)+1;y++)for(let x=Math.floor(u*n)-1;x<=Math.floor(u*n)+1;x++){
+    base.push(tile(z,x,y));
+  }
+  const details=[];
+  for(let level=11;level<=(lowDetail?12:13);level++){
+    const parentN=2**(level-1),x=Math.floor(u*parentN)*2,y=Math.floor(v*parentN)*2;
+    const tiles=[tile(level,x,y),tile(level,x+1,y),tile(level,x,y+1),tile(level,x+1,y+1)];
+    details.push({level,tiles,distance:[102,58,32][level-11]});
+  }
+  const first=base[0], last=base.at(-1);
+  const bounds={left:first.left,top:first.top,right:last.left+last.span,bottom:last.top+last.span};
+  return {base,details,metresPerUnit,bounds};
+}
+
+async function openBeninTerrainPrototype(THREE,config,lowDetail,signal,requestDraw) {
+  const plan=beninTerrainTilePlan(config.center,lowDetail);
+  const root=new THREE.Group();
+  const terrain=new THREE.Group();
+  root.add(terrain);
+  const loaded=new Map(), requests=new Map();
+  const budget={triangles:0,imageryRequests:0,elevationRequests:0};
+  async function readTile(url) {
+    const response=await fetch(url,{signal:AbortSignal.any([signal,AbortSignal.timeout(9000)])});
+    if(!response.ok)throw new Error('Terrain provider returned '+response.status);
+    const bitmap=await createImageBitmap(await response.blob());
+    try {
+      const canvas=document.createElement('canvas');
+      canvas.width=bitmap.width;canvas.height=bitmap.height;
+      const context=canvas.getContext('2d',{willReadFrequently:true});
+      context.drawImage(bitmap,0,0);
+      return {canvas,context};
+    } finally { bitmap.close(); }
+  }
+  function load(tile) {
+    if(requests.has(tile.id))return requests.get(tile.id);
+    const {level,x,y,left,top,span}=tile;
+    const expand=url=>url.replace('{z}',level).replace('{x}',x).replace('{y}',y);
+    budget.imageryRequests++;
+    budget.elevationRequests++;
+    const task=Promise.allSettled([readTile(expand(config.imagery)),readTile(expand(config.elevation))]).then(([image,dem])=>{
+      if(signal.aborted || image.status!=='fulfilled')return null;
+      const {canvas}=image.value;
+      const elevation=dem.status==='fulfilled'?dem.value:null;
+      const bytes=elevation?.context.getImageData(0,0,elevation.canvas.width,elevation.canvas.height).data;
+      const metres=(u,v)=>{
+        if(!bytes)return 0;
+        const width=elevation.canvas.width,height=elevation.canvas.height;
+        const x=u*(width-1),y=v*(height-1),col=Math.floor(x),row=Math.floor(y),a=x-col,b=y-row;
+        const value=(dx,dy)=>{
+          const i=(Math.min(row+dy,height-1)*width+Math.min(col+dx,width-1))*4;
+          return 256*bytes[i]+bytes[i+1]+bytes[i+2]/256-32768;
+        };
+        return (value(0,0)*(1-a)+value(1,0)*a)*(1-b)+(value(0,1)*(1-a)+value(1,1)*a)*b;
+      };
+      // Use measured relief only. Source samples are bilinear; mesh density remains capped.
+      const size=level===10?17:lowDetail?25:33,positions=[],uv=[],faces=[];
+      const position=(u,v,lower=0)=>[left+span*u,(metres(u,v)-lower)/plan.metresPerUnit,top+span*v];
+      for(let row=0;row<size;row++)for(let col=0;col<size;col++){
+        const u=col/(size-1),v=row/(size-1);
+        positions.push(...position(u,v));uv.push(u,1-v);
+      }
+      for(let i=0;i<(size-1)*size;i++)if((i+1)%size)faces.push(i,i+size,i+1,i+1,i+size,i+size+1);
+      // Short skirts hide edge gaps when adjacent levels use different sampling densities.
+      for(const [u,v,du,dv] of [[0,0,1,0],[1,0,0,1],[1,1,-1,0],[0,1,0,-1]]) {
+        for(let i=0;i<size-1;i++){
+          const a=i/(size-1),b=(i+1)/(size-1),start=positions.length/3;
+          const p=[u+du*a,v+dv*a],q=[u+du*b,v+dv*b];
+          positions.push(...position(...p),...position(...q),...position(...p,30),...position(...q,30));
+          uv.push(p[0],1-p[1],q[0],1-q[1],p[0],1-p[1],q[0],1-q[1]);
+          faces.push(start,start+2,start+1,start+1,start+2,start+3);
+        }
+      }
+      const geometry=new THREE.BufferGeometry();
+      geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+      geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+      geometry.setIndex(faces);
+      geometry.computeVertexNormals();
+      const map=new THREE.CanvasTexture(canvas);
+      map.colorSpace=THREE.SRGBColorSpace;
+      map.anisotropy=lowDetail?2:4;
+      const mesh=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({map,roughness:1,side:THREE.DoubleSide}));
+      mesh.visible=level===10;
+      terrain.add(mesh);
+      const result={tile,mesh,metres,measured:Boolean(bytes),triangles:faces.length/3};
+      loaded.set(tile.id,result);
+      budget.triangles+=result.triangles;
+      requestDraw();
+      return result;
+    });
+    requests.set(tile.id,task);
+    return task;
+  }
+  const base=await Promise.all(plan.base.map(load));
+  if(signal.aborted || !base.every(tile=>tile?.measured)) {
+    for(const {mesh} of loaded.values()){
+      mesh.geometry.dispose();
+      mesh.material.map.dispose();
+      mesh.material.dispose();
+    }
+    return null;
+  }
+  const markerCanvas=document.createElement('canvas');
+  markerCanvas.width=320; markerCanvas.height=76;
+  const markerContext=markerCanvas.getContext('2d');
+  markerContext.fillStyle='#14221f';
+  markerContext.fillRect(25,0,270,54);
+  markerContext.fillStyle='#f7e5c2';
+  markerContext.font='bold 36px sans-serif';
+  markerContext.textAlign='center';
+  markerContext.fillText('Benin City',160,39);
+  markerContext.fillStyle='#f2b36c';
+  markerContext.fillRect(155,54,10,22);
+  const markerMap=new THREE.CanvasTexture(markerCanvas);
+  markerMap.colorSpace=THREE.SRGBColorSpace;
+  const marker=new THREE.Sprite(new THREE.SpriteMaterial({map:markerMap,depthTest:false,depthWrite:false,fog:false,sizeAttenuation:false}));
+  marker.scale.set(.28,.28*76/320,1);
+  marker.center?.set(.5,0);
+  marker.renderOrder=8;
+  root.add(marker);
+  const city=base[4];
+  const cityHeight=city.metres(-city.tile.left/city.tile.span,-city.tile.top/city.tile.span)/plan.metresPerUnit;
+  function setRelief(scale) {
+    terrain.scale.y=scale;
+    marker.position.set(0,cityHeight*scale+.7,0);
+  }
+  setRelief(1);
+  function update(camera,viewportHeight) {
+    const {x,y,z}=camera.position;
+    const distance=Math.hypot(x,y,z)/(camera.isOrthographicCamera?camera.zoom:1)*Math.sqrt(550/Math.max(1,viewportHeight));
+    for(const detail of plan.details){
+      const parent=loaded.get(detail.tiles[0].parent);
+      if(!parent)break;
+      const ready=detail.tiles.every(tile=>loaded.has(tile.id) && (!parent.measured || loaded.get(tile.id).measured));
+      const wasRefined=!parent.mesh.visible && ready;
+      const withinParent=Math.abs(x)<=140 && Math.abs(z)<=140;
+      const refine=withinParent && distance<detail.distance*(wasRefined?1.14:1);
+      if(refine)for(const tile of detail.tiles)load(tile);
+      parent.mesh.visible=!refine||!ready;
+      for(const tile of detail.tiles){
+        const child=loaded.get(tile.id);
+        if(child)child.mesh.visible=refine&&ready;
+      }
+      if(!refine||!ready){
+        for(const item of loaded.values())if(item.tile.level>detail.level)item.mesh.visible=false;
+        break;
+      }
+    }
+  }
+  return {root,update,setRelief,budget,metresPerUnit:plan.metresPerUnit,bounds:plan.bounds,hasMeasuredRelief:base.every(tile=>tile.measured)};
+}
+
+async function loadBeninTerrainTiles(THREE,data,tiles,datum,signal) {
+  if (!data || !Array.isArray(tiles) || !Number.isFinite(datum)) return [];
+  const loader=new THREE.TextureLoader();
+  const results=await Promise.allSettled(tiles.map(async tile=>{
+    const {bounds,crs,image,elevation,source,date}=tile;
+    if (crs!==data.crs || !source || !date || !Array.isArray(bounds) ||
+      bounds.length!==4 || !bounds.every(Number.isFinite) || bounds[0]>=bounds[2] || bounds[1]>=bounds[3]) {
+      throw new Error('Invalid registered terrain tile');
+    }
+    const [left,top]=data.project(bounds[0],bounds[3]);
+    const [right,bottom]=data.project(bounds[2],bounds[1]);
+    const map=await loader.loadAsync(image);
+    map.colorSpace=THREE.SRGBColorSpace;
+    try {
+      if (signal.aborted) throw new Error('Viewer closed');
+      let sample=()=>0;
+      if (elevation) {
+        if (!Number.isFinite(elevation.offsetMetres) || !(elevation.rangeMetres>0)) throw new Error('Invalid elevation encoding');
+        const dem=await loader.loadAsync(elevation.url);
+        let pixels,width,height;
+        try {
+          const canvas=document.createElement('canvas');
+          canvas.width=width=dem.image.width;
+          canvas.height=height=dem.image.height;
+          const context=canvas.getContext('2d',{willReadFrequently:true});
+          context.drawImage(dem.image,0,0);
+          pixels=context.getImageData(0,0,width,height).data;
+        } finally { dem.dispose(); }
+        sample=(u,v)=>{
+          const x=u*(width-1), y=v*(height-1);
+          const col=Math.floor(x), row=Math.floor(y), a=x-col, b=y-row;
+          const read=(dx,dy)=>pixels[(Math.min(height-1,row+dy)*width+Math.min(width-1,col+dx))*4];
+          const red=(read(0,0)*(1-a)+read(1,0)*a)*(1-b)+(read(0,1)*(1-a)+read(1,1)*a)*b;
+          return (elevation.offsetMetres+red/255*elevation.rangeMetres-datum)/data.metresPerUnit;
+        };
+      }
+      if (signal.aborted) throw new Error('Viewer closed');
+      return {left,top,right,bottom,map,source,date,sample};
+    } catch (error) {
+      map.dispose();
+      throw error;
+    }
+  }));
+  return results.flatMap(result=>result.status==='fulfilled'?[result.value]:[]);
+}
+
+const beninRegionalReliefStyle = {
+  ground:'#e9d9c8', relief:'#fff7e9', edge:'#79543d', bevel:'#ead3ab',
+  survey:'#312117', satellite:'#743322', river:'#2b5e7a', ink:'#392615', city:'#8d332e'
+};
+
+function buildBeninRegionalSoil(THREE, field) {
+  const width=512, height=384;
+  const pixels=new Uint8Array(width*height*4);
+  for (let row=0;row<height;row++) for (let col=0;col<width;col++) {
+    const offset=(row*width+col)*4;
+    const patch=.7*field(col*.014,row*.017)+.3*field(col*.049+17,row*.057);
+    const cover=Math.max(0,Math.min(1,(patch-.38)*3.4));
+    const grit=23*(field(col*.29,row*.31)-.5)+19*(field(col,row)-.5);
+    pixels[offset]=178-68*cover+grit;
+    pixels[offset+1]=112-3*cover+grit;
+    pixels[offset+2]=75-13*cover+grit;
+    pixels[offset+3]=255;
+  }
+  const map=new THREE.DataTexture(pixels,width,height,THREE.RGBAFormat);
+  map.colorSpace=THREE.SRGBColorSpace;
+  map.magFilter=THREE.LinearFilter;
+  map.minFilter=THREE.LinearMipmapLinearFilter;
+  map.generateMipmaps=true;
+  map.anisotropy=4;
+  map.needsUpdate=true;
+  return map;
+}
+
+function buildBeninRegionalScene(THREE, data, tiles=[], highDetail=false, lineTools=null) {
+  const root=new THREE.Group();
+  const sculpted=tiles.length===0;
+  const earth=beninRegionalReliefStyle;
+  function field(x,z) {
+    const ix=Math.floor(x),iz=Math.floor(z);
+    const smooth=t=>t*t*(3-2*t);
+    const u=smooth(x-ix),v=smooth(z-iz);
+    const sample=(i,j)=>{
+      let hash=Math.imul(i,374761393)+Math.imul(j,668265263);
+      hash=Math.imul(hash^(hash>>>13),1274126177);
+      return ((hash^(hash>>>16))>>>0)/4294967295;
+    };
+    return (sample(ix,iz)*(1-u)+sample(ix+1,iz)*u)*(1-v)+(sample(ix,iz+1)*(1-u)+sample(ix+1,iz+1)*u)*v;
+  }
+  const tileAt=(x,z)=>tiles.find(tile=>x>=tile.left && x<=tile.right && z>=tile.top && z<=tile.bottom);
+  const tileHeight=(tile,x,z)=>tile.sample((x-tile.left)/(tile.right-tile.left),(z-tile.top)/(tile.bottom-tile.top));
+  const relief=(x,z)=>{
+    const tile=tileAt(x,z);
+    return tile ? tileHeight(tile,x,z) : tiles.length ? 0 :
+      1.7*(field(x*.035,z*.042)-.5)+.61*(field(x*.13+8,z*.15)-.5)+.18*(field(x*.56,z*.61)-.5);
+  };
+  for (const tile of tiles) {
+    const size=highDetail?65:33, positions=[], uv=[], indices=[];
+    for(let row=0;row<size;row++) for(let col=0;col<size;col++){
+      const u=col/(size-1),v=row/(size-1);
+      positions.push(tile.left+(tile.right-tile.left)*u,tile.sample(u,v),tile.top+(tile.bottom-tile.top)*v);
+      uv.push(u,1-v);
+    }
+    for(let i=0;i<(size-1)*size;i++)if((i+1)%size)indices.push(i,i+size,i+1,i+1,i+size,i+size+1);
+    const geometry=new THREE.BufferGeometry();
+    geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+    geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+    geometry.setIndex(indices);
+    geometry.computeVertexNormals();
+    root.add(new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({map:tile.map,roughness:1})));
+  }
+
+  const provisionalPoint=(x,y)=>[(x-516)/5,(y-400)/5];
+  function splitTraces(paths) {
+    const lines=[];
+    for (const path of paths) {
+      let line;
+      for (const [,command,coordinates] of path.matchAll(/([MLZ])([^MLZ]*)/g)) {
+        const values=coordinates.trim().split(/\s+/).map(Number);
+        if (command==='Z') { line.push(line[0]); continue; }
+        if (command==='M') { line=[];lines.push(line); }
+        for (let i=0;i<values.length;i+=2) line.push(provisionalPoint(values[i],values[i+1]));
+      }
+    }
+    return lines;
+  }
+  const layers={};
+  const surveyIndex=new Map();
+  const cell=5, key=(x,z)=>Math.floor(x/cell)+':'+Math.floor(z/cell);
+  const surveyLines=data ? data.features.filter(feature=>feature.kind==='survey').map(feature=>feature.points) : splitTraces(beninSurveyTraces);
+  for(const path of surveyLines) for(let i=1;i<path.length;i++){
+    const [x,z]=path[i-1], [endX,endZ]=path[i];
+    const dx=endX-x,dz=endZ-z,length=Math.hypot(dx,dz);
+    if(!length)continue;
+    const count=Math.ceil(length/2);
+    const segment=[x,z,dx,dz,length];
+    for(let sample=0;sample<=count;sample++){
+      const id=key(x+dx*sample/count,z+dz*sample/count);
+      if(!surveyIndex.has(id))surveyIndex.set(id,new Set());
+      // A Set keeps fragments from dense source paths out of unrelated grid cells.
+      surveyIndex.get(id).add(segment);
+    }
+  }
+  const ground=new THREE.BufferGeometry();
+  const vertices=[], indices=[], tints=[], uv=[];
+  const sculptNetwork=!data && !tiles.length;
+  const cols=sculptNetwork?(highDetail?289:193):97, rows=sculptNetwork?(highDetail?209:139):71;
+  const shade=new THREE.Color(), bankTint=new THREE.Color('#e9aa76'), ditchTint=new THREE.Color('#80604a');
+  const dark=new THREE.Color(sculpted?earth.ground:beninRegionalStyle.ground), light=new THREE.Color(sculpted?earth.relief:beninRegionalStyle.relief);
+  for (let row=0;row<rows;row++) for (let col=0;col<cols;col++) {
+    const x=192*col/(cols-1)-96, z=138*row/(rows-1)-69;
+    let cut=0, bank=0;
+    if(sculptNetwork){
+      let nearest=2.6;
+      for(let row=-1;row<=1;row++)for(let col=-1;col<=1;col++){
+        for(const [sx,sz,dx,dz,length] of surveyIndex.get(key(x+cell*col,z+cell*row)) || []){
+          const t=Math.max(0,Math.min(1,((x-sx)*dx+(z-sz)*dz)/(length*length)));
+          nearest=Math.min(nearest,Math.hypot(x-sx-t*dx,z-sz-t*dz));
+        }
+      }
+      cut=Math.max(0,1-nearest/.87)**1.4;
+      bank=Math.max(0,1-Math.abs(nearest-1.26)/.91)**1.65;
+    }
+    vertices.push(x,relief(x,z)-(tiles.length ? .24 : 0)-1.15*cut+1.55*bank,z);
+    uv.push(col/(cols-1),1-row/(rows-1));
+    const cover=.71*field(x*.037,z*.041)+.29*field(x*.087+15,z*.092);
+    shade.copy(dark).lerp(light,Math.max(0,Math.min(1,(cover-.22)*1.1)));
+    shade.lerp(bankTint,bank*.68).lerp(ditchTint,cut*.62);
+    tints.push(shade.r,shade.g,shade.b);
+  }
+  for(let i=0;i<(rows-1)*cols;i++) if((i+1)%cols) indices.push(i,i+cols,i+1,i+1,i+cols,i+cols+1);
+  ground.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+  ground.setAttribute('color',new THREE.Float32BufferAttribute(tints,3));
+  ground.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  ground.setIndex(indices);
+  ground.computeVertexNormals();
+  if (sculpted) {
+    const board=new THREE.Mesh(new THREE.BoxGeometry(194,2,140),
+      new THREE.MeshStandardMaterial({color:earth.edge,roughness:.95}));
+    board.position.y=-3.7;
+    root.add(board);
+  }
+  const surface=sculpted
+    ? new THREE.MeshStandardMaterial({vertexColors:true,map:buildBeninRegionalSoil(THREE,field),roughness:.95})
+    : new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,emissive:'#1c2720',emissiveIntensity:.4});
+  root.add(new THREE.Mesh(ground,surface));
+  function overlapsSurvey(x,z,dx,dz,length){
+    for(let row=-1;row<=1;row++)for(let col=-1;col<=1;col++){
+      const lines=surveyIndex.get(key(x+col*cell,z+row*cell));
+      for(const [sx,sz,ux,uz,span] of lines||[]){
+        if(Math.abs(dx*ux+dz*uz)/(length*span)<.86)continue;
+        const t=Math.max(0,Math.min(1,((x-sx)*ux+(z-sz)*uz)/(span*span)));
+        if(Math.hypot(x-sx-ux*t,z-sz-uz*t)<.88)return true;
+      }
+    }
+    return false;
+  }
+  function ribbon(points, width, altitude, dash, compare=false, segments) {
+    const positions=[];
+    let cursor=0;
+    for(let i=1;i<points.length;i++){
+      const [x,z]=points[i-1], [endX,endZ]=points[i];
+      const dx=endX-x, dz=endZ-z, length=Math.hypot(dx,dz);
+      if(!length)continue;
+      const nx=-dz/length*width/2, nz=dx/length*width/2;
+      const point=(offset,side)=>{
+        const px=x+dx*offset/length+nx*side, pz=z+dz*offset/length+nz*side;
+        return [px,relief(px,pz)+altitude,pz];
+      };
+      const add=(start,end)=>{
+        const subdivisions=Math.ceil((end-start)/1.35);
+        for(let j=0;j<subdivisions;j++){
+          const a=start+(end-start)*j/subdivisions,b=start+(end-start)*(j+1)/subdivisions;
+          const mid=(a+b)/2/length;
+          if(compare&&overlapsSurvey(x+dx*mid,z+dz*mid,dx,dz,length))continue;
+          if(segments)segments.push(...point(a,0),...point(b,0));
+          const left=point(a,1),right=point(a,-1),nextLeft=point(b,1),nextRight=point(b,-1);
+          positions.push(...left,...right,...nextLeft,...right,...nextRight,...nextLeft);
+        }
+      };
+      if(dash){
+        for(let start=Math.floor(cursor/3)*3;start<cursor+length;start+=3){
+          const lo=Math.max(0,start-cursor),hi=Math.min(length,start+1.65-cursor);
+          if(hi>lo)add(lo,hi);
+        }
+      }else add(0,length);
+      cursor+=length;
+    }
+    return positions;
+  }
+  for(const [id,style] of Object.entries(beninRegionalLayers)) {
+    const paths=id==='survey' ? beninSurveyTraces : id==='satellite' ? beninSatelliteTraces : [];
+    const features=data ? data.features.filter(feature=>feature.kind===id) : splitTraces(paths).map(points=>({
+      kind:id,points,
+      source:id==='survey' ? 'Darling survey, as mapped in the Schepers et al. comparison (2025)' : 'Satellite observations in Schepers et al. (2025)',
+      notes:'Provisional trace from the published figure. The atlas has no field record for this individual stretch.'
+    }));
+    const lines=features.map(feature=>feature.points);
+    if(!lines.length)continue;
+    const layer=new THREE.Group();
+    const add=(width,altitude,color,pick=false,compare=false)=>{
+      const vertices=[], ranges=[], segments=lineTools?[]:null;
+      features.forEach(feature=>{
+        const first=vertices.length/9;
+        for (const vertex of ribbon(feature.points,width,altitude,style.dash,compare,segments)) vertices.push(vertex);
+        ranges.push({first,last:vertices.length/9,feature});
+      });
+      const geometry=new THREE.BufferGeometry();
+      geometry.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+      const mesh=new THREE.Mesh(geometry,new THREE.MeshBasicMaterial({color,side:THREE.DoubleSide,fog:false,transparent:true}));
+      mesh.renderOrder=style.dash ? 4 : 3;
+      if (pick) {
+        mesh.userData.features=ranges;
+        layer.userData[compare?'comparisonPick':'pickMesh']=mesh;
+      }
+      layer.add(mesh);
+      if(!lineTools || !segments.length) return [mesh];
+      mesh.material.visible=false;
+      const {LineSegments2,LineSegmentsGeometry,LineMaterial}=lineTools;
+      const lineGeometry=new LineSegmentsGeometry().setPositions(segments);
+      const baseWidth=style.dash?1.25:id==='survey'?2.15:1.45;
+      const stroke=new LineSegments2(lineGeometry,new LineMaterial({color,linewidth:baseWidth+(pick?0:.65),
+        worldUnits:false,transparent:true,depthTest:true,depthWrite:false,alphaToCoverage:true,fog:false}));
+      stroke.renderOrder=pick?5:4;
+      layer.add(stroke);
+      return [mesh,stroke];
+    };
+    const width=style.dash?.45:id==='survey'?.86:.65;
+    const altitude=style.dash?.43:.29;
+    const casing=sculpted?earth.bevel:beninRegionalStyle.casing;
+    const color=(sculpted && earth[id]) || style.color;
+    const full=[...add(width+.16,altitude-.045,casing),...add(width,altitude,color,true)];
+    if(id==='satellite'){
+      const comparison=[...add(width+.16,altitude-.045,casing,false,true),...add(width,altitude,color,true,true)];
+      layer.userData.compare=enabled=>{
+        for(const mesh of full)mesh.visible=!enabled;
+        for(const mesh of comparison)mesh.visible=enabled;
+        layer.userData.activePick=enabled?layer.userData.comparisonPick:layer.userData.pickMesh;
+      };
+      layer.userData.compare(true);
+    }
+    layers[id]=layer;
+    root.add(layer);
+  }
+  function label(value,x,z,width,anchorHeight=null) {
+    const cityLabel=anchorHeight!==null;
+    const canvas=document.createElement('canvas');
+    canvas.width=256;canvas.height=56;
+    const ctx=canvas.getContext('2d');
+    if(!ctx)return null;
+    if(!cityLabel){ctx.fillStyle=sculpted?'#efd7ad':'#142521';ctx.fillRect(0,0,256,56);}
+    ctx.fillStyle=sculpted?earth.ink:'#fff1d0';ctx.font='600 34px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    if(cityLabel){
+      ctx.lineJoin='round';
+      ctx.lineWidth=7;
+      ctx.strokeStyle='#291d16';
+      ctx.strokeText(value,128,29,236);
+      ctx.fillStyle='#fff0cc';
+    }
+    ctx.fillText(value,128,29,236);
+    const map=new THREE.CanvasTexture(canvas);
+    map.colorSpace=THREE.SRGBColorSpace;
+    const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map,depthTest:false,depthWrite:false,sizeAttenuation:!cityLabel}));
+    sprite.position.set(x,anchorHeight ?? 3,z);
+    if(cityLabel)sprite.center.set(.5,-.32);
+    sprite.scale.set(width,width*56/256,1);
+    sprite.renderOrder=cityLabel?10:2;
+    root.add(sprite);
+    return sprite;
+  }
+  const ink=new THREE.MeshBasicMaterial({color:sculpted?earth.ink:'#fff0c9'});
+  const darkInk=new THREE.MeshBasicMaterial({color:sculpted?earth.bevel:'#708378'});
+  const scaleSpan=data ? data.scaleMetres/data.metresPerUnit : 26;
+  const scaleText=data ? (data.scaleMetres>=1000 ? data.scaleMetres/1000+' km' : data.scaleMetres+' m') : 'Approx. 10 km';
+  const scaleGeometry=new THREE.BoxGeometry(scaleSpan/4,.6,1.6);
+  for(let i=0;i<4;i++){
+    const segment=new THREE.Mesh(scaleGeometry,i%2?darkInk:ink);
+    segment.position.set(-88+(i+.5)*scaleSpan/4,2,61);
+    root.add(segment);
+  }
+  label(scaleText,-88+scaleSpan/2,55,30);
+  const north=new THREE.Mesh(new THREE.ConeGeometry(2.5,7,3),ink);
+  north.rotation.x=-Math.PI/2;
+  north.position.set(85,2,-51);
+  root.add(north);
+  label('N',85,-60,9);
+  const focus=data ? data.features.find(feature=>feature.kind==='city')?.points[0] : provisionalPoint(484,369);
+  const targets=[];
+  if(focus){
+    const [x,z]=focus;
+    const marker=new THREE.Mesh(new THREE.SphereGeometry(1.10,12,8),new THREE.MeshBasicMaterial({color:sculpted?earth.city:beninRegionalStyle.city}));
+    marker.position.set(x,relief(x,z)+2,z);
+    root.add(marker);
+    targets.push(marker,label('Benin City',x,z,.16,marker.position.y));
+  }
+  const selectedLine = new THREE.Mesh(new THREE.BufferGeometry(),
+    new THREE.MeshBasicMaterial({color:beninRegionalStyle.selected,side:THREE.DoubleSide,fog:false}));
+  selectedLine.visible=false;
+  root.add(selectedLine);
+  function highlight(feature){
+    selectedLine.visible=Boolean(feature);
+    if (!feature) return;
+    selectedLine.geometry.dispose();
+    selectedLine.geometry=new THREE.BufferGeometry();
+    const dashed=beninRegionalLayers[feature.kind].dash;
+    selectedLine.geometry.setAttribute('position',new THREE.Float32BufferAttribute(ribbon(feature.points,dashed?.52:.91,.58,false),3));
+    selectedLine.renderOrder=6;
+    selectedLine.visible=true;
+  }
+  const bounds={left:Infinity,right:-Infinity,top:Infinity,bottom:-Infinity};
+  const traces=data ? data.features.map(feature=>feature.points) : [...surveyLines,...splitTraces(beninSatelliteTraces)];
+  for(const points of traces)for(const [x,z] of points){
+    bounds.left=Math.min(bounds.left,x);bounds.right=Math.max(bounds.right,x);
+    bounds.top=Math.min(bounds.top,z);bounds.bottom=Math.max(bounds.bottom,z);
+  }
+  return {root,layers,targets:targets.filter(Boolean),focus,data,scaleText,highlight,tiles,bounds};
+}
+
+function appendBeninIyaOutline(container, source, companion=false, onSelect=null) {
+  const details = make(companion?'div':'details','');
+  if(!companion)details.append(make('summary','Explore the regional Iya outline'));
+  if(!companion)details.append(make('p','Approximate traces from the published comparison map. Separate enclosures and gaps show the mapped network across the region. The scale is approximate, and the traced extent covers part of Darling’s estimated 16,000 km of earthworks across 6,500 km².','muted'));
+  const chart = svg('svg',{viewBox:'52 72 928 656',role:onSelect?'group':'img','aria-label':'Regional outline of Benin City and surrounding Iya. Survey traces cluster around Benin City and extend to the north and south. Satellite traces also show separated enclosures farther west and east.'});
+  const earth=beninRegionalReliefStyle;
+  chart.style.cssText = 'display:block;width:100%;height:auto;background:radial-gradient(ellipse at 24% 30%,#b9ad83,transparent 67%),linear-gradient(124deg,#ca9c78,#dcc29d 53%,#bc8a65);border:3px solid #835d42;border-radius:.25rem;box-shadow:inset 0 0 12px #88562d70';
+  let selectedPath;
+  const addPaths = (paths,color,dash,kind)=>{
+    const layer = svg('g',{fill:'none',stroke:color,'stroke-width':2.3,'stroke-linecap':'round','stroke-linejoin':'round'});
+    for (const [index,d] of paths.entries()) {
+      if(onSelect && kind==='survey'){
+        for(const [offset,tone] of [[-2,'#f0d9ad'],[2,'#a4744c']]){
+          layer.append(svg('path',{d,transform:'translate('+offset+' '+offset+')',stroke:tone,
+            'stroke-width':3,'vector-effect':'non-scaling-stroke','pointer-events':'none','aria-hidden':'true'}));
+        }
+      }
+      const path=svg('path',{d,'vector-effect':'non-scaling-stroke',...(dash?{'stroke-dasharray':dash}:{})});
+      if(onSelect){
+        path.setAttribute('tabindex','0');
+        path.setAttribute('role','button');
+        path.setAttribute('aria-label',beninRegionalLayers[kind].label+' '+(index+1));
+        path.classList.add('iya-selectable-trace');
+        const select=()=>{
+          selectedPath?.classList.remove('iya-selected-trace');
+          selectedPath=path;
+          path.classList.add('iya-selected-trace');
+          onSelect({kind,source:'Schepers et al., published survey comparison'});
+        };
+        path.addEventListener('click',select);
+        path.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();select();}});
+      }
+      layer.append(path);
+    }
+    chart.append(layer);
+    return layer;
+  };
+  // Traced in image space from the supplied Edo|cation satellite / Darling comparison.
+  const survey = addPaths(beninSurveyTraces,earth.survey,null,'survey');
+  const satellite = addPaths(beninSatelliteTraces,earth.satellite,'5 4','satellite');
+  const label = svg('text',{x:510,y:375,fill:earth.ink,'font-size':24,'font-weight':'700'});
+  label.textContent = 'Benin City';
+  chart.append(svg('circle',{cx:484,cy:369,r:7,fill:earth.city,stroke:earth.bevel,'stroke-width':2}),label);
+  chart.append(svg('path',{d:'M76 688 v10 h130 v-10 M76 698 v9 M206 698 v9',stroke:earth.ink,fill:'none','stroke-width':2}));
+  const scale = svg('text',{x:88,y:680,fill:earth.ink,'font-size':22});
+  scale.textContent = '≈ 10 km';
+  chart.append(scale);
+  if(!companion)for (const [layer,name] of [[survey,'Survey-derived traces'],[satellite,'Satellite-visible traces']]) {
+    const row = make('label','');
+    row.style.cssText = 'display:inline-flex;align-items:center;gap:.4rem;min-height:44px;margin-right:.8rem';
+    const toggle = make('input','');
+    toggle.type = 'checkbox';
+    toggle.checked = true;
+    toggle.addEventListener('change',()=>layer.style.display = toggle.checked ? '' : 'none');
+    const sample = make('span','');
+    sample.setAttribute('aria-hidden','true');
+    sample.style.cssText = 'width:1.1rem;border-top:2px '+(layer===survey ? 'solid '+beninRegionalStyle.survey : 'dashed '+beninRegionalStyle.satellite);
+    row.append(toggle,sample,name);
+    details.append(row);
+  }
+  const link = make('a','Source maps and survey models');
+  link.href = source;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  const note = make('p','');
+  note.append(link);
+  details.append(chart,note);
+  container.append(details);
+  return {
+    setExtent(city){chart.setAttribute('viewBox',city?'325 265 290 258':'52 72 928 656');},
+    setLayer(key,checked){(key==='survey'?survey:satellite).style.display=checked?'':'none';}
+  };
+}
+
+function appendArtifactMedia(container, {image,model}) {
+  if (image) {
+    const figure = make('figure','');
+    const photo = make('img','');
+    photo.alt = image.alt;
+    if (image.width) photo.width = image.width;
+    if (image.height) photo.height = image.height;
+    photo.loading = 'lazy';
+    photo.decoding = 'async';
+    photo.style.cssText = 'display:block;max-width:100%;width:auto;height:auto;max-height:420px;margin:0 auto';
+    photo.addEventListener('error',()=>photo.remove(),{once:true});
+    const caption = make('figcaption',image.caption,'muted');
+    const credit = make('a',image.credit+' / '+(image.provider || 'Wikimedia Commons'));
+    credit.href = image.source;
+    const license = make(image.licenseUrl ? 'a' : 'span',image.license);
+    if (image.licenseUrl) license.href = image.licenseUrl;
+    caption.append(' · ',credit,' · ',license);
+    photo.src = image.url;
+    figure.append(photo,caption);
+    container.append(figure);
+  }
+  if (model) {
+    const link = make('a',model.label || 'Explore the 3D model on Sketchfab');
+    link.href = model.url;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    const note = make('p','','muted');
+    note.append(link,' · '+model.credit);
+    if (model.license) note.append(' · '+model.license);
+    if (model.mesh || model.glb || model.sketchfabId || model.reconstruction) {
+      const open = make('button','View in 3D','profile-link artifact-open');
+      open.type = 'button';
+      open.addEventListener('click',()=>openArtifactViewer(model));
+      container.append(open);
+    }
+    container.append(note);
+    if (model.description) container.append(make('p',model.description,'muted'));
+    if (model.regionalMap) appendBeninIyaOutline(container,model.regionalMap);
+    if (model.relatedViewer) {
+      const related = make('a',model.relatedViewer.label);
+      related.href = model.relatedViewer.url;
+      related.target = '_blank';
+      related.rel = 'noopener';
+      const row = make('p','');
+      row.append(related);
+      container.append(row);
+    }
+  }
+}
+
 function showRecord(entry, year = currentYear()) {
   const record = byId('record');
   record.replaceChildren();
@@ -258762,6 +261763,7 @@ function showRecord(entry, year = currentYear()) {
   const date = entry.period || 'c. ' + formatYear(entry.start, entry.dateSystem) + ' – ' + formatYear(entry.end, entry.dateSystem);
   record.append(make('h3',entry.name),make('p',date,'muted'),make('p',entry.region));
   if (entry.summary) record.append(make('p',entry.summary));
+  if (entry.artifactMedia) appendArtifactMedia(record,entry.artifactMedia);
   if (entry.researchCaution) record.append(make('p',entry.researchCaution,'muted'));
   appendMigrationEstimate(record,entry);
   appendArchaeologicalChronology(record,entry.chronology);
@@ -266526,6 +269528,7 @@ for (const tab of byId('timeline-tabs').children) {
   });
 }
 byId('milestone-topic').addEventListener('change',()=>{renderTimelineMilestones();render();});
+byId('milestone-viewer').addEventListener('change',renderTimelineMilestones);
 byId('people-query').addEventListener('input',renderPeopleSearch);
 byId('people-region').addEventListener('change',()=>{
   for (const id of ['people-family','people-group','people-branch','people-polity','people-query']) byId(id).value='';
