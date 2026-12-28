@@ -251574,7 +251574,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "sources": [
             [
               "P. M. Sierra Silva · in From the Galleons to the Highlands (2020), pp. 83–84",
-              ""
+              "https://www.simonandschuster.com/books/From-the-Galleons-to-the-Highlands/Alex-Borucki/Dialogos-Series/9780826361165"
             ]
           ],
           "atlasEntry": "yanga-san-lorenzo-de-los-negros",
@@ -251603,7 +251603,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "sources": [
             [
               "D. M. Davidson · in Price (ed.), Maroon Societies (1973), ch. 6",
-              ""
+              "https://www.penguinrandomhouse.com/books/134035/maroon-societies-by-richard-price/"
             ]
           ],
           "atlasEntry": "yanga-san-lorenzo-de-los-negros",
@@ -251625,11 +251625,11 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "sources": [
             [
               "D. M. Davidson · in Price (ed.), Maroon Societies (1973), ch. 6",
-              ""
+              "https://www.penguinrandomhouse.com/books/134035/maroon-societies-by-richard-price/"
             ],
             [
               "P. M. Sierra Silva · in From the Galleons to the Highlands (2020), pp. 83–84",
-              ""
+              "https://www.simonandschuster.com/books/From-the-Galleons-to-the-Highlands/Alex-Borucki/Dialogos-Series/9780826361165"
             ]
           ],
           "atlasEntry": "yanga-san-lorenzo-de-los-negros",
@@ -251657,7 +251657,7 @@ for (const image of document.querySelectorAll('image[href^="data:"]')) {
           "author": "Richard Price",
           "publisher": "Anchor Books, Garden City, NY",
           "year": 1973,
-          "url": "",
+          "url": "https://www.penguinrandomhouse.com/books/134035/maroon-societies-by-richard-price/",
           "pages": "",
           "locator": "Introduction · consulted in the ebook edition (eISBN 978-0-307-82047-1), which has no print page numbers",
           "supports": "Yanga, Domingo Biohó, Ganga Zumba and Bayano claimed to have been kings in their African homelands; before 1700 most maroon leaders on record were African-born."
@@ -266235,10 +266235,11 @@ function appendCitations(container, citations, workbookReference, heading = 'Cit
 
 function atlasReferences() {
   const references = new Map();
-  function add(title,url,scope,subject,target) {
-    if (!title || !url) return;
-    const key = citationKey(url);
-    if (!references.has(key)) references.set(key,{title,url,eras:new Set(),titles:new Set(),subjects:new Map()});
+  function add(title,url,scope,subject,target,metadata = {}) {
+    if (!title && !url) return;
+    title ||= url;
+    const key = url ? citationKey(url) : JSON.stringify([title,metadata.author,metadata.publisher,metadata.year]);
+    if (!references.has(key)) references.set(key,{...metadata,title,url,eras:new Set(),titles:new Set(),subjects:new Map()});
     const reference = references.get(key);
     reference.titles.add(title);
     for (const era of scope) reference.eras.add(era);
@@ -266251,10 +266252,14 @@ function atlasReferences() {
     const scope = entryScope(entry);
     const target = {entry};
     add(entry.sourceLabel,entry.source,scope,subject,target);
-    add(entry.evidenceLabel,entry.evidenceSource,scope,subject,target);
-    add(entry.researchSourceLabel || 'Supplementary reading',entry.researchSource,scope,subject,target);
+    if (entry.evidenceSource) add(entry.evidenceLabel || 'Evidence for '+entry.name,entry.evidenceSource,scope,subject,target);
+    if (entry.researchSource) add(entry.researchSourceLabel || 'Supplementary reading',entry.researchSource,scope,subject,target);
     for (const [title,url] of entry.additionalSources || []) add(title,url,scope,subject,target);
-    for (const {title,url} of entry.citations || []) add(title,url,scope,subject,target);
+    for (const citation of entry.citations || []) add(citation.title,citation.url,scope,subject,target,citation);
+    if (entry.workbookReference) add(entry.workbookReference,null,scope,subject,target);
+    for (const item of entry.chronicleAttestations || []) {
+      add([item.author,item.work,item.translation].filter(Boolean).join(', '),item.url,scope,subject,target);
+    }
     if ((entry.chronicleAttestations || []).some(item=>/Tarikh es-Soudan/.test(item.work||''))) add('ʿAbd al-Raḥmān al-Saʿdī, Tarikh es-Soudan, trans. O. Houdas (Paris: Ernest Leroux, 1900)','https://archive.org/details/tarikhessoudanpa00sadauoft',scope,subject,target);
     if ((entry.chronicleAttestations || []).some(item=>/History and Description of Africa/.test(item.work||''))) add('Leo Africanus, The History and Description of Africa, trans. John Pory (1600), ed. Robert Brown, vol. III (London: Hakluyt Society, 1896)','https://archive.org/details/historyanddescr02porygoog',scope,subject,target);
   }
@@ -266288,6 +266293,7 @@ function atlasReferences() {
 const references = atlasReferences();
 const referencesByPublication = new Map();
 for (const reference of references) {
+  if (!reference.url) continue;
   const key = citationKey(reference.url).split('#')[0];
   if (!referencesByPublication.has(key)) referencesByPublication.set(key,new Map());
   for (const [subject,target] of reference.subjects) referencesByPublication.get(key).set(subject,target);
@@ -266472,13 +266478,13 @@ function renderBooks() {
       const eraNames=eras.filter(era=>[...record.eras].includes(era.id));
       if (selectedEra && !eraNames.some(era=>era.id===selectedEra)) continue;
       const metadata=citationDetails(record);
-      const subjects=[...(record.subjects || referencesByPublication.get(citationKey(record.url).split('#')[0]) || [])];
+      const subjects=[...(record.subjects || (record.url && referencesByPublication.get(citationKey(record.url).split('#')[0])) || [])];
       const scope=eraNames.map(era=>era.name).join(' · ');
       const search=[record.title,metadata,record.topics,scope,...(record.titles || []),...subjects.map(([subject])=>subject)].join(' ').toLowerCase();
       if (!terms.every(term=>search.includes(term))) continue;
       const article=make('article','');
-      const title=make('a',record.title);
-      title.href=record.url;
+      const title=make(record.url ? 'a' : 'cite',record.title);
+      if (record.url) title.href=record.url;
       article.append(title);
       if (metadata) article.append(make('p',metadata,'muted'));
       if (scope) article.append(make('p',scope,'muted'));
